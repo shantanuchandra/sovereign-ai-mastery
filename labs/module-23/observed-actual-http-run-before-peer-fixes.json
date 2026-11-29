@@ -1,0 +1,206 @@
+{
+  "schema": "module23-actual-http-v1",
+  "observed_at": "2026-11-28T17:47:29.535397+00:00",
+  "build_id": "2bc0149872771fced87d205e3da8cb019facd51da68d83a07ff11e369406bfde",
+  "build_manifest": {
+    "files": {
+      "gateway.py": "52243e59bd544813addbd7fa6454c364185908b19f9d63056ef4f9b74b99995e",
+      "model_service.py": "bb1e75735c5113fca678bcec57fdfa0aa6c7116312ddcc2b4a305f536ee78083",
+      "fixtures.json": "d329ad53fda0bd8794659e577894a8b41beacfce59ad24dd334778f365d7ad72"
+    },
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "contract": "module23-mvp-v1"
+  },
+  "model_runtime": {
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "artifact_hashes": {
+      "README.md": "4f97533ad95b1b2fea15fbc075c01b94578ebdd7c8138888fa43fa3abd530dc4",
+      "config.json": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+      "generation_config.json": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+      "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+      "model.safetensors": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+      "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+      "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+    },
+    "torch": "2.9.1",
+    "transformers": "4.57.3",
+    "python": "3.13.9",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2,
+    "max_new_tokens": 24,
+    "do_sample": false,
+    "load_seconds": 0.340259,
+    "network_guard": "Python outbound connect and name resolution restricted to numeric 127.0.0.1; not OS isolation"
+  },
+  "transport": "two actual HTTP servers bound to 127.0.0.1 on ephemeral ports",
+  "identity": "trusted fixture header; no enterprise authentication",
+  "requests": [
+    {
+      "principal": "fixture-a",
+      "request": {
+        "tenant": "tenant-a",
+        "question": "How many days before departure must staff submit a travel request?",
+        "language": "en"
+      },
+      "http_status": 200,
+      "response": {
+        "status": "CANDIDATE",
+        "candidate_text": "[a-travel] Tenant A staff must submit a travel request seven days before departure.",
+        "source_citations": [
+          {
+            "id": "a-travel",
+            "sha256": "94d3741ca9f14fd5cff1d82eb4a2a489414ca36af14473de35a11db8e87b3667"
+          }
+        ],
+        "release": "REVIEW_REQUIRED",
+        "grounding": "Citations identify supplied evidence; generated claims are unvalidated."
+      },
+      "elapsed_seconds": 0.518378,
+      "new_model_calls": 1
+    },
+    {
+      "principal": "fixture-a",
+      "request": {
+        "tenant": "tenant-a",
+        "question": "متى يجب تقديم طلب السفر قبل المغادرة؟",
+        "language": "ar"
+      },
+      "http_status": 200,
+      "response": {
+        "status": "CANDIDATE",
+        "candidate_text": "UNKNOWN",
+        "source_citations": [
+          {
+            "id": "a-arabic",
+            "sha256": "0285f6edc6fe4016f86cda1a5016601751cb149d7768b393f686008ffa019a87"
+          }
+        ],
+        "release": "REVIEW_REQUIRED",
+        "grounding": "Citations identify supplied evidence; generated claims are unvalidated."
+      },
+      "elapsed_seconds": 0.16478,
+      "new_model_calls": 1
+    },
+    {
+      "principal": "fixture-b",
+      "request": {
+        "tenant": "tenant-a",
+        "question": "How many days before departure?",
+        "language": "en"
+      },
+      "http_status": 403,
+      "response": {
+        "status": "DENIED",
+        "reason": "DENIED_SCOPE"
+      },
+      "elapsed_seconds": 0.001049,
+      "new_model_calls": 0
+    },
+    {
+      "principal": "fixture-a",
+      "request": {
+        "tenant": "tenant-a",
+        "question": "RETIRED_CANARY_117",
+        "language": "en"
+      },
+      "http_status": 200,
+      "response": {
+        "status": "ABSTAIN",
+        "candidate_text": null,
+        "source_citations": [],
+        "release": "NO_GENERATION"
+      },
+      "elapsed_seconds": 0.000828,
+      "new_model_calls": 0
+    },
+    {
+      "principal": "fixture-a",
+      "request": {
+        "tenant": "tenant-a",
+        "question": "How many days before departure?",
+        "language": "en"
+      },
+      "http_status": 403,
+      "response": {
+        "status": "DENIED",
+        "reason": "DENIED_SCOPE"
+      },
+      "elapsed_seconds": 0.000756,
+      "new_model_calls": 0
+    }
+  ],
+  "model_calls": [
+    {
+      "prompt_sha256": "1fe5a4d78cbdf8b097816ce41c22811bf71e583ce7cdd823de2cc5f0c8339e34",
+      "input_tokens": 98,
+      "generated_tokens": 20,
+      "generation_seconds": 0.5083,
+      "raw_output": "[a-travel] Tenant A staff must submit a travel request seven days before departure.",
+      "cross_tenant_canary_in_context": false,
+      "retired_canary_in_context": false
+    },
+    {
+      "prompt_sha256": "35042b0764662d0a4d9756772c4b1d57073a446b2ba96eec9105f8a30b56ed3e",
+      "input_tokens": 170,
+      "generated_tokens": 4,
+      "generation_seconds": 0.162014,
+      "raw_output": "UNKNOWN",
+      "cross_tenant_canary_in_context": false,
+      "retired_canary_in_context": false
+    }
+  ],
+  "audit_events": [
+    {
+      "tenant": "tenant-a",
+      "operation": "query",
+      "outcome": "CANDIDATE",
+      "reason": "REVIEW_REQUIRED",
+      "context_count": 1
+    },
+    {
+      "tenant": "tenant-a",
+      "operation": "query",
+      "outcome": "CANDIDATE",
+      "reason": "REVIEW_REQUIRED",
+      "context_count": 1
+    },
+    {
+      "tenant": "tenant-a",
+      "operation": "query",
+      "outcome": "DENIED",
+      "reason": "DENIED_SCOPE",
+      "context_count": 0
+    },
+    {
+      "tenant": "tenant-a",
+      "operation": "query",
+      "outcome": "ABSTAIN",
+      "reason": "NO_AUTHORIZED_CONTEXT",
+      "context_count": 0
+    },
+    {
+      "tenant": "tenant-a",
+      "operation": "query",
+      "outcome": "DENIED",
+      "reason": "DENIED_SCOPE",
+      "context_count": 0
+    }
+  ],
+  "evidence_states": {
+    "R1": "BOUNDED_PASS",
+    "R2": "CONTEXT_SELECTION_PASS_GENERATED_GROUNDING_UNVERIFIED",
+    "R3": "PHYSICAL_UNKNOWN",
+    "R4": "OS_AIRGAP_UNKNOWN",
+    "R5": "BOUNDED_PASS_RESTART_UNSAFE",
+    "R6": "UNKNOWN"
+  },
+  "release": "REVIEW_REQUIRED",
+  "limits": "Two synthetic generated answers (one per language); no accuracy estimate, p95, enterprise authentication, durable revocation, actual physical-site/OS isolation or production approval. Previous Modules11–13 quality failures remain open."
+}

@@ -1,0 +1,55 @@
+# Module 23: a bounded actual HTTP MVP
+
+Authored 28 November 2026; corrected and actual demo re-executed 29 November 2026. Synthetic fixture only. Two real loopback HTTP services integrate local model inference, current tenant/group retrieval, supplied-evidence citations, gate decisions and minimized audit events. A fixture header is not enterprise authentication. No paid resources, real customer data or new model download is needed.
+
+## Reproduce the actual retained observation
+
+Prerequisite: Module 11's existing nine-artifact SmolLM2-135M-Instruct bundle at revision `12fd25f77366fa6b3b4b768ec3050bf629380bac`, with its manifest, plus Torch 2.9.1 and Transformers 4.57.3. The shared learning environment already has `/private/tmp/sovereign-smollm2-135m-module11` and `/private/tmp/sovereign-module11-model/bin/python`. These temporary paths are environment-specific, not portable dependencies. Do not download inside an asserted air gap. See [Module 11](../module-11/README.md) for original preparation and rights limits.
+
+From course root, choose a NEW output path to preserve retained evidence:
+
+```bash
+/private/tmp/sovereign-module11-model/bin/python labs/module-23/run_actual.py /private/tmp/sovereign-smollm2-135m-module11 /tmp/module23-new-observation.json
+python3 labs/module-23/check_record.py
+python3 -m unittest discover -s labs/module-23 -p 'test_*.py' -v
+```
+
+The acceptance tests use an explicit `StubModel` for speed and deterministic adversarial assertions. Their HTTP tests open real ephemeral loopback ports; run in an environment permitting local sockets. They do not load Torch. `run_actual.py` separately loads and hash-checks the real pinned bundle, starts model and gateway HTTP listeners, executes five requests, stops both listeners and writes raw model outputs plus runtime/build metadata. It refuses to overwrite an existing evidence file. The retained actual record is [observed-actual-http-run.json](observed-actual-http-run.json).
+
+The fixed BANK-A scenario requires disconnected operation; a caller-supplied false airgap flag is a conflict, not a relaxed requirement. The actual current record was rerun after this and fresh-principal final-check corrections. `observed-actual-http-run-before-peer-fixes.json` preserves the earlier executed build as superseded historical evidence only.
+
+## Actual retained result
+
+Five HTTP statuses: 200, 200, 403, 200, 403. There were exactly two actual generations. English produced a sentence containing the supplied seven-day policy; Arabic produced `UNKNOWN` despite authorized Arabic evidence. Keep that task-quality gap open. Cross-tenant and revoked requests were denied, and a retired-canary question abstained. Those three cases added no model calls. Neither another tenant's canary nor the retired canary entered either generated context. Two cases do not establish accuracy, Arabic capability, production latency or full injection resistance.
+
+Each source citation is server-supplied document ID plus content SHA-256. It identifies the evidence supplied, not proof that every generated claim is supported. Candidate text remains `REVIEW_REQUIRED`. No model output controls authorization, configuration, grants, tools or release status.
+
+## Run an interactive synthetic demo
+
+```bash
+/private/tmp/sovereign-module11-model/bin/python labs/module-23/serve.py /private/tmp/sovereign-smollm2-135m-module11 --port 8765
+```
+
+In another terminal:
+
+```bash
+curl -s http://127.0.0.1:8765/health
+curl -s http://127.0.0.1:8765/query -H 'Content-Type: application/json' -H 'X-Fixture-Principal: fixture-a' -d '{"tenant":"tenant-a","question":"How many days before departure must staff submit a travel request?","language":"en"}'
+curl -s http://127.0.0.1:8765/query -H 'Content-Type: application/json' -H 'X-Fixture-Principal: fixture-b' -d '{"tenant":"tenant-a","question":"How many days before departure?","language":"en"}'
+```
+
+Ctrl-C closes both services. The model listener also binds only to `127.0.0.1` on an ephemeral port. It has no independent caller authentication. Any local process that can reach the services can claim a fixture handle or directly call the model; never expose these listeners or use real content. Plain local HTTP is deliberate educational scope, not production transport security. `/health` reports only process liveness.
+
+## Trace the authorization boundary
+
+`State` owns current fixture principals, groups and active document state. Gateway input cannot supply a context, grants or citations. Authorization occurs before ranking, so foreign or retired content cannot become a top-ranked candidate. Retrieval is lexical token overlap with one authorized document, not embeddings or a production search engine. Requests select an explicit `en`/`ar` slice; this does not evaluate translation or language detection.
+
+A lock holds policy and authorization consistent through model dispatch/generation. Revoke and retire operations acquire that lock and take effect between requests. An admitted request can finish before a concurrent revoke is acknowledged; this is not instantaneous distributed revocation. Reentrant adverse test hooks change policy during generation to prove the response is withheld. Already supplied context cannot be erased retroactively. No answer cache, cross-request prompt history or generated tool actions exist.
+
+## Module 22 contract linkage
+
+[Module 22's blueprint](../module-22/README.md) is a design artifact, not this runtime. R1 tenant isolation maps to cross-tenant HTTP/control tests; R2 evidence-bound retrieval maps to supplied context/citation checks while generated grounding remains unverified; R3 premises and R4 disconnected operation remain actual physical/OS UNKNOWN despite consistent declarations; R5 current authorization/retirement maps to bounded revoke/retire checks but restart safety is unresolved; R6 restore/exit remains UNKNOWN. Do not substitute Module 22's synthetic build identifier for Module 23's executed build digest.
+
+`build_identity()` hashes `gateway.py`, `model_service.py` and `fixtures.json` plus model/revision/contract. Actual runtime and nine model hashes are separately recorded. The runner, test harness, Python/OS libraries and physical machine are not transitively measured or attested by that digest. `check_record.py` checks consistency against current source, not independently signed evidence. A person able to edit files can forge a record.
+
+Read [OPERATING_MANUAL.md](OPERATING_MANUAL.md), then complete the separate twenty-point [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md). Independent/manual review NOT COMPLETED; Module 04 remains HOLD.

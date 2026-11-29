@@ -6,9 +6,9 @@ const additions=['recovery-evidence','discovery-evidence','acceptance-trace'];
 test('three new decisions append while seven saved first attempts keep their identity and answer meaning',()=>{
   const qs=createChallenges(PRESETS.factory);
   assert.equal(VERSION,'1.2.0');
-  assert.deepEqual(qs.map(q=>q.id),['location','operations','portability','evidence','rag-permissions','optimization-evidence','agent-approval',...additions]);
+  assert.deepEqual(qs.slice(0,10).map(q=>q.id),['location','operations','portability','evidence','rag-permissions','optimization-evidence','agent-approval',...additions]);
   assert.deepEqual(qs.slice(0,7).map(q=>q.correct),[1,2,0,1,1,2,1]);
-  assert.deepEqual(qs.slice(7).map(q=>q.correct),[2,1,0]);
+  assert.deepEqual(qs.slice(7,10).map(q=>q.correct),[2,1,0]);
 });
 test('new missed concepts provide a distinct transfer question, actionable feedback and the right lesson',()=>{
   const qs=createChallenges(PRESETS.onsite);

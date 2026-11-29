@@ -1,6 +1,6 @@
 # The Sovereign AI Taxonomy & Ontology
 
-> **Field guide · v1.8 · 28 November 2026.** This is a **course-authored decision framework**. It is not an official regulatory taxonomy, an independent certification, or a claim that full sovereignty is always achievable. Its purpose is to give AI PMs a consistent language for classifying systems, testing claims, and finding gaps.
+> **Field guide · v1.9 · 28 November 2026.** This is a **course-authored decision framework**. It is not an official regulatory taxonomy, an independent certification, or a claim that full sovereignty is always achievable. Its purpose is to give AI PMs a consistent language for classifying systems, testing claims, and finding gaps.
 
 ## 1. Why a taxonomy and an ontology are different
 
@@ -244,3 +244,25 @@ Course-authored entities connect recovery evidence to discovery and product acce
 Restore current permissions and retirement decisions as well as bytes. Preserve unknown discovery evidence and test the buyer problem against alternatives. Inspect positive and negative acceptance results on the changed release. Value, adoption and correct quiz answers never clear known physical-premises or air-gap conflicts.
 
 See [Module 18](../chapters/18-resilience-audit-vendor-exit.md), [Module 19](../chapters/19-enterprise-market-use-case-discovery.md) and [Module 20](../chapters/20-platform-product-strategy-prds.md).
+
+
+## Economics and capstone extension
+
+Course-authored v1.9,28 November2026. These concepts connect investment to eligible exact-build evidence; they do not create enterprise approval or certification.
+
+| Entity | Fields | Role |
+|---|---|---|
+| EconomicScenario | currency, time_basis, fixed_cost, variable_cost, attempts, qualified_outcomes, capacity, sensitivity | Economic and commercial assumptions |
+| SupplierOffer | supplier, eligible_paths, rights, support, exit_terms, evidence_state | Economic and commercial assumptions |
+| CommercialPackage | buyer, unit, price_assumption, included_scope, customer_value, stop_trigger | Economic and commercial assumptions |
+| ProductBlueprint | workload, immutable_boundary, nodes, flows, requirements, build_id | Build, evidence and conditional decision traceability |
+| VerificationMatrix | requirement_ids, test_ids, exact_build, observations, unknowns, disposition | Build, evidence and conditional decision traceability |
+| APIContract | operations, inputs, authorization_scope, failure_responses, runtime_evidence | Build, evidence and conditional decision traceability |
+| MVPBuild | code_digest, model_hashes, policy, fixtures, runtime, operating_scope | Build, evidence and conditional decision traceability |
+| AcceptanceObservation | build_id, test_id, expected, actual, language, denominator, environment | Build, evidence and conditional decision traceability |
+| ResidualRisk | scope, gap, owner, next_test, stop_condition, decision | Build, evidence and conditional decision traceability |
+| DefenseClaim | statement, build, artifact, owner, checked, expires, scope | Build, evidence and conditional decision traceability |
+| ExecutiveDecision | allowed_activity, authority, funding_assumption, conditions, expiry, retest | Build, evidence and conditional decision traceability |
+| MaturityMilestone | dependency, owner, budget, artifact, stop_condition, review_date | Build, evidence and conditional decision traceability |
+
+Economic alternatives require compatible units and real capacity feasibility. A blueprint matrix is declared traceability; a runnable local MVP supplies bounded observations. Claim registers and timed role coverage cannot authenticate provenance or assess human mastery. Missing evidence remains unknown; known physical and air-gap conflicts block.

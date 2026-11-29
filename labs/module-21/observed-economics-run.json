@@ -1,0 +1,178 @@
+{
+  "schema": "module21-observation-v1",
+  "date": "2026-11-28",
+  "all_prices_invented": true,
+  "bank_a_private": {
+    "decision": "SYNTHETIC_ESTIMATE",
+    "boundary": "DECLARED_ONLY",
+    "economics": {
+      "currency": "AED",
+      "years": 3,
+      "cash_cost_by_year": [
+        481200.0,
+        121200.0,
+        141200.0
+      ],
+      "tco": 743600.0,
+      "annual_requests": 240000.0,
+      "three_year_good_requests": 576000.0,
+      "cost_per_good_request": 1.2909722222222222,
+      "annual_total_tokens": 600000000.0,
+      "declared_gpu_utilization": 0.3424657534246575,
+      "variable_cost_per_request": 0.005,
+      "fixed_three_year_cost": 740000.0,
+      "price_for_target_full_cost_margin": 1.7212962962962963,
+      "proposed_revenue": 374400.0,
+      "full_cost_margin_at_proposed_price": -0.9861111111111112,
+      "customer_value_proxy": 1728000.0,
+      "owner_value_roi_proxy": 1.3238300161377083,
+      "customer_roi_proxy": 3.6153846153846154,
+      "limits": [
+        "Invented nominal cash costs, no tariffs or invoices",
+        "No tax, financing, depreciation, discounting or demand ramp",
+        "Token throughput and good fraction are declarations, not measurements",
+        "Revenue assumes all good units sold; value is not realized cash savings"
+      ]
+    }
+  },
+  "bank_a_external": {
+    "decision": "BLOCKED",
+    "reason": "PLACEMENT",
+    "economics": null
+  },
+  "bank_a_comparison": {
+    "decision": "NOT_COMPARABLE",
+    "private": "SYNTHETIC_ESTIMATE",
+    "api": "BLOCKED",
+    "break_even_annual_requests": null
+  },
+  "enterprise_b_comparison": {
+    "decision": "ILLUSTRATIVE_CROSSOVER",
+    "break_even_annual_requests": 3297435.8974358975,
+    "private_annual_capacity_requests": 490560.0,
+    "within_declared_private_capacity": false,
+    "limits": "Linear constant-rate algebra only; does not establish equivalent quality or boundary evidence"
+  },
+  "private_sensitivity": [
+    {
+      "demand_factor": 0.25,
+      "result": {
+        "decision": "SYNTHETIC_ESTIMATE",
+        "boundary": "DECLARED_ONLY",
+        "economics": {
+          "currency": "AED",
+          "years": 3,
+          "cash_cost_by_year": [
+            480300.0,
+            120300.0,
+            140300.0
+          ],
+          "tco": 740900.0,
+          "annual_requests": 60000.0,
+          "three_year_good_requests": 144000.0,
+          "cost_per_good_request": 5.145138888888889,
+          "annual_total_tokens": 150000000.0,
+          "declared_gpu_utilization": 0.08561643835616438,
+          "variable_cost_per_request": 0.005,
+          "fixed_three_year_cost": 740000.0,
+          "price_for_target_full_cost_margin": 6.860185185185185,
+          "proposed_revenue": 93600.0,
+          "full_cost_margin_at_proposed_price": -6.9155982905982905,
+          "customer_value_proxy": 432000.0,
+          "owner_value_roi_proxy": -0.4169253610473748,
+          "customer_roi_proxy": 3.6153846153846154,
+          "limits": [
+            "Invented nominal cash costs, no tariffs or invoices",
+            "No tax, financing, depreciation, discounting or demand ramp",
+            "Token throughput and good fraction are declarations, not measurements",
+            "Revenue assumes all good units sold; value is not realized cash savings"
+          ]
+        }
+      }
+    },
+    {
+      "demand_factor": 1.0,
+      "result": {
+        "decision": "SYNTHETIC_ESTIMATE",
+        "boundary": "DECLARED_ONLY",
+        "economics": {
+          "currency": "AED",
+          "years": 3,
+          "cash_cost_by_year": [
+            481200.0,
+            121200.0,
+            141200.0
+          ],
+          "tco": 743600.0,
+          "annual_requests": 240000.0,
+          "three_year_good_requests": 576000.0,
+          "cost_per_good_request": 1.2909722222222222,
+          "annual_total_tokens": 600000000.0,
+          "declared_gpu_utilization": 0.3424657534246575,
+          "variable_cost_per_request": 0.005,
+          "fixed_three_year_cost": 740000.0,
+          "price_for_target_full_cost_margin": 1.7212962962962963,
+          "proposed_revenue": 374400.0,
+          "full_cost_margin_at_proposed_price": -0.9861111111111112,
+          "customer_value_proxy": 1728000.0,
+          "owner_value_roi_proxy": 1.3238300161377083,
+          "customer_roi_proxy": 3.6153846153846154,
+          "limits": [
+            "Invented nominal cash costs, no tariffs or invoices",
+            "No tax, financing, depreciation, discounting or demand ramp",
+            "Token throughput and good fraction are declarations, not measurements",
+            "Revenue assumes all good units sold; value is not realized cash savings"
+          ]
+        }
+      }
+    },
+    {
+      "demand_factor": 2.0,
+      "result": {
+        "decision": "SYNTHETIC_ESTIMATE",
+        "boundary": "DECLARED_ONLY",
+        "economics": {
+          "currency": "AED",
+          "years": 3,
+          "cash_cost_by_year": [
+            482400.0,
+            122400.0,
+            142400.0
+          ],
+          "tco": 747200.0,
+          "annual_requests": 480000.0,
+          "three_year_good_requests": 1152000.0,
+          "cost_per_good_request": 0.6486111111111111,
+          "annual_total_tokens": 1200000000.0,
+          "declared_gpu_utilization": 0.684931506849315,
+          "variable_cost_per_request": 0.005,
+          "fixed_three_year_cost": 740000.0,
+          "price_for_target_full_cost_margin": 0.8648148148148148,
+          "proposed_revenue": 748800.0,
+          "full_cost_margin_at_proposed_price": 0.002136752136752137,
+          "customer_value_proxy": 3456000.0,
+          "owner_value_roi_proxy": 3.6252676659528906,
+          "customer_roi_proxy": 3.6153846153846154,
+          "limits": [
+            "Invented nominal cash costs, no tariffs or invoices",
+            "No tax, financing, depreciation, discounting or demand ramp",
+            "Token throughput and good fraction are declarations, not measurements",
+            "Revenue assumes all good units sold; value is not realized cash savings"
+          ]
+        }
+      }
+    },
+    {
+      "demand_factor": 10.0,
+      "result": {
+        "decision": "BLOCKED",
+        "reason": "DECLARED_CAPACITY",
+        "economics": null
+      }
+    }
+  ],
+  "limits": [
+    "Educational cash planning, no production investment recommendation",
+    "Module04 HOLD; independent, physical, contractual and manual review pending"
+  ]
+}

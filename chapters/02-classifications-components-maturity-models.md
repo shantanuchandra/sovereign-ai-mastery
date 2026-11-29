@@ -722,7 +722,7 @@ Next load **Air-gapped factory operations**. Change connectivity from **Air-gapp
 
 **Release decision first:** The following exercises assess your ability to **reject ineligible options before comparing maturity or cost**. Do not use a single sovereignty score to excuse a physical-boundary violation. This assessment uses fictional organizations and synthetic data only. The real product in Question 5 is discussed using its actual publicly documented deployment categories, not as a verified deployment by the fictional buyer.
 
-**Instructions:** Complete Questions 1–5 and the Question 6 decision scenario. Allocate 30–45 minutes. For each response, include a claim owner, the evidence you would seek, one measurable acceptance test and a conditional decision. You may consult [Section 2.7](#27-sovereignty-maturity-evidence-gaps-and-scorecards), the [Module 02 scoring lab](../labs/module-02/README.md), and the [course-authored ontology](../taxonomy/ONTOLOGY.md). Submit answers as a separate synthetic learner journal; the answer key and rubric are stored only in `assessments/solutions/`.
+**Instructions:** Complete Questions 1–5 and the Question 6 decision scenario. Allocate 30–45 minutes. For each response, include a claim owner, the evidence you would seek, one measurable acceptance test and a conditional decision. You may consult [Section 2.7](#sovereignty-maturity-evidence-gaps-and-scorecards), the [Module 02 scoring lab](../labs/module-02/README.md), and the [course-authored ontology](../taxonomy/ONTOLOGY.md). Submit answers as a separate synthetic learner journal; the answer key and rubric are stored only in `assessments/solutions/`.
 
 ### Questions 1–5: knowledge, distinctions and actual evidence
 

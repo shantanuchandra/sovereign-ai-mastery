@@ -58,7 +58,7 @@ By the end of this chapter, you should be able to:
 
 ## 3. Taxonomy, ontology & the mental model
 
-> **Ontology spotlight:** Which entities, classes, properties, relationships, and invariants matter to this module? Link to [`taxonomy/ONTOLOGY.md`](../taxonomy/ONTOLOGY.md) using a path valid from the actual chapter file. Label all course-authored models as **not official standards**.
+> **Ontology spotlight:** Which entities, classes, properties, relationships, and invariants matter to this module? Link to [`taxonomy/ONTOLOGY.md`](taxonomy/ONTOLOGY.md) using a path valid from the actual chapter file. Label all course-authored models as **not official standards**.
 
 **New vocabulary:** [Definitions with scope, parent classes, and disambiguation.]  
 **Entities and relations:** [Example: Authority → issues → Regulation → governs → ProcessingActivity; Control → mitigates → Risk; Test → verifies → Control.]  

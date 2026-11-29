@@ -1,0 +1,96 @@
+import copy
+import json
+import unittest
+from pathlib import Path
+from defense import *
+
+class DefenseTests(unittest.TestCase):
+    def test_baseline_is_draft_not_approval(self):
+        self.assertEqual(assess(fixture())['decision'], 'DRAFT_REHEARSAL_ONLY')
+        self.assertEqual(assess(fixture())['mastery'], 'NOT_ASSESSED')
+    def test_every_external_path_dominates_gap(self):
+        for name in PATHS + ('unclassified-copy',):
+            with self.subTest(name=name):
+                x=fixture(); x['boundary']['paths'][name]='external'; x['claims']=None
+                self.assertEqual(assess(x)['decision'],'BLOCKED')
+    def test_missing_routes_are_not_pass(self):
+        for name in PATHS:
+            x=fixture(); del x['boundary']['paths'][name]
+            self.assertEqual(assess(x)['decision'],'UNVERIFIED')
+    def test_airgap_conflict(self):
+        for field,value in [('operator','remote'),('network','internet'),('media_review',False)]:
+            x=fixture(); x['boundary'][field]=value; x['claims']=[]
+            self.assertEqual(assess(x)['decision'],'BLOCKED')
+    def test_bad_build_and_dates(self):
+        for field,value in [('build','old'),('checked','2026-11-29'),('expires','2026-11-27'),('checked','2026-11-28junk')]:
+            x=fixture(); x['claims'][0][field]=value
+            self.assertEqual(assess(x)['decision'],'UNVERIFIED')
+    def test_unknown_claim_state_and_scope(self):
+        for field,value in [('state','approved'),('state','unverified'),('owner',''),('scope',None),('artifact',[])]:
+            x=fixture(); x['claims'][0][field]=value
+            self.assertEqual(assess(x)['decision'],'UNVERIFIED')
+    def test_malformed_and_duplicates(self):
+        for value in (None,[],1,{}, {'claims':[None]}): self.assertEqual(assess(value)['decision'],'UNVERIFIED')
+        x=fixture(); x['claims'].append(copy.deepcopy(x['claims'][0])); self.assertEqual(assess(x)['decision'],'UNVERIFIED')
+    def test_synthetic_evidence_never_becomes_observed(self):
+        x=fixture(); assess(x); self.assertEqual(x['claims'][0]['state'],'synthetic')
+    def test_bad_budget(self):
+        for n in (True,0,-1,10**400,float('inf'),float('nan'),'20'):
+            with self.assertRaises(ValueError): Rehearsal(fixture(),n)
+    def test_time_and_references(self):
+        clock=[10.0];r=Rehearsal(fixture(),10,lambda:clock[0]);clock[0]=15
+        self.assertEqual(r.answer('CTO','A bounded answer',['C1'])['elapsed_seconds'],5)
+        with self.assertRaises(ValueError):r.answer('CISO','A',['missing'])
+        clock[0]=21
+        with self.assertRaises(ValueError):r.answer('CISO','A',['C1'])
+        self.assertEqual(len(r.turns),1)
+    def test_roles_answers_and_duplicate(self):
+        r=Rehearsal(fixture())
+        for args in [('CEO','A',['C1']),('CTO','', ['C1']),('CTO','A',None)]:
+            with self.assertRaises(ValueError):r.answer(*args)
+        r.answer('CTO','A',['C1'])
+        with self.assertRaises(ValueError):r.answer('CTO','Again',['C1'])
+    def test_defensive_copy(self):
+        x=fixture();r=Rehearsal(x);x['build']='changed';t=r.answer('CTO','A',['C1']);t['claim_ids'].clear()
+        report=r.report();report['turns'].clear();self.assertEqual(len(r.turns),1);self.assertEqual(r.bundle['build'],'course-fixture-24-v1')
+    def test_demo_actual_clock_and_scope(self):
+        r=demo();self.assertTrue(r['complete_role_coverage']);self.assertTrue(r['within_budget']);self.assertEqual(len(r['turns']),5)
+        self.assertEqual(r['conflicting_counterfactual']['decision'],'BLOCKED');self.assertEqual(r['assessment'],'STRUCTURE_ONLY_NOT_HUMAN_MASTERY')
+    def test_malformed_constructor_and_claims(self):
+        for x in (None, [], 4, {'bad': float('nan')}):
+            with self.assertRaises((ValueError, TypeError)): Rehearsal(x)
+        r=Rehearsal({'claims':None})
+        with self.assertRaises(ValueError):r.answer('CTO','A',['C1'])
+        self.assertEqual(r.turns,[])
+    def test_interactive_cli_programmatic_smoke(self):
+        import subprocess,sys
+        result=subprocess.run([sys.executable,str(Path(__file__).with_name('defense.py')),'--rehearse'],input='Synthetic answer\nC1\n'*5,text=True,capture_output=True,timeout=10,check=True)
+        record=json.loads(result.stdout[result.stdout.index('{\n'):])
+        self.assertEqual(record['answer_origin'],'INTERACTIVE_INPUT_NOT_AUTHENTICATED')
+        self.assertTrue(record['complete_role_coverage'])
+        self.assertEqual(record['assessment'],'STRUCTURE_ONLY_NOT_HUMAN_MASTERY')
+    def test_fixed_airgap_cannot_be_relabeled(self):
+        x=fixture();x['boundary'].update(airgap=False,network='internet',media_review=False)
+        self.assertEqual(assess(x)['decision'],'BLOCKED')
+    def test_extra_malformed_paths_and_update_review(self):
+        for value in ([],None,'unknown'):
+            x=fixture();x['boundary']['paths']['extra']=value
+            self.assertEqual(assess(x)['decision'],'UNVERIFIED')
+            x['boundary']['paths']['activation']='external'
+            self.assertEqual(assess(x)['decision'],'BLOCKED')
+        x=fixture();x['boundary']['offline_update_review']=False
+        self.assertEqual(assess(x)['decision'],'BLOCKED')
+    def test_blank_ids_and_nonfinite_report_clock(self):
+        x=fixture();x['claims'][0]['id']='   '
+        self.assertEqual(assess(x)['decision'],'UNVERIFIED')
+        r=Rehearsal(x)
+        with self.assertRaises(ValueError):r.answer('CTO','A',['   '])
+        clock=[0];r=Rehearsal(fixture(),clock=lambda:clock[0]);clock[0]=float('nan')
+        with self.assertRaises(ValueError):r.report()
+    def test_retained_observation(self):
+        r=json.loads(Path(__file__).with_name('observed-defense-run.json').read_text())
+        self.assertEqual(r['gate'],assess(fixture()));self.assertEqual(r['bundle_sha256'],fingerprint(fixture()))
+        self.assertTrue(r['complete_role_coverage']);self.assertEqual([t['role'] for t in r['turns']],list(ROLES))
+        self.assertTrue(all(type(t['elapsed_seconds']) is float and 0<=t['elapsed_seconds']<=r['budget_seconds'] for t in r['turns']))
+        self.assertEqual(r['conflicting_counterfactual']['decision'],'BLOCKED')
+if __name__=='__main__':unittest.main()
