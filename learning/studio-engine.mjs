@@ -4,7 +4,7 @@
  * These outputs are architecture hypotheses, not certifications.
  */
 
-export const VERSION = '1.2.0';
+export const VERSION = '1.3.0';
 /** All option values are stable IDs: old saved v1 selections still normalize correctly. */
 export const LABELS = Object.freeze({
   workload: {
@@ -64,14 +64,20 @@ export const LABELS = Object.freeze({
   },
   capacity: {
     laptop:'Laptop / local learning prototype only',
-    onsite_cpu:'On-prem CPU / small edge appliance with limited capacity',
-    onsite_gpu:'On-prem production GPU servers inside the premises',
+    onsite_cpu:'Verified on-site CPU / edge hardware (enterprise- or vendor-owned)',
+    onsite_gpu:'Verified on-site GPU servers (enterprise- or vendor-owned)',
     private_dc:'Enterprise-run data center, site not yet verified',
     gpu:'Enterprise-operated production compute, site not yet verified',
     colo:'Enterprise-controlled colocation (outside own premises)',
     managed:'Approved managed AI platform',
     hybrid:'Hybrid enterprise + managed compute',
     public_cloud:'Public cloud compute / APIs only'
+  },
+  recovery: {
+    within_boundary:'Targets to be specified within this use case’s data boundary',
+    same_site:'Backup and recovery within the same physical site',
+    approved_sites:'Recovery at another explicitly approved enterprise site',
+    approved_geography:'Recovery at a named site or service within the approved geography'
   },
   evidence: {
     none:'No mapped evidence', assertions:'Vendor or project claims only', design:'Architecture and contracts only',
@@ -94,14 +100,14 @@ export const LABELS = Object.freeze({
 });
 export const DEFAULTS = Object.freeze({
   workload:'knowledge', data:'internal', location:'country', connectivity:'allowlist', operator:'local', portability:'essential',
-  capacity:'managed', evidence:'none', jurisdiction:'uae', stage:'pilot'
+  capacity:'managed', recovery:'within_boundary', evidence:'none', jurisdiction:'uae', stage:'pilot'
 });
 export const PRESETS = Object.freeze({
   assistant:{...DEFAULTS},
   banking:{...DEFAULTS,workload:'banking',data:'payments',location:'country',operator:'enterprise',capacity:'laptop',stage:'production'},
   support:{...DEFAULTS,workload:'customer',data:'public',location:'zone',operator:'provider',portability:'low',connectivity:'internet',capacity:'managed',jurisdiction:'saudi',stage:'pilot'},
   onsite:{...DEFAULTS,workload:'research',data:'secrets',location:'premises',operator:'enterprise',capacity:'onsite_gpu',connectivity:'isolated',portability:'owned',stage:'production'},
-  hospital:{...DEFAULTS,workload:'imaging',data:'health',location:'premises',operator:'onsite_partner',capacity:'onsite_cpu',connectivity:'allowlist',stage:'pilot'},
+  hospital:{...DEFAULTS,workload:'imaging',data:'health',location:'premises',operator:'onsite_partner',capacity:'onsite_cpu',connectivity:'isolated',stage:'pilot'},
   factory:{...DEFAULTS,workload:'industrial',data:'secrets',location:'airgap',operator:'enterprise',capacity:'onsite_gpu',connectivity:'disconnected',stage:'critical'},
   defense:{...DEFAULTS,workload:'defense',data:'classified',location:'airgap',operator:'enterprise',capacity:'onsite_gpu',connectivity:'disconnected',stage:'prototype'},
   legal:{...DEFAULTS,workload:'legal',data:'confidential',location:'approved_sites',operator:'enterprise',capacity:'private_dc',connectivity:'private_links',stage:'pilot'},
@@ -113,7 +119,7 @@ export const PRESETS = Object.freeze({
   multilingual:{...DEFAULTS,workload:'language',data:'public',location:'flexible',operator:'provider',capacity:'public_cloud',connectivity:'internet',portability:'useful',stage:'prototype'},
   platform:{...DEFAULTS,workload:'platform',data:'mixed',location:'approved',operator:'shared',capacity:'hybrid',connectivity:'private_links',portability:'essential',stage:'production'},
   insurance:{...DEFAULTS,workload:'insurance',data:'sensitive',location:'country',operator:'shared',capacity:'managed',stage:'pilot'},
-  procurement:{...DEFAULTS,workload:'procurement',data:'confidential',location:'approved_sites',operator:'enterprise',capacity:'onsite_gpu',connectivity:'private_links',stage:'poc'},
+  procurement:{...DEFAULTS,workload:'procurement',data:'confidential',location:'approved_sites',operator:'enterprise',capacity:'onsite_gpu',connectivity:'private_links',recovery:'approved_sites',stage:'poc'},
   education:{...DEFAULTS,workload:'education',data:'personal',location:'region',operator:'local',capacity:'managed',stage:'pilot'},
   energy:{...DEFAULTS,workload:'energy',data:'secrets',location:'airgap',operator:'onsite_partner',capacity:'onsite_gpu',connectivity:'disconnected',stage:'critical'},
   geospatial:{...DEFAULTS,workload:'geospatial',data:'internal',location:'premises',operator:'enterprise',capacity:'onsite_gpu',connectivity:'isolated',stage:'poc'},
@@ -166,19 +172,21 @@ const MODS=Object.freeze({
 function createFlows(v,blocked){
   const physical=['premises','airgap','approved_sites'].includes(v.location);
   const offline=v.location==='airgap'||v.connectivity==='disconnected';
+  const offlineImports=offline||v.location==='premises'||v.connectivity==='isolated';
   const local=physical||['isolated','disconnected'].includes(v.connectivity);
   const destination=local?(v.location==='approved_sites'?'Explicitly approved enterprise premises only':'Inside the approved physical premises only'):`Explicit destinations within: ${LABELS.location[v.location]}`;
-  const network=offline?'NONE':v.connectivity==='isolated'?'LOCAL_ONLY':'APPROVED_DESTINATIONS';
+  const network=offline?'NONE':v.location==='premises'||v.connectivity==='isolated'?'LOCAL_ONLY':v.location==='approved_sites'&&v.connectivity==='private_links'?'APPROVED_SITES':'APPROVED_DESTINATIONS';
+  const recoveryDestination=v.recovery==='same_site'?'Same physical site, within the declared data boundary':v.recovery==='approved_sites'?'Another explicitly approved enterprise premises, within the declared data boundary':v.recovery==='approved_geography'?'Named recovery target within the declared geographic boundary':destination+'; exact recovery targets not yet specified';
   const rows=[
     ['ingestion','Source ingestion','Source files, uploads and staging copies','Enterprise data owner','Trace staging, scanning and temporary files; reject unauthorized destinations.'],
     ['retrieval','Retrieval and embeddings','Chunks, embeddings, vector indexes and query context','Data platform lead','Trace embedding calls and index replicas, including failed requests and re-indexing; derive tenant scope from verified identity and apply expiry before ranking.'],
     ['inference','Model inference','Prompts, context, generated tokens and inference caches','Model serving lead','Measure candidate-build memory, successful throughput, p95 and errors under load and replica loss; exercise timeouts/failover without a prohibited external model fallback.'],
     ['outputs','Application outputs','Responses, reports, downloads and conversation history','Application owner','Test response access, export permissions, retention and temporary output files.'],
     ['telemetry','Observability and evaluation','Logs, traces, crash reports, evaluation sets and metrics','Security operations lead','Trigger a synthetic error and inspect log collectors, telemetry queues and diagnostic exports.'],
-    ['backup','Backup and recovery','Snapshots, replicas, archives and disaster-recovery copies','Recovery lead','Measure recovery point and restoration time separately for a named host/site failure and candidate build. Restore an old synthetic snapshot with a separate protected retirement ledger; confirm retired source rows, chunks and vectors stay excluded, and inspect every replica and recovery destination.'],
+    ['backup','Backup and recovery','Snapshots, replicas, archives and disaster-recovery copies','Recovery lead',`Selected recovery: ${LABELS.recovery[v.recovery]}. Measure recovery point and restoration time separately for a named host/site failure and candidate build. Restore an old synthetic snapshot with a separate protected retirement ledger; confirm retired source rows, chunks and vectors stay excluded, and inspect every replica and recovery destination. A same-site backup cannot demonstrate recovery from loss of that site.`],
     ['support','Administration and support','Admin sessions, screen captures and support bundles','Identity and support lead',local?'Deny remote support and test on-site access; keep restricted diagnostic bundles within approved premises.':'Exercise break-glass access and inspect provider support and subprocessor paths.'],
-    ['updates','Model and software updates','Weights, packages, signatures and dependency manifests','Supply chain lead',offline?'Test signed inbound offline media, malware inspection and rollback; prohibit restricted exports through removable media.':'Verify approved update sources, signatures and rollback; ensure updaters cannot upload restricted artifacts.'],
-    ['licensing','Licensing and service dependencies','Activation, entitlement checks, identity and key services','Platform operations lead',offline?'Test offline activation, cold restart and restore without any network, including licence renewal and identity dependencies.':'Test restart, licence renewal, key access and identity outages; trace any external activation request.']
+    ['updates','Model and software updates','Weights, packages, signatures and dependency manifests','Supply chain lead',offlineImports?'Approved on-site staff must inspect and verify signed inbound offline media, malware checks, dependency integrity and rollback before import; prohibit restricted exports through removable media.':'Verify approved update sources, signatures and rollback; ensure updaters cannot upload restricted artifacts.'],
+    ['licensing','Licensing and service dependencies','Activation, entitlement checks, identity and key services','Platform operations lead',offline?'Test offline activation, cold restart and restore without any network, including licence renewal and identity dependencies.':offlineImports?'Test activation, licence renewal, cold restart, identity and key services on the local network with all external connections denied; no external activation or cloud fallback is permitted.':'Test restart, licence renewal, key access and identity outages; trace any external activation request.']
   ];
   if(['speech','language','healthcare','customer','government'].includes(v.workload))rows.splice(1,0,
     ['speech','Speech preprocessing and synthesis','Audio recordings, transcripts, speaker metadata and synthesized speech','Speech pipeline lead','Trace ASR and TTS endpoints, audio caches and failure paths; prevent unauthorized remote transcription.']);
@@ -186,7 +194,7 @@ function createFlows(v,blocked){
     ['ocr','Document OCR and image preprocessing','Scans, images, extracted text, OCR caches and document metadata','Document pipeline lead','Trace OCR and image preprocessing, temporary uploads and error fallbacks; keep derivatives within the declared boundary.']);
   if(['energy','manufacturing','industrial','geospatial'].includes(v.workload))rows.splice(1,0,
     ['sensor','Sensor and imagery preprocessing','Sensor readings, imagery tiles, features and preprocessing caches','Field data lead','Trace acquisition and preprocessing paths; test disconnected buffering and prohibit unapproved remote analysis.']);
-  return rows.map(([id,name,artifacts,owner,test])=>({id,name,artifacts,destination,network,owner,test,evidence:blocked?'BLOCKED':'UNVERIFIED'}));
+  return rows.map(([id,name,artifacts,owner,test])=>({id,name,artifacts,destination:id==='backup'&&!blocked?recoveryDestination:destination,network,owner,test,evidence:blocked?'BLOCKED':'UNVERIFIED'}));
 }
 
 export function createBlueprint(raw={}) {
@@ -200,51 +208,70 @@ export function createBlueprint(raw={}) {
   const enterpriseCompute=['onsite_cpu','onsite_gpu','private_dc','gpu','colo'].includes(v.capacity);
   const sensitive=!['public','synthetic','internal'].includes(v.data);
   const critical=['production','critical','migration','beta'].includes(v.stage);
-  const conflicts=[],trace=[],gates=[];
+  const networkStep=v.connectivity==='disconnected'?'Operate without any network connections; keep inference, identity, licensing, keys and audit services offline':v.connectivity==='isolated'||v.location==='premises'?'Permit the internal network only; deny every external connection and keep identity, licensing and logging local':v.connectivity==='private_links'&&v.location==='approved_sites'?'Inventory private links between explicitly approved enterprise sites only; prohibit connections to other destinations':'Inventory permitted connections; any restricted external connection must prevent protected data from leaving its declared boundary';
+  const conflicts=[],resolutions=[],trace=[],gates=[];
+  const block=(conflict,gate,action,owner)=>{
+    conflicts.push(conflict);gates.push(gate);resolutions.push({conflict,action,owner});
+  };
   let id,title,why,steps,model,operations,traffic;
   if(airgap&&v.connectivity!=='disconnected'){
-    conflicts.push('An air-gapped site cannot have an external or internal network mode selected.');
-    gates.push('Block the proposed deployment: set connectivity to no network or remove the air-gap requirement after a formal change.');
+    block('An air-gapped site cannot have an external or internal network mode selected.',
+      'Block the proposed deployment: the selected no-network air-gap requirement remains fixed.',
+      'Use standalone local services and controlled offline imports. No implementation can satisfy both a no-network requirement and a required network connection; keep that contradiction blocked.', 'Network lead');
   }
   if(siteOnly&&!onsiteCompute){
-    conflicts.push(`Data must remain within selected premises, but ${LABELS.capacity[v.capacity]} is not explicitly confirmed as compute physically located there.`);
-    gates.push('Block production processing of the restricted workload until physically on-site compute is provided and verified.');
+    block(`Data must remain within selected premises, but ${LABELS.capacity[v.capacity]} is not explicitly confirmed as compute physically located there.`,
+      'Block production processing of the restricted workload until physically on-site compute is provided and verified.',
+      'Provide verified CPU or GPU hardware inside the selected premises, including vendor-owned equipment only when its administration meets the chosen access requirement. Benchmark the candidate; do not substitute an external API.', 'Infrastructure lead');
   }
   if(siteOnly&&!onsiteOperator){
-    conflicts.push('Premises-only processing requires enterprise administrators or physically supervised on-site contractors; remote provider access is not currently compatible.');
-    gates.push('Block operational acceptance until privileged and support access is physically bounded to the approved premises.');
+    block('Premises-only processing requires enterprise administrators or physically supervised on-site contractors; remote provider access is not currently compatible.',
+      'Block operational acceptance until privileged and support access is physically bounded to the approved premises.',
+      'Identify an on-site administrative and support path permitted by this use case. If the selected authority requires off-site access, no compatible path is established and the design remains blocked.', 'Identity and support lead');
   }
-  if(siteOnly&&(['internet','flexible'].includes(v.connectivity)||(v.location==='premises'&&v.connectivity==='private_links'))){
-    conflicts.push('Unrestricted outbound connectivity is incompatible with an unqualified no-data-leaves-the-premises requirement.');
-    gates.push('Block outbound data-bearing connections. Require verified deny-by-default egress and review software updates and telemetry.');
+  if((v.location==='premises'&&!['isolated','disconnected'].includes(v.connectivity))||(v.location==='approved_sites'&&['internet','flexible'].includes(v.connectivity))){
+    block(v.location==='premises'?'Single-premises operation permits only the internal network; external connections, including allow-listed and off-site private links, are prohibited.':'Unrestricted outbound connectivity is incompatible with the approved-enterprise-sites requirement.',
+      'Block prohibited outbound connections. Require verified deny-by-default egress and review software updates and telemetry.',
+      v.location==='premises'?'Keep serving, identity, keys, logs and backups on-site; deny all external connections and use inspected offline update imports. Required external dependencies remain blocked.':'Use private links between explicitly approved sites, or explicitly restricted external connections carrying no protected data outside those sites. Test every destination and failure path.', 'Network lead');
   }
   if(v.connectivity==='disconnected'&&!onsiteCompute){
-    conflicts.push('No-network operation cannot rely on unspecified cloud or off-site managed inference.');
-    gates.push('Require local model inference, storage, identity and audit capability before a disconnected deployment.');
+    block('No-network operation cannot rely on unspecified cloud or off-site managed inference.',
+      'Require local model inference, storage, identity and audit capability before a disconnected deployment.',
+      'Provide local inference, storage, identity, keys and audit services that can cold-start and recover without network services.', 'Platform operations lead');
   }
   if(['disconnected','isolated'].includes(v.connectivity)&&!onsiteOperator){
-    conflicts.push('Disconnected or site-only networking cannot rely on remote provider administration; operators must be physically on-site.');
-    gates.push('Review all administrator sessions and support procedures for offline-only access.');
+    block('Disconnected or site-only networking cannot rely on remote provider administration; operators must be physically on-site.',
+      'Review all administrator sessions and support procedures for on-site access without external connections.',
+      'Demonstrate a physically on-site operator already permitted by the chosen authority. A mandatory remote-only operator remains incompatible with the fixed network requirement.', 'Identity and support lead');
   }
   if(v.connectivity==='isolated'&&!onsiteCompute){
-    conflicts.push('A local-network-only architecture cannot use compute that is not explicitly verified inside the site.');
-    gates.push('Provide local inference capability or revise the disconnected local-network boundary.');
+    block('A local-network-only architecture cannot use compute that is not explicitly verified inside the site.',
+      'Provide local inference capability inside the fixed local-network boundary.',
+      'Provide verified on-site inference hardware and local dependencies; retain the selected network boundary and test that no cloud fallback occurs.', 'Infrastructure lead');
   }
   if(v.operator==='onsite_partner'&&['managed','hybrid','public_cloud'].includes(v.capacity)){
-    conflicts.push('Physically on-site-only operator control is not demonstrated by managed or shared cloud compute.');
-    gates.push('Review provider privileged access and revise the capacity or operator assumption.');
+    block('Physically on-site-only operator control is not demonstrated by managed or shared cloud compute.',
+      'Review provider privileged access without relaxing the selected on-site operator requirement.',
+      'Provide equipment with a verified on-site administrative path and no mandatory remote provider control. Vendor ownership alone neither grants nor forbids access.', 'Identity and support lead');
   }
   if(owned&&!enterpriseCompute){
-    conflicts.push('Enterprise-only administration conflicts with a compute option that does not establish an enterprise-operated production service.');
-    gates.push('Block production until enterprise-operated capacity is available or the operator requirement is formally revised.');
+    block('Enterprise-only administration conflicts with a compute option that does not establish an enterprise-operated production service.',
+      'Block production until enterprise-operated capacity is available under the unchanged operator requirement.',
+      'Provide capacity that enterprise administrators can operate across all layers. Do not infer enterprise control from equipment ownership or a hosting label.', 'Platform operations lead');
+  }
+  if((['premises','airgap'].includes(v.location)&&['approved_sites','approved_geography'].includes(v.recovery))||(v.location==='approved_sites'&&v.recovery==='approved_geography')){
+    block('The selected recovery placement extends beyond this use case’s declared physical data boundary.',
+      'Block off-boundary backup, replication and failover; recovery must remain within the unchanged data boundary.',
+      'Provide backup and recovery targets inside the declared boundary, including logs, replicas and restored indexes. If the recovery objective requires an excluded site, record it as infeasible and keep the design blocked.', 'Recovery lead');
   }
   if(v.evidence==='adverse'){
-    conflicts.push('A reported adverse test requires triage before any launch claim can be accepted.');
-    gates.push('Block launch pending RCA, corrective action and a documented passing retest covering the original acceptance criterion.');
+    block('A reported adverse test requires triage before any launch claim can be accepted.',
+      'Block launch pending RCA, corrective action and a documented passing retest covering the original acceptance criterion.',
+      'Contain the observed violation, assign an owner, correct the implementation and obtain reviewed retest evidence on the exact candidate build. Do not change the requirement to erase a failing result.', 'Assurance lead');
   }
   if(conflicts.length){
     id='gated';title=siteOnly?'Gated premises-only feasibility design':'Gated prototype and architecture decision';
-    why=`The selected inputs contain ${conflicts.length} hard constraint conflict(s). No managed API or off-site inference is a permissible fallback while those constraints stand. Use fictional or approved synthetic data for a local feasibility exercise, then resolve each blocker.`;
+    why=`The selected inputs contain ${conflicts.length} hard constraint conflict(s). Requirements remain unchanged; no prohibited service is a permissible fallback. Use fictional or approved synthetic data only in a separately confined local feasibility exercise, then resolve each blocker.`;
     steps=['Document the required physical, operational and connectivity boundary','Use synthetic data for a confined proof of concept only','Assign an owner and acceptance test for every blocker before real data or production'];
     model=siteOnly?'Local prototype only; NO cloud or off-prem model inference':'Prototype only until architecture conflict is resolved';
     operations='Operator and capacity assumptions unresolved; no compliant operation asserted';
@@ -254,32 +281,32 @@ export function createBlueprint(raw={}) {
     why='The workload requires physically disconnected operation. A locally hosted model, local storage, on-site staff and independently tested removable-media controls form a candidate design; hardware, artifacts and operations remain unverified.';
     steps=['Prepare a signed offline model and dependency inventory','Serve inference, retrieval, logs, backups and keys entirely inside the isolated premises','Validate physical access, media ingestion, patching and restore procedures without network access'];
     model='Air-gapped local model weights with offline patch and integrity verification';
-    operations='Enterprise/on-site supervised operators; no network-based remote administration';
+    operations=LABELS.operator[v.operator]+'; physically on-site, no network-based administration';
     traffic='Zero network egress; physical removable media is a separately controlled transfer path';
     gates.push('Independent review of offline software provenance, removable-media policy and physical security is required.');
   } else if(siteOnly){
-    id='onprem';title='Premises-contained AI platform with egress enforcement';
-    why='The data boundary is the physical premises, not merely the selected country. Host inference and all derived artifacts locally. Verify that outbound connections, remote diagnostics, backups and human support cannot export protected data.';
-    steps=['Host model serving, retrieval, embeddings, storage and keys on on-site compute','Enforce deny-by-default outbound rules with explicit exceptions and local logging','Test logs, remote support, backup targets, model updates, file exports and failover against the premises boundary'];
+    id='onprem';title=v.location==='approved_sites'?'AI platform within explicitly approved enterprise sites':'Single-premises AI platform with no external connections';
+    why='The data boundary is the approved physical premises, not merely the selected country. Host inference and all derived artifacts within that boundary. Hardware may be enterprise- or vendor-owned; its physical location, operating authority and service dependencies need verification.';
+    steps=['Host model serving, retrieval, embeddings, storage and keys on verified on-site compute',networkStep,['disconnected','isolated'].includes(v.connectivity)?'Use controlled offline imports inspected and verified by approved on-site staff; test updates, backup, exports and failover within the declared premises boundary':'Test on-site support, updates, backup targets, exports and failover against the explicit approved-site boundary'];
     model='Self-hosted local model, no off-prem inference or embeddings';
     operations=v.operator==='onsite_partner'?'Approved on-site contractors with supervised sessions; no remote privileged access':'Enterprise-only on-site administrative plane';
-    traffic=['isolated','disconnected'].includes(v.connectivity)?'No external network egress or remote service endpoints':'Restricted outbound destinations with explicit no-protected-data-egress policy and testing';
+    traffic=v.connectivity==='disconnected'?'No network connections; physical transfers require separate controls':v.location==='premises'||v.connectivity==='isolated'?'Internal network only; no external connections or remote service endpoints':v.connectivity==='private_links'?'Private links between explicitly approved enterprise sites only; no protected data outside those sites':'Restricted outbound destinations with explicit no-protected-data-egress policy and testing';
     gates.push('Do not assume encrypted traffic, remote management, off-site DR or vendor telemetry satisfies a no-data-leaves-the-premises rule.');
   } else if(v.connectivity==='disconnected'){
     id='localoffline';title='Locally operated disconnected AI stack';
     why='Network disconnection excludes remote inference. With local compute this is a candidate offline architecture, but the accepted physical boundary and transfer procedures still need review.';
     steps=['Install model and dependencies from verified offline artifacts','Operate inference and evidence generation without network services','Test offline update, backups and removable-media transfer process'];
-    model='Locally served model without network access'; operations='Approved local administrators';traffic='No network egress; physical access and media remain separate risks';
+    model='Locally served model without network access'; operations=LABELS.operator[v.operator]+'; physically on-site';traffic='No network egress; physical access and media remain separate risks';
   } else if(onsiteCompute){
     id='onprem';title='On-site model endpoint with verified administrator boundaries';
-    why='Compute is physically on premises, but this alone does not prohibit remote support, external backups or vendor access. Verify the actual boundary for this workload.';
-    steps=['Run local model inference and artifact storage on the selected site','Approve operator roles, remote access and permitted destinations explicitly','Test remote support, logging, update checks, cloud fallbacks and disaster recovery'];
-    model='On-site model endpoint, no implicit cloud failover';operations='Chosen administrator model, subject to privileged-access review';traffic='All external paths must match the declared geography and network rules';
-  } else if(owned&&enterpriseCompute){
-    id='private';title='Enterprise-operated private serving';
-    why='The company controls its serving environment, but its precise site, licenses, maintenance and telemetry paths still need evidence review.';
-    steps=['Deploy a private model endpoint on approved enterprise-controlled compute','Implement enterprise IAM, key custody, audit trails and egress restrictions','Test support, diagnostics, model updates and disaster recovery'];
-    model='Private model endpoint with reviewed license and provenance';operations='Enterprise-owned identities, keys and service administration';traffic='Restricted network routing with destination inventory';
+    why=v.connectivity==='isolated'?'The selected local-only network requires local inference, identity, licensing and support without external connections. Compute ownership alone does not establish those controls; verify the actual boundary and dependencies.':'Compute is physically on premises, but this alone does not prohibit remote support, external backups or vendor access. Verify the actual boundary for this workload.';
+    steps=['Run local model inference and artifact storage on the selected site',networkStep,v.connectivity==='isolated'?'Test inspected offline update imports, local licensing and identity, cold restart and recovery with external connections denied':'Test remote support, logging, update checks, cloud fallbacks and disaster recovery against the declared boundary'];
+    model='On-site model endpoint, no implicit cloud failover';operations=LABELS.operator[v.operator]+'; verify privileged identities, keys and support paths';traffic=v.connectivity==='isolated'?'Internal network only; no external connections or remote service endpoints':'All external paths must match the declared geography and network rules';
+  } else if(enterpriseCompute){
+    id='private';title=owned?'Enterprise-operated private serving':'Private serving with the selected operating authority';
+    why='The selected compute remains enterprise-controlled private infrastructure. Its precise site, chosen administrator authority, licenses, maintenance and telemetry paths still need evidence review; no managed endpoint or different operator is substituted.';
+    steps=['Deploy a private model endpoint on the selected enterprise-controlled compute',`Enforce the selected operating authority: ${LABELS.operator[v.operator]}; inspect identities, key custody and audit trails`,networkStep,'Test support, diagnostics, model updates and disaster recovery'];
+    model='Private model endpoint with reviewed license and provenance';operations=LABELS.operator[v.operator]+'; verify privileged identities, keys and support paths';traffic='Restricted network routing with destination inventory';
   } else if(strictCountry||v.operator==='local'||sensitive||v.capacity==='hybrid'){
     id='managed';title='Managed serving with explicit boundary controls';
     why='A managed service can reduce operating work, but only a specific deployment and contract can establish processing, operations and failover boundaries. No service is assumed eligible without verification.';
@@ -307,6 +334,11 @@ export function createBlueprint(raw={}) {
   if(v.stage==='sunset')gates.push('Document model/data disposal, backups, retention exceptions, account revocation and proof of deletion.');
   if(v.portability==='lockin')gates.push('Proprietary lock-in is an explicit, owned risk acceptance, not a sovereignty guarantee.');
   if(v.connectivity==='private_links')gates.push('Verify private links end at approved destinations and are not a path for prohibited data transfers.');
+  if(siteOnly)gates.push('Equipment may be enterprise- or vendor-owned; verify physical placement and the selected on-site operator authority independently. Vendor ownership never authorizes remote access.');
+  if(['premises','airgap'].includes(v.location))gates.push('Approved on-site staff must inspect and verify signed software, model and security update packages before controlled offline import. Test local activation, identity, licence renewal and cold restart with external connections denied.');
+  gates.push(`Recovery selection: ${LABELS.recovery[v.recovery]}. Inventory exact backup, replica and failover targets; test that every target remains within this use case’s declared data boundary.`);
+  if(v.recovery==='within_boundary')gates.push('Exact recovery targets are unspecified and unverified. Name the destinations and accountable recovery owner before restricted-data activation.');
+  if(['premises','airgap'].includes(v.location)||v.recovery==='same_site')gates.push('A same-site backup cannot establish recovery from loss of the entire site. Record any site-loss recovery objective as unmet unless it is feasible within the unchanged boundary.');
   if(v.evidence==='adverse')gates.push('Evidence status remains nonconforming until corrective action and accepted retest.');
   else if(v.evidence==='tested'||v.evidence==='independent')gates.push('Review the actual outcomes, test scope, provenance and dates; their mere existence does not prove a passing control.');
   else gates.push('No inspected passing runtime test is available. All controls remain unverified.');
@@ -329,6 +361,7 @@ export function createBlueprint(raw={}) {
     operator:siteOnly?'Remote provider or shared administrators are not implicitly permitted.':'Privileged operations and key custody require approval.',
     portability:'Licensing and data/model migration evidence are separate from network isolation.',
     capacity:siteOnly?'Only physically verified on-site compute can satisfy this workload boundary.':'Production capabilities and facility location need confirmation.',
+    recovery:'Backup, replicas and failover remain inside this use case’s declared boundary; exact targets and recovery results require review.',
     evidence:'An evidence document is not an accepted test outcome.',
     jurisdiction:'This value creates counsel-review work, not a legal determination.',
     stage:critical?'Assurance, reliability and operational readiness require production validation.':'Prototype and pilot constraints are still enforceable.'
@@ -357,7 +390,9 @@ export function createBlueprint(raw={}) {
     {name:'Operations and identity',detail:operations,owner:'Security and platform engineering'},
     {name:'Networks and evidence',detail:traffic,owner:'Network and assurance leads'}
   ];
-  return {input:v,pattern:id,title,why,steps,architectures,controls,trace,gates,conflicts,lessons,flows:createFlows(v,conflicts.length>0),
+  const restrictedDataDeployment={status:'BLOCKED',reason:conflicts.length?'Known conflicts must be resolved, then required evidence must pass review before restricted-data deployment.':'The design is provisional. Restricted-data deployment remains blocked until required evidence passes review on the exact candidate build; this tool cannot grant approval.'};
+  gates.push(restrictedDataDeployment.reason);
+  return {input:v,pattern:id,title,why,steps,architectures,controls,trace,gates,conflicts,resolutions,restrictedDataDeployment,lessons,flows:createFlows(v,conflicts.length>0),
     status:conflicts.length?'BLOCKED':'PROVISIONAL',sensitivity:sensitive?'Restricted':v.data==='internal'?'Internal':'Public or synthetic',source:'Course-authored decision rules v'+VERSION};
 }
 
@@ -365,8 +400,7 @@ function choice(text,why){return {text,why};}
 export function createChallenges(raw={}) {
   const v=normalize(raw);const qs=[];
   const siteOnly=['premises','airgap','approved_sites'].includes(v.location);
-  const onsite=['onsite_cpu','onsite_gpu'].includes(v.capacity);
-  const siteConflict=siteOnly&&(!onsite||!['enterprise','onsite_partner'].includes(v.operator)||['internet','flexible'].includes(v.connectivity)||(v.location==='premises'&&v.connectivity==='private_links')||(v.location==='airgap'&&v.connectivity!=='disconnected'));
+  const siteConflict=siteOnly&&createBlueprint(v).conflicts.length>0;
   if(siteOnly){
     qs.push({id:'location',dimension:'Territorial',question:'All enterprise data and derived artifacts must remain physically on the premises. A vendor asks to upload model diagnostics to its external support portal. What should you do?',options:[choice('Permit it because diagnostics are not the original documents.','Diagnostics can contain prompts, metadata, traces or derived data and require classification.'),choice('Keep diagnostics local, block the export path, and require an approved evidence-backed exception if the policy changes.','Correct. The boundary applies to derivatives and support workflows, not just the original files.'),choice('Permit it if encryption is enabled.','Encryption does not make off-premises transfer compatible with a strict location prohibition.')],correct:1,root:'Treating observability and support artifacts as outside the data boundary.',action:'Run a no-data-egress test on telemetry, updates, backup, export and remote-support paths.',lesson:MODS.data});
   } else if(['country','region','zone','approved'].includes(v.location)) {
@@ -468,7 +502,12 @@ export function exportJournal(blueprint,qs,answers,reflection='',remediationAnsw
   const clean=s=>String(s??'').replace(/\r/g,'').replace(/[\x00-\x08\x0B-\x1F]/g,'').replace(/\|/g,'\\|');
   const lines=['# Sovereignty learning journal','','> Public-learning artifact. Never add credentials, customer data, or personal identifiers.','','## Workload assumptions',''];
   for(const [key,value] of Object.entries(blueprint.input))lines.push(`- **${key}:** ${clean(LABELS[key][value])}`);
-  lines.push('','## Provisional architecture','','**Pattern:** '+clean(blueprint.title),'','**Status:** '+blueprint.status,'','**Reason:** '+clean(blueprint.why),'','### Components');
+  lines.push('','## Provisional architecture','','**Pattern:** '+clean(blueprint.title),'','**Status:** '+blueprint.status,'','**Reason:** '+clean(blueprint.why));
+  lines.push('','### Restricted-data deployment','','**Status:** '+blueprint.restrictedDataDeployment.status,'',clean(blueprint.restrictedDataDeployment.reason));
+  lines.push('','### Fixed requirements and compatible next steps','','Requirements are preserved. No alternative is applied automatically.');
+  if(!blueprint.resolutions.length)lines.push('No known input conflicts. Verification and reviewed acceptance remain required.');
+  for(const r of blueprint.resolutions)lines.push(`- **Conflict:** ${clean(r.conflict)} **Compatible next step:** ${clean(r.action)} **Owner:** ${clean(r.owner)}.`);
+  lines.push('','### Architecture components');
   for(const c of blueprint.architectures)lines.push(`- **${c.name}:** ${clean(c.detail)}. Owner: ${clean(c.owner)}.`);
   lines.push('','### Claims and validation');
   for(const c of blueprint.controls)lines.push(`- **${c.id} / ${c.dimension} / ${c.evidence}:** ${clean(c.claim)}. Test: ${clean(c.test)}`);

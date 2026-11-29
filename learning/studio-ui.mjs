@@ -18,20 +18,26 @@ function renderArchitecture(){
   byId('solution-why').textContent=current.why;
   byId('solution-status').textContent=current.status;
   byId('solution-status').classList.toggle('blocked',current.status==='BLOCKED');
+  byId('deployment-status').textContent=current.restrictedDataDeployment.status;
+  byId('deployment-reason').textContent=current.restrictedDataDeployment.reason;
+  const resolutions=byId('constraint-resolutions');
+  resolutions.replaceChildren();
+  if(!current.resolutions.length)resolutions.textContent='No known input conflicts. This provisional design still requires verification and reviewed acceptance before restricted-data deployment.';
+  else resolutions.innerHTML=current.resolutions.map(r=>`<article class="flow-card"><h4>${escape(r.conflict)}</h4><p><strong>Compatible next step:</strong> ${escape(r.action)}</p><p><strong>Accountable:</strong> ${escape(r.owner)}</p></article>`).join('');
   byId('margin-pattern').textContent=current.title;
   byId('margin-gate').textContent=current.gates[0]||'All major claims still require actual tests and reviewer acceptance.';
   const boundary=byId('boundary-warning');
   const premise=['premises','airgap','approved_sites'].includes(current.input.location);
   boundary.hidden=!premise;
   if(premise){
-    const phrase=current.input.location==='airgap'?'Air-gapped: no network connections and no external service endpoints.':current.input.location==='premises'?'Single-premises-only: no prompts, vector embeddings, logs, backups or diagnostics may leave the building.':'Approved-sites-only: treat every permitted facility and link as an explicit boundary.';
+    const phrase=current.input.location==='airgap'?'Air-gapped: no network connections and no external service endpoints.':current.input.location==='premises'?'Single-premises-only: internal network only, with no external connections. No prompts, vector embeddings, logs, backups or diagnostics may leave the premises. Updates require inspected offline imports.':'Approved-sites-only: protected data stays within named enterprise premises. Choose private inter-site links or restricted external connections separately; verify every permitted facility, link and recovery target.';
     boundary.textContent=phrase+' The generated design is conditional, not a certification.';
   }
   list('implementation-steps',current.steps,true);
   list('approval-gates',current.gates);
   byId('architecture-diagram').innerHTML=current.architectures.map((layer,i)=>`${i?'<div class="diagram-arrow" aria-hidden="true">↓</div>':''}<div class="diagram-node"><div class="node-title">${escape(layer.name)}</div><div class="node-detail">${escape(layer.detail)}</div><div class="node-owner">Accountable: ${escape(layer.owner)}</div></div>`).join('');
   byId('controls-table').innerHTML=current.controls.map(c=>`<tr><td><strong>${escape(c.dimension)}</strong><small>${escape(c.id)}</small></td><td>${escape(c.claim)}<small>Implementation: ${escape(c.implementation)}</small></td><td>${escape(c.test)}</td><td><code>${escape(c.evidence)}</code></td></tr>`).join('');
-  byId('flow-register').innerHTML=current.flows.map(f=>`<article class="flow-card" data-flow="${f.id}"><div class="flow-heading"><h4>${escape(f.name)}</h4><code>${f.evidence}</code></div><p>${escape(f.artifacts)}</p><dl><dt>Required destination</dt><dd>${escape(f.destination)}</dd><dt>Network constraint</dt><dd>${escape({NONE:'No network connections',LOCAL_ONLY:'Local network within premises',APPROVED_DESTINATIONS:'Only explicitly permitted destinations'}[f.network])}</dd><dt>Accountable owner</dt><dd>${escape(f.owner)}</dd><dt>Acceptance test</dt><dd>${escape(f.test)}</dd></dl></article>`).join('');
+  byId('flow-register').innerHTML=current.flows.map(f=>`<article class="flow-card" data-flow="${f.id}"><div class="flow-heading"><h4>${escape(f.name)}</h4><code>${f.evidence}</code></div><p>${escape(f.artifacts)}</p><dl><dt>Required destination</dt><dd>${escape(f.destination)}</dd><dt>Network constraint</dt><dd>${escape({NONE:'No network connections',LOCAL_ONLY:'Local network within premises',APPROVED_SITES:'Private connections between explicitly approved enterprise sites',APPROVED_DESTINATIONS:'Only explicitly permitted destinations; protected data stays within its declared boundary'}[f.network])}</dd><dt>Accountable owner</dt><dd>${escape(f.owner)}</dd><dt>Acceptance test</dt><dd>${escape(f.test)}</dd></dl></article>`).join('');
   byId('reasoning-trace').innerHTML=current.trace.map(t=>`<li><strong>${escape(t.label)}.</strong> ${escape(t.consequence)}</li>`).join('');
   byId('lesson-links').innerHTML=current.lessons.map(l=>`<a href="${escape(l.url)}">${escape(l.label)} ↗</a>`).join('');
 }
@@ -106,7 +112,7 @@ function populateDropdowns(){
     }
   }
   const counter=byId('counter-key');counter.replaceChildren();
-  const titles={workload:'Workload / use case',data:'Data classification',location:'Physical and geographic boundary',connectivity:'Network and egress',operator:'Operating authority',portability:'Technology portability',capacity:'Infrastructure and compute',evidence:'Available evidence',jurisdiction:'Jurisdiction',stage:'Release stage'};
+  const titles={workload:'Workload / use case',data:'Data classification',location:'Physical and geographic boundary',connectivity:'Network and egress',operator:'Operating authority',portability:'Technology portability',capacity:'Infrastructure and compute',recovery:'Backup and recovery placement',evidence:'Available evidence',jurisdiction:'Jurisdiction',stage:'Release stage'};
   for(const key of Object.keys(LABELS)){const option=document.createElement('option');option.value=key;option.textContent=titles[key];counter.append(option);}
   counter.value='location';
   const library=byId('scenario-library');library.replaceChildren();

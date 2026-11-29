@@ -6,7 +6,7 @@ test('new practice appends to the four stable decisions without invalidating sav
   const qs=createChallenges(PRESETS.factory);
   assert.deepEqual(qs.slice(0,7).map(q=>q.id),['location','operations','portability','evidence','rag-permissions','optimization-evidence','agent-approval']);
   assert.deepEqual(qs.slice(0,4).map(q=>q.correct),[1,2,0,1]);
-  assert.equal(VERSION,'1.2.0');
+  assert.equal(VERSION,'1.3.0');
 });
 test('retrieval practice checks revocation before ranking and context assembly',()=>{
   const q=createChallenges(PRESETS.factory).find(q=>q.id==='rag-permissions');

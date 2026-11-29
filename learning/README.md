@@ -1,14 +1,14 @@
-# Architecture & Learning Studio (v1.2)
+# Architecture & Learning Studio (v1.3)
 
 > A browser-only **adaptive learning exercise** for the Sovereign AI Mastery field guide. It is not an AI model, a compliance tool, legal advice, procurement clearance or a sovereignty certification.
 
 ## What it does
 
-1. **Ten questions** define a bounded AI workload, its data class, processing geography, operational authority, portability, compute capacity, available evidence, jurisdiction and delivery stage.
+1. **Eleven questions** define a bounded AI workload, its data class, processing geography, operational authority, portability, compute capacity, recovery placement, available evidence, jurisdiction and delivery stage.
 2. A **deterministic decision engine** returns one of several provisional architecture patterns. Its reasoning trace connects every input to an implementation consequence.
 3. A generated **layered architecture**, four-dimension control table, lifecycle data-flow register, evidence status, test plan and hard gates explain how to assess the proposal.
 4. **Change one constraint** compares the original and proposed architecture without overwriting inputs until the learner explicitly applies the change.
-5. **Four adaptive case questions** change with the configuration. Each answer has a rationale. A missed answer unlocks a different follow-up situation for that concept, with a corrective test and course reading. First attempts remain separate from follow-up results; practice never clears architecture gates.
+5. **Fourteen adaptive case questions** change with the configuration. Each answer has a rationale. A missed answer unlocks a different follow-up situation for that concept, with a corrective test and course reading. First attempts remain separate from follow-up results; practice never clears architecture gates.
 6. **Export Markdown and JSON** records assumptions, the architecture, lifecycle flows, first decisions, follow-up decisions, an optional reflection and unresolved evidence. The user may review and commit these files to the public GitHub repository.
 
 ## Rules and their limits
@@ -21,16 +21,26 @@ The course ontology in [`taxonomy/ontology.yaml`](../taxonomy/ontology.yaml) def
 
 The Studio offers 26 workload categories and 21 fictional use-case presets. They span financial services, health, government, defense, manufacturing, telecom, HR, legal, research/IP, multilingual applications, retail/edge, enterprise AI platforms, insurance, procurement, education, energy, geospatial analysis and speech. A preset is a starting configuration, not a claim that the industry automatically requires a particular deployment.
 
-The ten questions cover workload, data class, where data and derivatives may exist, network connectivity, administrator authority, portability, infrastructure capacity, evidence available, jurisdiction and release stage. The page dropdowns are populated from `LABELS`, so the browser and decision engine share one taxonomy. Existing version 1 saved selections remain valid; new connectivity defaults to restricted, allow-listed outbound connectivity.
+The eleven questions cover workload, data class, where data and derivatives may exist, network connectivity, administrator authority, portability, infrastructure capacity, recovery placement, evidence available, jurisdiction and release stage. The page dropdowns are populated from `LABELS`, so the browser and decision engine share one taxonomy. Each use case chooses its own boundary, operators and recovery. Existing saved selections are retained; a missing recovery field defaults to targets within the declared boundary, still unspecified and unverified. A historical single-premises selection with restricted outbound stays selected and is now blocked under the agreed internal-network-only rule.
 
 **Premises-only means an actual physical site, not simply an in-country region.** It includes prompts, source documents, embeddings, model context, telemetry, audit logs, diagnostics, backups, support exports and derived copies. This is a *requirement*, not a proven property of any platform.
 
-- `premises`: One physical site. Inference and all restricted derivatives remain on-site; require on-site capacity, on-site operations and a no-data-egress test. A cloud or colocated compute selection is blocked. Unrestricted internet and off-site private links are blocked.
+- `premises`: One physical site. Inference and all restricted derivatives remain on-site; require verified on-site capacity and on-site operations. Only an internal network is permitted; all external connections, including allow-listed outbound and off-site private links, are blocked. Controlled offline imports require inspection and verification by approved on-site staff. Identity, keys, activation and licence renewal must work without external connections.
 - `airgap`: No network connection. The tool blocks any other connectivity choice and requires explicit local compute and on-site operators. Physical media, offline updates and local backup paths still need evidence.
-- `approved_sites`: A defined set of enterprise facilities. Private inter-site links are conditional, not automatically safe; destination inventories and tests are required.
+- `approved_sites`: A defined set of enterprise facilities. Choose private inter-site links or restricted external connections per use case; protected data must remain within the named sites. Unrestricted internet remains blocked. Destination inventories, on-site operator controls and tests are required.
 - Country, provider region, approved geographic zone, whitelisted processing locations and flexible geography are weaker or different boundary definitions; none implies physical-premises control.
 
-If inputs are contradictory, output is `BLOCKED` with named gates. It does not silently recommend a managed model API. An `ONPREM` or `AIRGAP` proposal is always `PROVISIONAL` until independent control tests are accepted.
+CPU and GPU hardware may be enterprise- or vendor-owned. Verified placement and the selected operating authority are separate requirements; vendor ownership grants no remote access. Generic laptop, data-center and cloud options do not establish physical placement. Country/region use cases choose managed services and provider administration separately and require evidence for all selected paths.
+
+If inputs are contradictory, output is `BLOCKED` with a resolution record for each conflict: the unchanged requirement, a compatible implementation action and accountable owner. Nothing is applied automatically. The counterfactual feature remains a separate, explicit learner action.
+
+Compatible designs are `PROVISIONAL`. **Restricted-data deployment is separately `BLOCKED`** until required evidence passes review on the exact candidate build. The tool does not inspect that evidence or grant approval, even when a user selects an independent-review evidence label.
+
+## Recovery placement
+
+Choose boundary-contained targets to specify later, the same physical site, another explicitly approved enterprise site, or a named target within approved geography. Every choice still requires exact target, replica and failover inventories, owners and tests. An unspecified destination remains an evidence gap.
+
+Another-site or geographic recovery conflicts with an unchanged single-premises/no-network-air-gap boundary. Geographic recovery alone cannot establish that a target is one of the named approved enterprise sites. These combinations remain blocked; the generator does not widen the boundary. A same-site backup cannot demonstrate recovery from loss of that entire site, and unmet recovery objectives must be recorded explicitly.
 
 ## Lifecycle register and targeted practice
 
@@ -38,7 +48,7 @@ Every blueprint includes nine required review paths: ingestion, retrieval/embedd
 
 Disconnected designs explicitly require offline activation, cold restart, restore, local identity and controlled update media. A model that works offline but requires online renewal still has an unresolved dependency. The register never infers that a real product meets these requirements.
 
-Saved selections and reflections remain compatible with earlier versions. Quiz answers are restored only when the rules version and all ten selections match, and answer indexes are validated. Upgrading from v1.1 restarts practice while retaining assumptions and the reflection. Storage failures leave the Studio usable, including local exports. Changing a constraint or restarting practice clears both first and follow-up answers.
+Saved selections and reflections remain compatible with earlier versions. Quiz answers are restored only when the rules version and all eleven selections match, and answer indexes are validated. Upgrading to v1.3 restarts practice while retaining assumptions and the reflection. Storage failures leave the Studio usable, including local exports. Changing a constraint or restarting practice clears both first and follow-up answers. Both exports include recovery, fixed-requirement resolutions and the separate restricted-data deployment gate.
 
 ## Decision patterns
 

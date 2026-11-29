@@ -9,7 +9,7 @@ test('every dimension in the engine has a named dropdown on the page',()=>{
     assert.match(html,new RegExp(`name="${key}"`),key);
     assert.match(html,new RegExp(`id="${key}"`),key);
   }
-  assert.equal(Object.keys(LABELS).length,10);
+  assert.equal(Object.keys(LABELS).length,11);
 });
 test('presets, full library and boundary warning have UI affordances',()=>{
   for(const id of ['scenario-library','apply-scenario','boundary-warning','counter-key','counter-value'])assert.ok(html.includes(`id="${id}"`));

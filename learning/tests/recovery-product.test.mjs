@@ -5,7 +5,7 @@ import {VERSION,PRESETS,createBlueprint,createChallenges,createRemediation,evalu
 const additions=['recovery-evidence','discovery-evidence','acceptance-trace'];
 test('three new decisions append while seven saved first attempts keep their identity and answer meaning',()=>{
   const qs=createChallenges(PRESETS.factory);
-  assert.equal(VERSION,'1.2.0');
+  assert.equal(VERSION,'1.3.0');
   assert.deepEqual(qs.slice(0,10).map(q=>q.id),['location','operations','portability','evidence','rag-permissions','optimization-evidence','agent-approval',...additions]);
   assert.deepEqual(qs.slice(0,7).map(q=>q.correct),[1,2,0,1,1,2,1]);
   assert.deepEqual(qs.slice(7,10).map(q=>q.correct),[2,1,0]);

@@ -93,7 +93,7 @@ test('on-premises rule blocks remote cloud compute even with vendor promises',()
   }
 });
 test('premises restriction disallows unsupported external links and remote administration',()=>{
-  for(const connectivity of ['internet','flexible','private_links'])assert.equal(createBlueprint({...PRESETS.onsite,connectivity}).status,'BLOCKED');
+  for(const connectivity of ['internet','flexible','private_links','allowlist'])assert.equal(createBlueprint({...PRESETS.onsite,connectivity}).status,'BLOCKED');
   for(const operator of ['local','provider','shared','dedicated'])assert.equal(createBlueprint({...PRESETS.onsite,operator}).status,'BLOCKED');
 });
 test('air gap only permits disconnected networking and onsite compute',()=>{
@@ -127,7 +127,7 @@ test('on-premises learning journal records hard boundary and precise test',()=>{
   const md=exportJournal(b,createChallenges(b.input),{},'I must test backup and telemetry paths.');
   assert.match(md,/Single premises only/);
   assert.match(md,/removable-media/);
-  assert.match(md,/on-prem/i);
+  assert.match(md,/on-(?:prem|site)/i);
 });
 
 test('Module 02 A-03: all selectable Studio paths reject air-gap network and remote operators',()=>{
@@ -156,7 +156,7 @@ test('Module 02 A-03: premises-only hard gate cannot be cleared by evidence labe
   }
 });
 test('Module 02 A-03: local premises with external network options remains blocked',()=>{
-  for(const connectivity of ['internet','flexible','private_links']){
+  for(const connectivity of ['internet','flexible','private_links','allowlist']){
     for(const evidence of Object.keys(LABELS.evidence)){
       const b=createBlueprint({...PRESETS.onsite,connectivity,evidence});
       assert.equal(b.status,'BLOCKED',JSON.stringify({connectivity,evidence}));

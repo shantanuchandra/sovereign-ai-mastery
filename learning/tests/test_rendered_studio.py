@@ -107,7 +107,118 @@ class StudioBrowserTests(unittest.TestCase):
             self.scenario(name)
             for key, value in inputs.items():
                 expect(self.page.locator(f"#{key}")).to_have_value(value)
-        self.assertEqual(self.page.locator("#counter-key option").count(), 10)
+        self.assertEqual(self.page.locator("#counter-key option").count(), 11)
+
+    def test_single_premises_network_conflict_keeps_inputs_and_exports_next_steps(self):
+        self.scenario("onsite")
+        expect(self.page.locator("#recovery")).to_have_value("within_boundary")
+        expect(self.page.locator("#solution-status")).to_have_text("PROVISIONAL")
+        expect(self.page.locator("#deployment-status")).to_have_text("BLOCKED")
+        self.page.select_option("#connectivity", "allowlist")
+        expect(self.page.locator("#solution-status")).to_have_text("BLOCKED")
+        expect(self.page.locator("#constraint-resolutions")).to_be_visible()
+        before = self.page.locator("#assumption-form").evaluate("form => Object.fromEntries(new FormData(form))")
+        record = json.loads(self.download("#download-json"))["blueprint"]
+        journal = self.download("#download-md")
+        self.assertEqual(record["input"], before)
+        self.assertEqual(record["input"]["connectivity"], "allowlist")
+        self.assertEqual(record["input"]["location"], "premises")
+        self.assertEqual(record["restrictedDataDeployment"]["status"], "BLOCKED")
+        self.assertTrue(record["restrictedDataDeployment"]["reason"])
+        self.assertEqual(len(record["resolutions"]), len(record["conflicts"]))
+        for resolution in record["resolutions"]:
+            for field in ("conflict", "action", "owner"):
+                self.assertTrue(resolution[field])
+                expect(self.page.locator("#constraint-resolutions")).to_contain_text(resolution[field])
+                self.assertIn(resolution[field], journal)
+        self.assertIn("recovery", journal)
+        self.assertIn("Restricted-data deployment", journal)
+        self.assertEqual(self.page.locator("#constraint-resolutions button").count(), 0)
+        self.assertEqual(self.page.locator("#assumption-form").evaluate("form => Object.fromEntries(new FormData(form))"), before)
+        self.page.select_option("#evidence", "independent")
+        expect(self.page.locator("#solution-status")).to_have_text("BLOCKED")
+        expect(self.page.locator("#connectivity")).to_have_value("allowlist")
+        self.page.select_option("#connectivity", "isolated")
+        expect(self.page.locator("#solution-status")).to_have_text("PROVISIONAL")
+        expect(self.page.locator("#deployment-status")).to_have_text("BLOCKED")
+        expect(self.page.locator('[data-flow="updates"]')).to_contain_text("offline")
+
+    def test_approved_sites_choose_links_and_recovery_without_relaxing_the_boundary(self):
+        self.scenario("procurement")
+        self.page.select_option("#recovery", "approved_sites")
+        for connectivity in ("private_links", "allowlist"):
+            self.page.select_option("#connectivity", connectivity)
+            expect(self.page.locator("#solution-status")).to_have_text("PROVISIONAL")
+            expect(self.page.locator("#deployment-status")).to_have_text("BLOCKED")
+            expect(self.page.locator("#location")).to_have_value("approved_sites")
+            expect(self.page.locator("#recovery")).to_have_value("approved_sites")
+        self.page.select_option("#connectivity", "internet")
+        expect(self.page.locator("#solution-status")).to_have_text("BLOCKED")
+        expect(self.page.locator("#connectivity")).to_have_value("internet")
+        self.page.select_option("#connectivity", "private_links")
+        self.page.select_option("#operator", "provider")
+        expect(self.page.locator("#solution-status")).to_have_text("BLOCKED")
+        expect(self.page.locator("#operator")).to_have_value("provider")
+        expect(self.page.locator("#location")).to_have_value("approved_sites")
+
+    def test_recovery_counterfactual_requires_explicit_application_and_stays_inside_boundary(self):
+        self.scenario("onsite")
+        self.page.select_option("#counter-key", "recovery")
+        self.page.select_option("#counter-value", "approved_sites")
+        expect(self.page.locator("#compare-next")).to_contain_text("Gated")
+        expect(self.page.locator("#recovery")).to_have_value("within_boundary")
+        expect(self.page.locator("#solution-status")).to_have_text("PROVISIONAL")
+        self.page.click("#apply-counter")
+        expect(self.page.locator("#recovery")).to_have_value("approved_sites")
+        expect(self.page.locator("#location")).to_have_value("premises")
+        expect(self.page.locator("#solution-status")).to_have_text("BLOCKED")
+        for recovery in ("approved_geography", "approved_sites"):
+            self.page.select_option("#recovery", recovery)
+            expect(self.page.locator("#solution-status")).to_have_text("BLOCKED")
+            record = json.loads(self.download("#download-json"))["blueprint"]
+            self.assertEqual(record["input"]["recovery"], recovery)
+            self.assertTrue(any("recovery" in conflict.lower() for conflict in record["conflicts"]))
+        self.page.select_option("#recovery", "same_site")
+        expect(self.page.locator("#solution-status")).to_have_text("PROVISIONAL")
+        expect(self.page.locator("#deployment-status")).to_have_text("BLOCKED")
+
+    def test_geographic_use_cases_can_select_managed_services_and_provider_administration(self):
+        self.scenario("hr")
+        self.page.select_option("#operator", "provider")
+        self.page.select_option("#recovery", "approved_geography")
+        for location in ("country", "region"):
+            self.page.select_option("#location", location)
+            expect(self.page.locator("#capacity")).to_have_value("managed")
+            expect(self.page.locator("#operator")).to_have_value("provider")
+            expect(self.page.locator("#solution-status")).to_have_text("PROVISIONAL")
+            expect(self.page.locator("#deployment-status")).to_have_text("BLOCKED")
+        record = json.loads(self.download("#download-json"))["blueprint"]
+        self.assertEqual(record["resolutions"], [])
+        self.assertEqual(record["restrictedDataDeployment"]["status"], "BLOCKED")
+        self.assertTrue(all(control["evidence"] != "PASS" for control in record["controls"]))
+
+    def test_legacy_draft_adds_contained_recovery_without_rewriting_existing_choices(self):
+        self.scenario("onsite")
+        self.page.select_option("#connectivity", "allowlist")
+        self.page.evaluate("""key => {
+            const saved = JSON.parse(localStorage.getItem(key));
+            delete saved.inputs.recovery;
+            saved.quizVersion = '1.2.0';
+            saved.signature = Object.entries(saved.inputs).map(([key,value]) => `${key}:${value}`).join('|');
+            saved.answers = {location:1};
+            saved.reflection = 'Keep the physical boundary fixed.';
+            localStorage.setItem(key, JSON.stringify(saved));
+        }""", STORAGE)
+        self.page.reload(wait_until="networkidle")
+        expect(self.page.locator("#recovery")).to_have_value("within_boundary")
+        expect(self.page.locator("#location")).to_have_value("premises")
+        expect(self.page.locator("#connectivity")).to_have_value("allowlist")
+        expect(self.page.locator("#capacity")).to_have_value("onsite_gpu")
+        expect(self.page.locator("#operator")).to_have_value("enterprise")
+        expect(self.page.locator("#solution-status")).to_have_text("BLOCKED")
+        expect(self.page.locator("#deployment-status")).to_have_text("BLOCKED")
+        expect(self.page.locator("#tutor-progress")).to_have_text("0 of 14 answered")
+        expect(self.page.locator("#reflection")).to_have_value("Keep the physical boundary fixed.")
 
     def test_security_custody_operations_guidance_and_exports(self):
         self.page.set_viewport_size({'width':1600,'height':1000})
@@ -213,7 +324,7 @@ class StudioBrowserTests(unittest.TestCase):
         self.assertIn("Needs review", md)
         self.assertIn("Follow-up result: Correct reasoning", md)
         data = json.loads(self.download("#download-json"))
-        self.assertEqual(data["version"], "1.2.0")
+        self.assertEqual(data["version"], self.page.evaluate("async () => (await import('./studio-engine.mjs')).VERSION"))
         self.assertTrue(any(f["id"] == "speech" for f in data["blueprint"]["flows"]))
         review = data["review"]["challenges"][0]
         self.assertFalse(review["feedback"]["ok"])
