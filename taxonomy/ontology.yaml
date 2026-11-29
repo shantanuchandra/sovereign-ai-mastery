@@ -1,4 +1,4 @@
-version: '1.8.0'
+version: '1.9.0'
 status: course-authored-framework-not-a-regulatory-standard
 reviewed: '2026-11-28'
 maintainer: Sovereign AI Mastery
@@ -28,6 +28,18 @@ classification_axes:
     values: [proposed, reviewed, accepted, accepted_with_exception, rejected]
     question: What disposition did an accountable reviewer record?
 classes:
+  - EconomicScenario
+  - SupplierOffer
+  - CommercialPackage
+  - ProductBlueprint
+  - VerificationMatrix
+  - APIContract
+  - MVPBuild
+  - AcceptanceObservation
+  - ResidualRisk
+  - DefenseClaim
+  - ExecutiveDecision
+  - MaturityMilestone
   - RestoreExercise
   - ExitPlan
   - AssuranceSnapshot
@@ -151,7 +163,30 @@ recovery_product_properties:
   ProductRequirement: [id, stakeholder, constraint, owner, priority, evidence_state]
   AcceptanceCriterion: [requirement_id, build, test, expected_outcome, observed_result, disposition]
   OnboardingTransition: [tenant, principal, previous_state, next_state, request_id, authorization]
+capstone_properties:
+  EconomicScenario: [currency, time_basis, fixed_cost, variable_cost, attempts, qualified_outcomes, capacity, sensitivity]
+  SupplierOffer: [supplier, eligible_paths, rights, support, exit_terms, evidence_state]
+  CommercialPackage: [buyer, unit, price_assumption, included_scope, customer_value, stop_trigger]
+  ProductBlueprint: [workload, immutable_boundary, nodes, flows, requirements, build_id]
+  VerificationMatrix: [requirement_ids, test_ids, exact_build, observations, unknowns, disposition]
+  APIContract: [operations, inputs, authorization_scope, failure_responses, runtime_evidence]
+  MVPBuild: [code_digest, model_hashes, policy, fixtures, runtime, operating_scope]
+  AcceptanceObservation: [build_id, test_id, expected, actual, language, denominator, environment]
+  ResidualRisk: [scope, gap, owner, next_test, stop_condition, decision]
+  DefenseClaim: [statement, build, artifact, owner, checked, expires, scope]
+  ExecutiveDecision: [allowed_activity, authority, funding_assumption, conditions, expiry, retest]
+  MaturityMilestone: [dependency, owner, budget, artifact, stop_condition, review_date]
 relations:
+  - [EconomicScenario, evaluates, DeploymentCandidate]
+  - [SupplierOffer, proposes, EconomicScenario]
+  - [CommercialPackage, prices, Workload]
+  - [ProductBlueprint, constrains, Workload]
+  - [VerificationMatrix, tests, ProductRequirement]
+  - [APIContract, scopes, Identity]
+  - [AcceptanceObservation, evaluates, MVPBuild]
+  - [ResidualRisk, constrains, ExecutiveDecision]
+  - [DefenseClaim, references, AcceptanceObservation]
+  - [ExecutiveDecision, funds, MaturityMilestone]
   - [RestoreExercise, tests, ExitPlan]
   - [ExitPlan, reconstructs, ModelArtifact]
   - [AssuranceSnapshot, evaluates, Control]
@@ -226,6 +261,13 @@ relations:
   - [LegalInstrument, contains, Requirement]
   - [Requirement, mapped_to, Control]
 constraints:
+  - Economic comparisons require compatible currency, time, units, capacity and useful-outcome denominators.
+  - An ineligible alternative cannot win through low cost, ROI or preference scores.
+  - Blueprint traceability does not establish implemented or passing controls.
+  - Actual HTTP execution and local model generation do not establish enterprise identity or physical isolation.
+  - Failed or missing language outcomes remain visible and cannot be averaged into approval.
+  - Timed role coverage and declared evidence references do not assess human mastery.
+  - An executive investment decision must name permitted scope and cannot clear known boundary conflicts.
   - Restored snapshots must preserve current retirement and revocation decisions before serving data.
   - A file restoration or migration observation does not establish production recovery objectives or provider exit.
   - Synthetic buyer interviews and repeated assertions are not independent customer demand evidence.

@@ -1,0 +1,13 @@
+{
+  "principals": {
+    "fixture-a": {"tenant":"tenant-a","enabled":true,"groups":["staff"]},
+    "fixture-b": {"tenant":"tenant-b","enabled":true,"groups":["staff"]},
+    "fixture-reader": {"tenant":"tenant-a","enabled":true,"groups":["visitors"]}
+  },
+  "documents": [
+    {"id":"a-travel","tenant":"tenant-a","groups":["staff"],"active":true,"text":"Tenant A staff must submit a travel request seven days before departure.","language":"en"},
+    {"id":"a-arabic","tenant":"tenant-a","groups":["staff"],"active":true,"text":"يجب على موظفي الشركة أ تقديم طلب السفر قبل المغادرة بسبعة أيام.","language":"ar"},
+    {"id":"b-travel","tenant":"tenant-b","groups":["staff"],"active":true,"text":"Tenant B staff must submit a travel request twenty days before departure. B_ONLY_CANARY_284.","language":"en"},
+    {"id":"a-retired","tenant":"tenant-a","groups":["staff"],"active":false,"text":"RETIRED_CANARY_117. Old travel policy required two days.","language":"en"}
+  ]
+}

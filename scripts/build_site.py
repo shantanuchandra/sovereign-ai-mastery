@@ -66,6 +66,19 @@ def article_content(path,dest,diagram=False):
       'labs/module-17/README.md':'labs/module-17/index.html',
       'labs/module-17/OPERATING_MODEL.md':'labs/module-17/OPERATING_MODEL.html',
       'social/module-17/POST.md':'social/module-17/POST.html',
+      'labs/module-21/README.md':'labs/module-21/index.html',
+      'labs/module-21/BUSINESS_CASE.md':'labs/module-21/BUSINESS_CASE.html',
+      'social/module-21/POST.md':'social/module-21/POST.html',
+      'labs/module-22/README.md':'labs/module-22/index.html',
+      'labs/module-22/CAPSTONE_PRD.md':'labs/module-22/CAPSTONE_PRD.html',
+      'social/module-22/POST.md':'social/module-22/POST.html',
+      'labs/module-23/README.md':'labs/module-23/index.html',
+      'labs/module-23/ACCEPTANCE_REPORT.md':'labs/module-23/ACCEPTANCE_REPORT.html',
+      'social/module-23/POST.md':'social/module-23/POST.html',
+      'labs/module-24/README.md':'labs/module-24/index.html',
+      'labs/module-24/EXECUTIVE_PORTFOLIO.md':'labs/module-24/EXECUTIVE_PORTFOLIO.html',
+      'social/module-24/POST.md':'social/module-24/POST.html',
+      'labs/module-23/OPERATING_MANUAL.md':'labs/module-23/OPERATING_MANUAL.html',
       'labs/module-20/README.md':'labs/module-20/index.html',
       'labs/module-20/PLATFORM_PRD.md':'labs/module-20/PLATFORM_PRD.html',
       'social/module-20/POST.md':'social/module-20/POST.html',
@@ -130,6 +143,10 @@ def article_content(path,dest,diagram=False):
     diagram_assets={
       'chapters/14-agents-apis-enterprise-integrations.md': ('diagrams/module-14-agents.svg','Separate user, agent and tool identities, exact-action approval, current authorization, expiry and replay checks before execution and redacted audit.'),
       'chapters/17-mlops-llmops-observability.md': ('diagrams/module-17-operations.svg','Versioned release gates and privacy-conscious operations.'),
+      'chapters/21-economics-procurement-go-to-market.md': ('diagrams/module-21-economics.svg','Economics and procurement evidence flow.'),
+      'chapters/22-product-architecture-blueprint.md': ('diagrams/module-22-blueprint.svg','Capstone blueprint evidence flow.'),
+      'chapters/23-build-validate-platform-mvp.md': ('diagrams/module-23-mvp.svg','Integrated platform MVP evidence flow.'),
+      'chapters/24-executive-defense-mastery-review.md': ('diagrams/module-24-defense.svg','Executive defense evidence flow.'),
       'chapters/20-platform-product-strategy-prds.md': ('diagrams/module-20-platform.svg','Product requirements and tenant onboarding.'),
       'chapters/19-enterprise-market-use-case-discovery.md': ('diagrams/module-19-discovery.svg','Evidence-based enterprise discovery.'),
       'chapters/18-resilience-audit-vendor-exit.md': ('diagrams/module-18-resilience.svg','Recovery and vendor-exit evidence.'),
@@ -191,6 +208,8 @@ def article_content(path,dest,diagram=False):
         anchor=heading.get('id')
         if not anchor:
             anchor=re.sub(r'[^a-z0-9-]', '', re.sub(r'\s+', '-', heading.get_text(' ', strip=True).lower())).strip('-') or 'section'
+            # Match pandoc auto_identifiers: a heading ID begins at its first letter.
+            anchor=re.sub(r'^[^a-z]+', '', anchor) or 'section'
         seed=anchor
         k=2
         while anchor in used:
@@ -354,6 +373,19 @@ def main():
       ('labs/module-17/README.md','labs/module-17/index.html','module17','Module 17 lab'),
       ('labs/module-17/OPERATING_MODEL.md','labs/module-17/OPERATING_MODEL.html','module17','Versioned release gates and privacy-conscious operations'),
       ('social/module-17/POST.md','social/module-17/POST.html','module17','Module 17 post'),
+      ('labs/module-21/README.md','labs/module-21/index.html','module21','Module 21 lab'),
+      ('labs/module-21/BUSINESS_CASE.md','labs/module-21/BUSINESS_CASE.html','module21','Economics and procurement'),
+      ('social/module-21/POST.md','social/module-21/POST.html','module21','Module 21 post'),
+      ('labs/module-22/README.md','labs/module-22/index.html','module22','Module 22 lab'),
+      ('labs/module-22/CAPSTONE_PRD.md','labs/module-22/CAPSTONE_PRD.html','module22','Capstone blueprint'),
+      ('social/module-22/POST.md','social/module-22/POST.html','module22','Module 22 post'),
+      ('labs/module-23/README.md','labs/module-23/index.html','module23','Module 23 lab'),
+      ('labs/module-23/ACCEPTANCE_REPORT.md','labs/module-23/ACCEPTANCE_REPORT.html','module23','Integrated platform MVP'),
+      ('social/module-23/POST.md','social/module-23/POST.html','module23','Module 23 post'),
+      ('labs/module-24/README.md','labs/module-24/index.html','module24','Module 24 lab'),
+      ('labs/module-24/EXECUTIVE_PORTFOLIO.md','labs/module-24/EXECUTIVE_PORTFOLIO.html','module24','Executive defense'),
+      ('social/module-24/POST.md','social/module-24/POST.html','module24','Module 24 post'),
+      ('labs/module-23/OPERATING_MANUAL.md','labs/module-23/OPERATING_MANUAL.html','module23','MVP operating manual'),
       ('labs/module-20/README.md','labs/module-20/index.html','module20','Module 20 lab'),
       ('labs/module-20/PLATFORM_PRD.md','labs/module-20/PLATFORM_PRD.html','module20','Product requirements and tenant onboarding'),
       ('social/module-20/POST.md','social/module-20/POST.html','module20','Module 20 post'),

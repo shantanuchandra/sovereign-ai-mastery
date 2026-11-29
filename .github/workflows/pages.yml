@@ -53,7 +53,7 @@ jobs:
           python -m unittest discover -s labs/module-11 -p 'test_*.py' -v
           python labs/module-11/check_run.py labs/module-11/observed-local-run.json
           python labs/module-11/evaluate.py labs/module-11/candidate.json > /tmp/module11-decisions.json
-      - name: Validate Modules 12–20 labs and retained observations
+      - name: Validate Modules 12–24 labs and retained observations
         run: |
           python -m unittest discover -s labs/module-12 -p 'test_*.py' -v
           python -m unittest discover -s labs/module-13 -p 'test_*.py' -v
@@ -64,6 +64,10 @@ jobs:
           python -m unittest discover -s labs/module-18 -p 'test_*.py' -v
           python -m unittest discover -s labs/module-19 -p 'test_*.py' -v
           python -m unittest discover -s labs/module-20 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-21 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-22 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-23 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-24 -p 'test_*.py' -v
       - name: Validate Module 08 data lifecycle lab
         run: python -m unittest discover -s labs/module-08 -p 'test_*.py' -v
       - name: Validate Module 07 architecture lab
@@ -131,7 +135,7 @@ jobs:
           python -m unittest discover -s qa -p 'test_module10_learning_contract.py' -v
           python social/module-10/test_rendered_carousel.py
           python social/module-10/export_pdf.py
-      - name: Verify Modules 12–20 reader and portrait PDFs
+      - name: Verify Modules 12–24 reader and portrait PDFs
         run: |
           python -m unittest discover -s qa -p 'test_modules12_14_learning_contract.py' -v
           python social/module-12/test_rendered_carousel.py
@@ -153,6 +157,15 @@ jobs:
           python social/module-19/export_pdf.py
           python social/module-20/test_rendered_carousel.py
           python social/module-20/export_pdf.py
+          python -m unittest discover -s qa -p 'test_modules21_24_learning_contract.py' -v
+          python social/module-21/test_rendered_carousel.py
+          python social/module-21/export_pdf.py
+          python social/module-22/test_rendered_carousel.py
+          python social/module-22/export_pdf.py
+          python social/module-23/test_rendered_carousel.py
+          python social/module-23/export_pdf.py
+          python social/module-24/test_rendered_carousel.py
+          python social/module-24/export_pdf.py
       - name: Verify Module 11 reader and portrait PDF
         run: |
           python -m unittest discover -s qa -p 'test_module11_learning_contract.py' -v
@@ -244,6 +257,10 @@ jobs:
           grep -q 'diagram-rendered' dist/modules/01-sovereign-ai-fundamentals.html
           grep -q 'diagram-rendered' dist/taxonomy/ONTOLOGY.html
           ! grep -q 'class="mermaid"' dist/modules/01-sovereign-ai-fundamentals.html
+      - name: Verify all generated local links and fragments
+        run: |
+          python scripts/verify_site_links.py --self-test
+          python scripts/verify_site_links.py dist
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload generated website

@@ -1,0 +1,82 @@
+{
+  "gate": {
+    "decision": "DRAFT_REHEARSAL_ONLY",
+    "conflicts": [],
+    "gaps": [],
+    "mastery": "NOT_ASSESSED",
+    "assurance": "DECLARATIONS_AND_STRUCTURE_ONLY"
+  },
+  "bundle_sha256": "8c95a3a187731dcd0470b1c32f8b36c17ad94809036223dd3d53adac06a7b873",
+  "turns": [
+    {
+      "role": "CTO",
+      "question": "Which exact build was demonstrated, and what changes invalidate its evidence?",
+      "answer": "Synthetic rehearsal: C1 supports only a local structural fixture. The corresponding real evidence remains open; retain a named owner and next test.",
+      "claim_ids": [
+        "C1"
+      ],
+      "elapsed_seconds": 8e-06
+    },
+    {
+      "role": "CISO",
+      "question": "Which denied actions were observed, and which physical or identity controls remain unverified?",
+      "answer": "Synthetic rehearsal: C1 supports only a local structural fixture. The corresponding real evidence remains open; retain a named owner and next test.",
+      "claim_ids": [
+        "C1"
+      ],
+      "elapsed_seconds": 2.5e-05
+    },
+    {
+      "role": "LEGAL",
+      "question": "Which obligations are scenario assumptions and which require qualified applicability review?",
+      "answer": "Synthetic rehearsal: C1 supports only a local structural fixture. The corresponding real evidence remains open; retain a named owner and next test.",
+      "claim_ids": [
+        "C1"
+      ],
+      "elapsed_seconds": 3.5e-05
+    },
+    {
+      "role": "PROCUREMENT",
+      "question": "Which exit dependencies, support paths and contract gaps could prevent substitution?",
+      "answer": "Synthetic rehearsal: C1 supports only a local structural fixture. The corresponding real evidence remains open; retain a named owner and next test.",
+      "claim_ids": [
+        "C1"
+      ],
+      "elapsed_seconds": 4.1e-05
+    },
+    {
+      "role": "CFO",
+      "question": "What reverses the investment case when demand, utilization or operating costs change?",
+      "answer": "Synthetic rehearsal: C1 supports only a local structural fixture. The corresponding real evidence remains open; retain a named owner and next test.",
+      "claim_ids": [
+        "C1"
+      ],
+      "elapsed_seconds": 4.6e-05
+    }
+  ],
+  "complete_role_coverage": true,
+  "within_budget": true,
+  "elapsed_seconds": 7e-05,
+  "budget_seconds": 1200,
+  "assessment": "STRUCTURE_ONLY_NOT_HUMAN_MASTERY",
+  "answer_origin": "CALLER_SUPPLIED_NOT_ASSESSED",
+  "synthetic_answers": true,
+  "conflicting_counterfactual": {
+    "decision": "BLOCKED",
+    "conflicts": [
+      "external:activation"
+    ],
+    "gaps": [
+      "path:activation",
+      "path:ocr"
+    ],
+    "mastery": "NOT_ASSESSED",
+    "assurance": "DECLARATIONS_AND_STRUCTURE_ONLY"
+  },
+  "limitations": [
+    "No human executive defense occurred",
+    "Timing measures five programmatic answers, not learner fluency",
+    "Claim references and dates are declarations, not authenticated artifact provenance",
+    "No production, market, legal or physical assurance"
+  ]
+}
