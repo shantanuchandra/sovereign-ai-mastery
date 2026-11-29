@@ -9,6 +9,8 @@
 **Editorial baseline:** v4.1 book-reader edition, 2026-11-17  
 **Learning commitment:** ~240 hours / 24 weeks; adaptable to individual pace
 
+**Publication status, 29 November 2026:** All 24 educational modules and the capstone are live. [Final release evidence and review limits](learning/MODULE_PROGRESS.md#all-24-modules-observed-published-29-november-2026). Module 04 remains HOLD; independent/manual and production assurance remain pending.
+
 ## Start here
 
 1. **[Adaptive Architecture & Learning Studio](https://shantanuchandra.github.io/sovereign-ai-mastery/learning/index.html)** — fourteen-question adaptive workshop that generates an architecture, explains controls and evidence gaps, challenges reasoning, compares a changed constraint, and exports a public learning journal.
