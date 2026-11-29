@@ -208,6 +208,8 @@ def article_content(path,dest,diagram=False):
         anchor=heading.get('id')
         if not anchor:
             anchor=re.sub(r'[^a-z0-9-]', '', re.sub(r'\s+', '-', heading.get_text(' ', strip=True).lower())).strip('-') or 'section'
+            # Match pandoc auto_identifiers: a heading ID begins at its first letter.
+            anchor=re.sub(r'^[^a-z]+', '', anchor) or 'section'
         seed=anchor
         k=2
         while anchor in used:
