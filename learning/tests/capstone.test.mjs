@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {VERSION,PRESETS,createBlueprint,createChallenges,createRemediation,evaluateChallenge,exportJournal} from '../studio-engine.mjs';
 const ids=['cost-evidence','blueprint-trace','mvp-evidence','defense-claim'];
 test('four capstone decisions append without altering prior ten identities or answers',()=>{
- const q=createChallenges(PRESETS.factory);assert.equal(VERSION,'1.2.0');assert.equal(q.length,14);
+ const q=createChallenges(PRESETS.factory);assert.equal(VERSION,'1.3.0');assert.equal(q.length,14);
  assert.deepEqual(q.slice(0,10).map(x=>x.id),['location','operations','portability','evidence','rag-permissions','optimization-evidence','agent-approval','recovery-evidence','discovery-evidence','acceptance-trace']);
  assert.deepEqual(q.slice(0,10).map(x=>x.correct),[1,2,0,1,1,2,1,2,1,0]);assert.deepEqual(q.slice(10).map(x=>x.id),ids);assert.deepEqual(q.slice(10).map(x=>x.correct),[1,0,2,1]);
 });

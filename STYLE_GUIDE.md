@@ -346,7 +346,7 @@ Before a module is marked ready, verify: left-rail course TOC; long-form chapter
 
 **Purpose:** Use interactive choices to teach architectural *causality*, not to give the impression that clicking through a form constitutes compliance assessment.
 
-1. The interaction starts from a **bounded workload and explicit assumptions**: data class, processing boundary, operating authority, portability, compute capability, evidence, jurisdiction, and release stage.
+1. The interaction starts from a **bounded workload and explicit assumptions**: data class, processing boundary, network connectivity, operating authority, portability, compute capability, recovery placement, evidence, jurisdiction, and release stage.
 2. Every input must map to a named ontology concept and to an observable **architecture consequence**. The output presents affected components, operational dependencies, control owner, test, evidence state, and approval blockers.
 3. Recommendations are **provisional architectural hypotheses**. An unaudited document, signed term, or uploaded test does not automatically mean the underlying control passed. The browser cannot issue legal opinions, vendor attestations or compliance ratings.
 4. An **adaptive question** must depend on a relevant assumption. Each alternative includes a defensible explanation, not only a correct-answer letter. A wrong answer reveals a probable misconception, root cause and actionable validation step. Do not automatically grade free-text reasoning without a disclosed, validated method.
@@ -356,5 +356,8 @@ Before a module is marked ready, verify: left-rail course TOC; long-form chapter
 8. **Build in public:** Input selections and personal notes remain in browser storage until explicit export. Explain that the GitHub repository is public; require review before committing anything to it.
 9. Testing must cover contradictory inputs, evidence-state invariants, role/capacity conflict handling, wrong-answer rationale, counterfactual changes, export integrity, mobile layout, and keyboard accessibility. Record which tests were actually run.
 10. Learning links must distinguish **published chapters** from syllabus placeholders. Source-backed facts cite official or primary references at point of use; the course-authored decision rules are not attributed to regulators.
+
+11. Single-premises cases allow internal networking only; physical air gaps allow no network. Require verified on-site hardware, explicit on-site authority and inspected offline imports. Approved-site/geographic cases declare their own permitted paths. Recovery must stay inside the selected boundary; same-site backup cannot establish site-loss recovery.
+12. Conflicts preserve requirements and name compatible actions and owners. Compatible designs remain PROVISIONAL; restricted-data deployment stays separately BLOCKED pending evidence review. Neither practice results nor evidence labels grant approval.
 
 **Reference implementation:** `learning/index.html`, `learning/studio-engine.mjs`, `learning/studio-ui.mjs`, and `learning/tests/engine.test.mjs`.

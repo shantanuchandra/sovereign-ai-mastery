@@ -109,20 +109,21 @@ GitHub Pages runs `scripts/build_site.py` for every push to `main`. The builder 
 The public course and public annotations are intentional. The Decision Studio stores input selections in the learner's browser by default and copies a summary on request. It does not assess legal compliance and does not automatically commit questionnaire responses to GitHub. Never put secrets or customer information in public notes or questionnaire answers.
 
 
-## Adaptive Architecture & Learning Studio (v1.0)
+## Adaptive Architecture & Learning Studio (v1.3)
 
 Open [the interactive Studio](https://shantanuchandra.github.io/sovereign-ai-mastery/learning/index.html) or read its [developer and pedagogy notes](learning/README.md).
 
-- **Inputs:** Nine enterprise workload constraints. All cases are fictional or user-supplied for learning. Do not enter sensitive information.
-- **Output:** One of five provisional architecture patterns, a traceable reasoning chain, layered system diagram, four control dimensions, acceptance tests, unresolved gates, and targeted syllabus links.
-- **Practice:** Four questions adapt to the selected constraints. Answer explanations include a plausible reasoning error, corrective action, and a relevant chapter. A counterfactual comparison supports changing exactly one input.
-- **Publishing:** Export a Markdown learning journal or JSON architecture. The learner reviews and commits it to public GitHub manually; the website does not upload responses.
-- **Caveat:** This is deterministic JavaScript, not a hosted LLM. It never certifies sovereignty, claims regulatory compliance, or validates a vendor deployment.
-- **Validation:** `node --test learning/tests/engine.test.mjs` (11 test cases), JS syntax checks, and GitHub Pages build-time presence checks.
+- **Inputs:** Eleven enterprise workload constraints, including network connectivity, administrator authority and recovery placement; 26 workload categories and 21 fictional use-case presets. Do not enter sensitive information.
+- **Output:** A provisional architecture, traceable reasoning, layered diagram, four control dimensions, lifecycle flow register, acceptance tests, unresolved evidence and targeted syllabus links. Conflicting designs retain the selected requirements and name compatible implementation actions and accountable owners.
+- **Practice:** Fourteen adaptive questions with explanations and corrective follow-up cases. A counterfactual comparison changes exactly one input. Practice results cannot clear architecture or deployment gates.
+- **Export:** Download a Markdown learning journal or JSON architecture for review. The website does not upload questionnaire responses. Saved selections and reflections survive the v1.3 upgrade; practice restarts under the updated rules.
+- **Deployment gate:** Compatible designs remain PROVISIONAL. Restricted-data deployment separately remains BLOCKED until evidence passes review on the exact candidate build. The website cannot grant approval.
+- **Validation:** Run `node --test learning/tests/*.test.mjs`, JavaScript syntax checks, the site build and browser checks described in [learning/README.md](learning/README.md). Current verification is recorded in [the boundary-policy review](reviews/2026-11-30-studio-boundary-policy.md).
 
-The implementation deliberately keeps the first adaptive experience reproducible. An opt-in, retrieval-grounded conversational tutor can be evaluated later without hard-coding secrets into the public client.
+The tutor is deterministic browser JavaScript. It does not contact an LLM, inspect enterprise deployments or certify sovereignty or regulatory compliance. An opt-in, retrieval-grounded conversational tutor remains a future extension.
 
+### Per-use-case physical boundaries and recovery
 
-### Premises-only scenarios (Studio v1.1)
+Single-premises designs permit internal networking only and block all external connections. Physically air-gapped designs permit no network. Verified on-site CPU/GPU hardware may be enterprise- or vendor-owned; ownership does not authorize remote administration. Updates use inspected and verified offline imports by approved on-site staff.
 
-The [Architecture & Learning Studio](https://shantanuchandra.github.io/sovereign-ai-mastery/learning/) now supports 20 workload types and 15 example scenarios. Its ten input dimensions include a separate network connectivity boundary. Choose **Data cannot leave premises** for the physical-site scenario, or **Air-gapped factory** for disconnected processing. Strict premises and air-gap constraints never silently route to cloud APIs: mismatched compute, remote administration and network options produce explicit blockers. An architecture remains provisional until verified by the applicable owners. See [learning/README.md](learning/README.md).
+Multiple approved enterprise sites can use private inter-site links or restricted external connections, subject to destination inventories and evidence that protected data remains within the named sites. Geographic use cases choose managed services and provider administration separately. Recovery targets must stay within the selected boundary; same-site backups cannot establish recovery from loss of the entire site. Conflicts never automatically relax the learner's requirements. See the [agreed policy](docs/superpowers/specs/2026-11-30-use-case-boundaries-design.md) and [Studio guide](learning/README.md).
