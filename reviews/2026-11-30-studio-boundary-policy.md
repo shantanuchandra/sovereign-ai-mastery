@@ -1,6 +1,6 @@
 # Studio v1.3 boundary-policy verification
 
-The implementation applies the user's nine sequential policy choices, recorded in [the agreed design](../docs/superpowers/specs/2026-11-30-use-case-boundaries-design.md). It extends the educational website; it does not inspect a real enterprise deployment.
+The implementation applies the user's ten sequential policy choices, recorded in [the agreed design](../docs/superpowers/specs/2026-11-30-use-case-boundaries-design.md). It extends the educational website; it does not inspect a real enterprise deployment.
 
 ## Result
 
@@ -33,3 +33,11 @@ The Studio browser tests reject external requests and exercise all 21 fictional 
 ## Remaining limits
 
 These are software and synthetic educational checks, not physical-site assurance, production benchmarks, independent legal review, assistive-technology review or real customer acceptance. Fictional banking and legal presets retain unresolved capacity/placement assumptions and remain blocked. All permitted patterns remain provisional; evidence labels and correct tutor answers cannot waive deployment gates.
+
+## Documentation and disposable-file cleanup
+
+Updated the root and Studio release guidance, authoring contract/template, current progress and learning records, affected Module 01/11 labels and migration guidance, and Module 21–23 publication/ontology notes. Dated historical verification records retain their original scope.
+
+Removed four obsolete Module 07 draft artifacts: a byte-identical ADR copy, two canonical-file handoff stubs and an unreferenced draft diagram. Canonical lessons, ADR, assessment key and diagram remain. Functional automated tests and fictional lab exercises are retained. Generated Python cache folders are local disposable output, excluded from version control.
+
+Cleanup verification passed: 72 curriculum/source checks, a fresh 126-page build, all 23 portrait PDF exports and the complete site-link audit (5,698 local references, 1,480 fragments, zero broken links). Removed 47 generated Python cache folders. No functional test suite or course fixture was deleted.

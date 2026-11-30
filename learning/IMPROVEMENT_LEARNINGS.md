@@ -1,5 +1,14 @@
 # Sovereign AI Mastery | Improvement learnings
 
+## 2026-11-30 | Studio v1.3 policy and documentation alignment
+
+The ten agreed boundary decisions now distinguish single premises, approved enterprise sites and geographic deployments. Recovery is an explicit eleventh input. Conflicts preserve requirements and identify compatible implementation actions and owners. Compatible designs remain PROVISIONAL while restricted-data deployment remains separately BLOCKED pending evidence review.
+
+Root guidance and affected lesson labels now match the Studio. Saved selections/reflections survive migration, while practice restarts under the new rules. Historical release and review entries below remain dated evidence rather than current feature descriptions. Automated tests and fictional course exercises are functional teaching and verification material, not disposable placeholders.
+
+Initial local verification: 75 Node checks, 72 curriculum checks, 18 Studio browser checks, six reader/study-plan checks and a 126-page build passed. All five initial PR workflows passed. [PR #29](https://github.com/shantanuchandra/sovereign-ai-mastery/pull/29) remains pending merge and live verification; [the review](../reviews/2026-11-30-studio-boundary-policy.md) records scope and limits.
+
+
 ## Improvement entry 086 | 2026-11-22 | Module 04 introductory citation QA repair
 
 **Failed QA fixed first:** A fresh bidirectional citation check found two *cited but undefined* primary-source footnotes in §4.1, `uae-cabinet-41` and `uae-ai-office-41`. The previous 28-source ledger and regression test counted only defined footnotes, so both missed this learner-facing break. No Module 05 authoring was started.

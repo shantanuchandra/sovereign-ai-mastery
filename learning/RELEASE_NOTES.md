@@ -1,5 +1,14 @@
 # Studio release notes
 
+## Studio v1.3 | 2026-11-30 | Per-use-case boundaries and recovery
+
+Adds recovery placement as the eleventh shared input while retaining 26 workloads, 21 fictional presets and fourteen adaptive practice questions. Implements the ten agreed policy decisions: internal-only single premises, no-network air gap, approved-site connectivity, on-site hardware/administrator separation, controlled offline imports and recovery inside the declared boundary.
+
+Conflicts preserve requirements and identify compatible actions and owners. Compatible designs remain PROVISIONAL; restricted-data deployment is separately BLOCKED pending evidence review. Saved selections and reflections survive; practice restarts under the new rules. Markdown and JSON exports include these distinctions.
+
+Local verification passed 75 Node, 72 curriculum, 18 Studio browser and six reader/study-plan checks, plus a 126-page build. All five initial PR workflows passed. Documentation cleanup updates current guidance and removes obsolete Module 07 handoff drafts; functional tests and course exercises remain. [PR #29](https://github.com/shantanuchandra/sovereign-ai-mastery/pull/29) is pending merge and live verification. See [the detailed review](../reviews/2026-11-30-studio-boundary-policy.md).
+
+
 ## Studio v1.2 increment | 2026-11-22 | Lifecycle architecture and targeted practice
 
 Expanded the browser-only Studio from 20 to **26 workload types** and from 15 to **21 fictional presets**, adding insurance, procurement, education, energy, geospatial and speech scenarios. All ten questionnaire and counterfactual dropdowns continue to use the shared engine vocabulary.

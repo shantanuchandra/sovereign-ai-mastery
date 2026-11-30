@@ -1,13 +1,13 @@
 # Sovereign AI Mastery module progress
 
-Updated 29 November 2026. All 24 module packages are authored and observed published. Final publication evidence is recorded at the end of this file. Read the specific reviews before claiming approval. Published educational packages are not independently approved systems.
+Updated 30 November 2026. All 24 module packages are authored and observed published. Final publication evidence is recorded at the end of this file. Read the specific reviews before claiming approval. Published educational packages are not independently approved systems.
 
 ## Published foundation and tools
 
 - Studio v1.2: [PR #6](https://github.com/shantanuchandra/sovereign-ai-mastery/pull/6) merged. Its deployment succeeded; lifecycle flow register, 26 workloads/21 presets and adaptive follow-up practice are live.
 - Module 04: chapter/lab/deck/PDF published, but source verification is 29/30 and both reviews remain HOLD. One portal is PENDING_DIRECT with explicit claim nonreliance. Manual accessibility, independent assessment and final source disposition remain open. Preserve that status.
 - Module 05 and all-module study plan: [PR #9](https://github.com/shantanuchandra/sovereign-ai-mastery/pull/9) merged as `1e4733b` on 25 November. [Pages run 45573288406](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/45573288406) and [Studio run 45573288370](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/45573288370) succeeded. Live chapter, lab, carousel/PDF and 240-hour study plan returned HTTP 200. Module 05 remains an educational draft with legal, independent-assessment and manual accessibility review pending.
-- Every module has ten one-hour sessions, local progress and export. Planned lessons stay explicitly planned; this learner plan is separate from the active hourly implementation schedule. Notes remain local until a user explicitly loads/connects GitHub notes.
+- Every module has ten one-hour sessions, local progress and export. Planned lessons stay explicitly planned; the implementation automation has ended; these are learner sessions. Notes remain local until a user explicitly loads/connects GitHub notes.
 
 ## Module 06 published educational draft
 
@@ -21,7 +21,9 @@ Local verification: 35-page static build under installed and CI-fallback rendere
 
 ## Next work
 
-Course authoring and final live verification are complete. Finish publication of this completion record, then stop the existing hourly implementation automation. Do not restart module development or create another implementation schedule. Preserve Module 04 HOLD and existing draft limitations. All 24 modules retain ten one-hour learning sessions each. Future independent/manual reviews require actual review evidence; publication does not close them.
+All 24 module packages are published. The hourly implementation automation has ended; do not recreate it. All modules retain ten one-hour learning sessions each. Preserve Module 04 HOLD and existing draft limitations. Independent/manual reviews require actual evidence; publication does not close them.
+
+Studio v1.3 implements the ten agreed per-use-case boundary decisions in [PR #29](https://github.com/shantanuchandra/sovereign-ai-mastery/pull/29), pending merge and live verification. It adds the eleventh input (recovery placement), fixed-requirement conflict resolutions and a separate restricted-data deployment gate. All five initial PR workflows passed. Local verification passed 75 Node, 72 curriculum, 18 Studio browser and six reader/study-plan checks, plus the 126-page build. Documentation cleanup also passed a fresh build, 72 curriculum checks, all 23 PDF exports and the complete local-link audit (zero broken links). See [the detailed review](../reviews/2026-11-30-studio-boundary-policy.md).
 
 ## Module 07 published educational draft, 25 November 2026
 

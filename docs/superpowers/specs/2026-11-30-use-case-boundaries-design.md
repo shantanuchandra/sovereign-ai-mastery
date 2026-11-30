@@ -1,6 +1,6 @@
 # Use-case boundary policy
 
-The user's nine sequential policy decisions govern the educational Studio. This is a refinement of the existing deterministic engine, not deployment certification.
+The user's ten sequential policy decisions govern the educational Studio. This is a refinement of the existing deterministic engine, not deployment certification.
 
 ## Agreed requirements
 
