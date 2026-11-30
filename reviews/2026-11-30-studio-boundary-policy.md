@@ -41,3 +41,9 @@ Updated the root and Studio release guidance, authoring contract/template, curre
 Removed four obsolete Module 07 draft artifacts: a byte-identical ADR copy, two canonical-file handoff stubs and an unreferenced draft diagram. Canonical lessons, ADR, assessment key and diagram remain. Functional automated tests and fictional lab exercises are retained. Generated Python cache folders are local disposable output, excluded from version control.
 
 Cleanup verification passed: 72 curriculum/source checks, a fresh 126-page build, all 23 portrait PDF exports and the complete site-link audit (5,698 local references, 1,480 fragments, zero broken links). Removed 47 generated Python cache folders. No functional test suite or course fixture was deleted.
+
+## Publication observed, 30 November 2026
+
+[PR #29](https://github.com/shantanuchandra/sovereign-ai-mastery/pull/29) merged as `b33a04d76daca9c0ba8ee671ccf89b5c8e6ded03` after all six final-head workflows passed. [Pages run 46350190032](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/46350190032) and [main Studio run 46350190007](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/46350190007) succeeded. Direct live requests confirmed HTTP 200 and exact source bytes for Studio HTML, engine and UI. Six affected chapter routes showed current guidance, and the 240-hour study plan returned HTTP 200 with its expected progress control. The local main branch was synchronized with the merged file tree.
+
+This publication observation does not close Module 04 HOLD or independent/manual/production review gaps. The final status-record update changes documentation only.

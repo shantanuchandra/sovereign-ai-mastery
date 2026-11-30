@@ -6,7 +6,7 @@ Adds recovery placement as the eleventh shared input while retaining 26 workload
 
 Conflicts preserve requirements and identify compatible actions and owners. Compatible designs remain PROVISIONAL; restricted-data deployment is separately BLOCKED pending evidence review. Saved selections and reflections survive; practice restarts under the new rules. Markdown and JSON exports include these distinctions.
 
-Local verification passed 75 Node, 72 curriculum, 18 Studio browser and six reader/study-plan checks, plus a 126-page build. All five initial PR workflows passed. Documentation cleanup updates current guidance and removes obsolete Module 07 handoff drafts; functional tests and course exercises remain. [PR #29](https://github.com/shantanuchandra/sovereign-ai-mastery/pull/29) is pending merge and live verification. See [the detailed review](../reviews/2026-11-30-studio-boundary-policy.md).
+Local verification passed 75 Node, 72 curriculum, 18 Studio browser and six reader/study-plan checks, plus a 126-page build. All five initial PR workflows and all six final-head PR workflows passed. Documentation cleanup updates current guidance and removes obsolete Module 07 handoff drafts; functional tests and course exercises remain. [PR #29](https://github.com/shantanuchandra/sovereign-ai-mastery/pull/29) merged as `b33a04d`; [Pages deployment](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/46350190032) succeeded and the live Studio, six affected chapters and 240-hour study plan were verified on 30 November 2026. See [the detailed review](../reviews/2026-11-30-studio-boundary-policy.md).
 
 
 ## Studio v1.2 increment | 2026-11-22 | Lifecycle architecture and targeted practice

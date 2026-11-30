@@ -6,7 +6,7 @@ The ten agreed boundary decisions now distinguish single premises, approved ente
 
 Root guidance and affected lesson labels now match the Studio. Saved selections/reflections survive migration, while practice restarts under the new rules. Historical release and review entries below remain dated evidence rather than current feature descriptions. Automated tests and fictional course exercises are functional teaching and verification material, not disposable placeholders.
 
-Initial local verification: 75 Node checks, 72 curriculum checks, 18 Studio browser checks, six reader/study-plan checks and a 126-page build passed. All five initial PR workflows passed. [PR #29](https://github.com/shantanuchandra/sovereign-ai-mastery/pull/29) remains pending merge and live verification; [the review](../reviews/2026-11-30-studio-boundary-policy.md) records scope and limits.
+Initial local verification: 75 Node checks, 72 curriculum checks, 18 Studio browser checks, six reader/study-plan checks and a 126-page build passed. All five initial PR workflows and all six final-head PR workflows passed. [PR #29](https://github.com/shantanuchandra/sovereign-ai-mastery/pull/29) merged as `b33a04d`; [Pages deployment](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/46350190032) succeeded and live verification passed on 30 November 2026; [the review](../reviews/2026-11-30-studio-boundary-policy.md) records scope and limits.
 
 
 ## Improvement entry 086 | 2026-11-22 | Module 04 introductory citation QA repair
