@@ -2265,3 +2265,14 @@ The final test file contains **15 named Python unit tests** covering baseline di
 **Improvement lesson:** When legal pinpoints are withdrawn from a narrative, machine-readable teaching fixtures require their own explicit unresolved-edition invariants, not only a chapter-level string scan.
 
 **Precise next task:** Execute Python tests and obtain a completed exact-head draft Actions job; resolve any failures. Reconcile the old public Module 05 exemplar through an approved release path only, and obtain qualified ADGM/Saudi legal review and independent accessibility/assessment evidence before promotion.
+
+
+## Iteration 134 | 2026-12-03 | Recover exact-source CI job evidence
+
+**Evidence:** Push-event lookup for `ff7e1ad1e849b8190917111be9e170b06f883b40` returned completed SUCCESS [run 45297772856](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/45297772856). The validate-draft job 138122417484 reports successful syntax/synthetic graph tests, unpublished reader build and shipping paths, responsive reader/offline diagram, carousel reflow/keyboard focus, eight portrait PDF pages, and unpublished-draft check. This resolves iteration 133's source-commit CI uncertainty, not the later log-only head. No local rerun or raw job-log inspection was performed.
+
+**Review:** Issues #7 and #8 were retrieved and remain open. Independent legal, security/OT, accessibility, PDF reading order and assessment gates remain HOLD. No merge or deployment. No new source content in this evidence-recovery iteration.
+
+**Lesson:** Query the push event explicitly and inspect job steps rather than inferring CI from empty PR-filtered results.
+
+**Next:** Inspect the current lab and chapter for substantive gaps, reconcile the exemplar only on the unpublished release path, and prepare the next module on a separate draft branch when remaining gates require independent reviewers. Do not repeat the recovered CI lookup as progress.
