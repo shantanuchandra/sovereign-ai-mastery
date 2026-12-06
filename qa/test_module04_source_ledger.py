@@ -37,6 +37,16 @@ class Module04SourceLedgerContract(unittest.TestCase):
         self.assertIn("RETRIEVAL_BLOCKED", self.ledger)
         self.assertIn("PENDING_DIRECT", self.ledger)
 
+    def test_excluded_portal_is_not_used_as_evidence(self):
+        rows = [line for line in self.chapter.splitlines()
+                if line.startswith("| KSA-43-02 |")]
+        self.assertEqual(len(rows), 1)
+        self.assertIn("Excluded source (no quotation relied on)", rows[0])
+        self.assertIn("Not evidence", rows[0])
+        self.assertNotIn("“Skills”", rows[0])
+        self.assertRegex(self.chapter, r"(?m)^\[\^ksa-portal-43\]:.*NOT RELIED ON")
+        self.assertRegex(self.ledger, r"(?m)^\| `ksa-portal-43` \| \*\*PENDING_DIRECT\*\*")
+
     def test_no_source_claim_is_customer_specific_certification(self):
         for claim in ("never a site test", "in-country off-site endpoint does not pass",
                       "all inbound/outbound networks", "offline licence"):
