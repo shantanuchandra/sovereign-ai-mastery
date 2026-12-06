@@ -340,7 +340,7 @@ The sponsor says: “We have Saudi hosting and an Arabic model. Can we approve t
 | ID | Short exact issuer excerpt | Issuer, pinpoint and source date | What it supports, and what it does not |
 |---|---|---|---|
 | KSA-43-01 | “National Strategy for Data & AI” | SDAIA, *Strategy Narrative*, cover, October 2020 [original document](https://wp.oecd.ai/app/uploads/2021/12/Saudi_Arabia_National_Strategy_for_Data_and_AI_2020.pdf) | Existence of the strategy, not certification of a provider |
-| KSA-43-02 | “Skills” | Saudi government national portal, [Fundamental Digital Policies](https://my.gov.sa/en/content/policies_of_kingdom), inspected 22 November 2026; page publication date not established | Government-published strategic objective, not an independently measured result |
+| KSA-43-02 | Excluded source (no quotation relied on) | Saudi government national portal, [Fundamental Digital Policies](https://my.gov.sa/en/content/policies_of_kingdom), retrieval blocked 23 November 2026 | Not evidence; use the directly checked SDAIA strategy narrative and SPA reporting for bounded strategic descriptions |
 | KSA-43-03 | “six pillars” | Saudi Press Agency, [national AI report](https://www.spa.gov.sa/N2533339), 10 March 2026 | Agency's summary of strategy structure, not deployment permission |
 | KSA-43-04 | “AI Adoption Framework Document” | Saudi Press Agency, [adoption report](https://spa.gov.sa/N2217019), 1 December 2024 | Governance guidance, not an enterprise approval |
 | KSA-43-05 | “Article 29” | SDAIA official [PDPL text](https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/), Article 29, inspected 22 November 2026 | A legal transfer question requiring counsel, not universal localization |
