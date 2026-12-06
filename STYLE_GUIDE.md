@@ -1,8 +1,26 @@
 # Editorial, Typography & Reference Style Guide
 
-> **Status:** Editorial standard v4.0 (2026-11-17).  
+> **Status:** Editorial standard v4.2 (2026-12-06).  
 > **Applies to:** Course chapters, technical labs, case studies, PM templates, assessments, and the capstone.  
 > **Primary publishing target:** A responsive, accessible, searchable course **website**, built from version-controlled Markdown. GitHub Markdown is the authoring format, not the finished reading experience.
+
+## Release governance (v4.2, owner-approved 2026-12-06)
+
+This section supersedes earlier wording that makes independent review a prerequisite for educational publication. It does not authorize deployment, change repository visibility, waive source checks, or override production controls.
+
+| State | Entry criteria | Public description |
+|---|---|---|
+| Draft | Incomplete content or missing mandatory educational evidence | Not released |
+| Educationally released | Complete chapter, lab, six-question assessment and separate 40-point solutions/rubric, PM artifact, ontology and diagram, social HTML/post, verified primary-source claims, two documented self-reviews, relevant passing exact-source-head CI, and no unresolved material factual, technical or security defect | Educational material; independent validation pending where applicable |
+| Independently validated | Educational release plus documented independent review evidence for the relevant scope, with defects remedied and retested | Only the specific independently verified scope may be claimed |
+
+A HOLD caused by a material defect, unsupported factual claim, failing or missing mandatory test, or incomplete required learning asset is a release blocker. Pending independent legal, security/OT, assessment, manual assistive-technology or PDF tagging/reading-order review is tracked separately and does not alone block educational release. Uncertain controlling-law interpretations must be withdrawn or explicitly bounded as questions for qualified counsel, not taught as established obligations. HTML is primary; disclose untested PDF accessibility. Automated smoke checks do not establish accessibility conformance.
+
+Before changing an existing HOLD, reconcile issue checklists and module review records, document each mandatory check and its evidence, retain outstanding independent reviewer tasks, and record a dated owner-authorized release decision. Existing HOLDs remain until reconciliation and mandatory checks are complete. Do not close independent-review issues merely because educational publication is permitted. An older public exemplar is not evidence of completed release. No merge or deployment follows automatically from this policy edit.
+
+Named-premises, all-derivatives-on-site and physically air-gapped no-network requirements remain hard vetoes. Blocked attempted egress is not application success. Synthetic tests do not establish a real physical air gap, production security, lawfulness or certification.
+
+Maintain a concise progress manifest keyed by module and branch/source head: required assets, test evidence, educational state, independent assurance state, open issues and next action. Record what was not tested. Continue work on subsequent unpublished drafts when only independent reviews remain. Stop the build automation after all 24 educational releases, reporting outstanding independent validation separately.
 
 ## NON-NEGOTIABLE EDITORIAL RULES
 
