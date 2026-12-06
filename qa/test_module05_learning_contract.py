@@ -21,6 +21,19 @@ class Module05LearningContract(unittest.TestCase):
             self.assertIn(f'## Q{i}.',key)
         self.assertIn('Total 40 points',key)
 
+    def test_disputed_transfer_edition_is_not_taught_as_current_law(self):
+        chapter = (ROOT/'chapters/05-laws-regulation-jurisdiction.md').read_text()
+        key = (ROOT/'assessments/solutions/05-laws-regulation-jurisdiction-solutions.md').read_text()
+        self.assertIn("Exact operative pinpoints are NOT RELIED ON", chapter)
+        self.assertIn("conflicting article structures", chapter)
+        self.assertIn("operative consolidated regulation, exact subsection and applicability", chapter)
+        self.assertNotIn("revocation in Article 6", chapter)
+        self.assertNotIn("the controller shall halt the transfer or disclosure", chapter)
+        self.assertNotIn("transfer regulation Arts. 4–7", key)
+        self.assertIn("operative article numbering, amendments and authoritative language remain counsel questions", key)
+        for name in ("CAROUSEL.html", "POST.md"):
+            self.assertNotIn("\u2014", (ROOT/'social/module-05'/name).read_text())
+
     def test_hourly_plan_covers_curriculum_without_duplicate_hours(self):
         plan=json.loads((ROOT/'learning/study-plan.json').read_text())
         self.assertEqual([m['number'] for m in plan['modules']],list(range(1,25)))
