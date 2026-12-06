@@ -7,7 +7,7 @@
 | Part / week | II: Regional policy, regulation and governance / Week 4 |
 | Intended reader | Enterprise AI product manager or platform leader |
 | Previously learned | [Module 03: requirements, hard gates and investment choices](03-enterprise-sovereignty-requirements-strategy.md) |
-| Publication status | **Teaching sections 4.1–4.7, synthetic lab, separate assessment key, HTML carousel and PDF exporter authored; two distinct GPT-6 self-critiques recorded with HOLD findings. GitHub Pages CI at commit `073baff` passed, including the Module 04 PDF export and publication checks (run 44967250594); manual accessibility, complete issuer-source audit, assessment calibration and release gates remain pending. No independent or physical assurance is claimed.** |
+| Publication status | **Educational release candidate; not yet released under v4.2.** Seven teaching sections, synthetic lab, separate assessment, HTML carousel and PDF export are authored. Draft CI [47638716525](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/47638716525) passed at source head `6dede7b`. Final candidate checks and release decision are pending. Independent source/security/assessment review, manual assistive-technology review and PDF tagging/reading order remain unverified. HTML is the primary learning format. No legal or physical-site assurance is claimed. |
 | Evidence baseline | Official UAE Cabinet adoption announcement, 21 April 2019; UAE AI Office strategy, read 21 November 2026 |
 | Lab data | Public government strategy plus entirely fictional/synthetic enterprise workloads |
 | Decision artifact | National-priority-to-enterprise-opportunity map with evidence and approval gaps |
