@@ -1861,3 +1861,14 @@ The final test file contains **15 named Python unit tests** covering baseline di
 **Lesson:** Validate the complete generated artifact dependency graph before checking site-wide links; do not disable a failing integrity test to obtain green CI.
 
 **Next:** Verify the corrected workflow's exact-head result and fix any real remaining failures. Reconcile Module 04 source ledger and two self-reviews under v4.2, explicitly document independent review gaps, create progress manifest, and record educational release only after all mandatory evidence is accepted.
+
+
+## Iteration 138 | 2026-12-06 | Module 04 educational candidate review reconciliation
+
+**Verified evidence:** Exact-head [draft run 47638716525](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/47638716525) at 6dede7b932560d41ff3984ae9cfde2b6fd8155e2 completed SUCCESS. Job 146047906704 confirms synthetic lab, source nonreliance, social contract, rendered carousel/PDF, reader build and full link verification passed. Source ledger retains 29 previously checked primary sources plus one explicitly excluded PENDING_DIRECT portal. No issuer reopened this run.
+
+**Changes:** 428d2e9ca1f2b9c657ed0c209cafea8eb39df77c replaces assertions of obsolete historical HOLD wording with current-disposition and exact 29/1 inventory invariants; excluded-source regression remains. f44b6605d4ee12c5e28fefd32decf77d758824ec reconciles technical self-review; d1c9230a2ae34a77ed783301b16e5829a37b0efd reconciles editorial/assessment self-review separately. 86dbf11e241b41a0b8634760dc7daf6295e5cc70 updates learner-facing candidate status and unverified assurance disclosures. Both reviews are same-model, not independent. Candidate push CI: [{"id":47679474180,"status":"in_progress","conclusion":null}]. New-head success not assumed. No local test, fresh issuer verification, manual accessibility, PDF tagging, independent grading or physical isolation performed. Issue #7 remains open; no module merge/release.
+
+**Lesson:** Test active assurance invariants rather than historical HOLD prose. Preserve original review evidence and explicitly supersede its outdated educational decision.
+
+**Next:** Complete manifest and inspect exact-head candidate CI, then determine educational release based on all required evidence; keep independent tasks open. Compare Module 05 on main with its older draft rather than overwriting newer assets.
