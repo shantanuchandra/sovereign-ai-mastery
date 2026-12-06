@@ -30,12 +30,28 @@ class Module04SourceLedgerContract(unittest.TestCase):
                          f"Undefined: {sorted(cited - set(definitions))}; unused: {sorted(set(definitions) - cited)}")
         self.assertEqual(len(definitions), len(set(definitions)))
 
-    def test_partial_audit_not_mislabelled_complete(self):
-        self.assertIn("T04-03 PARTIALLY VERIFIED, STILL OPEN/BLOCKING", self.ledger)
-        self.assertIn("Both Module 04 reviews remain HOLD", self.ledger)
+    def test_educational_nonreliance_does_not_imply_independent_review(self):
+        disposition = next(line for line in self.ledger.splitlines()
+                           if line.startswith("**Current disposition"))
+        self.assertIn("educational source nonreliance accepted", disposition)
+        self.assertIn("independent source review remains open", disposition)
         self.assertIn("not a human/different-model challenge", self.ledger)
-        self.assertIn("RETRIEVAL_BLOCKED", self.ledger)
-        self.assertIn("PENDING_DIRECT", self.ledger)
+        rows = dict(re.findall(
+            r"^\| `([^`]+)` \| \*\*(VERIFIED_DIRECT|PENDING_DIRECT|RETRIEVAL_BLOCKED)\*\*",
+            self.ledger, re.M))
+        self.assertEqual(sum(v == "VERIFIED_DIRECT" for v in rows.values()), 29)
+        self.assertEqual({k: v for k, v in rows.items() if v != "VERIFIED_DIRECT"},
+                         {"ksa-portal-43": "PENDING_DIRECT"})
+
+    def test_excluded_portal_is_not_used_as_evidence(self):
+        rows = [line for line in self.chapter.splitlines()
+                if line.startswith("| KSA-43-02 |")]
+        self.assertEqual(len(rows), 1)
+        self.assertIn("Excluded source (no quotation relied on)", rows[0])
+        self.assertIn("Not evidence", rows[0])
+        self.assertNotIn("“Skills”", rows[0])
+        self.assertRegex(self.chapter, r"(?m)^\[\^ksa-portal-43\]:.*NOT RELIED ON")
+        self.assertRegex(self.ledger, r"(?m)^\| `ksa-portal-43` \| \*\*PENDING_DIRECT\*\*")
 
     def test_no_source_claim_is_customer_specific_certification(self):
         for claim in ("never a site test", "in-country off-site endpoint does not pass",

@@ -1839,3 +1839,43 @@ The final test file contains **15 named Python unit tests** covering baseline di
 **Automation scope:** Updated the existing hourly Sovereign AI Curriculum Build automation in-place rather than creating a duplicate. It now batches coherent work within one module, honors source/style/template documents, keeps blocked modules visibly HOLD, and permits next-module work only as draft/unpublished until prior gates clear. The schedule remains hourly, next occurrence recorded as 23 November 2026 01:00 Asia/Kolkata at update time.
 
 **Next meaningful work:** Recheck a successful CI run for the final source/ledger/log head, resolve or explicitly stop relying on the Saudi `ksa-portal-43` source, obtain independent manual review evidence, and move forward with draft-only Module 05 §5.1 onward without claiming Module 04 released. Avoid spending another run on a cosmetic review status update; make a tested content or QA improvement. Preserve named-premises and physical air-gap hard vetoes.
+
+
+## Iteration 136 | 2026-12-06 | Module 04 educational reconciliation and isolated validation
+
+**Policy:** Owner-approved v4.2 merged on main at 9ec5d638223e04d289d59ecb872f613a59ca3764 (PR #30); issues #7 and #8 preserve independent review tasks separately from mandatory educational readiness. Main branch already contains Pages workflow checks for labs 01–24; do not infer all module releases from those references.
+
+**Source and QA:** On draft/module-04-educational-reconciliation, 30904c8828ab27a043f23b598a9078facdac53f1 removes residual quotation reliance on the inaccessible Saudi portal, and 0aa3220f3d2c7b885c639d5757cc65a725ee7485 adds the nonreliance regression. Read current chapter row, footnote, source ledger, two self-reviews and test code. Ledger retains 29/30 previously directly checked and one PENDING_DIRECT excluded source, not a new issuer verification. Created [draft-only CI workflow](https://github.com/shantanuchandra/sovereign-ai-mastery/commit/4c131e96f9e75296c84ffdf5a3713a27a54679af) for Module 04 synthetic lab, source inventory/nonreliance, social static and rendered tests, PDF export, built-site links and solution isolation, with no Pages deploy step. Push-event query at exact workflow head returned [{"id":47618977097,"status":"in_progress","conclusion":null}]. No local execution or independently validated accessibility, legal, assessment or physical isolation evidence. No merge/publication. Both self-review dispositions remain HOLD for educational evidence reconciliation; independent assurance remains outstanding.
+
+**Lesson:** A branch with new test code needs a branch-scoped executable workflow, not an old main-branch success citation.
+
+**Next:** Inspect completed CI on substantive head 4c131e96f9e75296c84ffdf5a3713a27a54679af (and later log-only head); fix actual failures before updating ledger and two separate review dispositions. Complete asset inventory and progress manifest, then release only if all v4.2 educational conditions are met. Preserve named-premises and air-gap hard vetoes.
+
+
+## Iteration 137 | 2026-12-06 | Fix draft CI artifact dependency
+
+**Evidence:** Exact-head [run 47619005112](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/47619005112) at 2b9897bc326088dd8bd31183aa31f3418fe910a6 failed. Job 145985598824 steps and decoded logs were inspected: synthetic lab, source nonreliance, social contract, rendered carousel (1280/390/320px, overflow mutation, keyboard link and eight extractable PDF pages), reader build (126 HTML files), Module 04 PDF export, and nine link-checker self-tests passed. Site-wide link scan failed on 31 missing PDF references because draft CI exported only Module 04 while building all modules. The failure is a missing generated artifact dependency, not an observed Module 04 content or source regression.
+
+**Fix:** [41610c1](https://github.com/shantanuchandra/sovereign-ai-mastery/commit/41610c1301468f305757680789869fa966bde599) changes the draft workflow to generate and require all 23 PDF outputs (02–24), matching the exporter list in the production Pages workflow, before retaining the full-site link checker. No link exclusions, no deployment. Exact-head push runs at inspection: [{"id":47638036289,"status":"in_progress","conclusion":null}]. No completed pass claimed for the fix unless the returned conclusion is success. No local tests, new issuer verification, manual accessibility, PDF tagging, physical isolation or independent scoring performed. Educational HOLD and issue #7 remain open.
+
+**Lesson:** Validate the complete generated artifact dependency graph before checking site-wide links; do not disable a failing integrity test to obtain green CI.
+
+**Next:** Verify the corrected workflow's exact-head result and fix any real remaining failures. Reconcile Module 04 source ledger and two self-reviews under v4.2, explicitly document independent review gaps, create progress manifest, and record educational release only after all mandatory evidence is accepted.
+
+
+## Iteration 138 | 2026-12-06 | Module 04 educational candidate review reconciliation
+
+**Verified evidence:** Exact-head [draft run 47638716525](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/47638716525) at 6dede7b932560d41ff3984ae9cfde2b6fd8155e2 completed SUCCESS. Job 146047906704 confirms synthetic lab, source nonreliance, social contract, rendered carousel/PDF, reader build and full link verification passed. Source ledger retains 29 previously checked primary sources plus one explicitly excluded PENDING_DIRECT portal. No issuer reopened this run.
+
+**Changes:** 428d2e9ca1f2b9c657ed0c209cafea8eb39df77c replaces assertions of obsolete historical HOLD wording with current-disposition and exact 29/1 inventory invariants; excluded-source regression remains. f44b6605d4ee12c5e28fefd32decf77d758824ec reconciles technical self-review; d1c9230a2ae34a77ed783301b16e5829a37b0efd reconciles editorial/assessment self-review separately. 86dbf11e241b41a0b8634760dc7daf6295e5cc70 updates learner-facing candidate status and unverified assurance disclosures. Both reviews are same-model, not independent. Candidate push CI: [{"id":47679474180,"status":"in_progress","conclusion":null}]. New-head success not assumed. No local test, fresh issuer verification, manual accessibility, PDF tagging, independent grading or physical isolation performed. Issue #7 remains open; no module merge/release.
+
+**Lesson:** Test active assurance invariants rather than historical HOLD prose. Preserve original review evidence and explicitly supersede its outdated educational decision.
+
+**Next:** Complete manifest and inspect exact-head candidate CI, then determine educational release based on all required evidence; keep independent tasks open. Compare Module 05 on main with its older draft rather than overwriting newer assets.
+
+
+## Iteration 139 | 2026-12-06 | Module 04 educational release decision
+
+At exact head `81da2ba7f41d64b5865f80a155df33d12366936c`, [draft workflow 47679548006](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/47679548006) and job 146177145131 completed SUCCESS: synthetic lab and negative cases, source inventory/nonreliance, social contract, browser carousel/PDF, unpublished site build and full link scan. Reviewed seven-section chapter, ontology and diagram with adjacent textual description, fictional cases, PM outputs, separate six-question/40-point rubric, eight question headings and zero em dashes in carousel; post likewise checked previously. Source ledger retains 29 previously verified primary entries and one explicitly excluded portal. Two distinct same-model reviews reconciled; editorial status wording corrected and final candidate CI observed. Issue #7 remains open. Owner-authorized v4.2 educational decision: ACCEPT for educational publication conditional on passing final metadata-head CI and accepted merge. Independent legal/source/security review, manual AT, PDF tags/order, scoring and real site/air-gap assurance not completed. HTML is primary. No new external issuer audit or physical testing performed.
+
+**Lesson:** Record acceptance with the exact tested source and separate independent assurance; do not leave stale HOLD wording in learner-facing metadata once authorized release takes effect. **Next:** Verify final head and merge without closing issue #7; inspect post-merge Pages run and reconcile Module 05 existing main content against draft and issue #8.

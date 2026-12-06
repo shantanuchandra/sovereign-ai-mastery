@@ -7,7 +7,7 @@
 | Part / week | II: Regional policy, regulation and governance / Week 4 |
 | Intended reader | Enterprise AI product manager or platform leader |
 | Previously learned | [Module 03: requirements, hard gates and investment choices](03-enterprise-sovereignty-requirements-strategy.md) |
-| Publication status | **Teaching sections 4.1–4.7, synthetic lab, separate assessment key, HTML carousel and PDF exporter authored; two distinct GPT-6 self-critiques recorded with HOLD findings. GitHub Pages CI at commit `073baff` passed, including the Module 04 PDF export and publication checks (run 44967250594); manual accessibility, complete issuer-source audit, assessment calibration and release gates remain pending. No independent or physical assurance is claimed.** |
+| Publication status | **Educational release under v4.2, effective upon accepted merge to main. Not independently validated.** Candidate CI [47679548006](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/47679548006) passed at `81da2ba`. The chapter, synthetic lab, six-question assessment, separate rubric, PM artifacts, diagram and social materials are complete for educational use. Independent legal/source/security/assessment review, manual assistive-technology review and PDF tagging/reading order remain outstanding. HTML is primary; the PDF is not an accessibility-certified alternative. No legal or physical-site assurance is claimed. |
 | Evidence baseline | Official UAE Cabinet adoption announcement, 21 April 2019; UAE AI Office strategy, read 21 November 2026 |
 | Lab data | Public government strategy plus entirely fictional/synthetic enterprise workloads |
 | Decision artifact | National-priority-to-enterprise-opportunity map with evidence and approval gaps |
@@ -340,7 +340,7 @@ The sponsor says: “We have Saudi hosting and an Arabic model. Can we approve t
 | ID | Short exact issuer excerpt | Issuer, pinpoint and source date | What it supports, and what it does not |
 |---|---|---|---|
 | KSA-43-01 | “National Strategy for Data & AI” | SDAIA, *Strategy Narrative*, cover, October 2020 [original document](https://wp.oecd.ai/app/uploads/2021/12/Saudi_Arabia_National_Strategy_for_Data_and_AI_2020.pdf) | Existence of the strategy, not certification of a provider |
-| KSA-43-02 | “Skills” | Saudi government national portal, [Fundamental Digital Policies](https://my.gov.sa/en/content/policies_of_kingdom), inspected 22 November 2026; page publication date not established | Government-published strategic objective, not an independently measured result |
+| KSA-43-02 | Excluded source (no quotation relied on) | Saudi government national portal, [Fundamental Digital Policies](https://my.gov.sa/en/content/policies_of_kingdom), retrieval blocked 23 November 2026 | Not evidence; use the directly checked SDAIA strategy narrative and SPA reporting for bounded strategic descriptions |
 | KSA-43-03 | “six pillars” | Saudi Press Agency, [national AI report](https://www.spa.gov.sa/N2533339), 10 March 2026 | Agency's summary of strategy structure, not deployment permission |
 | KSA-43-04 | “AI Adoption Framework Document” | Saudi Press Agency, [adoption report](https://spa.gov.sa/N2217019), 1 December 2024 | Governance guidance, not an enterprise approval |
 | KSA-43-05 | “Article 29” | SDAIA official [PDPL text](https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/), Article 29, inspected 22 November 2026 | A legal transfer question requiring counsel, not universal localization |
