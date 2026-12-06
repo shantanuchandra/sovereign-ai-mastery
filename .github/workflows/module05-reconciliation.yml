@@ -1,0 +1,43 @@
+name: Validate Module 05 educational reconciliation (no deployment)
+on:
+  push:
+    branches:
+      - draft/module-05-educational-reconciliation
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate synthetic lab and hard boundaries
+        run: |
+          python -m py_compile labs/module-05/evaluate.py labs/module-05/test_evaluate.py
+          python -m unittest discover -s labs/module-05 -p 'test_*.py' -v
+          python labs/module-05/evaluate.py labs/module-05/cases.json > /tmp/module05-decisions.json
+          test -s /tmp/module05-decisions.json
+      - name: Install reader and browser dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'mistune>=3,<4' 'playwright>=1.55,<2' 'pypdf>=5,<7'
+          python -m playwright install --with-deps chromium
+      - name: Validate carousel responsive and print output
+        run: python social/module-05/test_rendered_carousel.py
+      - name: Build unpublished reader and test learning contract
+        run: |
+          python scripts/build_site.py
+          python -m unittest discover -s qa -p 'test_module05_learning_contract.py' -v
+          python learning/tests/test_rendered_study_plan.py
+      - name: Generate linked artifacts and validate entire site
+        run: |
+          for module in 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24; do
+            python "social/module-${module}/export_pdf.py"
+            test -s "dist/social/module-${module}/QUESTIONS.pdf"
+          done
+          python scripts/verify_site_links.py --self-test
+          python scripts/verify_site_links.py dist
+      - name: Assurance boundary
+        run: echo "No deployment, legal opinion, real air-gap proof, independent assessment or manual accessibility certification."
