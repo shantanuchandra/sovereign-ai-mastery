@@ -1,0 +1,45 @@
+name: Validate Module 04 educational draft (no deployment)
+on:
+  push:
+    branches:
+      - draft/module-04-educational-reconciliation
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Synthetic evidence lab and source nonreliance
+        run: |
+          python -m py_compile labs/module-04/evaluate.py labs/module-04/test_evaluate.py
+          python -m unittest discover -s labs/module-04 -p 'test_*.py' -v
+          python labs/module-04/evaluate.py labs/module-04/cases.json > /tmp/module04-decisions.json
+          test -s /tmp/module04-decisions.json
+          python -m unittest discover -s qa -p 'test_module04_source_ledger.py' -v
+          python -m unittest discover -s qa -p 'test_module04_social_contract.py' -v
+      - name: Install reader and browser QA dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'mistune>=3,<4' 'playwright>=1.55,<2' 'pypdf>=5,<7'
+          python -m playwright install --with-deps chromium
+      - name: Validate rendered carousel and export PDF
+        run: python social/module-04/test_rendered_carousel.py
+      - name: Build unpublished reader and verify links
+        run: |
+          python scripts/build_site.py
+          python social/module-04/export_pdf.py
+          test -s dist/social/module-04/QUESTIONS.pdf
+          test -s dist/labs/module-04/index.html
+          grep -q 'module-04/CAROUSEL.html' dist/modules/04-uae-gcc-global-sovereign-ai-ecosystems.html
+          grep -q 'module-04/POST.html' dist/modules/04-uae-gcc-global-sovereign-ai-ecosystems.html
+          if grep -R -l 'Facilitator solutions and marking rubric' dist/modules/04-uae-gcc-global-sovereign-ai-ecosystems.html dist/social/module-04; then
+            exit 1
+          fi
+          python scripts/verify_site_links.py --self-test
+          python scripts/verify_site_links.py dist
+      - name: Assurance boundary
+        run: echo "No deployment or independent manual accessibility, source, legal or physical network validation."
