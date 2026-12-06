@@ -2276,3 +2276,14 @@ The final test file contains **15 named Python unit tests** covering baseline di
 **Lesson:** Query the push event explicitly and inspect job steps rather than inferring CI from empty PR-filtered results.
 
 **Next:** Inspect the current lab and chapter for substantive gaps, reconcile the exemplar only on the unpublished release path, and prepare the next module on a separate draft branch when remaining gates require independent reviewers. Do not repeat the recovered CI lookup as progress.
+
+
+## Iteration 135 | 2026-12-06 | Separate educational release from independent assurance
+
+**Change:** Owner authorized the revised three-state release model in conversation. [Policy commit ddcf020](https://github.com/shantanuchandra/sovereign-ai-mastery/commit/ddcf0205bc73f129898e1dfe9c0182da0543209b) adds v4.2 release governance to STYLE_GUIDE.md on the unpublished Module 05 branch. It distinguishes draft, educationally released and independently validated, preserves mandatory source, technical and security checks, and requires reconciliation of existing HOLDs before release. Independent reviewer tasks remain open and are not represented as passed. Initial write was rejected for invalid action arguments; corrected SHA-guarded write succeeded.
+
+**Checks:** Read back the policy at its exact commit and verified the branch head. Push-event Actions query for that commit returned 0 run(s); no exact-head CI result available. The existing draft workflow path filter excludes STYLE_GUIDE.md and the learning log. No local Python, browser, PDF, physical isolation or independent reviews executed. Prior substantive source CI 45297772856 remains historical evidence only. No merge or deployment.
+
+**Lesson:** Separate release readiness from assurance scope without lowering technical or evidentiary standards. Policy change alone is not release approval.
+
+**Next:** Reconcile main-branch governance, TOC and issues #7/#8 via a non-deploying policy change; inventory mandatory Module 04 and 05 assets and exact-source-head evidence, record unresolved law questions as bounded counsel questions, and run relevant release checks before removing HOLD. Inspect later publication-record branches before creating new drafts.
