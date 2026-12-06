@@ -31,7 +31,12 @@ jobs:
       - name: Build unpublished reader and verify links
         run: |
           python scripts/build_site.py
-          python social/module-04/export_pdf.py
+          # The site-wide link checker expects every linked PDF to exist.
+          # Match the production workflow's exporters; do not suppress missing links.
+          for module in 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24; do
+            python "social/module-${module}/export_pdf.py"
+            test -s "dist/social/module-${module}/QUESTIONS.pdf"
+          done
           test -s dist/social/module-04/QUESTIONS.pdf
           test -s dist/labs/module-04/index.html
           grep -q 'module-04/CAROUSEL.html' dist/modules/04-uae-gcc-global-sovereign-ai-ecosystems.html
