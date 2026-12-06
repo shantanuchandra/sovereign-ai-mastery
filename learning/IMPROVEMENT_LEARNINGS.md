@@ -1850,3 +1850,14 @@ The final test file contains **15 named Python unit tests** covering baseline di
 **Lesson:** A branch with new test code needs a branch-scoped executable workflow, not an old main-branch success citation.
 
 **Next:** Inspect completed CI on substantive head 4c131e96f9e75296c84ffdf5a3713a27a54679af (and later log-only head); fix actual failures before updating ledger and two separate review dispositions. Complete asset inventory and progress manifest, then release only if all v4.2 educational conditions are met. Preserve named-premises and air-gap hard vetoes.
+
+
+## Iteration 137 | 2026-12-06 | Fix draft CI artifact dependency
+
+**Evidence:** Exact-head [run 47619005112](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/47619005112) at 2b9897bc326088dd8bd31183aa31f3418fe910a6 failed. Job 145985598824 steps and decoded logs were inspected: synthetic lab, source nonreliance, social contract, rendered carousel (1280/390/320px, overflow mutation, keyboard link and eight extractable PDF pages), reader build (126 HTML files), Module 04 PDF export, and nine link-checker self-tests passed. Site-wide link scan failed on 31 missing PDF references because draft CI exported only Module 04 while building all modules. The failure is a missing generated artifact dependency, not an observed Module 04 content or source regression.
+
+**Fix:** [41610c1](https://github.com/shantanuchandra/sovereign-ai-mastery/commit/41610c1301468f305757680789869fa966bde599) changes the draft workflow to generate and require all 23 PDF outputs (02–24), matching the exporter list in the production Pages workflow, before retaining the full-site link checker. No link exclusions, no deployment. Exact-head push runs at inspection: [{"id":47638036289,"status":"in_progress","conclusion":null}]. No completed pass claimed for the fix unless the returned conclusion is success. No local tests, new issuer verification, manual accessibility, PDF tagging, physical isolation or independent scoring performed. Educational HOLD and issue #7 remain open.
+
+**Lesson:** Validate the complete generated artifact dependency graph before checking site-wide links; do not disable a failing integrity test to obtain green CI.
+
+**Next:** Verify the corrected workflow's exact-head result and fix any real remaining failures. Reconcile Module 04 source ledger and two self-reviews under v4.2, explicitly document independent review gaps, create progress manifest, and record educational release only after all mandatory evidence is accepted.
