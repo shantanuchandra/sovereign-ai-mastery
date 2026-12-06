@@ -1872,3 +1872,10 @@ The final test file contains **15 named Python unit tests** covering baseline di
 **Lesson:** Test active assurance invariants rather than historical HOLD prose. Preserve original review evidence and explicitly supersede its outdated educational decision.
 
 **Next:** Complete manifest and inspect exact-head candidate CI, then determine educational release based on all required evidence; keep independent tasks open. Compare Module 05 on main with its older draft rather than overwriting newer assets.
+
+
+## Iteration 139 | 2026-12-06 | Module 04 educational release decision
+
+At exact head `81da2ba7f41d64b5865f80a155df33d12366936c`, [draft workflow 47679548006](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/47679548006) and job 146177145131 completed SUCCESS: synthetic lab and negative cases, source inventory/nonreliance, social contract, browser carousel/PDF, unpublished site build and full link scan. Reviewed seven-section chapter, ontology and diagram with adjacent textual description, fictional cases, PM outputs, separate six-question/40-point rubric, eight question headings and zero em dashes in carousel; post likewise checked previously. Source ledger retains 29 previously verified primary entries and one explicitly excluded portal. Two distinct same-model reviews reconciled; editorial status wording corrected and final candidate CI observed. Issue #7 remains open. Owner-authorized v4.2 educational decision: ACCEPT for educational publication conditional on passing final metadata-head CI and accepted merge. Independent legal/source/security review, manual AT, PDF tags/order, scoring and real site/air-gap assurance not completed. HTML is primary. No new external issuer audit or physical testing performed.
+
+**Lesson:** Record acceptance with the exact tested source and separate independent assurance; do not leave stale HOLD wording in learner-facing metadata once authorized release takes effect. **Next:** Verify final head and merge without closing issue #7; inspect post-merge Pages run and reconcile Module 05 existing main content against draft and issue #8.
