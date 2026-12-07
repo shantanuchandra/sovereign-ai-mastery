@@ -1,11 +1,11 @@
-<!-- Module 05 | Part II | Week 5 | Status: educational draft; legal review pending
+<!-- Module 05 | Part II | Week 5 | Status: educational release candidate accepted; independent legal review pending
 Author: course author with GPT-6 implementation assistance
 Source inspection: 2026-11-22 | Independent legal review: NOT COMPLETED -->
 # Module 05 — Laws, Regulation & Jurisdiction
 
 > **Executive thesis:** Give counsel a precise processing activity, entity map and evidence packet. Turn the resulting legal interpretation into versioned architecture requirements, then test every lifecycle path against the approved boundary.
 
-**Educational draft — legal review pending.** This chapter teaches how to prepare a review. It does not determine which law applies to a real organization. Its synthetic test outputs are records of an exercise, never legal or physical assurance. Module 04 is educationally released; its independent validation remains open separately. This module is an educational draft pending acceptance under v4.2.
+**Educational material; independent legal review pending.** This chapter teaches how to prepare a review. It does not determine which law applies to a real organization. Its synthetic test outputs are records of an exercise, never legal or physical assurance. Module 04 is educationally released; its independent validation remains open separately. Educational acceptance under v4.2 recorded 7 December 2026, conditional on passing final candidate CI and publication. Independent legal, security, assessment and manual accessibility validation remain outstanding. HTML is primary; PDF tagging and reading order have not been tested. This is not legal advice.
 
 | Field | Value |
 |---|---|
