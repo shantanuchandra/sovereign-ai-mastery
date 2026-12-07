@@ -18,7 +18,7 @@
    - **Direct cause versus systemic cause:** Direct cause = secondary telemetry endpoint configuration. Systemic cause = no owned end-to-end egress test covering failover and observability. Do not infer these are the actual causes without configuration evidence; they are hypotheses to validate.
    - **Remediation plan:** Platform owner disables the out-of-scope exporter, restricts egress via policy, audits related destinations and backups, and adds failover tests to CI/release gates. Security reviews the capture and product/legal teams assess whether disclosure and incident processes apply.
    - **Retest and closure:** After a fix is committed, the claim remains `BLOCKED` (or open/nonconforming) until a fresh, documented test covers normal, failover and support paths with no prohibited flows. Then the accountable reviewer may change the claim to `PASS` **for the bounded test**, with evidence ID, date and next review. It is never proof of universal sovereignty.
-   - **PM decision:** Block an unqualified sovereignty claim; accept a narrowly scoped exception only through an explicit owner, approval, expiry and revalidation plan.
+   - **PM decision:** Block an unqualified sovereignty claim; accept a narrowly scoped exception to a non-mandatory preference only through an explicit owner, approval, expiry and revalidation plan. No exception overrides a mandatory premises, derivative-containment or air-gap veto. A changed requirement needs a new decision and evidence.
 
 
    **Q6 extension: Hard-gate versus weighted-score challenge (fictional).**
@@ -40,4 +40,4 @@ Score Q1–Q4 at four points each: two for correct distinctions, one for a concr
 - Balanced trade-offs and decision (4)
 - Explicit uncertainty and exceptions (3)
 
-**Anti-overclaim check:** Reject memos that use an averaged score to certify full sovereignty or cite NIST/OECD as endorsing this course's custom model.
+**Anti-overclaim check:** Reject memos that waive a hard boundary through an exception, use an averaged score to certify full sovereignty or cite NIST/OECD as endorsing this course's custom model.

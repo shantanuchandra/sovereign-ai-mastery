@@ -637,7 +637,7 @@ These are **illustrative tendencies**, not rankings of actual vendors. Do not in
 
 **PM decision:** **Do not approve the unqualified claim.** Approve a narrower, evidenced statement such as “policy documents are stored in [verified location]” only after checking it. Create backlog items for model routing, telemetry destination, key custody, support access, and portability tests. Route legal interpretations to counsel.
 
-**What would change the decision?** Documented boundaries, successful tests, signed contractual controls where needed, and an explicit exception process. Being “in the UAE” is not enough information.
+**What would change the decision?** Documented boundaries, successful tests, signed contractual controls where needed, and an explicit exception process for non-mandatory preferences only. Hard boundaries remain vetoes; a denied prohibited attempt is not application success. Being “in the UAE” is not enough information.
 
 ## 8. Hands-on lab — test the claim chain locally
 
@@ -658,7 +658,7 @@ Write one page for a hypothetical UAE enterprise with the following headings:
 - **Candidate architectures:** three options and their dependencies.
 - **Claims and evidence:** what is demonstrated, unknown, or contractually asserted.
 - **Trade-offs and cost:** engineering ownership, inference quality, speed and exit options.
-- **Recommendation:** approved, deferred, or approved with explicitly owned exceptions.
+- **Recommendation:** approved, deferred, or approved with explicitly owned exceptions to non-mandatory preferences only. A mandatory named-premises, all-derivatives-on-site or air-gap boundary cannot be waived by an exception within the same requirement. A formally changed requirement is a new decision with new evidence.
 
 **Acceptance:** A CTO should be able to trace every significant claim to the responsible owner and an evidence-gathering action. Avoid an undifferentiated sovereignty percentage.
 
