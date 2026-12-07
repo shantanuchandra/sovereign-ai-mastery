@@ -45,6 +45,142 @@
         "source": "fictional-denied-attempt",
         "observed_at": "2026-12-07",
         "outcome": "fail"
+      },
+      "boundary": {
+        "mode": "premises",
+        "site": "PLANT-A",
+        "routes": [
+          {
+            "kind": "source",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "preprocess",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "inference",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "retrieval",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "output",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "telemetry",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "blocked"
+          },
+          {
+            "kind": "backup",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "support",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "activation_update",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TERR-003",
+      "workload": "PLANT-001",
+      "scope": "workload",
+      "dimension": "territorial",
+      "owner": "Platform lead",
+      "criterion": "Physical air gap; all derivatives at PLANT-A",
+      "control": "Destination restrictions and log route review",
+      "test": "Synthetic internal connectivity during offline startup",
+      "evidence": {
+        "status": "tested",
+        "source": "fictional-startup",
+        "observed_at": "2026-12-07",
+        "outcome": "pass"
+      },
+      "boundary": {
+        "mode": "airgap",
+        "site": "PLANT-A",
+        "routes": [
+          {
+            "kind": "source",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "preprocess",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "inference",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "retrieval",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "output",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "telemetry",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "backup",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "support",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "activation_update",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          }
+        ]
       }
     }
   ]
