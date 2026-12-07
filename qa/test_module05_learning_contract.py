@@ -64,6 +64,13 @@ class Module05LearningContract(unittest.TestCase):
                     continue
                 target=(path.parent/unquote(parts.path)).resolve()
                 self.assertTrue(target.exists(),f'{route}: missing {link["href"]}')
+        lab = BeautifulSoup((ROOT/'dist/labs/module-05/index.html').read_text(),'html.parser').get_text()
+        self.assertIn('labs/module-05/evaluate.py labs/module-05/cases.json', lab)
+        self.assertNotIn('labs/module-05/validate.py', lab)
+        self.assertIn('network_scope', lab)
+        self.assertIn('egress_attempt', lab)
+        reader = BeautifulSoup((ROOT/'dist/modules/05-laws-regulation-jurisdiction.html').read_text(),'html.parser').get_text()
+        self.assertIn('A blocked or successful prohibited attempt is BLOCKED', reader)
         soup=BeautifulSoup((ROOT/'dist/learning/schedule.html').read_text(),'html.parser')
         self.assertEqual(len(soup.select('[data-module]')),24)
         self.assertEqual(len(soup.select('input[data-hour]')),240)

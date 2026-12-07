@@ -38,7 +38,7 @@ Total 40 points. Suggested formative target: 30/40 plus no hard-boundary overrid
 
 ## Lab verification
 
-Run all 14 supplied cases and 12 adversarial tests. The only strongest disposition is REVIEW_REQUIRED; complete invented claims are still claims. Require at least three before/after mutations, including a lifecycle route change, missing provenance and air-gap networking. A hard failure outranks a pending review. Unknown destinations and omitted backups stay unresolved. Invalid schemas raise an error rather than being interpreted as permissive defaults.
+Run all 14 supplied cases and 16 adversarial test methods. The only strongest disposition is REVIEW_REQUIRED; complete invented claims are still claims. Require at least three before/after mutations, including a lifecycle route change, missing provenance and air-gap networking; additionally compare an internal named-premises route with external connectivity and a denied egress attempt. A hard failure outranks a pending review. Unknown destinations and omitted backups stay unresolved. Invalid schemas raise an error rather than being interpreted as permissive defaults.
 
 ## PM deliverable rubric (20 points)
 

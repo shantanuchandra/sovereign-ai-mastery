@@ -147,6 +147,8 @@ Use these **course evidence states**:
 - **REVIEW_REQUIRED:** The fictional register is structurally complete and reports no veto; people must still assess it.
 - **NOT FEASIBLE UNDER CURRENT CONSTRAINTS:** An authorized project conclusion after eligible alternatives fail minimum needs. The lab does not infer this from a budget alone.
 
+The lab records network scope separately from attempted egress. Named premises permit internal networking only; physical air gaps permit no networking. A blocked or successful prohibited attempt is BLOCKED even if the destination fields and review records otherwise look acceptable. Missing scope or attempt evidence is UNVERIFIED unless a known veto takes precedence. These are synthetic assertions, not measurements.
+
 The executable lab intentionally never outputs `PASS` or `COMPLIANT`. Its strongest result is a request for review.
 
 ## Hands-on lab and operational trade-offs
