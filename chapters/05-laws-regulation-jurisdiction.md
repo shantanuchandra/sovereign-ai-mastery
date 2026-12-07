@@ -1,11 +1,11 @@
-<!-- Module 05 | Part II | Week 5 | Status: educational draft; legal review pending
+<!-- Module 05 | Part II | Week 5 | Status: educational release candidate accepted; independent legal review pending
 Author: course author with GPT-6 implementation assistance
 Source inspection: 2026-11-22 | Independent legal review: NOT COMPLETED -->
 # Module 05 — Laws, Regulation & Jurisdiction
 
 > **Executive thesis:** Give counsel a precise processing activity, entity map and evidence packet. Turn the resulting legal interpretation into versioned architecture requirements, then test every lifecycle path against the approved boundary.
 
-**Educational draft — legal review pending.** This chapter teaches how to prepare a review. It does not determine which law applies to a real organization. Its synthetic test outputs are records of an exercise, never legal or physical assurance. Module 04's outstanding source and manual review holds remain open.
+**Educational material; independent legal review pending.** This chapter teaches how to prepare a review. It does not determine which law applies to a real organization. Its synthetic test outputs are records of an exercise, never legal or physical assurance. Module 04 is educationally released; its independent validation remains open separately. Educational acceptance under v4.2 recorded 7 December 2026, conditional on passing final candidate CI and publication. Independent legal, security, assessment and manual accessibility validation remain outstanding. HTML is primary; PDF tagging and reading order have not been tested. This is not legal advice.
 
 | Field | Value |
 |---|---|
@@ -62,7 +62,7 @@ For PLANT-A, maintain a separate enterprise-policy column. The factory boundary 
 
 ### 5.2 DIFC and ADGM data protection regimes
 
-DIFC's Commissioner guidance distinguishes adequacy under Article 26, exceptions/safeguards under Article 27 and public-authority sharing under Article 28. ADGM's Office of Data Protection separately describes adequacy and Article 42 safeguards or derogations for other destinations. These are different review paths with their own conditions.[^difc][^adgm]
+DIFC's Commissioner guidance distinguishes adequacy under Article 26, exceptions/safeguards under Article 27 and public-authority sharing under Article 28. ADGM's Office of Data Protection guidance separately describes adequacy and refers to Article 42 safeguards or derogations for other destinations. The operative consolidated regulation, exact subsection and applicability must be confirmed by counsel; the guidance is not controlling-law verification. These are different review paths with their own conditions.[^difc][^adgm]
 
 **Fictional comparison:** A DIFC procurement team asks an ADGM affiliate to operate a supplier-search assistant. The PM maps the actual recipient, personnel locations, backups and onward recipients, and asks each entity's reviewer to assess its role and transfer position. A shared corporate parent and a UAE address are insufficient descriptions of those facts.
 
@@ -80,7 +80,7 @@ For an isolated utility terminal, inventory ordinary connections and maintenance
 
 ### 5.4 Saudi PDPL and relevant data transfer considerations
 
-SDAIA's published amended PDPL Article 29 describes purposes and conditions for transfers or disclosures outside the Kingdom. The transfer regulation separately covers safeguards in Article 4, subsequent transfers in Article 5, revocation in Article 6 and specified risk-assessment cases in Article 7.[^ksa-pdpl][^ksa-transfer] A contract titled “SCC” is not a complete analysis of those provisions.
+SDAIA's published amended PDPL Article 29 describes purposes and conditions for transfers or disclosures outside the Kingdom. The separate transfer regulation is another starting point for counsel. An earlier draft source review on 23 November 2026 recorded conflicting article structures in issuer-hosted English displays. The controlling edition, authoritative Arabic text, amendments and the correct article numbering for safeguards, exemptions, cessation and risk assessment are unresolved. Treat those as counsel questions, not established current duties; keep proposed transfers on HOLD until resolved.[^ksa-pdpl][^ksa-transfer] A contract titled “SCC” is not a complete analysis of those provisions.
 
 **Fictional scenario:** A Saudi employer proposes local inference, while a foreign support team receives diagnostic bundles. Ask what the bundles contain, who receives them, whether they include personal data, the purpose, onward routes and the proposed legal mechanism. Give counsel the route and facts; do not ask only “Is our model Saudi-compliant?”
 
@@ -88,7 +88,7 @@ SDAIA's published amended PDPL Article 29 describes purposes and conditions for 
 
 ### 5.5 GDPR, EU AI Act, and other global comparisons
 
-GDPR Article 3 specifies territorial scope, while Chapter V begins with Article 44's transfer principles. The EU AI Act addresses a separate AI regulatory framework. The Commission's current implementation page includes phased application and amended high-risk transition dates; copying an old rollout chart can mislead.[^gdpr][^eu-ai]
+GDPR Article 3 specifies territorial scope, while Chapter V begins with Article 44's transfer principles. The EU AI Act addresses a separate AI regulatory framework. The Commission's implementation page, rechecked 7 December 2026, describes phased application and revised high-risk transition dates. Treat these as dated guidance and consult the operative legislation before relying on a deadline.[^gdpr][^eu-ai]
 
 **PM comparison method:** For each relevant market, ask separately about privacy scope, AI role and intended use, sector obligations, transfer conditions and contractual restrictions. This module establishes no blanket equivalence across EU, UK, US, India or GCC regimes and supplies no global legal clearance.
 
@@ -147,6 +147,8 @@ Use these **course evidence states**:
 - **REVIEW_REQUIRED:** The fictional register is structurally complete and reports no veto; people must still assess it.
 - **NOT FEASIBLE UNDER CURRENT CONSTRAINTS:** An authorized project conclusion after eligible alternatives fail minimum needs. The lab does not infer this from a budget alone.
 
+The lab records network scope separately from attempted egress. Named premises permit internal networking only; physical air gaps permit no networking. A blocked or successful prohibited attempt is BLOCKED even if the destination fields and review records otherwise look acceptable. Missing scope or attempt evidence is UNVERIFIED unless a known veto takes precedence. These are synthetic assertions, not measurements.
+
 The executable lab intentionally never outputs `PASS` or `COMPLIANT`. Its strongest result is a request for review.
 
 ## Hands-on lab and operational trade-offs
@@ -197,7 +199,7 @@ Module 06 develops governance ownership and risk acceptance. Bring this module's
 
 ## Evidence ledger and source limits
 
-Primary text/guidance below was opened on **22 November 2026**. English text is used for teaching; a real review must confirm operative language, amendments and applicable subordinate instruments. This is an inspected-source record, **not independent legal review**. Short quotations total no more than 25 words per source across this chapter.
+Primary text/guidance below was originally opened on **22 November 2026**. A targeted recheck on 7 December 2026 confirmed the DIFC and ADGM guidance passages, Saudi Arabic PDPL Article 29, GDPR Article 44 and Commission timeline. The UAE PDF could not be reopened directly; an official indexed extract of Articles 22–23 on page 25 was available. The original inspection date remains unchanged for the full UAE text. The Saudi transfer regulation operative pinpoints remain excluded. English text is used for teaching; a real review must confirm operative language, amendments and applicable subordinate instruments. This is an inspected-source record, **not independent legal review**. Short quotations total no more than 25 words per source across this chapter.
 
 | ID | Exact short quotation | Publisher / pinpoint | Supported scope and limit |
 |---|---|---|---|
@@ -205,14 +207,14 @@ Primary text/guidance below was opened on **22 November 2026**. English text is 
 | DIFC | “There are exceptions, however” | DIFC Commissioner, Data Export & Sharing, Art. 27 discussion | Separate transfer paths and public-authority questions; no customer clearance |
 | ADGM | “one of the safeguards set out under Article 42” | ADGM ODP, Adequate Jurisdictions, final substantive paragraph | Conditional route for unlisted jurisdictions; no blanket country equivalence |
 | KSA-L | “The Transfer or Disclosure shall be limited” | SDAIA, amended PDPL Art. 29(2)(C) | Transfer conditions exist; no universal localization conclusion |
-| KSA-T | “the controller shall halt the transfer or disclosure” | SDAIA Transfer Regulation, Art. 6(2) | Revocation has consequences; examine exact conditions |
+| KSA-T | Excluded operative pinpoint; no quotation relied on | SDAIA Transfer Regulation, English display; edition reconciliation pending | Counsel must identify governing text, amendments, safeguards, cessation and risk assessment; no article-specific duty inferred |
 | GDPR | “General principle for transfers” | EUR-Lex, GDPR Art. 44 heading | Read Chapter V with territorial scope; not an approval for a hypothetical recipient |
 | EU-AI | “with some exceptions” | European Commission, AI Act / Application timeline | Dynamic phased implementation; verify operative text and intended use |
 
 [^uae45]: UAE Legislation, *Federal Decree-Law No. 45 of 2021 Concerning the Protection of Personal Data*, Arts. 2 and 22–23; official English PDF, https://www.uaelegislation.gov.ae/en/legislations/1972/download. Opened 2026-11-22. HTML landing page returned 403; the PDF text was available. Implementing instruments and customer applicability not independently reviewed.
-[^difc]: DIFC Commissioner of Data Protection, *Data Export & Sharing*, sections on Arts. 26–28 and processor clauses, https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection/data-export-and-sharing. Opened 2026-11-22. Living guidance, no publication date asserted; not a substitute for the operative law and legal interpretation.
+[^difc]: DIFC Commissioner of Data Protection, *Data Export & Sharing*, sections on Arts. 26–28 and processor clauses, https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection/data-export-and-sharing. Opened 2026-11-22; guidance passages rechecked 2026-12-07. Living guidance, no publication date asserted; not a substitute for the operative law and legal interpretation.
 [^adgm]: ADGM Office of Data Protection, *Adequate Jurisdictions*, transfer discussion and Art. 42 reference, https://www.adgm.com/operating-in-adgm/office-of-data-protection/jurisdictions. Opened 2026-11-22. Living guidance; recipient-specific qualifications must be checked.
-[^ksa-pdpl]: SDAIA Personal Data Protection Platform, *Personal Data Protection Law*, English display, amended Art. 29, https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/. Opened 2026-11-22; select English. No reliance on the older unamended English text hosted elsewhere.
-[^ksa-transfer]: SDAIA Personal Data Protection Platform, *Regulation on Personal Data Transfer Outside the Kingdom*, English display, Arts. 4–7, https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/RegulationonPersonalDataTransferOutsidetheKingdom/. Opened 2026-11-22; select English. Conditions must be read together with amended Art. 29.
-[^gdpr]: European Union, *Regulation (EU) 2016/679*, Arts. 3 and 44, Chapter V, official EUR-Lex text, https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng. Opened 2026-11-22. Customer territorial scope and transfer analysis remain reviewer questions.
-[^eu-ai]: European Commission, *AI Act*, Application timeline, page marked last updated 19 October 2026, https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai. Opened 2026-11-22. Dated explanatory page; obtain current operative text and use-specific advice before relying on a deadline.
+[^ksa-pdpl]: SDAIA Personal Data Protection Platform, *Personal Data Protection Law*, English display, amended Art. 29, https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/. Opened 2026-11-22; Arabic Article 29 rechecked 2026-12-07 (English quotation retains original verification date). No reliance on the older unamended English text hosted elsewhere.
+[^ksa-transfer]: SDAIA Personal Data Protection Platform, *Regulation on Personal Data Transfer Outside the Kingdom*, English display, https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/RegulationonPersonalDataTransferOutsidetheKingdom/. Opened 2026-11-22; select English. A separate draft review dated 2026-11-23 recorded competing article structures in issuer-hosted English pages. Exact operative pinpoints are NOT RELIED ON pending edition, language and amendment reconciliation by counsel. Do not infer a current duty from the display alone.
+[^gdpr]: European Union, *Regulation (EU) 2016/679*, Arts. 3 and 44, Chapter V, official EUR-Lex text, https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng. Opened 2026-11-22; Article 44 rechecked 2026-12-07. Customer territorial scope and transfer analysis remain reviewer questions.
+[^eu-ai]: European Commission, *AI Act*, Application timeline, page marked last updated 19 October 2026, https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai. Opened 2026-11-22; application timeline rechecked 2026-12-07. Dated explanatory page; obtain current operative text and use-specific advice before relying on a deadline.

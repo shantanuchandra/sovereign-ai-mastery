@@ -69,8 +69,25 @@ def evaluate_case(case):
                 gaps.append(kind + ': physical site unknown')
             elif flow_site != site:
                 failures.append(kind + ': outside named physical premises')
+        scope = flow.get('network_scope', 'unknown' if network else 'none')
+        if scope not in ('none', 'internal', 'external', 'unknown'):
+            raise ValueError('Unknown network_scope')
+        attempted = flow.get('egress_attempt', 'unknown')
+        if attempted not in ('none', 'blocked', 'succeeded', 'unknown'):
+            raise ValueError('Unknown egress_attempt')
+        if (network and scope == 'none') or (not network and scope in ('internal', 'external')):
+            raise ValueError('Conflicting network and network_scope')
         if boundary == 'airgap' and network:
             failures.append(kind + ': network violates physical air gap')
+        if boundary == 'premises' and scope == 'external':
+            failures.append(kind + ': external network violates named premises')
+        if boundary in {'premises', 'airgap'}:
+            if scope == 'unknown':
+                gaps.append(kind + ': network scope unknown')
+            if attempted in ('blocked', 'succeeded'):
+                failures.append(kind + ': prohibited egress attempted (' + attempted + ')')
+            elif attempted == 'unknown':
+                gaps.append(kind + ': egress attempt evidence missing')
         observation = flow.get('observation')
         if not isinstance(observation, dict):
             gaps.append(kind + ': observation missing')

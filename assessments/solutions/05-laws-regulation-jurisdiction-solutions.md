@@ -12,7 +12,7 @@ Request the legal entity and role, purpose and intended use, people/data classes
 
 ## Q3. Saudi support route (4 points)
 
-Inspect the amended PDPL Art. 29 and transfer regulation Arts. 4–7 linked in the chapter. Establish actual bundle contents, recipient, purpose, onward processing, proposed mechanism and required review evidence. A heading on a contract proves none of those facts. Award one point for the correct source set, two for route-specific facts and one for explicitly pending legal interpretation. Do not reward a universal Saudi localization claim. Source: SDAIA official English displays inspected 2026-11-22, URLs in learner ledger.
+Inspect the amended PDPL Art. 29 and the separate transfer regulation linked in the chapter. Conflicting English displays were recorded in the 23 November draft review; the operative article numbering, amendments and authoritative language remain counsel questions. Do not award credit for an unsupported current-law pinpoint. Establish actual bundle contents, recipient, purpose, onward processing, proposed mechanism and required review evidence. A heading on a contract proves none of those facts. Award one point for the correct source set, two for route-specific facts and one for explicitly pending legal interpretation. Do not reward a universal Saudi localization claim. Source: SDAIA official English displays inspected 2026-11-22, URLs in learner ledger.
 
 ## Q4. Negative tests and limits (4 points)
 
@@ -38,7 +38,7 @@ Total 40 points. Suggested formative target: 30/40 plus no hard-boundary overrid
 
 ## Lab verification
 
-Run all 14 supplied cases and 12 adversarial tests. The only strongest disposition is REVIEW_REQUIRED; complete invented claims are still claims. Require at least three before/after mutations, including a lifecycle route change, missing provenance and air-gap networking. A hard failure outranks a pending review. Unknown destinations and omitted backups stay unresolved. Invalid schemas raise an error rather than being interpreted as permissive defaults.
+Run all 14 supplied cases and 16 adversarial test methods. The only strongest disposition is REVIEW_REQUIRED; complete invented claims are still claims. Require at least three before/after mutations, including a lifecycle route change, missing provenance and air-gap networking; additionally compare an internal named-premises route with external connectivity and a denied egress attempt. A hard failure outranks a pending review. Unknown destinations and omitted backups stay unresolved. Invalid schemas raise an error rather than being interpreted as permissive defaults.
 
 ## PM deliverable rubric (20 points)
 
