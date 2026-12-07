@@ -10,7 +10,7 @@
 | Prerequisites | None; familiarity with cloud products helps |
 | Output | Claim register, architecture/control diagram, go/no-go memo |
 | Environment | Python 3.10+; no GPU, network credentials or cloud budget required |
-| Source review | Official sources checked 17 November 2026 |
+| Source review | Official source passages rechecked 8 December 2026 |
 | Status | Learning material; **not** a certification or legal opinion |
 
 ## 1. Executive brief — what decision are you making?
@@ -597,15 +597,15 @@ This section deliberately separates **direct quotation** from **course interpret
 
 | Primary source | Short direct quotation | What it establishes—and does not |
 |---|---|---|
-| OECD, revised AI-system definition | “a machine-based system” [^oecd] | A formal AI-system framing; **not** a sovereign-AI certification framework |
-| NIST AI RMF 1.0 | “GOVERN, MAP, MEASURE, and MANAGE” [^nist] | Risk-management functions we can use for governance; **not** four dimensions of AI sovereignty |
-| UAE AI Office, AI Strategy 2031 | “world leaders in A.I. by 2031” [^uae] | A national strategy ambition; **not** evidence that a particular enterprise AI service is sovereign |
+| OECD, revised AI-system definition | “In November 2023” [^oecd] | The OECD records approval of a revised AI-system definition in November 2023; **not** a sovereign-AI certification framework |
+| NIST AI RMF 1.0 | “govern, map, measure, and manage” [^nist] | Risk-management functions we can use for governance; **not** four dimensions of AI sovereignty |
+| UAE AI Office, AI Strategy 2031 | “one of the world leaders in A.I. by 2031” [^uae] | A national strategy ambition; **not** evidence that a particular enterprise AI service is sovereign |
 
 **Course synthesis:** Enterprise sovereign AI is a control-and-evidence question applied to a defined system. That statement is a practical teaching definition, *not* a quotation from the sources above.
 
-[^oecd]: OECD, *Updated OECD Definition of an AI System*, explanation of revised definition (2024); [official OECD resource](https://oecd.ai/en/dashboards/policy-initiatives/updated-oecd-definition-of-an-ai-system-4108). Accessed 17 Nov 2026.
-[^nist]: NIST, *AI Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023); [publication](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10) and [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Accessed 17 Nov 2026.
-[^uae]: UAE Artificial Intelligence Office, *UAE National Strategy for Artificial Intelligence 2031*; [official strategy page](https://ai.gov.ae/strategy/). Accessed 17 Nov 2026.
+[^oecd]: OECD, *Updated OECD Definition of an AI System*, explanation of revised definition (2024); [official OECD resource](https://oecd.ai/en/dashboards/policy-initiatives/updated-oecd-definition-of-an-ai-system-4108). Rechecked 8 Dec 2026, initiative overview.
+[^nist]: NIST, *AI Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023); [publication](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10) and [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Rechecked 8 Dec 2026, section 5, AI RMF Core; revision in progress.
+[^uae]: UAE Artificial Intelligence Office, *UAE National Strategy for Artificial Intelligence 2031*; [official strategy page](https://ai.gov.ae/strategy/). Rechecked 8 Dec 2026, Executive Summary.
 
 ## 6. Architecture decisions: identify boundaries before vendors
 
@@ -675,7 +675,7 @@ Write one page for a hypothetical UAE enterprise with the following headings:
 
 Solutions are maintained separately for facilitators in the repository and deliberately omitted from the learner website.
 
-[^ms-foundry]: Microsoft Learn, *Understanding deployment types in Microsoft Foundry Models*, data residency and data processing location sections; [official Microsoft documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/deployment-types). Verified 17 Nov 2026. The page states: “Global types: May be processed in any Azure region”. The quote describes a product capability, not observed traffic for this fictional organization.
+[^ms-foundry]: Microsoft Learn, *Deployment types for Microsoft Foundry Models*, data residency and data processing location sections; [official Microsoft documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/deployment-types). Rechecked 8 Dec 2026, Important note on data residency and inference; applies to Serverless API deployment types, not managed compute. The page states: “Global types: May be processed in any Azure region”. The quote describes a product capability, not observed traffic for this fictional organization.
 
 ## 11. Decision checklist
 
