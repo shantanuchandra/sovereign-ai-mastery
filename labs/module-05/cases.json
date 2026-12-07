@@ -21,6 +21,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -34,6 +36,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -47,6 +51,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -60,6 +66,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -73,6 +81,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -86,6 +96,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -99,6 +111,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -112,6 +126,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -125,6 +141,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -155,6 +173,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -168,6 +188,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -181,6 +203,8 @@
           "country": "UAE",
           "site": "OFFSITE-UAE",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -194,6 +218,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -207,6 +233,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -220,6 +248,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -233,6 +263,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -246,6 +278,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -259,6 +293,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -289,6 +325,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -302,6 +340,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -315,6 +355,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -328,6 +370,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -341,6 +385,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -354,6 +400,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -367,6 +415,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -380,6 +430,8 @@
           "country": "UAE",
           "site": "VENDOR-LAB",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -393,6 +445,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -423,6 +477,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -436,6 +492,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -449,6 +507,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -462,6 +522,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -475,6 +537,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -488,6 +552,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -501,6 +567,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -514,6 +582,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -527,6 +597,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": true,
+          "network_scope": "external",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -557,6 +629,8 @@
           "country": "KSA",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -570,6 +644,8 @@
           "country": "KSA",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -583,6 +659,8 @@
           "country": "KSA",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -596,6 +674,8 @@
           "country": "KSA",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -609,6 +689,8 @@
           "country": "KSA",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -622,6 +704,8 @@
           "country": "KSA",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -635,6 +719,8 @@
           "country": "KSA",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -648,6 +734,8 @@
           "country": "KSA",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -661,6 +749,8 @@
           "country": "KSA",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -691,6 +781,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -704,6 +796,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -717,6 +811,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -730,6 +826,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -743,6 +841,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -756,6 +856,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -769,6 +871,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -782,6 +886,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -795,6 +901,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -825,6 +933,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -838,6 +948,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -851,6 +963,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -864,6 +978,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -877,6 +993,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -890,6 +1008,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -903,6 +1023,8 @@
           "country": "UNKNOWN",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -916,6 +1038,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -929,6 +1053,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -959,6 +1085,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -972,6 +1100,8 @@
           "country": "UAE",
           "site": "REMOTE-ASR",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -985,6 +1115,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -998,6 +1130,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -1011,6 +1145,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -1024,6 +1160,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -1037,6 +1175,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -1050,6 +1190,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -1063,6 +1205,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -1093,6 +1237,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -1106,6 +1252,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -1119,6 +1267,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -1132,6 +1282,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -1145,6 +1297,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -1158,6 +1312,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -1171,6 +1327,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -1184,6 +1342,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -1197,6 +1357,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -1227,6 +1389,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -1240,6 +1404,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -1253,6 +1419,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -1266,6 +1434,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -1279,6 +1449,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -1292,6 +1464,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -1305,6 +1479,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -1318,6 +1494,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -1331,6 +1509,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -1361,6 +1541,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -1374,6 +1556,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -1387,6 +1571,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -1400,6 +1586,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -1413,6 +1601,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -1426,6 +1616,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -1439,6 +1631,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -1452,6 +1646,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -1465,6 +1661,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -1495,6 +1693,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -1508,6 +1708,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -1521,6 +1723,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -1534,6 +1738,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -1547,6 +1753,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -1560,6 +1768,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "fail",
             "test_id": "SIM-telemetry",
@@ -1573,6 +1783,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -1586,6 +1798,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -1599,6 +1813,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -1629,6 +1845,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -1642,6 +1860,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -1655,6 +1875,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -1668,6 +1890,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -1681,6 +1905,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -1694,6 +1920,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -1707,6 +1935,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-backup",
@@ -1720,6 +1950,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -1733,6 +1965,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",
@@ -1763,6 +1997,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-source",
@@ -1776,6 +2012,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-preprocess",
@@ -1789,6 +2027,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-inference",
@@ -1802,6 +2042,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-retrieval",
@@ -1815,6 +2057,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-output",
@@ -1828,6 +2072,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-telemetry",
@@ -1841,6 +2087,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-support",
@@ -1854,6 +2102,8 @@
           "country": "UAE",
           "site": "PLANT-A",
           "network": false,
+          "network_scope": "none",
+          "egress_attempt": "none",
           "observation": {
             "outcome": "pass",
             "test_id": "SIM-activation_update",

@@ -24,11 +24,13 @@ The first command prints 14 results as JSON; the second runs adversarial tests. 
 1. Save a working copy of `cases.json` outside `sources/`. Predict the disposition for each ID before reading the output. Every supplied review and test record is a synthetic assertion.
 2. Identify all nine lifecycle paths: source, preprocess, inference, retrieval, output, telemetry, backup, support, activation/update. Explain what derived data each path might contain. An omitted path must remain unresolved.
 3. Inspect `PLANT-OFFSITE-INFERENCE` and `SPEECH-PREPROCESS-EXPORT`. Both use a domestic destination outside the named physical site. Explain why final local inference cannot repair an earlier off-site step.
-4. For the air-gap case, change the activation flow from `network: true` to `false`. Then delete its observed test evidence. Record both outcomes. Local placement plus a boolean does not establish actual disconnection.
+4. For the air-gap case, change the activation flow from `network: true` and `network_scope: external` to `network: false` and `network_scope: none`. Then set `egress_attempt` to `blocked`, and finally restore `none` and delete the observed test evidence. Record each outcome. A blocked attempt is a veto, not application success. A local register cannot establish actual disconnection.
 5. Set a transfer review to `reviewed` while retaining a prohibited route. Check that a review label does not waive the signed scenario boundary. Restore the file afterward.
 6. Remove the backup row; replace a country with `UNKNOWN`; remove a review reference; report an adverse observation. Re-run separately and retain outputs with file versions.
 7. Open the chapter's primary sources and prepare separate UAE federal, DIFC, ADGM and Saudi reviewer questions. The evaluator does not select a regime, evaluate legal mechanisms or infer localization from country selection.
 8. Export a synthetic Studio journal for a premises-only or air-gapped workload. Compare its proposed lifecycle paths with this lab register. List any gaps; do not present either tool as observed production evidence.
+
+Network scope is `none`, `internal`, `external` or `unknown`; egress attempt is `none`, `blocked`, `succeeded` or `unknown`. These are synthetic assertions, not measured network state. Named premises permit internal networking only; air gaps permit no network. Unknown evidence cannot earn a favorable disposition. The country-level scenario still requires its own declared policy and substantive review.
 
 ## Acceptance and evidence packet
 

@@ -36,8 +36,40 @@ class EvidenceGateTests(unittest.TestCase):
         for i in range(len(self.good['flows'])):
             case = copy.deepcopy(self.good)
             case['boundary'] = 'airgap'
-            case['flows'][i]['network'] = True
+            case['flows'][i].update(network=True, network_scope='internal')
             self.assertEqual(self.evaluate(case)['disposition'], 'BLOCKED')
+
+    def test_named_site_internal_network_is_allowed(self):
+        self.good['boundary'] = 'premises'
+        self.good['flows'][0].update(network=True, network_scope='internal')
+        self.assertEqual(self.evaluate(self.good)['disposition'], 'REVIEW_REQUIRED')
+
+    def test_external_and_blocked_egress_are_vetoes_on_every_path(self):
+        for boundary in ('premises', 'airgap'):
+            for i in range(len(self.good['flows'])):
+                for mutation in (
+                    dict(network=True, network_scope='external'),
+                    dict(egress_attempt='blocked'),
+                    dict(egress_attempt='succeeded'),
+                ):
+                    with self.subTest(boundary=boundary, path=i, mutation=mutation):
+                        case = copy.deepcopy(self.good)
+                        case['boundary'] = boundary
+                        case['flows'][i].update(mutation)
+                        self.assertEqual(self.evaluate(case)['disposition'], 'BLOCKED')
+
+    def test_unknown_network_or_egress_is_unverified(self):
+        self.good['boundary'] = 'premises'
+        self.good['flows'][0].update(network=True, network_scope='unknown')
+        self.assertEqual(self.evaluate(self.good)['disposition'], 'UNVERIFIED')
+        self.good['flows'][0].update(network=False, network_scope='none')
+        del self.good['flows'][0]['egress_attempt']
+        self.assertEqual(self.evaluate(self.good)['disposition'], 'UNVERIFIED')
+
+    def test_conflicting_network_scope_rejected(self):
+        self.good['flows'][0].update(network=False, network_scope='external')
+        with self.assertRaises(ValueError):
+            self.evaluate(self.good)
 
     def test_unknown_destination_does_not_pass(self):
         self.good['flows'][0]['country'] = 'UNKNOWN'
