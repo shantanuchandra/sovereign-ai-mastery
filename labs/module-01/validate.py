@@ -13,7 +13,12 @@ def assess(claim):
         return {'id':claim['id'],'status':'INVALID','reason':'Unrecognized scope or dimension'}
     e=claim['evidence']
     if not isinstance(e,dict):return {'id':claim['id'],'status':'INVALID','reason':'Evidence must be an object'}
-    if e.get('status') != 'tested' or not e.get('source') or not e.get('observed_at'):
+    # A known adverse observation outranks missing provenance.
+    if e.get('outcome') == 'fail':
+        return {'id':claim['id'],'status':'BLOCKED','reason':'Reported adverse test; preserve and investigate'}
+    if e.get('outcome') not in (None, 'pass', 'unknown'):
+        return {'id':claim['id'],'status':'INVALID','reason':'Unrecognized evidence outcome'}
+    if e.get('status') != 'tested' or not e.get('source') or not e.get('observed_at') or e.get('outcome') != 'pass':
         return {'id':claim['id'],'status':'UNVERIFIED','reason':'Dated test evidence not supplied'}
     # A reported test does not independently establish that the control passes.
     return {'id':claim['id'],'status':'REVIEW_REQUIRED','reason':'Test record present; verify outcome and authenticity separately'}

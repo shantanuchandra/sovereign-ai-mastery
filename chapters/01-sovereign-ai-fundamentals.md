@@ -645,7 +645,7 @@ The companion [Module 01 lab](../labs/module-01/README.md) uses Python only, so 
 
 **Task:** Add two sovereignty claims to `claims.json`: one territorial and one operational. Each must have an owner, scope, a measurable criterion, a control, a test and evidence status. Run `python3 validate.py claims.json` and inspect the report.
 
-**Expected learning:** Missing evidence must produce `UNVERIFIED`, not `PASS`. Invalid or incomplete claim fields must be reported without inventing compliance status. A syntactically complete claim is not automatically true.
+**Expected learning:** Missing evidence must produce `UNVERIFIED`, not `PASS`. Invalid or incomplete claim fields must be reported without inventing compliance status. A syntactically complete claim is not automatically true. The synthetic TERR-002 fixture reports a denied prohibited external attempt: the claim register returns `BLOCKED`, not success. A dated record without a known outcome remains `UNVERIFIED`. The register does not discover routes or establish a physical air gap. The platform owner removes the attempted route and security reviews the normal, timeout and recovery retests.
 
 **Security boundary:** The lab uses fictional organizations and data only. Never put real secrets, access tokens, regulated documents or customer information into public coursework.
 

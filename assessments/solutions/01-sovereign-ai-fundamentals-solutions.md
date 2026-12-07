@@ -28,6 +28,10 @@
    - **Air-gap override:** All inbound and outbound network connectivity, including allowlisted support, remote licence activation and cloud failover, is prohibited. Require offline signed artifact intake, removable-media custody, malware review, local logging, restore and rollback drills. If feasible on-site capacity or rights cannot be demonstrated, state **NOT FEASIBLE UNDER CURRENT CONSTRAINTS**, not a relaxed network rule.
    - **RCA if the managed endpoint was selected:** Direct cause is off-site inference; process cause is treating the mandatory premises boundary as a weighted preference. Correct by hard-gating before option scoring and retesting the full lifecycle.
 
+## Formative knowledge and scenario scoring (40 points)
+
+Score Q1–Q4 at four points each: two for correct distinctions, one for a concrete example, one for an explicit limitation. Q5: six points, two each for contractual scope, deployment/runtime distinction and evidence request. Q6: twelve points, two each for before/after state, observed versus inferred impact, direct cause, systemic cause, corrective owner and bounded retest/closure. Q7: six points, two each for hard-veto decision, local evidence gaps and no-network air-gap reasoning. Total 40 points; suggested formative target 30/40 with no hard-boundary override. A denied prohibited attempt is BLOCKED even if enforcement succeeds; it is not confirmed disclosure. No independent calibration completed. Q7 is an extension to the sixth scenario; reconcile the learner numbering to six assessed questions before release.
+
 ## PM memo rubric (20 points)
 
 - Scope and control dimensions (4)

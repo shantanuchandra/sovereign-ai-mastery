@@ -1,0 +1,17 @@
+name: Validate Module 01 reconciliation (no deployment)
+on:
+  push:
+    branches: [draft/module-01-educational-reconciliation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m unittest discover -s labs/module-01 -p 'test_*.py' -v
+      - run: python labs/module-01/validate.py labs/module-01/claims.json

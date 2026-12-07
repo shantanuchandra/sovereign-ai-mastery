@@ -2,12 +2,14 @@
 
 **Goal:** Create and validate structured claims. This is a **schema exercise**, not an actual sovereignty or legal audit.
 
-1. Open [`claims.json`](claims.json). Add a third claim for **technological** independence that includes model portability.
+1. Open [`claims.json`](claims.json). Add a fourth claim for **technological** independence that includes model portability.
 2. Run `python3 validate.py claims.json` from this directory.
 3. Run `python3 -m unittest discover -v` to execute structural checks.
-4. Edit the evidence object to simulate a dated test. Observe that the result becomes `REVIEW_REQUIRED`, **not** `COMPLIANT`.
+4. Edit the evidence object to simulate a dated test with `outcome: "pass"`. Observe that the result becomes `REVIEW_REQUIRED`, **not** `COMPLIANT`.
 5. Write three additional tests you would need to gather authentic evidence from a real architecture.
 
-**Expected states:** `INVALID` means the claim schema is incomplete, `UNVERIFIED` means adequate dated test evidence has not been supplied, and `REVIEW_REQUIRED` means a claimed test record must be independently reviewed. No software-only result here proves sovereignty.
+**Expected states:** `BLOCKED` means a reported adverse observation, including a denied prohibited egress attempt, must be investigated even if provenance is incomplete. A dated record without a known outcome stays `UNVERIFIED`. `INVALID` means the claim schema is incomplete, `UNVERIFIED` means adequate dated test evidence has not been supplied, and `REVIEW_REQUIRED` means a claimed test record must be independently reviewed. No software-only result here proves sovereignty.
+
+The supplied TERR-002 case represents a fictional denied external attempt, not confirmed disclosure. This introductory register does not independently classify network routes or verify physical isolation. The platform owner must remove the attempted route and retest; security reviews evidence. For a physical air gap, any network attempt is prohibited, including internal connectivity.
 
 **Safety:** Use fictional data. This repository is public. Never commit credentials, real internal access logs, customer data or sensitive notes.
