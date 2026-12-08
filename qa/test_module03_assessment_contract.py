@@ -4,6 +4,7 @@ Does not authenticate claims, test live infrastructure or certify a deployment.
 """
 import re
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +83,23 @@ class Module03AssessmentContract(unittest.TestCase):
             self.assertIn(phrase, self.key)
         self.assertIn("Missing or unknown route evidence", self.chapter)
         self.assertIn("Correcting only the derivative-attempt flag", self.key)
+
+    def test_static_diagram_and_text_equivalent(self):
+        svg = ET.parse(ROOT / "diagrams/module-03-workload-gates.svg").getroot()
+        ns = {"svg": "http://www.w3.org/2000/svg"}
+        self.assertEqual(svg.attrib.get("role"), "img")
+        names = svg.attrib.get("aria-labelledby", "").split()
+        for tag in ("title", "desc"):
+            element = svg.find("svg:" + tag, ns)
+            self.assertIsNotNone(element)
+            self.assertIn(element.attrib.get("id"), names)
+            self.assertTrue(element.text.strip())
+        visible = " ".join(node.text or "" for node in svg.findall(".//svg:text", ns))
+        self.assertIn("STOP: NOT FEASIBLE", visible)
+        self.assertIn("Conditional evidence-backed decision", visible)
+        equivalent = self.chapter.split("**Diagram text equivalent:**", 1)[1].split("\n\n", 1)[0]
+        for phrase in ("no architecture passes all hard gates", "only eligible architectures", "conditional evidence-backed decision"):
+            self.assertIn(phrase, equivalent.lower())
 
     def test_fictional_and_no_certificate_claims(self):
         self.assertIn("fictional", self.chapter.lower())
