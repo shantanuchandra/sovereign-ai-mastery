@@ -109,8 +109,8 @@ Submit a **three-row scope matrix** identifying national/sector *context* where 
 
 **2.1 completed.** The four scopes above establish whose objectives apply. Section 2.2 below tests which control dimensions can actually enforce them.
 
-[^oecd-scope-21]: OECD.AI, *Fostering an inclusive AI-enabling ecosystem* (AI Principle 2.2), [official principle and rationale](https://oecd.ai/en/dashboards/ai-principles/P11). Exact quotation verified **19 November 2026**. A national policy principle, not an enterprise sovereignty certification.
-[^nist-scope-21]: NIST, *AI Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), [AI RMF Core, Map 1.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Exact quotation verified **19 November 2026**. Risk-context guidance, not the source of the course-authored scope taxonomy.
+[^oecd-scope-21]: OECD.AI, *Fostering an inclusive AI-enabling ecosystem* (AI Principle 2.2), [official principle and rationale](https://oecd.ai/en/dashboards/ai-principles/P11). Exact quotation verified **19 November 2026**. A national policy principle, not an enterprise sovereignty certification. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-scope-21]: NIST, *AI Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), [AI RMF Core, Map 1.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Exact quotation verified **19 November 2026**. Risk-context guidance, not the source of the course-authored scope taxonomy. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 
 ### 2.2 Control dimensions: territorial, operational, technological, legal
@@ -204,8 +204,8 @@ Record a **separate status and owner for each dimension**. Here is a draft accep
 
 **2.2 completed.** The four dimensions above identify the controls to test. Section 2.3 below evaluates deployment classes against those controls.
 
-[^nist-core-dim22]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, **NIST AI 100-1** (2023), [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Official HTML checked **19 November 2026**; the quoted function names and checklist limitation appear near the opening of Section 5. This source does not establish the course-authored four-dimension taxonomy.
-[^nist-zt-dim22]: NIST, *Zero Trust Architecture*, **SP 800-207**, abstract (August 2020), [official final publication](https://csrc.nist.gov/pubs/sp/800/207/final). Official abstract checked **19 November 2026**; the quotation concerns physical/network trust, not AI sovereignty.
+[^nist-core-dim22]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, **NIST AI 100-1** (2023), [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Official HTML checked **19 November 2026**; the quoted function names and checklist limitation appear near the opening of Section 5. This source does not establish the course-authored four-dimension taxonomy. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-zt-dim22]: NIST, *Zero Trust Architecture*, **SP 800-207**, abstract (August 2020), [official final publication](https://csrc.nist.gov/pubs/sp/800/207/final). Official abstract checked **19 November 2026**; the quotation concerns physical/network trust, not AI sovereignty. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 
 ### 2.3 Deployment classes: public, managed sovereign, private, hybrid, air-gapped, edge
@@ -294,8 +294,8 @@ A procurement or architecture review should produce this minimum record for **EN
 
 **Sections 2.1–2.3 complete.** Section 2.4 below extends the deployment comparison into a component-by-component control and evidence map.
 
-[^nist-deploy-23]: NIST, *Zero Trust Architecture*, SP 800-207, final August 2020, [official abstract](https://csrc.nist.gov/pubs/sp/800/207/final), accessed **20 November 2026**. The short quotation concerns trust and identity, not sovereignty certification.
-[^nist-rmf-deploy-23]: NIST, *Artificial Intelligence Risk Management Framework 1.0*, NIST AI 100-1 (2023), [AI RMF Core, Map 4.1 and Govern 6.2](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), accessed **20 November 2026**. The source is voluntary risk guidance; the six-class taxonomy is course-authored.
+[^nist-deploy-23]: NIST, *Zero Trust Architecture*, SP 800-207, final August 2020, [official abstract](https://csrc.nist.gov/pubs/sp/800/207/final), accessed **20 November 2026**. The short quotation concerns trust and identity, not sovereignty certification. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-rmf-deploy-23]: NIST, *Artificial Intelligence Risk Management Framework 1.0*, NIST AI 100-1 (2023), [AI RMF Core, Map 4.1 and Govern 6.2](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), accessed **20 November 2026**. The source is voluntary risk guidance; the six-class taxonomy is course-authored. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 
 ### 2.4 Sovereign AI stack components: from facilities to operations
@@ -401,9 +401,9 @@ Next choose **Air-gapped factory operations** and attempt **General internet acc
 
 **Sections 2.1–2.4 are complete.** The next section separates model rights from hosting and platform authority.
 
-[^nist-map-stack24]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), [AI RMF Core, Map 4.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Short direct phrase checked against official NIST AI RMF results **20 November 2026**. This is AI risk mapping, not a sovereign-AI stack specification.
-[^nist-scrm-stack24]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 (May 2022, updated **1 November 2024**), [official abstract](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final). Direct phrase checked on the official HTML page **20 November 2026**. General C-SCRM guidance, not a sovereignty certification.
-[^nist-zt-stack24]: NIST, *Zero Trust Architecture*, SP 800-207 (August 2020), [official abstract](https://csrc.nist.gov/pubs/sp/800/207/final). Direct phrase checked on official HTML **20 November 2026**. The principle concerns authorization and trust rather than sovereign-AI ownership.
+[^nist-map-stack24]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), [AI RMF Core, Map 4.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Short direct phrase checked against official NIST AI RMF results **20 November 2026**. This is AI risk mapping, not a sovereign-AI stack specification. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-scrm-stack24]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 (May 2022, updated **1 November 2024**), [official abstract](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final). Direct phrase checked on the official HTML page **20 November 2026**. General C-SCRM guidance, not a sovereignty certification. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-zt-stack24]: NIST, *Zero Trust Architecture*, SP 800-207 (August 2020), [official abstract](https://csrc.nist.gov/pubs/sp/800/207/final). Direct phrase checked on official HTML **20 November 2026**. The principle concerns authorization and trust rather than sovereign-AI ownership. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 
 ### 2.5 Model ownership vs. model hosting vs. platform control
@@ -502,9 +502,9 @@ Next select **Air-gapped factory operations** and set **General internet access 
 
 **Sections 2.1–2.5 complete.** The next section maps dependencies to testable autonomy claims.
 
-[^osi-open-25]: Open Source Initiative, *The Open Source AI Definition 1.0* (adopted October 2024), sections “Preferred form to make modifications” and “Open Source models and Open Source weights”, [official OSI definition](https://opensource.org/ai/open-source-ai-definition), text checked **20 November 2026**. This source does not declare a particular model sovereign or commercially usable.
-[^nist-map-25]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), Map 4.1 and Govern 6.1, [official NIST Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), checked **20 November 2026**. Source addresses third-party technology/legal risk, not sovereignty certification.
-[^nist-scrm-25]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1, updated **1 November 2024**, [official NIST abstract](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final), checked **20 November 2026**. Use to justify supplier and dependency review; no jurisdiction-specific legal conclusion.
+[^osi-open-25]: Open Source Initiative, *The Open Source AI Definition 1.0* (adopted October 2024), sections “Preferred form to make modifications” and “Open Source models and Open Source weights”, [official OSI definition](https://opensource.org/ai/open-source-ai-definition), text checked **20 November 2026**. This source does not declare a particular model sovereign or commercially usable. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-map-25]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), Map 4.1 and Govern 6.1, [official NIST Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), checked **20 November 2026**. Source addresses third-party technology/legal risk, not sovereignty certification. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-scrm-25]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1, updated **1 November 2024**, [official NIST abstract](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final), checked **20 November 2026**. Use to justify supplier and dependency review; no jurisdiction-specific legal conclusion. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 
 ### 2.6 Dependency and autonomy spectrum; why one-size-fits-all labels fail
@@ -590,9 +590,9 @@ Then select **Air-gapped factory operations** and attempt **General internet acc
 
 **Evidence boundary:** The A0–A4 spectrum is course-authored. NIST AI RMF 1.0 Map 4.1 addresses third-party data/software risks.[^nist-autonomy-26] NIST SP 800-161 Rev. 1 addresses cybersecurity supply-chain risks.[^nist-scrm-autonomy-26] NIST SP 800-207 cautions against implicit trust based solely on physical or network location.[^nist-zt-autonomy-26] These sources were reviewed for prior sections on **20 November 2026**; no fresh source fetch or sovereignty certification is claimed in this iteration.
 
-[^nist-autonomy-26]: NIST, *AI Risk Management Framework 1.0*, NIST AI 100-1 (2023), [AI RMF Core, Map 4.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Previously reviewed 20 November 2026.
-[^nist-scrm-autonomy-26]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 (May 2022; updated 1 November 2024), [official publication](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final). Previously reviewed 20 November 2026.
-[^nist-zt-autonomy-26]: NIST, *Zero Trust Architecture*, SP 800-207 (August 2020), [official publication](https://csrc.nist.gov/pubs/sp/800/207/final). Previously reviewed 20 November 2026.
+[^nist-autonomy-26]: NIST, *AI Risk Management Framework 1.0*, NIST AI 100-1 (2023), [AI RMF Core, Map 4.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Previously reviewed 20 November 2026. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-scrm-autonomy-26]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 (May 2022; updated 1 November 2024), [official publication](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final). Previously reviewed 20 November 2026. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-zt-autonomy-26]: NIST, *Zero Trust Architecture*, SP 800-207 (August 2020), [official publication](https://csrc.nist.gov/pubs/sp/800/207/final). Previously reviewed 20 November 2026. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 
 ### 2.7 Sovereignty maturity, evidence, gaps, and scorecards
@@ -697,8 +697,8 @@ Next load **Air-gapped factory operations**. Change connectivity from **Air-gapp
 
 **Module 02 release checkpoint:** All seven teaching headers, [synthetic scoring lab](../labs/module-02/README.md), five-question assessment and full RCA scenario, separate facilitator solutions (excluded from the published learner website), [question-led carousel](../social/module-02/CAROUSEL.html) and [social post](../social/module-02/POST.md) have been authored. Two distinct, bounded GPT-6 self-critical reviews are recorded: A: technical/security/source and B: editorial/accessibility/assessment. Automated Node, Python, browser geometry, PDF extraction and website deployment checks have passed on [GitHub Actions workflow 44778376832](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/44778376832). **This is an educational authoring milestone, not a sovereign-AI certification or an independently audited accessible product.** Human visual/accessibility testing, distinct-model review, blind learner marking and production/legal specialist review remain **NOT COMPLETED** and must never be claimed as passed. Any new failed regression reopens the module's QA gates.
 
-[^nist-rmf-score27]: NIST, *Artificial Intelligence Risk Management Framework 1.0*, NIST AI 100-1 (2023), [AI RMF Core, Section 5, Measure 1.1–1.3 and Manage 1.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Exact short quotation and subcategory text checked **20 November 2026**. This source is voluntary AI risk-management guidance; the maturity stages, status codes and release gates above are course-authored.
-[^nist-scrm-score27]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 (May 2022, updated **1 November 2024**), [official publication and abstract](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final). Short quotation from the abstract checked **20 November 2026**. Supply-chain risk guidance, not a measure of sovereignty maturity.
+[^nist-rmf-score27]: NIST, *Artificial Intelligence Risk Management Framework 1.0*, NIST AI 100-1 (2023), [AI RMF Core, Section 5, Measure 1.1–1.3 and Manage 1.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Exact short quotation and subcategory text checked **20 November 2026**. This source is voluntary AI risk-management guidance; the maturity stages, status codes and release gates above are course-authored. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-scrm-score27]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 (May 2022, updated **1 November 2024**), [official publication and abstract](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final). Short quotation from the abstract checked **20 November 2026**. Supply-chain risk guidance, not a measure of sovereignty maturity. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 ### Case identifiers and evidence boundaries
 
