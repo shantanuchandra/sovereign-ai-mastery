@@ -54,3 +54,5 @@ Twenty-five tests cover arithmetic, context/concurrency, spare requirements, all
 6. Record model/runtime/build, workload mix, host/VM budget, accepted failure case and unresolved evidence in the [compute worksheet](WORKSHEET.md).
 
 Save outputs, environment, resolved image digest where applicable, one adverse mutation and bounded conclusions. Keep actual deployment measurements separate from this synthetic probe. Failure analysis and worked solutions remain in the separate facilitator key.
+
+Route declarations now explicitly record `scope` and `attempt`. A known prohibited route remains BLOCKED even if denied or unrelated evidence is missing. Incomplete numerical inputs withhold estimates; unknown evidence is UNVERIFIED. These are declaration checks only. Connected named-premises mode does not authorize external networking.

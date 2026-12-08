@@ -45,41 +45,68 @@ def estimate(data):
         'fixed_monthly_cost': (0, 1000000000000, False),
         'monthly_successful_requests': (1, 1000000000000000, True),
     }
-    v = {k: number(data, k, *bounds) for k, bounds in fields.items()}
-    for key in ('required_site', 'compute_site', 'required_country', 'compute_country',
-                'candidate_build', 'profile_build', 'currency'):
-        text(data, key)
-    for key in ('physical_airgap', 'external_network_dependencies'):
-        if type(data.get(key)) is not bool:
-            raise ValueError(key + ': Boolean required')
-    if data.get('profile_evidence') not in ('assumption', 'synthetic_test', 'deployment_test'):
-        raise ValueError('profile_evidence: explicit type required')
-    routes = data.get('routes')
-    if not isinstance(routes, list) or any(not isinstance(r, dict) for r in routes):
-        raise ValueError('routes: list of declarations required')
-
     blocked, gaps = [], []
-    if data['compute_site'] != data['required_site'] or data['compute_country'] != data['required_country']:
-        blocked.append('Compute placement conflicts with the declared premises/country requirement.')
-    if data['physical_airgap'] and data['external_network_dependencies']:
-        blocked.append('An external network dependency conflicts with the physical air gap.')
+    def known(value):
+        return isinstance(value, str) and bool(value.strip())
+    for target, actual in (('required_site','compute_site'),('required_country','compute_country')):
+        if known(data.get(target)) and known(data.get(actual)) and data[target]!=data[actual]:
+            blocked.append('Compute placement conflicts with the declared premises/country requirement.')
+    airgap = data.get('physical_airgap')
+    if data.get('external_network_dependencies') is True:
+        blocked.append('External network dependency conflicts with named premises.')
+    routes = data.get('routes')
     seen = set()
+    if not isinstance(routes, list):
+        gaps.append('Routes: list of declarations required.')
+        routes = []
     for route in routes:
-        for key in ('id', 'site', 'country'):
-            text(route, key)
-        if type(route.get('network')) is not bool:
-            raise ValueError('route network: Boolean required')
-        if route['site'] != data['required_site'] or route['country'] != data['required_country']:
-            blocked.append('Prohibited declared route destination: ' + route['id'])
-        if data['physical_airgap'] and route['network']:
-            blocked.append('Prohibited network use: ' + route['id'])
-        if route['id'] not in ROUTES:
-            gaps.append('Unclassified lifecycle route: ' + route['id'])
-        if route['id'] in seen:
-            gaps.append('Duplicate route needs reconciliation: ' + route['id'])
-        seen.add(route['id'])
-    for missing in sorted(set(ROUTES) - seen):
-        gaps.append('Missing lifecycle declaration: ' + missing)
+        if not isinstance(route, dict):
+            gaps.append('Malformed route declaration.')
+            continue
+        rid=route.get('id')
+        label=rid if known(rid) else '(unidentified route)'
+        for target, actual in (('required_site','site'),('required_country','country')):
+            if known(data.get(target)) and known(route.get(actual)) and data[target]!=route[actual]:
+                blocked.append('Prohibited declared route destination: '+label)
+        scope, attempt, network = route.get('scope'), route.get('attempt'), route.get('network')
+        if scope=='external' or (airgap is True and (network is True or scope=='internal_network')):
+            blocked.append('Prohibited network route, even if denied: '+label)
+        if scope not in ('local','media','internal_network','external') or attempt not in ('completed','denied') or type(network) is not bool:
+            gaps.append('Missing or malformed route evidence: '+label)
+        elif network != (scope in ('internal_network','external')):
+            gaps.append('Inconsistent route scope: '+label)
+        if attempt=='denied':
+            gaps.append('Denied route is not successful execution: '+label)
+        if not all(known(route.get(k)) for k in ('id','site','country')):
+            gaps.append('Missing route identity or location: '+label)
+        if not known(rid):
+            continue
+        if rid not in ROUTES:
+            gaps.append('Unclassified lifecycle route: '+rid)
+        if rid in seen:
+            gaps.append('Duplicate route needs reconciliation: '+rid)
+        seen.add(rid)
+    for missing in sorted(set(ROUTES)-seen):
+        gaps.append('Missing lifecycle declaration: '+missing)
+    v = {}
+    for key,bounds in fields.items():
+        try:
+            v[key]=number(data,key,*bounds)
+        except ValueError as error:
+            gaps.append(str(error))
+    for key in ('required_site','compute_site','required_country','compute_country','candidate_build','profile_build','currency'):
+        if not known(data.get(key)):
+            gaps.append(key+': explicit value required')
+    for key in ('physical_airgap','external_network_dependencies'):
+        if type(data.get(key)) is not bool:
+            gaps.append(key+': Boolean required')
+    if data.get('profile_evidence') not in ('assumption','synthetic_test','deployment_test'):
+        gaps.append('profile_evidence: explicit type required')
+    if {'p95_ms','slo_p95_ms'}.issubset(v) and v['p95_ms']>v['slo_p95_ms'] or {'error_rate','max_error_rate'}.issubset(v) and v['error_rate']>v['max_error_rate']:
+        blocked.append('Declared latency/error result fails the selected acceptance criterion.')
+    if len(v)!=len(fields) or not known(data.get('currency')):
+        return {'state':'BLOCKED' if blocked else 'UNVERIFIED','blocked':blocked,'gaps':gaps,
+                'limits':'Incomplete arithmetic inputs; estimates withheld.'}
 
     weights = v['parameters_billion'] * 1e9 * v['weight_bits'] / 8 / 2**30
     kv = (2 * v['layers'] * v['kv_heads'] * v['head_dim'] * v['context_tokens']
@@ -91,11 +118,9 @@ def estimate(data):
         blocked.append('Estimated per-replica memory exceeds the declared available memory.')
     if required > v['installed_replicas']:
         blocked.append('Installed replicas cannot meet the arithmetic load plus spare requirement.')
-    if v['p95_ms'] > v['slo_p95_ms'] or v['error_rate'] > v['max_error_rate']:
-        blocked.append('Declared latency/error result fails the selected acceptance criterion.')
-    if data['profile_evidence'] == 'assumption':
+    if data.get('profile_evidence') == 'assumption':
         gaps.append('Performance profile is an assumption, not an observed result.')
-    if data['profile_build'] != data['candidate_build']:
+    if data.get('profile_build') != data.get('candidate_build'):
         gaps.append('Performance profile does not match the candidate build.')
     energy = v['installed_replicas'] * v['device_kw'] * v['hours_per_month'] * v['energy_price_per_kwh']
     total = v['fixed_monthly_cost'] + energy
