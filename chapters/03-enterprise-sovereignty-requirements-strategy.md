@@ -8,7 +8,7 @@
 | Part / week | Part I — Foundations / Week 3 |
 | Audience | Enterprise AI PM, architecture, risk and procurement leads |
 | Prerequisites | [Module 01](01-sovereign-ai-fundamentals.md) and [Module 02](02-classifications-components-maturity-models.md) |
-| Current progress | **Draft v4.2 reconciliation; prior learner-facing edition exists. Strict lifecycle simulator updated; independent human, assistive-technology, PDF tagging and real-workload verification NOT COMPLETED. HTML is primary.** |
+| Current progress | **Educational release accepted 8 December 2026 under v4.2, subject to final candidate CI and publication. Independent human, assistive-technology, PDF tagging/reading-order and real-workload verification NOT COMPLETED. HTML is primary.** |
 | Planned PM output | Evidence-based sovereignty investment brief, stakeholder map and phased roadmap |
 | Environment | Markdown and browser using fictional/synthetic data; no cloud spend required |
 | Primary sources checked | 8 December 2026: NIST AI RMF 1.0 Core §5 and SP 800-207 official abstract; earlier excerpt dates retained |
@@ -733,7 +733,7 @@ Prepare a **two-page release-board memo**, with a separate **six-part RCA**, cov
 
 **Submission:** Questions 1–5, the Q6 release memo, a four-role responsibility matrix, a dated traceability/evidence matrix, six defined metrics, a prioritized roadmap, and an explicit release disposition. If all permissible designs fail minimum requirements, say **NOT FEASIBLE UNDER CURRENT CONSTRAINTS**. A high weighted score cannot compensate for a physical-boundary violation.
 
-**Assessment status:** Learner questions and case are complete; **automated HTML/PDF publication checks passed in GitHub Actions run 44904273747 (21 November 2026); manual accessibility inspection remains independent assurance; educational release is subject to v4.2 mandatory checks and two distinct self-reviews**. The facilitator's answer key is deliberately separate from this learner text.
+**Assessment status:** Learner questions and case are complete; **production-parity automated checks passed at candidate dbb1327 (8 December 2026, GitHub Actions run 48011940567); both author-side self-reviews are recorded; manual accessibility and independent assessment calibration remain outstanding**. The facilitator's answer key is deliberately separate from this learner text.
 
 
 
