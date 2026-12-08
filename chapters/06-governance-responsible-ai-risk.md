@@ -208,7 +208,7 @@ Give governance a concrete stop action and a decision owner. Preserve subgroup f
 
 ## 13. Evidence ledger, quotations and further reading
 
-All sources inspected 25 November 2026. Quotes are short extracts; interpretations and course procedures are ours. ISO entries rely only on public summaries, not full standards. Guidance is not presented as local binding law.
+All sources inspected 25 November 2026; ISO public summaries G3/G4 and Microsoft Learn G7 rechecked 8 December 2026. Other verification dates are retained. Quotes are short extracts; interpretations and course procedures are ours. ISO entries rely only on public summaries, not full standards. Guidance is not presented as local binding law.
 
 | ID | Exact short quotation | Source and pinpoint | Bounded interpretation |
 |---|---|---|---|
@@ -222,11 +222,11 @@ All sources inspected 25 November 2026. Quotes are short extracts; interpretatio
 
 [^rmf]: NIST, *AI Risk Management Framework 1.0*, Core (2023), https://airc.nist.gov/airmf-resources/airmf/5-sec-core/. Page states revision in progress. Verified: 2026-11-25.
 [^genai]: NIST, *Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile*, NIST AI 600-1 (July 2024), https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf, suggested actions MS-2.5-001 and MS-2.5-003, printed p. 31. Verified: 2026-11-25.
-[^aims]: ISO, *ISO/IEC 42001:2023*, edition 1 (December 2023), public overview and FAQ, https://www.iso.org/standard/42001. Full paid standard not inspected. Verified: 2026-11-25.
-[^risk]: ISO, *ISO/IEC 23894:2023*, edition 1 (February 2023), public abstract, https://www.iso.org/standard/77304.html. Full paid standard not inspected. Verified: 2026-11-25.
+[^aims]: ISO, *ISO/IEC 42001:2023*, edition 1 (December 2023), public overview and FAQ, https://www.iso.org/standard/42001. Full paid standard not inspected. Verified: 2026-12-08 (public publisher page only).
+[^risk]: ISO, *ISO/IEC 23894:2023*, edition 1 (February 2023), public abstract, https://www.iso.org/standard/77304.html. Full paid standard not inspected. Verified: 2026-12-08 (public publisher page only).
 [^oecd]: OECD, *AI Principles overview*, updated principles May 2024, https://oecd.ai/en/ai-principles, values-based principles. Verified: 2026-11-25.
 [^xai]: NIST, *Four Principles of Explainable Artificial Intelligence*, NISTIR 8312 (September 2021), executive summary p. ii, https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8312.pdf. Verified: 2026-11-25.
-[^dashboard]: Microsoft Learn, *Assess AI systems by using the Responsible AI dashboard*, Azure Machine Learning API v2 documentation, introduction and components, https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?view=azureml-api-2. Publisher-described functionality; no product deployment tested here. Verified: 2026-11-25.
+[^dashboard]: Microsoft Learn, *Assess AI systems by using the Responsible AI dashboard*, Azure Machine Learning API v2 documentation, introduction and components, https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?view=azureml-api-2. Publisher-described functionality; no product deployment tested here. Verified: 2026-12-08 (public publisher page only).
 
 ## 14. Publish, practice and what comes next
 
