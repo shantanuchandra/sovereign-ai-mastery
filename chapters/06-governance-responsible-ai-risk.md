@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Give named people authority to restrict, stop and retest an AI system. A risk register becomes useful when each risk connects to an intended use, an observable control, versioned evidence and an accountable decision.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026; all seven public issuer pinpoints rechecked 8 December 2026. This chapter offers a course-authored operating model, not ISO certification, a legal opinion or proof of production safety. Historical author self-audits are recorded in the repository; current reconciliation reviews and independent review remain pending.
+**Educational draft; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026; all seven public issuer pinpoints rechecked 8 December 2026. This chapter offers a course-authored operating model, not ISO certification, a legal opinion or proof of production safety. Historical author self-audits are recorded in the repository; current technical/security/source self-review recorded; editorial and independent review remain pending.
 
 | At a glance | Working scope |
 |---|---|
@@ -141,7 +141,7 @@ Compare with a fictional country-bound research assistant whose policy permits a
 
 ## 6. Practical lab: challenge a governance register
 
-Open the [complete lab guide](../labs/module-06/README.md). Run 19 synthetic cases and 18 regression tests locally:
+Open the [complete lab guide](../labs/module-06/README.md). Run 19 synthetic cases and 19 regression tests locally:
 
 ```bash
 python3 labs/module-06/evaluate.py labs/module-06/cases.json
@@ -152,7 +152,7 @@ Python 3.11+ is the only lab dependency. No model, Docker, GPU, cloud account, e
 
 Compare the complete record, masked-language error, undersampling, off-site diagnostics, air-gap activation and stale-build cases. Preserve the original manifest, create a proposed repair in a separate copy and show which observation justifies each status change. Do not edit `expected_status` to make a failing test pass.
 
-**Acceptance:** Calculate subgroup metrics from counts; name every known blocker and missing control; show hard conflicts surviving executive acceptance text; preserve build/date provenance; produce a bounded retest request. No output is named “compliant”, “certified” or production “pass”. A synthetic repair earns further review only.
+**Acceptance:** Calculate subgroup metrics from counts; name every known blocker and missing control; show hard conflicts surviving executive acceptance text; preserve build/date provenance; produce a bounded retest request. No output is named “compliant”, “certified” or production “pass”. A synthetic repair earns further review only. Evaluate each valid quality threshold independently; missing unrelated criteria cannot erase a known violation.
 
 ## 7. The AI PM decision playbook
 

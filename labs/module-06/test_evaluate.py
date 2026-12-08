@@ -56,6 +56,20 @@ class GovernanceTests(unittest.TestCase):
                     self.assertEqual(evaluate(c)['status'],'UNVERIFIED')
         self.case['flows'][0].update(scope='internal',attempt='succeeded',network=True)
         self.assertEqual(evaluate(self.case)['status'],'REVIEW_REQUIRED')
+    def test_known_quality_failure_survives_unrelated_criteria_gap(self):
+        for missing in ('min_group_size','disparity_limit'):
+            c=copy.deepcopy(self.case)
+            c['criteria'].pop(missing)
+            c['groups'][0]['errors']=50
+            result=evaluate(c)
+            self.assertEqual(result['status'],'BLOCKED')
+            self.assertIn('group_error:en',result['blockers'])
+        c=copy.deepcopy(self.case)
+        c['criteria'].pop('error_limit')
+        c['groups'][0]['errors']=50
+        result=evaluate(c)
+        self.assertEqual(result['status'],'BLOCKED')
+        self.assertIn('group_disparity',result['blockers'])
     def test_missing_flow_is_unverified(self):
         self.case['flows'].pop()
         self.assertEqual(evaluate(self.case)['status'],'UNVERIFIED')

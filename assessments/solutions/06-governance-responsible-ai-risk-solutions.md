@@ -37,7 +37,7 @@ Source: Microsoft Learn, *Assess AI systems by using the Responsible AI dashboar
 
 ## Lab verification and scenario
 
-Run the evaluator and all 18 regression test methods, including parameterized route mutations. Fixture outcomes: 2 REVIEW_REQUIRED, 8 UNVERIFIED and 9 BLOCKED. The complete premises record and complete air-gap record still require review. A repaired case needs versioned evidence, not changed expectations. Automated tests detect program behavior, not real control operation.
+Run the evaluator and all 19 regression test methods, including parameterized route mutations. Fixture outcomes: 2 REVIEW_REQUIRED, 8 UNVERIFIED and 9 BLOCKED. The complete premises record and complete air-gap record still require review. A repaired case needs versioned evidence, not changed expectations. Automated tests detect program behavior, not real control operation.
 
 Automatic actuation changes intended use and introduces additional action hazards. Reopen impact, authorization, tool/machine interfaces, human stop/fallback, quality and safety validation. Update the PRD and roadmap before promising the date; retaining advisory-only lookup is a valid bounded alternative.
 

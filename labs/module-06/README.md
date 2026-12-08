@@ -29,7 +29,7 @@ Each route additionally declares `scope` (none, internal, external relative to t
 
 The fixture's 10% group error limit, 10 percentage-point disparity limit, minimum group size of 20 and maximum evidence age of 30 days are **course-authored examples**. Criteria are explicit inputs, not fixed NIST/ISO/statutory rules. These simple counts do not estimate statistical confidence or settle fairness. The declared `review_date` is the reproducible reference date; dates after it or more than 30 days before it are gaps. In real use the review date must be authenticated as part of the decision record.
 
-Controls need a recognized ID, outcome, current build, test ID, evidence pointer, matching named validator and date. The program does not open or authenticate the evidence pointer. Changed use and an open incident block. Missing/malformed evidence and role conflicts create gaps. Known conflicts outrank gaps. Extra risk-acceptance prose cannot override them.
+Controls need a recognized ID, outcome, current build, test ID, evidence pointer, matching named validator and date. The program does not open or authenticate the evidence pointer. Changed use and an open incident block. Missing/malformed evidence and role conflicts create gaps. Known conflicts outrank gaps. Each valid quality threshold is evaluated independently: a missing sample-size or disparity criterion cannot suppress a known group-error violation, and a missing error ceiling cannot suppress a known disparity violation. Extra risk-acceptance prose cannot override them.
 
 ## Expected evidence and acceptance
 
