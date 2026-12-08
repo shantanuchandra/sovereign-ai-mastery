@@ -124,6 +124,16 @@ class DataPipelineTests(unittest.TestCase):
         with sqlite3.connect(path) as db:db.execute('CREATE TABLE unrelated(x)')
         with self.assertRaisesRegex(ValueError,'invalid snapshot schema'):self.p.restore('bad')
         self.assertTrue(self.p.query('plant_a','pump','2026-11-26'))
+    def test_known_prohibited_route_precedes_missing_identity_or_location(self):
+        r=copy.deepcopy(self.records[0]);r.update(id=None,site=None,route_scope='external',route_attempt='denied')
+        with self.assertRaisesRegex(ValueError,'BLOCKED'):self.p.ingest(r)
+        self.assertEqual(self.p.db.execute('SELECT count(*) FROM docs').fetchone()[0],0)
+    def test_missing_location_is_unverified(self):
+        for key in ('site','country','preprocess_site'):
+            for value in (None,[],{},True,''):
+                r=copy.deepcopy(self.records[0]);r[key]=value
+                with self.assertRaisesRegex(ValueError,'UNVERIFIED'):self.p.ingest(r)
+        self.assertEqual(self.p.db.execute('SELECT count(*) FROM docs').fetchone()[0],0)
     def test_toy_similarity_is_bounded_and_not_semantic(self):
         self.assertAlmostEqual(similarity(vector('pump pump'),vector('pump')),1)
         self.assertEqual(similarity(vector('pump'),vector('motor')),0)

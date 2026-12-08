@@ -16,7 +16,7 @@ The fixture expiry is exclusive: no eligible result on 2026-12-01 (2). Live purg
 
 ## Q4. Preprocessing boundary (5 points)
 
-Off-site OCR conflicts with unchanged factory-only handling of protected artifacts/derivatives (2). Hold the proposal or arrange a separately authorized policy change; do not silently substitute country residency (1). Inspect on-site parser runtime, temporary files, diagnostics, update/activation, failure/fallback and recovery paths, and test Arabic task quality (2). Local final inference alone is insufficient. Denied prohibited attempts remain BLOCKED; missing route evidence prevents ingestion. Reopening with a changed declared policy must fail closed.
+Off-site OCR conflicts with unchanged factory-only handling of protected artifacts/derivatives (2). Hold the proposal or arrange a separately authorized policy change; do not silently substitute country residency (1). Inspect on-site parser runtime, temporary files, diagnostics, update/activation, failure/fallback and recovery paths, and test Arabic task quality (2). Local final inference alone is insufficient. Denied prohibited attempts remain BLOCKED; missing route or location evidence prevents ingestion as UNVERIFIED; a known conflict takes precedence. Reopening with a changed declared policy must fail closed.
 
 ## Q5. Actual product behavior, hypothetical application (5 points)
 
@@ -37,6 +37,6 @@ Source: SQLite project, *SQLite Backup API*, §1, https://www.sqlite.org/backup.
 
 ## Lab and PM rubric
 
-Run all 28 tests and the temporary-directory demo. Observe one tenant-A result before retirement, UNVERIFIED while a registered snapshot exists, and zero after restore with tombstones reapplied. Check tenant B remains eligible under its supplied scope. Removing a registered file is bounded known-copy disposition; no global deletion claim follows.
+Run all 30 tests and the temporary-directory demo. Observe one tenant-A result before retirement, UNVERIFIED while a registered snapshot exists, and zero after restore with tombstones reapplied. Check tenant B remains eligible under its supplied scope. Removing a registered file is bounded known-copy disposition; no global deletion claim follows.
 
 The separate data-control specification has a 20-point rubric: classification/ownership 4, lineage/scope 4, retention/deletion/restore 6, physical/network boundaries 4, bounded decision/trigger 2. Require 12/20 plus remediation of hard-gate or assurance overclaims. The logging scenario needs a justified purpose, minimization, identity/access, retention/hold review and an accountable approval, not an automatic indefinite-retention feature.

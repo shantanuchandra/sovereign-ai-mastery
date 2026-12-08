@@ -35,7 +35,7 @@ Vectors are token counts whose dictionary keys reveal words. Classification is i
 6. Create a registered snapshot before retirement, retire the source, restore that snapshot and show that the tombstone prevents retrieval resurrection. Confirm tenant B still works.
 7. Remove only the registered owned snapshot. State what is still unknown about filesystem snapshots, external copies, storage media and privileged access.
 
-Twenty-eight tests cover the above behavior, malformed policy/expiry, duplicate-ingest rollback, metadata-only logging, safe snapshot names, unowned directories, symlink rejection and historical restore. Submit the output, a lineage table, one negative test and the [data-control specification](CONTROL_SPEC.md).
+Thirty tests cover the above behavior, malformed policy/expiry, duplicate-ingest rollback, metadata-only logging, safe snapshot names, unowned directories, symlink rejection and historical restore. Submit the output, a lineage table, one negative test and the [data-control specification](CONTROL_SPEC.md).
 
 ## Residency and deletion limits
 
@@ -46,3 +46,5 @@ Deletion is **logical removal from live tables and known owned backup files**, n
 The owned-root marker binds the declared site, country and air-gap policy. Reopening with changed or legacy/missing policy fails closed; create a fresh synthetic lab rather than silently migrate. This marker is not tamper-proof or physical-site evidence. Each intake declares `route_scope` (`local`, `media`, `internal_network`, or prohibited `external`) and `route_attempt` (`completed` or `denied`). A denied prohibited attempt is BLOCKED, not successful ingestion; missing or malformed route evidence prevents ingestion. Connected named-site scenarios allow only declared internal networking. The intake declaration does not inventory all production lifecycle routes; use the control specification for that evidence.
 
 Recovery safeguards: the inventory records a snapshot before copying; missing registered files remain unresolved, not automatically disposed. Restore rejects wrong-schema or corrupt snapshots before copying and opens them read-only. Empty replacement ledgers and symlink ancestors fail closed. These checks do not authenticate valid-looking replacement databases, protect against concurrent filesystem mutation or certify secure erasure.
+
+Missing or malformed location evidence is UNVERIFIED rather than a confirmed conflict. A known prohibited route remains BLOCKED even when an identifier or location declaration is missing.

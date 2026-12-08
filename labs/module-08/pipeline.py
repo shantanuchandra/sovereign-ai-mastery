@@ -68,15 +68,17 @@ class Pipeline:
 
     def ingest(self,record):
         if not isinstance(record,dict):raise ValueError('record must be object')
-        doc=identifier(record.get('id'));tenant=identifier(record.get('tenant'))
-        if record.get('site')!=self.site or record.get('country')!=self.country or record.get('preprocess_site')!=self.site:raise ValueError('BLOCKED: declared site/country conflict')
+        locations=(('site',self.site),('country',self.country),('preprocess_site',self.site))
+        if any(isinstance(record.get(k),str) and record[k].strip() and record[k]!=expected for k,expected in locations):raise ValueError('BLOCKED: declared site/country conflict')
         transport=record.get('transport')
         scope=record.get('route_scope');attempt=record.get('route_attempt')
         # Known adverse declarations take precedence over incomplete evidence.
         if scope=='external' or (self.airgap and (transport=='network' or scope=='internal_network')):raise ValueError('BLOCKED: prohibited route, even if denied')
+        if any(not isinstance(record.get(k),str) or not record[k].strip() for k,_ in locations):raise ValueError('UNVERIFIED: location evidence missing or malformed')
         if transport not in ('local','media','network') or scope not in ('local','media','internal_network') or attempt not in ('completed','denied'):raise ValueError('UNVERIFIED: route evidence missing or malformed')
         if scope!={'local':'local','media':'media','network':'internal_network'}[transport]:raise ValueError('BLOCKED: inconsistent route scope')
         if attempt=='denied':raise ValueError('BLOCKED: denied route is not ingestion success')
+        doc=identifier(record.get('id'));tenant=identifier(record.get('tenant'))
         if record.get('classification') not in ('public','internal','restricted'):raise ValueError('classification required')
         if not isinstance(record.get('owner'),str) or not record['owner'].strip():raise ValueError('owner required')
         try:expiry=date.fromisoformat(record.get('expires')).isoformat()
