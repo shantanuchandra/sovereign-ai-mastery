@@ -54,7 +54,7 @@ Source/scope: Course-authored replica planning exercise.
 
 An off-site overflow route conflicts with the unchanged physical requirement. More capacity, a domestic region or a favorable score does not authorize that route.
 
-Keep known conflicts blocked until repaired or formally changed.
+Denied prohibited attempts remain blocked despite missing cost evidence.
 
 Source/scope: Fictional factory requirement, not a legal conclusion.
 

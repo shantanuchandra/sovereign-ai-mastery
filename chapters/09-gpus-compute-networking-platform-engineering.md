@@ -66,7 +66,7 @@ For the factory case, additional capacity must stay within the accepted physical
 
 An image packages application files and runtime dependencies. A container is a running instance with configured resource and access boundaries. Docker documents that a container has no resource constraints by default.[^resources] Set limits deliberately and inspect the actual running configuration rather than assuming the Dockerfile imposed them.
 
-The lab uses a read-only root filesystem, a non-root user, dropped capabilities, a process limit, a 128 MiB memory limit, a one-CPU quota and no network namespace connectivity beyond loopback. It publishes no host ports and mounts no host directories. Docker's port documentation warns about publishing ports; the lab avoids publishing altogether and probes with an owned `docker exec` process.[^ports] This is a bounded configuration test, not a general isolation or intrusion-resistance assessment. The runner checks the selected engine endpoint using Docker's context-over-host precedence.[^context] A Unix socket is a target-selection guard, not geographic proof.
+The lab uses a read-only root filesystem, a non-root user, dropped capabilities, a process limit, a 128 MiB memory limit, a one-CPU quota and no network namespace connectivity beyond loopback. It publishes no host ports and mounts no host directories. Docker's port documentation warns about publishing ports; the lab avoids publishing altogether and probes with an owned `docker exec` process.[^ports] The runner checks the no-new-privileges setting in the inspected configuration. This is a bounded configuration test, not a general isolation or intrusion-resistance assessment. Builder infrastructure and physical placement require separate evidence. The runner checks the selected engine endpoint using Docker's context-over-host precedence.[^context] A Unix socket is a target-selection guard, not geographic proof.
 
 In Kubernetes, resource **requests** inform placement and **limits** constrain runtime use. The official guide describes CPU limit enforcement through throttling and memory enforcement as reactive.[^kubernetes] A Pod can therefore be healthy at startup yet fail under real load. This module does not deploy Kubernetes; its worksheet asks which resource declarations and runtime observations would be required.
 
@@ -101,7 +101,7 @@ flowchart TD
     T --> E[Evidence review and bounded decision]
 ```
 
-*Course-authored decision sequence. Known location, connectivity, memory or declared acceptance conflicts block the proposal. Missing or stale evidence remains unknown. Favorable supplied test declarations still require review; the diagram is not discovered infrastructure.*
+*Course-authored decision sequence. Known location, connectivity, memory or declared acceptance conflicts block the proposal. Missing or stale evidence remains UNVERIFIED. Evaluate each hard gate using its own valid inputs; a missing cost input cannot clear a known memory, replica or route conflict. A denied prohibited route remains BLOCKED. Favorable supplied test declarations still require review; the diagram is not discovered infrastructure.*
 
 ## 5. UAE/GCC case and comparison
 

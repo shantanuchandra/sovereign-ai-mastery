@@ -57,6 +57,7 @@ def main():
         assert host['PidsLimit'] == 64 and host['PortBindings'] in (None, {})
         assert 'ALL' in host['CapDrop'] and not details['Mounts']
         assert details['Config']['User'] == '65532:65532'
+        assert any(x in ('no-new-privileges','no-new-privileges:true','no-new-privileges=true') for x in (host.get('SecurityOpt') or [])), 'missing inspected no-new-privileges'
         profiles = []
         for concurrency in (1, 8):
             result = json.loads(command('docker', 'exec', container, 'python', 'bench.py', '--requests', '32', '--concurrency', str(concurrency)))
