@@ -5,3 +5,6 @@
 ### Diagram correction, 8 December 2026
 
 Exact-head CI 47984393751 failed on missing SVG description. Added meaningful root title and description with named image role, plus XML-aware source and built-artifact regression. This is accessible-by-design markup, not observed screen-reader behavior. New CI pending; previous failed test is not waived.
+
+### Educational disposition (8 December 2026)
+Exact source `33bfc9891f95918e0f756bd33ace493feffead67`, CI 47984882505 passed all steps including the corrected SVG and complete site link scan. Editorial educational disposition ACCEPT under v4.2; independent scoring, manual AT and PDF tagging/reading order outstanding. No accessibility certification. Publication conditional on final metadata-head CI and merge.

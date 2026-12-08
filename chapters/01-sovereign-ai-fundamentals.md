@@ -11,7 +11,9 @@
 | Output | Claim register, architecture/control diagram, go/no-go memo |
 | Environment | Python 3.10+; no GPU, network credentials or cloud budget required |
 | Source review | Official source passages rechecked 8 December 2026 |
-| Status | Learning material; **not** a certification or legal opinion |
+| Status | Educational acceptance recorded 8 December 2026 under v4.2; independent validation pending; publication conditional on final candidate CI and merge |
+
+**Assurance boundary:** Educational material, not certification or legal advice. Independent security/source review, assessment calibration, manual assistive-technology checks and PDF tagging/reading-order checks remain outstanding. HTML is the primary reading format.
 
 ## 1. Executive brief — what decision are you making?
 
