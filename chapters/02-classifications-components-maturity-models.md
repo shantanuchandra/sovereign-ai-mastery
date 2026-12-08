@@ -150,7 +150,7 @@ For each workload, draw four overlays over the same architecture. The **territor
 
 *Reading the diagram:* Every arrow is a hypothesis to verify. The diagram does not prove that telemetry, operating-system diagnostics, licence checks, network tunnels or backup destinations are local. List those as independent dependencies and confirm them by testing and review.
 
-**Invariant:** A requirement of **one physical premises** means *all restricted material and derivatives stay on that premises*. An approved country or region is a different, weaker geographic boundary for this purpose. An **air-gapped** requirement is stronger still: **no inbound or outbound network paths**, including allowlisted vendor support, update channels or remote analytics. An on-site server with unrestricted internet is not automatically an air gap or a proved premises-contained design.
+**Invariant:** A requirement of **one physical premises** means *all restricted material and derivatives stay on that premises*. An approved country or region is a different, weaker geographic boundary for this purpose. An **air-gapped** requirement is stronger still: **no inbound or outbound network paths**, including allowlisted vendor support, update channels or remote analytics. For this course's strict premises-only policy, networking is internal to the named premises only. External connectivity is a hard veto even without confirmed restricted-data export. A blocked prohibited attempt is an application failure, not successful application containment. A physically air-gapped installation permits no network connectivity at all.
 
 #### Worked UAE enterprise use case: four dimensions produce different decisions
 
@@ -717,6 +717,12 @@ Next load **Air-gapped factory operations**. Change connectivity from **Air-gapp
 **PM artifact addendum:** For each exercise, write `case_id`, `physical_boundary`, `policy_issuer`, `artifact_version`, `test_time`, `evidence_state` and `decision_owner` on the first line of your decision memo. Mark unspecified facts **UNKNOWN**. For Question 6, predict the timeout result **before** examining the synthetic trace; distinguish an observed synthetic restricted-label route from a verified real-data disclosure.
 
 **Learner check:** If PLANT-02 passed a local-network test yesterday, does that prove PLANT-Q6 can use the same gateway after its T1 update? **No evidence transfers by name or resemblance alone.** State the new test and accountable owner needed to make a decision. Keep the detailed solution in the separate facilitator key.
+
+### Lifecycle eligibility decision diagram
+
+![Eligibility decision: assess named site, all nine lifecycle routes, network scope and prohibited attempts before feasibility and separate maturity evidence.](../diagrams/module-02-eligibility.svg)
+
+Text equivalent: First inspect the named site and nine lifecycle routes (source, preprocessing, inference, retrieval, output, telemetry, backup, support and activation/update). Off-site destinations, external networking at a strict premises, any networking at an air gap or a prohibited attempt produce BLOCKED, even with favorable maturity scores. If no known veto exists, check required capacity and licensing; a known shortfall yields NOT FEASIBLE UNDER CURRENT CONSTRAINTS. Missing route or review evidence yields UNVERIFIED. Complete fictional assertions without vetoes yield REVIEW_REQUIRED, not approval.
 
 ## 2A. Knowledge assessment and decision scenario
 

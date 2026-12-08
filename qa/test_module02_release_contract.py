@@ -1,5 +1,6 @@
 """Source-only regression checks. They do NOT replace independent source or browser review."""
 import re
+import xml.etree.ElementTree as ET
 import unittest
 from pathlib import Path
 
@@ -21,6 +22,16 @@ class Module02ReleaseContract(unittest.TestCase):
         cls.post = POST.read_text(encoding="utf-8")
         cls.ledger = LEDGER.read_text(encoding="utf-8")
         cls.engine = ENGINE.read_text(encoding="utf-8")
+
+    def test_accessible_eligibility_diagram(self):
+        ns = {"s": "http://www.w3.org/2000/svg"}
+        root = ET.parse(ROOT / "diagrams/module-02-eligibility.svg").getroot()
+        self.assertEqual(root.get("role"), "img")
+        title, desc = root.find("s:title", ns), root.find("s:desc", ns)
+        self.assertTrue(title.text.strip() and desc.text.strip())
+        self.assertEqual(root.get("aria-labelledby").split(), [title.get("id"), desc.get("id")])
+        self.assertIn("../diagrams/module-02-eligibility.svg", self.chapter)
+        self.assertIn("Text equivalent:", self.chapter)
 
     def test_exactly_seven_ordered_toc_sections(self):
         heads = [int(x) for x in re.findall(r"^### 2\.([1-7]) ", self.chapter, re.M)]
