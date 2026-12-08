@@ -8,7 +8,7 @@
 | Part / week | Part I — Foundations / Week 3 |
 | Audience | Enterprise AI PM, architecture, risk and procurement leads |
 | Prerequisites | [Module 01](01-sovereign-ai-fundamentals.md) and [Module 02](02-classifications-components-maturity-models.md) |
-| Current progress | **Teaching sections 3.1–3.7, synthetic lab, assessment/solutions and HTML/PDF published; two distinct bounded GPT-6 self-critical reviews recorded for educational authoring. Independent human, assistive-technology and real-workload verification NOT COMPLETED** |
+| Current progress | **Draft v4.2 reconciliation; prior learner-facing edition exists. Strict lifecycle simulator updated; independent human, assistive-technology, PDF tagging and real-workload verification NOT COMPLETED. HTML is primary.** |
 | Planned PM output | Evidence-based sovereignty investment brief, stakeholder map and phased roadmap |
 | Environment | Markdown and browser using fictional/synthetic data; no cloud spend required |
 | Primary sources checked | 20 November 2026; NIST AI RMF 1.0 Core |
@@ -139,6 +139,8 @@ This matrix is a **course-authored assessment instrument**, not an official UAE 
 | Decision impact | I0 informational; I1 reversible staff assistance; I2 consequential operational recommendation; I3 safety-, rights- or high-value decision support | Who acts on the output? Can errors be reversed? Is a human empowered to reject it? | Hazard/impact analysis, evaluation results, human authorization workflow, incident escalation |
 
 **Classification is not an additive score.** An S3/C0/I0 archival assistant can require a stricter placement boundary than an S0/C3/I2 public-information incident dashboard. Conversely, a low-sensitivity tool can still demand local resilience because outages interrupt critical operations. Never average a prohibited egress path away with a high model-quality score.
+
+**Strict lifecycle decision contract (course-authored):** For a single-premises workload, inventory source, preprocess, inference, retrieval, output, telemetry, backup, support and activation/update routes. Each must remain at the named premises, with internal-only or no networking; external management is a hard veto even without a reported derivative transfer. For a physically air-gapped workload every route must have no network connectivity, including internal network paths under this fictional policy. A prohibited attempt is BLOCKED even if denied. Missing or unknown route evidence prevents review readiness. In the synthetic evaluator, hard failures precede feasibility gaps, then missing evidence; the best result is REVIEW_REQUIRED, never certification. Platform owns route inventory, security owns negative tests, procurement owns offline rights and the named authority owns acceptance.
 
 **Inheritance rule:** A derivative stays at its source's restriction level unless the named data owner authorizes a documented transformation and its residual disclosure risk. Hashes, embeddings, summaries, telemetry and backups are not automatically “non-sensitive.” For mixed datasets, either isolate the restricted partition with verified access controls or classify the combined processing path at the highest applicable tier.
 

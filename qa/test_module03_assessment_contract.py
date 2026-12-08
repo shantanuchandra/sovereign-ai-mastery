@@ -76,6 +76,13 @@ class Module03AssessmentContract(unittest.TestCase):
         ):
             self.assertIn(evidence_boundary.lower(), q5.lower())
 
+    def test_strict_lifecycle_teaching_matches_simulator(self):
+        for phrase in ("external management", "activation/update", "REVIEW_REQUIRED"):
+            self.assertIn(phrase, self.chapter)
+            self.assertIn(phrase, self.key)
+        self.assertIn("Missing or unknown route evidence", self.chapter)
+        self.assertIn("Correcting only the derivative-attempt flag", self.key)
+
     def test_fictional_and_no_certificate_claims(self):
         self.assertIn("fictional", self.chapter.lower())
         self.assertIn("fictional", self.key.lower())
