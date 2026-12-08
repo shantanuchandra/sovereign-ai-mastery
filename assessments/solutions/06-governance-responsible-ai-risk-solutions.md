@@ -12,7 +12,7 @@ Distinguish contextual framework functions, organizational AI management process
 
 ## Q3. Hard constraints before preferences (5 points)
 
-An off-site protected diagnostic copy conflicts with the unchanged premises rule (2). Block that design, repair the route or obtain a separate authorized policy change before reassessment (2). Compare costs/quality among feasible candidates only; weighted scores cannot erase a veto (1). Country location alone is insufficient.
+An off-site protected diagnostic copy conflicts with the unchanged premises rule (2). Block that design, repair the route or obtain a separate authorized policy change before reassessment (2). Compare costs/quality among feasible candidates only; weighted scores cannot erase a veto (1). Country location alone is insufficient. A denied prohibited attempt still requires a blocked disposition and route repair; do not award credit for treating a firewall denial as successful application operation.
 
 ## Q4. Explanation and intervention (5 points)
 

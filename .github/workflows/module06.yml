@@ -1,5 +1,8 @@
 name: Verify Module 06 governance package
 on:
+  push:
+    branches:
+      - 'draft/module-06-educational-reconciliation'
   pull_request:
     paths:
       - 'chapters/06-*'

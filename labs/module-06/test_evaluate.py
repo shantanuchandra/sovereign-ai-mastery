@@ -38,6 +38,24 @@ class GovernanceTests(unittest.TestCase):
                 c=copy.deepcopy(self.case);c['boundary']='airgap'
                 next(f for f in c['flows'] if f['kind']==kind)['network']=True
                 self.assertIn('network:'+kind,evaluate(c)['blockers'])
+    def test_denied_and_successful_prohibited_routes(self):
+        for kind in LIFECYCLE:
+            for boundary,scope in [('premises','external'),('airgap','internal'),('airgap','external')]:
+                for attempt in ('denied','succeeded'):
+                    with self.subTest(kind=kind,boundary=boundary,scope=scope,attempt=attempt):
+                        c=copy.deepcopy(self.case);c['boundary']=boundary
+                        next(f for f in c['flows'] if f['kind']==kind).update(scope=scope,attempt=attempt,network=attempt=='succeeded')
+                        c['groups']=None
+                        self.assertEqual(evaluate(c)['status'],'BLOCKED')
+    def test_route_evidence_missing_or_malformed(self):
+        for kind in LIFECYCLE:
+            for field in ('scope','attempt'):
+                for value in (None,True,[],{},'unknown'):
+                    c=copy.deepcopy(self.case)
+                    next(f for f in c['flows'] if f['kind']==kind)[field]=value
+                    self.assertEqual(evaluate(c)['status'],'UNVERIFIED')
+        self.case['flows'][0].update(scope='internal',attempt='succeeded',network=True)
+        self.assertEqual(evaluate(self.case)['status'],'REVIEW_REQUIRED')
     def test_missing_flow_is_unverified(self):
         self.case['flows'].pop()
         self.assertEqual(evaluate(self.case)['status'],'UNVERIFIED')
