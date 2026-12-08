@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import unittest
+import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +26,15 @@ class Module01ReleaseContract(unittest.TestCase):
         reader=BeautifulSoup((ROOT/'dist/modules/01-sovereign-ai-fundamentals.html').read_text(),'html.parser')
         self.assertTrue(reader.select_one('main'))
         self.assertNotIn('Facilitator solutions',reader.get_text())
-        svg=BeautifulSoup((ROOT/'diagrams/module-01-claim-chain.svg').read_text(),'html.parser')
-        self.assertTrue(svg.find('title'))
-        self.assertTrue(svg.find('desc'))
+        ns={'s':'http://www.w3.org/2000/svg'}
+        for path in (ROOT/'diagrams/module-01-claim-chain.svg',ROOT/'dist/diagrams/module-01-claim-chain.svg'):
+            svg=ET.parse(path).getroot()
+            self.assertEqual(svg.get('role'),'img')
+            title=svg.find('s:title',ns)
+            desc=svg.find('s:desc',ns)
+            self.assertIsNotNone(title)
+            self.assertIsNotNone(desc)
+            self.assertTrue(title.text.strip())
+            self.assertTrue(desc.text.strip())
+            self.assertEqual(svg.get('aria-labelledby').split(),[title.get('id'),desc.get('id')])
 if __name__=='__main__': unittest.main()
