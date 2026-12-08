@@ -1,5 +1,8 @@
 name: Verify Module 08 data engineering package
 on:
+  push:
+    branches:
+      - 'draft/module-08-educational-reconciliation'
   pull_request:
     paths:
       - 'chapters/08-*'

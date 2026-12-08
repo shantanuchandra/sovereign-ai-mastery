@@ -1,6 +1,6 @@
 # Module 08 facilitator solutions and scoring rubric
 
-Author-generated educational draft, 27 November 2026. Keep excluded from the public reader build. Independent assessment NOT COMPLETED; source-repository visibility is not confidentiality.
+Author-generated educational draft, 8 December 2026. Keep excluded from the public reader build. Independent assessment NOT COMPLETED; source-repository visibility is not confidentiality.
 
 ## Q1. Derivatives and provenance (5 points)
 
@@ -16,13 +16,13 @@ The fixture expiry is exclusive: no eligible result on 2026-12-01 (2). Live purg
 
 ## Q4. Preprocessing boundary (5 points)
 
-Off-site OCR conflicts with unchanged factory-only handling of protected artifacts/derivatives (2). Hold the proposal or arrange a separately authorized policy change; do not silently substitute country residency (1). Inspect on-site parser runtime, temporary files, diagnostics, update/activation, failure/fallback and recovery paths, and test Arabic task quality (2). Local final inference alone is insufficient.
+Off-site OCR conflicts with unchanged factory-only handling of protected artifacts/derivatives (2). Hold the proposal or arrange a separately authorized policy change; do not silently substitute country residency (1). Inspect on-site parser runtime, temporary files, diagnostics, update/activation, failure/fallback and recovery paths, and test Arabic task quality (2). Local final inference alone is insufficient. Denied prohibited attempts remain BLOCKED; missing route or location evidence prevents ingestion as UNVERIFIED; a known conflict takes precedence. Reopening with a changed declared policy must fail closed.
 
 ## Q5. Actual product behavior, hypothetical application (5 points)
 
 SQLite's documented backup operation creates a snapshot of source state (1). A pre-retirement snapshot can therefore contain content absent from later live tables (1). The course application preserves a separate tombstone ledger, filters retrieval against it and reapplies retirement after restore; this is application behavior tested locally, not SQLite's automatic retention policy (2). Physical remnants, external copies, storage snapshots and comprehensive secure erasure remain unproved (1).
 
-Source: SQLite project, *SQLite Backup API*, §1, https://www.sqlite.org/backup.html. Inspected 2026-11-27. The course scenario is not a reported SQLite customer incident or defect claim.
+Source: SQLite project, *SQLite Backup API*, §1, https://www.sqlite.org/backup.html. Inspected 2026-12-08. The course scenario is not a reported SQLite customer incident or defect claim.
 
 ## Q6. Root-cause analysis and bounded closure (15 points)
 
@@ -30,13 +30,13 @@ Source: SQLite project, *SQLite Backup API*, §1, https://www.sqlite.org/backup.
 2. **Direct cause (2):** Investigate eligibility filtering against expiry and tombstones, restoration of old rows, and ledger replay before serving. Do not infer that a hidden UI excerpt repairs access to the record through other paths.
 3. **Systemic cause (2):** A source-only deletion contract, missing derivative/replica inventory and incomplete restore testing allowed the proposal to escape review. Treat these as course-case hypotheses requiring evidence, not findings about a real organization.
 4. **Containment/owners (2):** Accountable release authority keeps retrieval stopped or in approved synthetic use. Data steward owns lifecycle policy; platform/recovery owner repairs restore behavior; security owns identity-derived tenant enforcement. Use the approved manual fallback.
-5. **Repair/retest (3):** Preserve the retirement ledger independently, filter eligibility before scoring, remove live derivatives and disposition known copies. Plan a dated retest, for example 2026-11-30, of expiry boundary, wrong tenant, source/chunk/vector rows, reopen, old-snapshot restore, missing ledger, known-copy retirement and relevant infrastructure paths. A plan is not completed evidence.
+5. **Repair/retest (3):** Preserve the retirement ledger independently, filter eligibility before scoring, remove live derivatives and disposition known copies. Plan a dated retest, for example 2026-11-30, of expiry boundary, wrong tenant, source/chunk/vector rows, reopen, old-snapshot restore, missing ledger, known-copy retirement, missing registered snapshots, invalid snapshot schema, replacement ledger and relevant infrastructure paths. A plan is not completed evidence.
 6. **Closure (3):** Repeated adverse results remain blocked. Corrected behavior with missing evidence remains UNVERIFIED. Favorable bounded synthetic tests support REVIEW_REQUIRED, not authentication, anonymity, secure erasure or legal compliance. Record residual risks, scope, owner and review trigger. Renaming a vector or hiding an excerpt changes no underlying eligibility rule.
 
 **Total 40 points.** Illustrative course knowledge threshold 24/40. Invented evidence, a hard-boundary override or unsupported anonymity/erasure claim requires remediation regardless of score. This is not an external qualification.
 
 ## Lab and PM rubric
 
-Run all 19 tests and the temporary-directory demo. Observe one tenant-A result before retirement, UNVERIFIED while a registered snapshot exists, and zero after restore with tombstones reapplied. Check tenant B remains eligible under its supplied scope. Removing a registered file is bounded known-copy disposition; no global deletion claim follows.
+Run all 30 tests and the temporary-directory demo. Observe one tenant-A result before retirement, UNVERIFIED while a registered snapshot exists, and zero after restore with tombstones reapplied. Check tenant B remains eligible under its supplied scope. Removing a registered file is bounded known-copy disposition; no global deletion claim follows.
 
 The separate data-control specification has a 20-point rubric: classification/ownership 4, lineage/scope 4, retention/deletion/restore 6, physical/network boundaries 4, bounded decision/trigger 2. Require 12/20 plus remediation of hard-gate or assurance overclaims. The logging scenario needs a justified purpose, minimization, identity/access, retention/hold review and an accountable approval, not an automatic indefinite-retention feature.

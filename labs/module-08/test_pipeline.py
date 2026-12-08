@@ -78,10 +78,62 @@ class DataPipelineTests(unittest.TestCase):
     def test_network_permission_does_not_relax_site_rule(self):
         other=Pipeline(Path(self.temp.name)/'connected',airgap=False)
         try:
-            r=copy.deepcopy(self.records[0]);r['transport']='network';other.ingest(r)
+            r=copy.deepcopy(self.records[0]);r.update(transport='network',route_scope='internal_network');other.ingest(r)
             r.update(id='remote',preprocess_site='CLOUD')
             with self.assertRaisesRegex(ValueError,'BLOCKED'):other.ingest(r)
         finally:other.close()
+    def test_reopen_policy_cannot_change(self):
+        for kwargs in [{'site':'OTHER'},{'country':'OTHER'},{'airgap':False}]:
+            with self.assertRaisesRegex(ValueError,'BLOCKED'):Pipeline(self.root,**kwargs)
+        self.assertEqual(self.p.db.execute('SELECT count(*) FROM docs').fetchone()[0],0)
+    def test_legacy_or_missing_policy_fails_closed(self):
+        marker=self.root/'.module08-lab'
+        marker.write_text('synthetic-v1')
+        with self.assertRaisesRegex(ValueError,'BLOCKED'):Pipeline(self.root)
+    def test_denied_prohibited_route_is_not_success(self):
+        for scope in ('internal_network','external'):
+            r=copy.deepcopy(self.records[0]);r.update(route_scope=scope,route_attempt='denied')
+            with self.assertRaisesRegex(ValueError,'BLOCKED'):self.p.ingest(r)
+        self.assertEqual(self.p.db.execute('SELECT count(*) FROM docs').fetchone()[0],0)
+    def test_missing_malformed_route_evidence(self):
+        for key in ('route_scope','route_attempt'):
+            for value in (None,[],{},True,'unknown'):
+                r=copy.deepcopy(self.records[0]);r[key]=value
+                with self.assertRaisesRegex(ValueError,'UNVERIFIED'):self.p.ingest(r)
+    def test_connected_site_rejects_external_denied_and_completed(self):
+        other=Pipeline(Path(self.temp.name)/'connected2',airgap=False)
+        try:
+            for attempt in ('denied','completed'):
+                r=copy.deepcopy(self.records[0]);r.update(transport='network',route_scope='external',route_attempt=attempt)
+                with self.assertRaisesRegex(ValueError,'BLOCKED'):other.ingest(r)
+            self.assertEqual(other.db.execute('SELECT count(*) FROM docs').fetchone()[0],0)
+        finally:other.close()
+    def test_symlink_ancestor_rejected(self):
+        link=Path(self.temp.name)/'alias';link.symlink_to(self.root.parent,target_is_directory=True)
+        with self.assertRaisesRegex(ValueError,'symlink'):Pipeline(link/'lab')
+    def test_empty_replaced_ledger_fails_closed(self):
+        self.ingest_all();self.p.retire('plant_a','manual_a');self.p.close()
+        ledger=self.root/'ledger.sqlite';ledger.unlink();ledger.touch()
+        with self.assertRaisesRegex(ValueError,'invalid deletion ledger'):Pipeline(self.root)
+    def test_missing_registered_snapshot_is_not_disposition(self):
+        path=self.p.snapshot('lost');path.unlink()
+        with self.assertRaisesRegex(ValueError,'UNVERIFIED'):self.p.remove_snapshot('lost')
+        self.assertEqual(self.p.retire('plant_a','manual_a')['state'],'UNVERIFIED')
+    def test_wrong_schema_snapshot_rejected_before_restore(self):
+        self.ingest_all();path=self.p.snapshot('bad');path.unlink()
+        with sqlite3.connect(path) as db:db.execute('CREATE TABLE unrelated(x)')
+        with self.assertRaisesRegex(ValueError,'invalid snapshot schema'):self.p.restore('bad')
+        self.assertTrue(self.p.query('plant_a','pump','2026-11-26'))
+    def test_known_prohibited_route_precedes_missing_identity_or_location(self):
+        r=copy.deepcopy(self.records[0]);r.update(id=None,site=None,route_scope='external',route_attempt='denied')
+        with self.assertRaisesRegex(ValueError,'BLOCKED'):self.p.ingest(r)
+        self.assertEqual(self.p.db.execute('SELECT count(*) FROM docs').fetchone()[0],0)
+    def test_missing_location_is_unverified(self):
+        for key in ('site','country','preprocess_site'):
+            for value in (None,[],{},True,''):
+                r=copy.deepcopy(self.records[0]);r[key]=value
+                with self.assertRaisesRegex(ValueError,'UNVERIFIED'):self.p.ingest(r)
+        self.assertEqual(self.p.db.execute('SELECT count(*) FROM docs').fetchone()[0],0)
     def test_toy_similarity_is_bounded_and_not_semantic(self):
         self.assertAlmostEqual(similarity(vector('pump pump'),vector('pump')),1)
         self.assertEqual(similarity(vector('pump'),vector('motor')),0)

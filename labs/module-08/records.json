@@ -10,7 +10,9 @@
     "id": "manual_a",
     "tenant": "plant_a",
     "format": "text",
-    "body": "Pump pressure inspection follows the approved fictional maintenance manual."
+    "body": "Pump pressure inspection follows the approved fictional maintenance manual.",
+    "route_scope": "local",
+    "route_attempt": "completed"
   },
   {
     "site": "PLANT-A",
@@ -26,7 +28,9 @@
     "body": {
       "title": "Pump pressure",
       "body": "Synthetic tenant B procedure is restricted to tenant B."
-    }
+    },
+    "route_scope": "local",
+    "route_attempt": "completed"
   },
   {
     "site": "PLANT-A",
@@ -39,7 +43,9 @@
     "id": "scan_a",
     "tenant": "plant_a",
     "format": "ocr",
-    "body": "Synthetic pre-extracted scan: valve inspection requires operator review."
+    "body": "Synthetic pre-extracted scan: valve inspection requires operator review.",
+    "route_scope": "local",
+    "route_attempt": "completed"
   },
   {
     "site": "PLANT-A",
@@ -52,6 +58,8 @@
     "id": "speech_a",
     "tenant": "plant_a",
     "format": "transcript",
-    "body": "Synthetic pre-written transcript: افحص الصمام قبل التشغيل"
+    "body": "Synthetic pre-written transcript: افحص الصمام قبل التشغيل",
+    "route_scope": "local",
+    "route_attempt": "completed"
   }
 ]
