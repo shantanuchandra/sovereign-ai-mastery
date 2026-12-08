@@ -1,6 +1,6 @@
 # Module 07 — End-to-End Sovereign AI Stack & Reference Architecture
 
-**Educational draft; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026. All factory examples and the four-plane taxonomy are course-authored. This lesson does not certify a product, facility or legal-compliance result.
+**Educational acceptance recorded 8 December 2026, subject to final candidate CI and publication; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026; all three public primary sources rechecked 8 December 2026. All factory examples and the four-plane taxonomy are course-authored. This lesson does not certify a product, facility or legal-compliance result.
 
 | At a glance | Scope |
 |---|---|
@@ -100,7 +100,7 @@ python3 -m unittest discover -s labs/module-07 -p 'test_*.py' -v
 
 Python 3.11+, CPU only, no model, Docker, cloud account or paid service. Preparation requires obtaining the public files; the evaluation stage uses no network. Default target is the Apple Silicon/16 GB course baseline; verification here uses Python 3.14 on macOS. Allow 60–90 minutes for graph mutations and the first decision record. No cleanup bill or cloud resource remains.
 
-Fourteen tests exercise every declared lifecycle purpose, all four planes, duplicate-node conflicts, unknown edge conflicts, malformed input, build provenance and safe diagram export. The program checks declarations, not a real packet trace or facility. Favorable records remain REVIEW_REQUIRED. Known location/network conflicts and declared failed tests block. Missing ownership, paths, authorization or references remain UNVERIFIED unless a known blocker also exists.
+Twenty test methods exercise every declared lifecycle purpose, all four planes, duplicate-node conflicts, unknown edge conflicts, malformed input, build provenance and safe diagram export. The program checks declarations, not a real packet trace or facility. Favorable records remain REVIEW_REQUIRED. Known location/network conflicts and declared failed tests block. Explicit network scope and attempt fields distinguish clean local execution from denied prohibited egress. An external network scope violates the named-premises rule even if the connection was denied; any network attempt violates the air-gap scenario. Missing or malformed scope/attempt evidence remains unverified unless a known conflict takes precedence. Conflicting route-scope and destination-protection labels are evidence gaps, not proof of lawful declassification or a clean route. Missing ownership, paths, authorization or references remain UNVERIFIED unless a known blocker also exists.
 
 **Acceptance:** Submit the original and changed graph, explain each status transition, export editable Mermaid and identify one assumption the tool cannot authenticate. Show that off-site diagnostics or online activation cannot become feasible merely by changing a protection flag. Never upload customer information or credentials.
 
@@ -126,7 +126,7 @@ Retirement is also an architectural decision. Include snapshots, indices, logs, 
 
 Produce the [ADR](../labs/module-07/ADR.md), with intended use, unchanged constraints, three options, four-plane diagram, lifecycle table, hard-gate results, operating-cost assumptions and bounded recommendation. Reuse Module 06 risk/control identifiers and assign one accountable owner, validator, expiry and change trigger.
 
-Definition of done: every component has an owner/site/plane/zone; every path has artifacts, endpoints, authorization, test and build-linked result; every rejection cites an unchanged rule; missing evidence has an owner and dated retest; the chosen option includes fallback and residual uncertainty. The 20-point rubric is separate from the knowledge assessment. The capstone will reuse this record for its implementation backlog and executive defense.
+Definition of done: every component has an owner/site/plane/zone; every path has artifacts, endpoints, transport, network scope and attempt outcome, destination protection, authorization, test and build-linked result; every rejection cites an unchanged rule; missing evidence has an owner and dated retest; the chosen option includes fallback and residual uncertainty. The 20-point rubric is separate from the knowledge assessment. The capstone will reuse this record for its implementation backlog and executive defense.
 
 ## 11. Six decision questions
 
@@ -154,7 +154,7 @@ Model every privileged and lifecycle dependency. Treat location, connectivity an
 
 ## 13. Inspected primary-source ledger
 
-Inspected 25 November 2026. Quotes are short exact extracts. The four-plane taxonomy, graph completeness rules, scoring and factory scenario are course-authored interpretations, not official standards or legal obligations.
+Inspected 25 November 2026; all three issuer pinpoints rechecked 8 December 2026. Quotes are short exact extracts. The four-plane taxonomy, graph completeness rules, scoring and factory scenario are course-authored interpretations, not official standards or legal obligations.
 
 | ID | Exact extract | Source/pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -162,14 +162,14 @@ Inspected 25 November 2026. Quotes are short exact extracts. The four-plane taxo
 | A2 | “control plane and one or more worker nodes” | Kubernetes, Core Components[^kubernetes] | Concrete component split; not the course's four-plane definition |
 | A3 | “a necessary connection” | AWS Outposts racks service-link introduction[^outposts] | Regional dependency must appear in the architecture; no deployment tested |
 
-[^nist]: NIST, *Zero Trust Architecture*, SP 800-207 (August 2020), official abstract, https://csrc.nist.gov/pubs/sp/800/207/final. Verified: 2026-11-25.
-[^kubernetes]: Kubernetes project, *Kubernetes Components*, Core Components, rolling documentation (page modification shown as 2026-05-30), https://kubernetes.io/docs/concepts/overview/components/. Verified: 2026-11-25. No cluster deployed or specific cluster version certified here.
-[^outposts]: AWS, *Connectivity through service link*, Outposts racks user guide, introduction and management-traffic list, rolling documentation, https://docs.aws.amazon.com/outposts/latest/userguide/service-links.html. Verified: 2026-11-25. Product behavior is publisher-described; no account, rack or network was inspected. An attempted older whitepaper URL was inaccessible and is not relied upon.
+[^nist]: NIST, *Zero Trust Architecture*, SP 800-207 (August 2020), official abstract, https://csrc.nist.gov/pubs/sp/800/207/final. Verified: 2026-12-08.
+[^kubernetes]: Kubernetes project, *Kubernetes Components*, Core Components, rolling documentation (v1.37 site selector; page modification shown as 2026-05-30), https://kubernetes.io/docs/concepts/overview/components/. Verified: 2026-12-08. No cluster deployed or specific cluster version certified here.
+[^outposts]: AWS, *Connectivity through service link*, Outposts racks user guide, introduction and management-traffic list, rolling documentation, https://docs.aws.amazon.com/outposts/latest/userguide/service-links.html. Verified: 2026-12-08. Product behavior is publisher-described; no account, rack or network was inspected. An attempted older whitepaper URL was inaccessible and is not relied upon.
 
 ## 14. Publication readiness and next module
 
-Practice in [Architecture & Learning Studio](../learning/index.html) and compare a premises-only proposal with a country-scope counterfactual. The deterministic tool proposes requirements and evidence; it does not discover infrastructure. Attempt the architecture challenge, retain the first answer and export your reasoning with the lesson link. Independent assessment and manual accessibility review remain pending. Module 04's HOLD and Module 05/06 draft limits are unchanged.
+Practice in [Architecture & Learning Studio](../learning/index.html) and compare a premises-only proposal with a country-scope counterfactual. The deterministic tool proposes requirements and evidence; it does not discover infrastructure. Attempt the architecture challenge, retain the first answer and export your reasoning with the lesson link. Independent assessment and manual accessibility review remain pending. Earlier educational releases retain their separate independent-review limitations.
 
-Read the [question-led carousel](../social/module-07/CAROUSEL.html) and [post draft](../social/module-07/POST.md). Separate facilitator solutions are excluded from the learner build.
+Read the [question-led carousel](../social/module-07/CAROUSEL.html) and [LinkedIn post](../social/module-07/POST.md). Separate facilitator solutions are excluded from the learner build. HTML is primary; PDF tagging and reading order have not been independently verified.
 
 Module 08 will deepen data classification, transformations, embeddings, lineage and deletion semantics. Carry this module's artifact and lifecycle IDs into that work rather than creating an unrelated data inventory.

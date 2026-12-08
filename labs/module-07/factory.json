@@ -90,7 +90,9 @@
       "test": "ingestion-test",
       "evidence": "synthetic:ingestion",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "corpus",
@@ -103,7 +105,9 @@
       "test": "training-test",
       "evidence": "synthetic:training",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "corpus",
@@ -116,7 +120,9 @@
       "test": "embeddings-test",
       "evidence": "synthetic:embeddings",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "corpus",
@@ -129,7 +135,9 @@
       "test": "speech_ocr-test",
       "evidence": "synthetic:speech_ocr",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "service",
@@ -142,7 +150,9 @@
       "test": "inference-test",
       "evidence": "synthetic:inference",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "model",
@@ -155,7 +165,9 @@
       "test": "outputs-test",
       "evidence": "synthetic:outputs",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "service",
@@ -168,7 +180,9 @@
       "test": "diagnostics-test",
       "evidence": "synthetic:diagnostics",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "service",
@@ -181,7 +195,9 @@
       "test": "telemetry-test",
       "evidence": "synthetic:telemetry",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "corpus",
@@ -194,7 +210,9 @@
       "test": "backup-test",
       "evidence": "synthetic:backup",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "operator",
@@ -207,7 +225,9 @@
       "test": "support-test",
       "evidence": "synthetic:support",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "identity",
@@ -220,7 +240,9 @@
       "test": "activation-test",
       "evidence": "synthetic:activation",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "media",
@@ -233,7 +255,9 @@
       "test": "updates-test",
       "evidence": "synthetic:updates",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "backup",
@@ -246,7 +270,9 @@
       "test": "failover-test",
       "evidence": "synthetic:failover",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     },
     {
       "from": "operator",
@@ -259,7 +285,9 @@
       "test": "retirement-test",
       "evidence": "synthetic:retirement",
       "build_id": "architecture-v1",
-      "outcome": "pass"
+      "outcome": "pass",
+      "scope": "none",
+      "attempt": "none"
     }
   ]
 }

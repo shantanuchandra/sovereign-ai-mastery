@@ -22,7 +22,7 @@ Reject known hard conflicts before comparing cost, performance, usability or ope
 
 ## Architecture and evidence
 
-Attach editable Mermaid, a static diagram and a plain-language path walkthrough. For each plane, identify owner, zone, site, privileged access and dependency. For each lifecycle edge, identify purpose, artifacts, source/destination, transport, authorization, test, result, build and evidence reference. The diagram is an index into evidence, not a substitute for it.
+Attach editable Mermaid, a static diagram and a plain-language path walkthrough. For each plane, identify owner, zone, site, privileged access and dependency. For each lifecycle edge, identify purpose, artifacts, source/destination, transport, network scope and attempted network outcome (including denied attempts), authorization, test, result, build and evidence reference. Check destination protection labels and whether network scope agrees with actual endpoint sites. The diagram is an index into evidence, not a substitute for it.
 
 ## Trade-offs and consequences
 

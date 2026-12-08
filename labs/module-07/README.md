@@ -18,7 +18,7 @@ The fixture models a fictional UAE factory's advisory maintenance assistant. The
 
 Nodes declare physical site, country, trust zone, plane, owner and protection label. Four planes distinguish stored/transformed information (data), execution (compute), administration (management), and policy/identity decisions (control). This classification is course-authored; a real component may implement functions in several planes. Split such functions into separately reviewable nodes.
 
-Edges declare a lifecycle purpose, endpoints, transport, protection label, authorization, owner, test, evidence pointer, build and outcome. Fourteen required lifecycle purposes include ingestion, training, embeddings, speech/OCR, inference, outputs, diagnostics, telemetry, backup, support, activation, updates, failover and retirement. A familiar-looking main inference path does not establish that the other paths are safe.
+Edges declare a lifecycle purpose, endpoints, transport, network scope (`none`, `internal`, `external` relative to the named premises), network attempt (`none`, `denied`, `succeeded`), protection label, authorization, owner, test, evidence pointer, build and outcome. Fourteen required lifecycle purposes include ingestion, training, embeddings, speech/OCR, inference, outputs, diagnostics, telemetry, backup, support, activation, updates, failover and retirement. A familiar-looking main inference path does not establish that the other paths are safe.
 
 1. Draw the fixture before running the exporter. Explain which edges cross trust zones and which owner authorizes each crossing.
 2. Change the diagnostic edge to a network transport. The air-gap scenario must block even with a local-looking destination.
@@ -27,11 +27,15 @@ Edges declare a lifecycle purpose, endpoints, transport, protection label, autho
 5. Add an off-site duplicate node. A duplicate identifier must not erase its known location conflict. Add an unknown network edge and confirm that classification gaps do not erase network conflicts.
 6. Attempt to mark an edge unprotected when its source contains protected information. Explain why a Boolean change does not demonstrate lawful or authorized declassification.
 
+7. For each lifecycle edge, declare a denied external network attempt even if the successful transport remains local. Under premises or air-gap scope the result must be BLOCKED; a firewall denial is not application success. Missing attempt or scope evidence is UNVERIFIED unless a known conflict exists.
+
+8. Mark the destination of a protected edge unprotected, or declare a cross-campus network route internal to one site. The contradictory evidence must remain UNVERIFIED unless a hard conflict independently blocks the design.
+
 ## Interpretation and limitations
 
-Complete favorable declarations return REVIEW_REQUIRED. Known location conflicts, air-gap network paths and declared failed tests return BLOCKED. Missing ownership, classification, routes, current-build evidence, explicit cross-zone authorization or valid references yield UNVERIFIED unless a known conflict also exists. Arbitrary risk-acceptance text cannot override blockers.
+Complete favorable declarations return REVIEW_REQUIRED. Known location conflicts, external network scope under premises, any air-gap network path or attempt, and declared failed tests return BLOCKED. Missing ownership, classification, routes, current-build evidence, explicit cross-zone authorization or valid references yield UNVERIFIED unless a known conflict also exists. Arbitrary risk-acceptance text cannot override blockers.
 
-The program does not establish reachability, infer transitive data classification or prove that the inventory includes all actual traffic. It does not discover real infrastructure, authenticate evidence, verify model behavior, inspect packets, prove physical isolation, enforce access policies or determine law. It conservatively scopes every declared component under the chosen site/country rule. A real architecture with an external non-sensitive component requires a separately justified scope model; removing protection labels does not relax this lab's inventory policy.
+The program does not establish reachability, infer transitive data classification or prove that the inventory includes all actual traffic. Direct protected-edge destination labels and scope/site consistency are checked, but this does not establish transitive lineage. It does not discover real infrastructure, authenticate evidence, verify model behavior, inspect packets, prove physical isolation, enforce access policies or determine law. It conservatively scopes every declared component under the chosen site/country rule. A real architecture with an external non-sensitive component requires a separately justified scope model; removing protection labels does not relax this lab's inventory policy.
 
 The Mermaid exporter uses restricted identifiers and approved lifecycle labels, excluding user-supplied executable diagram directives. Its output is an editable teaching artifact. The website lesson provides a static plane view alongside the more detailed editable lab graph. Source and automated checks do not establish independent assessment or manual accessibility assurance.
 

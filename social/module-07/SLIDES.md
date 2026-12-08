@@ -1,6 +1,6 @@
 # Module 07 architecture questions
 
-Educational draft. Fictional examples; independent assessment pending.
+Educational content. Fictional examples; independent assessment pending.
 
 ## Where does your local model depend on someone else?
 A fictional factory assistant may use local inference but remote embeddings, identity, telemetry or support. Trace the dependencies before choosing the architecture.
@@ -40,7 +40,7 @@ Source/scope: AWS Outposts racks service-link guide.
 ## Can an arrow repair a network route?
 Removing an off-site diagnostic arrow from a diagram changes the drawing. An observed prohibited route still needs containment, repair and a build-linked retest.
 
-Preserve observed conflicts until evidence changes.
+A denied prohibited attempt also blocks application success.
 
 Source/scope: Synthetic root-cause scenario.
 
@@ -56,4 +56,4 @@ Record intended use, hard constraints, rejected options, owners, evidence, opera
 
 Connect the diagram to an accountable decision.
 
-Source/scope: Educational draft; independent review pending.
+Source/scope: Educational content; independent review pending.
