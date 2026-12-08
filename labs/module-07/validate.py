@@ -63,16 +63,21 @@ def validate(record):
         if edge.get('outcome')=='fail':blocked.append(label+':failed_test')
         elif edge.get('outcome')!='pass':gaps.append(label+':outcome')
         if edge.get('transport') not in ('network','local','media'):gaps.append(label+':transport')
-        scope= edge.get('scope');attempt=edge.get('attempt')
+        scope=edge.get('scope');attempt=edge.get('attempt')
         if scope not in ('none','internal','external'):gaps.append(label+':scope')
         if attempt not in ('none','denied','succeeded'):gaps.append(label+':attempt')
         if scope=='none' and (edge.get('transport')=='network' or attempt in ('denied','succeeded')):gaps.append(label+':route_consistency')
         if scope in ('internal','external') and attempt=='succeeded' and edge.get('transport')!='network':gaps.append(label+':route_consistency')
+        if scope in ('internal','external') and attempt=='none' and edge.get('transport')!='network':gaps.append(label+':route_consistency')
         if boundary in ('premises','airgap') and scope=='external':blocked.append(label+':external')
         if boundary=='airgap' and (edge.get('transport')=='network' or scope in ('internal','external') or attempt in ('denied','succeeded')):blocked.append(label+':network')
         if boundary=='premises' and attempt in ('denied','succeeded') and scope not in ('internal','external'):gaps.append(label+':attempt_scope')
         if type(edge.get('protected')) is not bool:gaps.append(label+':protected')
         if refs_valid:
+            if scope=='internal' and nonempty(nodes[a].get('site')) and nonempty(nodes[b].get('site')) and nodes[a]['site']!=nodes[b]['site']:
+                gaps.append(label+':scope_site_mismatch')
+            if edge.get('protected') is True and nodes[b].get('protected') is not True:
+                gaps.append(label+':destination_protection')
             crossed=nodes[a].get('zone')!=nodes[b].get('zone')
             if crossed and edge.get('authorization')!='explicit':gaps.append(label+':authorization')
             # A derived artifact cannot be declassified merely by changing an edge's Boolean flag.

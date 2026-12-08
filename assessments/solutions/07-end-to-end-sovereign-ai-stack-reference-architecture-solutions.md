@@ -22,7 +22,7 @@ Changing premises to country scope is an explicit requirement change (2). Identi
 
 AWS Outposts racks' service-link guide describes a necessary regional connection, including management/update traffic (2). This contradicts treating the described connected product architecture as proof of a physical air gap (1). Request a precisely identified alternative's architecture, activation/update/support/recovery dependencies and observed disconnected operation; reject marketing substitution for evidence (2). Do not invent a real outage, assume customer-data leakage from the mere existence of a link, or generalize this result to every AWS offering.
 
-Source: AWS, *Connectivity through service link*, Outposts racks user guide, introduction and management-traffic list, https://docs.aws.amazon.com/outposts/latest/userguide/service-links.html. Inspected 2026-11-25. No real deployment tested.
+Source: AWS, *Connectivity through service link*, Outposts racks user guide, introduction and management-traffic list, https://docs.aws.amazon.com/outposts/latest/userguide/service-links.html. Inspected 2026-11-25; rechecked 2026-12-08. No real deployment tested.
 
 ## Q6. Root-cause analysis (15 points)
 
@@ -37,6 +37,6 @@ Source: AWS, *Connectivity through service link*, Outposts racks user guide, int
 
 ## Lab and PM marking
 
-Run all 18 test methods and compare the original graph with a mutation. Require a correct status transition, editable Mermaid and an explanation of at least one tool limitation. The complete fixture's favorable declarations do not verify a facility or operator. The program's strict inventory policy scopes all declared components, even those marked nonprotected; an edge's protection Boolean does not declassify a derivative. Require explicit network scope and attempt evidence for each path; denied prohibited egress blocks the application, even if containment worked.
+Run all 20 test methods and compare the original graph with a mutation. Require a correct status transition, editable Mermaid and an explanation of at least one tool limitation. The complete fixture's favorable declarations do not verify a facility or operator. The program's strict inventory policy scopes all declared components, even those marked nonprotected; an edge's protection Boolean does not declassify a derivative. Require explicit network scope and attempt evidence for each path; denied prohibited egress blocks the application, even if containment worked. Require protection labels at both ends of protected edges and consistent network scope/site declarations; contradictory evidence requires remediation.
 
 The ADR's separate 20-point rubric awards boundary/use 4, planes/privilege 4, lifecycle/evidence 6, alternatives/economics 3, and accountable bounded closure 3. Require 12/20 plus remediation of hard-gate overrides. Automatic work-order execution reopens intended use, action permissions, human stop/fallback and consequence analysis; the advisory-only assessment cannot simply be reused.

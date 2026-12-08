@@ -79,6 +79,20 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(validate(self.graph)['status'],'REVIEW_REQUIRED')
         self.graph['edges'][0]['scope']='external'
         self.assertEqual(validate(self.graph)['status'],'BLOCKED')
+    def test_contradictory_route_scope_is_unverified(self):
+        g=copy.deepcopy(self.graph);g['boundary']='country'
+        g['edges'][0].update(scope='internal',transport='local',attempt='none')
+        self.assertIn('edge:0:route_consistency',validate(g)['gaps'])
+        g['edges'][0].update(transport='network',attempt='succeeded')
+        next(n for n in g['nodes'] if n['id']==g['edges'][0]['to'])['site']='CAMPUS-B'
+        self.assertIn('edge:0:scope_site_mismatch',validate(g)['gaps'])
+        self.assertEqual(validate(g)['status'],'UNVERIFIED')
+    def test_protected_edge_requires_destination_protection(self):
+        for value in (False,None):
+            g=copy.deepcopy(self.graph)
+            next(n for n in g['nodes'] if n['id']==g['edges'][0]['to'])['protected']=value
+            self.assertIn('edge:0:destination_protection',validate(g)['gaps'])
+            self.assertEqual(validate(g)['status'],'UNVERIFIED')
     def test_input_is_not_mutated_and_acceptance_does_not_override(self):
         original=copy.deepcopy(self.graph);validate(self.graph);self.assertEqual(original,self.graph)
         self.graph['edges'][0]['transport']='network';self.graph['acceptance']='CEO approved'

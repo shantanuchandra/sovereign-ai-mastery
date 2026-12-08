@@ -29,11 +29,13 @@ Edges declare a lifecycle purpose, endpoints, transport, network scope (`none`, 
 
 7. For each lifecycle edge, declare a denied external network attempt even if the successful transport remains local. Under premises or air-gap scope the result must be BLOCKED; a firewall denial is not application success. Missing attempt or scope evidence is UNVERIFIED unless a known conflict exists.
 
+8. Mark the destination of a protected edge unprotected, or declare a cross-campus network route internal to one site. The contradictory evidence must remain UNVERIFIED unless a hard conflict independently blocks the design.
+
 ## Interpretation and limitations
 
 Complete favorable declarations return REVIEW_REQUIRED. Known location conflicts, external network scope under premises, any air-gap network path or attempt, and declared failed tests return BLOCKED. Missing ownership, classification, routes, current-build evidence, explicit cross-zone authorization or valid references yield UNVERIFIED unless a known conflict also exists. Arbitrary risk-acceptance text cannot override blockers.
 
-The program does not establish reachability, infer transitive data classification or prove that the inventory includes all actual traffic. It does not discover real infrastructure, authenticate evidence, verify model behavior, inspect packets, prove physical isolation, enforce access policies or determine law. It conservatively scopes every declared component under the chosen site/country rule. A real architecture with an external non-sensitive component requires a separately justified scope model; removing protection labels does not relax this lab's inventory policy.
+The program does not establish reachability, infer transitive data classification or prove that the inventory includes all actual traffic. Direct protected-edge destination labels and scope/site consistency are checked, but this does not establish transitive lineage. It does not discover real infrastructure, authenticate evidence, verify model behavior, inspect packets, prove physical isolation, enforce access policies or determine law. It conservatively scopes every declared component under the chosen site/country rule. A real architecture with an external non-sensitive component requires a separately justified scope model; removing protection labels does not relax this lab's inventory policy.
 
 The Mermaid exporter uses restricted identifiers and approved lifecycle labels, excluding user-supplied executable diagram directives. Its output is an editable teaching artifact. The website lesson provides a static plane view alongside the more detailed editable lab graph. Source and automated checks do not establish independent assessment or manual accessibility assurance.
 

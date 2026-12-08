@@ -40,7 +40,7 @@ Source/scope: AWS Outposts racks service-link guide.
 ## Can an arrow repair a network route?
 Removing an off-site diagnostic arrow from a diagram changes the drawing. An observed prohibited route still needs containment, repair and a build-linked retest.
 
-Preserve observed conflicts until evidence changes.
+A denied prohibited attempt also blocks application success.
 
 Source/scope: Synthetic root-cause scenario.
 
