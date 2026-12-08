@@ -171,6 +171,8 @@ flowchart TD
  H --> I[Evidence-backed conditional release decision]
 ```
 
+**Diagram text equivalent:** Inventory the workload and derivatives; assign sensitivity, criticality and impact with owners. If a named physical or network prohibition applies, reject incompatible placement and support paths; otherwise screen permitted managed and private options. In either branch, if no architecture passes all hard gates, stop as not feasible. Only eligible architectures proceed to comparison of recovery, task quality, operating cost and exit, followed by a conditional evidence-backed decision.
+
 For **premises-only**, require that all restricted processing and derived artifacts remain at the *named physical premises*, not merely within a country or a vendor geography. For a **physical air gap**, prohibit every inbound and outbound network path, including private circuits, remote support, telemetry, licence activation and emergency cloud fallback. If an architecture needs any such path, mark **REJECT**; if no local licensed model or safe offline operating mode exists, mark **NOT FEASIBLE**, not “approved with monitoring.”
 
 #### Failure-mode exercise: classification lost at the observability boundary
