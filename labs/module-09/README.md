@@ -42,7 +42,7 @@ Expected arithmetic: weights about 3.2596 GiB, KV 2 GiB, memory with added margi
 
 The default result is UNVERIFIED because performance is assumed. Marking a supplied current-build profile as a synthetic/deployment test can produce REVIEW_REQUIRED, never PASS. That label does not authenticate evidence. Known physical/network, memory, installed-replica and declared latency/error failures remain BLOCKED. Missing, unknown or duplicate route declarations and stale profiles create gaps; they cannot cancel known conflicts. Network permission does not relax site constraints. This strict worksheet does not implement a country-only deployment mode.
 
-Twenty-five tests cover arithmetic, context/concurrency, spare requirements, all lifecycle destinations, air-gap conflicts, stale evidence, unknown/duplicate routes, malformed numbers and actual HTTP behavior. The estimator checks declarations, not real geography, privileged access, memory allocation, failure independence or legal applicability. The budget omits implementation-specific allocations and co-location packing.
+Twenty-nine tests cover arithmetic, context/concurrency, spare requirements, all lifecycle destinations, air-gap conflicts, stale evidence, unknown/duplicate routes, malformed numbers and actual HTTP behavior. The estimator checks declarations, not real geography, privileged access, memory allocation, failure independence or legal applicability. The budget omits implementation-specific allocations and co-location packing.
 
 ## Experiments and submission
 
@@ -56,3 +56,5 @@ Twenty-five tests cover arithmetic, context/concurrency, spare requirements, all
 Save outputs, environment, resolved image digest where applicable, one adverse mutation and bounded conclusions. Keep actual deployment measurements separate from this synthetic probe. Failure analysis and worked solutions remain in the separate facilitator key.
 
 Route declarations now explicitly record `scope` and `attempt`. A known prohibited route remains BLOCKED even if denied or unrelated evidence is missing. Incomplete numerical inputs withhold estimates; unknown evidence is UNVERIFIED. These are declaration checks only. Connected named-premises mode does not authorize external networking.
+
+Evaluate memory, replica and latency/error gates independently when their own inputs are valid, even if a cost input is missing. A known hard failure remains BLOCKED; incomplete arithmetic outputs are withheld rather than fabricated.

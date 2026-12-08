@@ -104,6 +104,18 @@ def estimate(data):
         gaps.append('profile_evidence: explicit type required')
     if {'p95_ms','slo_p95_ms'}.issubset(v) and v['p95_ms']>v['slo_p95_ms'] or {'error_rate','max_error_rate'}.issubset(v) and v['error_rate']>v['max_error_rate']:
         blocked.append('Declared latency/error result fails the selected acceptance criterion.')
+    # Evaluate independent hard gates whenever their own inputs are valid.
+    memory_keys={'parameters_billion','weight_bits','layers','kv_heads','head_dim','context_tokens',
+                 'kv_bytes','concurrent_sequences','runtime_overhead_gib','headroom_fraction','available_memory_gib'}
+    replica_keys={'arrival_rps','profile_rps','target_utilization','spare_replicas','installed_replicas'}
+    if memory_keys.issubset(v):
+        w=v['parameters_billion']*1e9*v['weight_bits']/8/2**30
+        k=2*v['layers']*v['kv_heads']*v['head_dim']*v['context_tokens']*v['kv_bytes']*v['concurrent_sequences']/2**30
+        if (w+k+v['runtime_overhead_gib'])*(1+v['headroom_fraction'])>v['available_memory_gib']:
+            blocked.append('Estimated per-replica memory exceeds the declared available memory.')
+    if replica_keys.issubset(v):
+        if math.ceil(v['arrival_rps']/(v['profile_rps']*v['target_utilization']))+v['spare_replicas']>v['installed_replicas']:
+            blocked.append('Installed replicas cannot meet the arithmetic load plus spare requirement.')
     if len(v)!=len(fields) or not known(data.get('currency')):
         return {'state':'BLOCKED' if blocked else 'UNVERIFIED','blocked':blocked,'gaps':gaps,
                 'limits':'Incomplete arithmetic inputs; estimates withheld.'}
@@ -114,10 +126,6 @@ def estimate(data):
     memory = (weights + kv + v['runtime_overhead_gib']) * (1 + v['headroom_fraction'])
     active = math.ceil(v['arrival_rps'] / (v['profile_rps'] * v['target_utilization']))
     required = active + v['spare_replicas']
-    if memory > v['available_memory_gib']:
-        blocked.append('Estimated per-replica memory exceeds the declared available memory.')
-    if required > v['installed_replicas']:
-        blocked.append('Installed replicas cannot meet the arithmetic load plus spare requirement.')
     if data.get('profile_evidence') == 'assumption':
         gaps.append('Performance profile is an assumption, not an observed result.')
     if data.get('profile_build') != data.get('candidate_build'):

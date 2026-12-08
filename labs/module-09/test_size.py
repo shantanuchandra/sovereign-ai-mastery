@@ -77,6 +77,11 @@ class CapacityTests(unittest.TestCase):
     def test_missing_route_scope_is_unverified(self):
         self.case['routes'][0].pop('scope')
         self.assertEqual(self.result(profile_evidence='synthetic_test')['state'],'UNVERIFIED')
+    def test_unrelated_missing_cost_cannot_hide_memory_or_replica_failure(self):
+        for changes in (dict(available_memory_gib=4),dict(installed_replicas=1)):
+            r=self.result(fixed_monthly_cost=None,**changes)
+            self.assertEqual(r['state'],'BLOCKED')
+            self.assertNotIn('monthly_total_cost',r)
     def test_malformed_policies_and_routes(self):
         for change in [dict(physical_airgap='false'), dict(required_site=''), dict(routes=[False]), dict(profile_evidence='certified')]:
             self.assertEqual(self.result(**change)['state'], 'UNVERIFIED')

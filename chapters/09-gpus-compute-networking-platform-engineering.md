@@ -60,7 +60,7 @@ A cluster joins multiple machines, but each process still needs a placement, res
 
 Trace model/index distribution, checkpoint writes, storage reads, service calls and administrator traffic. For an invented transfer of `8 GiB` over an assumed effective `1 GiB/s`, `8 seconds` is a payload-only lower bound. Setup, contention, protocol overhead, verification and recovery add work. This arithmetic is not a measurement or a link-speed recommendation.
 
-For the factory case, additional capacity must stay within the accepted physical boundary. Model distribution, image registries, DNS, licence checks, diagnostics, support and failover need explicit paths. Offline artifact intake needs provenance and media controls; a running container with no network is not proof that its host, hypervisor or supply chain is physically air-gapped.
+For the factory case, additional capacity must stay within the accepted physical boundary. Model distribution, image registries, DNS, licence checks, diagnostics, support and failover need explicit paths. Declare scope and attempted outcome for all fourteen routes. External network routes violate the named-premises scenario; all network routes violate its physical-air-gap variant, even if the attempt is denied. Incomplete evidence without a known conflict is UNVERIFIED. Offline artifact intake needs provenance and media controls; a running container with no network is not proof that its host, hypervisor or supply chain is physically air-gapped.
 
 ### 9.4 Docker, Kubernetes, and infrastructure fundamentals
 
@@ -121,7 +121,7 @@ python3 -m unittest discover -s labs/module-09 -p 'test_*.py' -v
 python3 labs/module-09/run_container.py
 ```
 
-The estimator returns UNVERIFIED for the supplied fixture because performance is assumed. Known route, memory, load/spare and declared latency/error failures block; favorable current-build test declarations reach REVIEW_REQUIRED at most. Twenty-five tests exercise arithmetic, invalid inputs, all lifecycle paths, overload reporting and the actual loopback service.
+The estimator returns UNVERIFIED for the supplied fixture because performance is assumed. Known route, memory, load/spare and declared latency/error failures block even when unrelated inputs are missing; favorable current-build test declarations reach REVIEW_REQUIRED at most. Twenty-nine tests exercise arithmetic, invalid inputs, all lifecycle paths, overload reporting and the actual loopback service.
 
 The host exercise starts and stops its own service. Container preparation downloads an official Python image, resolves its digest and builds from that digest. Runtime has no published port, external network or host mount. The runner inspects constraints, probes serial/concurrent work and removes its own container/tag; base images and build cache may remain. No global prune runs. See the guide for evidence status and failure cleanup. Allow 90 minutes; no GPU, model or paid account is required.
 

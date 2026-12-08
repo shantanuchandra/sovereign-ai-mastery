@@ -18,7 +18,7 @@ Weights `7e9 × 4 / 8 / 2^30 ≈ 3.2596 GiB`; KV `2 × 32 × 8 × 128 × 4096 ×
 
 ## Q4. Independent boundary gates (5 points)
 
-An off-site domestic backup conflicts with factory-only scope, and network activation conflicts with the strict air-gap variant (2). More compute does not relocate those paths or authorize their use (1). Contain/block the proposal, preserve derivative and lifecycle constraints, assign owners and require repair/retest or an explicitly authorized changed requirement (2). No legal-compliance conclusion follows.
+An off-site domestic backup conflicts with factory-only scope, and network activation conflicts with the strict air-gap variant (2). More compute does not relocate those paths or authorize their use (1). Denied prohibited attempts remain BLOCKED, and an unrelated missing input cannot erase a known hard failure. Contain/block the proposal, preserve derivative and lifecycle constraints, assign owners and require repair/retest or an explicitly authorized changed requirement (2). No legal-compliance conclusion follows.
 
 ## Q5. Documented product scope, hypothetical proposal (5 points)
 
@@ -39,6 +39,6 @@ Source: Docker, *GPU support in Docker Desktop for Windows*, opening scope note,
 
 ## Lab observations and PM deliverable
 
-The fixture returns UNVERIFIED with weights 3.2596 GiB, KV 2 GiB, 8.7116 GiB including added margin, two required installed replicas and invented cost 20.18 AED per 1,000 assumed successes. These are arithmetic checks. The 25 tests also exercise invalid inputs, every lifecycle destination and actual loopback behavior. The native runner should complete serial 32/32 work; concurrent results vary and must include errors. The Docker path separately inspects configured constraints, records resolved base digest and removes its owned container/tag. Local Mac Docker execution is NOT COMPLETED when its engine is stopped; inspect the matching Linux CI result before claiming container evidence. Neither path benchmarks a model or measures physical residency.
+The fixture returns UNVERIFIED with weights 3.2596 GiB, KV 2 GiB, 8.7116 GiB including added margin, two required installed replicas and invented cost 20.18 AED per 1,000 assumed successes. These are arithmetic checks. The 29 tests also exercise invalid inputs, every lifecycle destination and actual loopback behavior. The native runner should complete serial 32/32 work; concurrent results vary and must include errors. The Docker path separately inspects configured constraints, records resolved base digest and removes its owned container/tag. Local Mac Docker execution is NOT COMPLETED when its engine is stopped; inspect the matching Linux CI result before claiming container evidence. Neither path benchmarks a model or measures physical residency.
 
 PM rubric (20 points): profile/memory 5; load/error/failure evidence 5; boundaries/operations 4; costs/provenance 3; decision/ownership 3. Require 12/20 plus hard-gate remediation. For the co-location scenario, identify shared host/memory/power/failure domains, combined allocations and measured failover behavior. A second process on the same laptop is not an independent disaster-recovery site.
