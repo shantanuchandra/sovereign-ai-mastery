@@ -11,7 +11,7 @@
 | Current progress | **Draft v4.2 reconciliation; prior learner-facing edition exists. Strict lifecycle simulator updated; independent human, assistive-technology, PDF tagging and real-workload verification NOT COMPLETED. HTML is primary.** |
 | Planned PM output | Evidence-based sovereignty investment brief, stakeholder map and phased roadmap |
 | Environment | Markdown and browser using fictional/synthetic data; no cloud spend required |
-| Primary sources checked | 20 November 2026; NIST AI RMF 1.0 Core |
+| Primary sources checked | 8 December 2026: NIST AI RMF 1.0 Core §5 and SP 800-207 official abstract; earlier excerpt dates retained |
 | Scope | Course-authored enterprise strategy framework, **not** statutory or provider certification |
 
 ## 1. Executive brief: what enterprise problem justifies the investment?
@@ -748,3 +748,6 @@ Prepare a **two-page release-board memo**, with a separate **six-part RCA**, cov
 
 [^nist-map-31]: NIST, *Artificial Intelligence Risk Management Framework 1.0*, NIST AI 100-1 (**2023**), [AI RMF Core, MAP 1.1 and MAP 1.4](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), directly checked **20 November 2026**. MAP 1.1 addresses documenting purposes, laws, expectations and prospective deployment settings; MAP 1.4 covers the clearly defined business value/context. **Neither** prescribes sovereign AI hosting or defines the course-authored investment categories.
 [^nist-manage-31]: NIST, *Artificial Intelligence Risk Management Framework 1.0*, NIST AI 100-1 (**2023**), [AI RMF Core, MANAGE 1.1 and MANAGE 2.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), directly checked **20 November 2026**. MANAGE 1.1 addresses the go/no-go determination; MANAGE 2.1 includes consideration of viable non-AI alternatives and resource constraints. The course's two-pass architecture choice is an instructional synthesis, not a named NIST decision algorithm.
+
+
+**Source edition watch (8 December 2026):** NIST's official AI RMF Core page identifies the 2023 version and states that a revision is in progress. This lesson uses version 1.0, not an unpublished successor. The official SP 800-207 abstract (August 2020) confirms that location and ownership alone confer no trust. Neither source establishes the fictional premises or air-gap policy as law. The curriculum owner must recheck the cited edition before changing the framework mapping.
