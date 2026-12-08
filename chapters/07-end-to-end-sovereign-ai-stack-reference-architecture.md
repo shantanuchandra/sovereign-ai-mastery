@@ -1,6 +1,6 @@
 # Module 07 — End-to-End Sovereign AI Stack & Reference Architecture
 
-**Educational draft; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026; all three public primary sources rechecked 8 December 2026. All factory examples and the four-plane taxonomy are course-authored. This lesson does not certify a product, facility or legal-compliance result.
+**Educational acceptance recorded 8 December 2026, subject to final candidate CI and publication; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026; all three public primary sources rechecked 8 December 2026. All factory examples and the four-plane taxonomy are course-authored. This lesson does not certify a product, facility or legal-compliance result.
 
 | At a glance | Scope |
 |---|---|
@@ -170,6 +170,6 @@ Inspected 25 November 2026; all three issuer pinpoints rechecked 8 December 2026
 
 Practice in [Architecture & Learning Studio](../learning/index.html) and compare a premises-only proposal with a country-scope counterfactual. The deterministic tool proposes requirements and evidence; it does not discover infrastructure. Attempt the architecture challenge, retain the first answer and export your reasoning with the lesson link. Independent assessment and manual accessibility review remain pending. Earlier educational releases retain their separate independent-review limitations.
 
-Read the [question-led carousel](../social/module-07/CAROUSEL.html) and [post draft](../social/module-07/POST.md). Separate facilitator solutions are excluded from the learner build. HTML is primary; PDF tagging and reading order have not been independently verified.
+Read the [question-led carousel](../social/module-07/CAROUSEL.html) and [LinkedIn post](../social/module-07/POST.md). Separate facilitator solutions are excluded from the learner build. HTML is primary; PDF tagging and reading order have not been independently verified.
 
 Module 08 will deepen data classification, transformations, embeddings, lineage and deletion semantics. Carry this module's artifact and lifecycle IDs into that work rather than creating an unrelated data inventory.

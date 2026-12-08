@@ -1,6 +1,6 @@
 # Module 07 architecture questions
 
-Educational draft. Fictional examples; independent assessment pending.
+Educational content. Fictional examples; independent assessment pending.
 
 ## Where does your local model depend on someone else?
 A fictional factory assistant may use local inference but remote embeddings, identity, telemetry or support. Trace the dependencies before choosing the architecture.
@@ -56,4 +56,4 @@ Record intended use, hard constraints, rejected options, owners, evidence, opera
 
 Connect the diagram to an accountable decision.
 
-Source/scope: Educational draft; independent review pending.
+Source/scope: Educational content; independent review pending.
