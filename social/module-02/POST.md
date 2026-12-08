@@ -30,6 +30,6 @@ Read the full lesson and lab: https://github.com/shantanuchandra/sovereign-ai-ma
 
 Carousel: https://github.com/shantanuchandra/sovereign-ai-mastery/blob/main/social/module-02/CAROUSEL.html
 
-Source for the real-product comparison in the lesson: Microsoft Learn, *Deployment types for Microsoft Foundry Models*, https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types (source reviewed 20 November 2026). The plant scenario is fictional and makes no assertion about an actual customer or Microsoft deployment.
+Source for the real-product comparison in the lesson: Microsoft Learn, *Deployment types for Microsoft Foundry Models*, https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types (source reviewed 8 December 2026). The plant scenario is fictional and makes no assertion about an actual customer or Microsoft deployment.
 
 #SovereignAI #AIProductManagement #EnterpriseAI #AIArchitecture

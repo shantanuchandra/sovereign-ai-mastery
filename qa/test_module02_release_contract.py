@@ -47,12 +47,16 @@ class Module02ReleaseContract(unittest.TestCase):
     def test_actual_provider_source_is_not_equated_with_certification(self):
         q5 = self.chapter.split("**5. Real product", 1)[1].split("### Question 6", 1)[0]
         self.assertIn("Standard and Regional Provisioned", q5)
-        self.assertIn("region-specific deployment", q5)
+        self.assertIn("Azure-geography deployment", q5)
         self.assertIn("Global types: May be processed in any Azure region", q5)
         self.assertIn("single physical factory premises", q5)
-        self.assertNotIn("Azure-geography-based deployment", q5)
+        self.assertNotIn("single-region", q5)
         self.assertIn("Data Zone", self.solution)
-        self.assertIn("deployment region", self.solution)
+        self.assertIn("across regions within that geography", self.solution)
+        self.assertNotIn("single-region", self.solution)
+        self.assertNotIn("single-region", self.deck)
+        self.assertIn("8 December 2026", self.chapter)
+        self.assertIn("8 December 2026", self.solution)
 
     def test_independent_references_are_course_context_not_sovereignty_standards(self):
         for link in ["airc.nist.gov/airmf-resources/airmf/5-sec-core/",
