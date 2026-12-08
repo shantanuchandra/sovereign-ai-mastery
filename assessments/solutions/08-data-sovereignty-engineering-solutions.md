@@ -1,6 +1,6 @@
 # Module 08 facilitator solutions and scoring rubric
 
-Author-generated educational draft, 27 November 2026. Keep excluded from the public reader build. Independent assessment NOT COMPLETED; source-repository visibility is not confidentiality.
+Author-generated educational draft, 8 December 2026. Keep excluded from the public reader build. Independent assessment NOT COMPLETED; source-repository visibility is not confidentiality.
 
 ## Q1. Derivatives and provenance (5 points)
 
@@ -22,7 +22,7 @@ Off-site OCR conflicts with unchanged factory-only handling of protected artifac
 
 SQLite's documented backup operation creates a snapshot of source state (1). A pre-retirement snapshot can therefore contain content absent from later live tables (1). The course application preserves a separate tombstone ledger, filters retrieval against it and reapplies retirement after restore; this is application behavior tested locally, not SQLite's automatic retention policy (2). Physical remnants, external copies, storage snapshots and comprehensive secure erasure remain unproved (1).
 
-Source: SQLite project, *SQLite Backup API*, §1, https://www.sqlite.org/backup.html. Inspected 2026-11-27. The course scenario is not a reported SQLite customer incident or defect claim.
+Source: SQLite project, *SQLite Backup API*, §1, https://www.sqlite.org/backup.html. Inspected 2026-12-08. The course scenario is not a reported SQLite customer incident or defect claim.
 
 ## Q6. Root-cause analysis and bounded closure (15 points)
 

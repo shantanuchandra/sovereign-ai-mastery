@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Apply ownership, access, location and lifecycle rules to every derivative, not only the source file. A retrieval result is reviewable when its source, transformation, tenant scope, retention state and recovery behavior can be traced.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Primary-source inspection: 27 November 2026. All enterprise examples are fictional. The lab demonstrates logical controls with synthetic data; it does not establish legal compliance, anonymization, geographic placement or secure erasure.
+**Educational draft; independent assessment and manual accessibility review pending.** Primary-source inspection: 8 December 2026. All enterprise examples are fictional. The lab demonstrates logical controls with synthetic data; it does not establish legal compliance, anonymization, geographic placement or secure erasure.
 
 | At a glance | Scope |
 |---|---|
@@ -91,7 +91,7 @@ flowchart LR
     B --> D
 ```
 
-*Course-authored lineage view: source documents create chunks/vectors and registered snapshots. A separate protected retirement ledger governs live deletion and retrieval; snapshot restoration reapplies that ledger. The diagram is an index into tests, not a map discovered from infrastructure.*
+*Course-authored lineage view: source documents create chunks/vectors and registered snapshots. A separate protected retirement ledger governs live deletion and retrieval; snapshot restoration reapplies that ledger. The diagram is an index into tests, not a map discovered from infrastructure. Text equivalent: intake must satisfy the unchanged site and connectivity policy before creating source rows; eligible rows produce chunks and vectors, then tenant and expiry filtering precede ranking. Register backups before copying. A missing registered copy leaves retirement UNVERIFIED; a structurally invalid snapshot is rejected before copying. Reapply the separate retirement ledger before serving restored rows. A denied prohibited route is BLOCKED, never a successful ingestion. Even favorable synthetic evidence permits review, not physical erasure or deployment approval.*
 
 ## 5. UAE/GCC case and comparison
 
@@ -164,7 +164,7 @@ Follow derivatives through transformation, retrieval, retirement and recovery. F
 
 ## 13. Source-quoted evidence ledger
 
-Primary sources inspected 27 November 2026. Course policies, factory assumptions and toy algorithms are not official standards. SQLite features are described within their documented scope; no production storage system was assessed.
+Primary sources inspected 8 December 2026. Course policies, factory assumptions and toy algorithms are not official standards. SQLite features are described within their documented scope; no production storage system was assessed.
 
 | ID | Exact short quotation | Source and pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -173,10 +173,10 @@ Primary sources inspected 27 November 2026. Course policies, factory assumptions
 | D3 | “ordinary tables” | SQLite PRAGMA secure_delete limitation[^securedelete] | Do not extrapolate one deletion setting into comprehensive erasure |
 | D4 | “potential risks” | NIST SP 800-188, abstract[^nist] | Evaluate release risks; not a universal anonymity threshold |
 
-[^foreignkeys]: SQLite project, *Foreign Key Support*, §2 and §4.3, rolling documentation, https://www.sqlite.org/foreignkeys.html. Verified: 2026-11-27.
-[^backup]: SQLite project, *SQLite Backup API*, §1, rolling documentation, https://www.sqlite.org/backup.html. Verified: 2026-11-27. The lab uses Python's SQLite backup interface locally; publisher behavior is not a retention guarantee.
-[^securedelete]: SQLite project, *PRAGMA Statements*, secure_delete limitation, rolling documentation, https://www.sqlite.org/pragma.html#pragma_secure_delete. Verified: 2026-11-27. No comprehensive secure-erasure implementation or FTS database was tested here.
-[^nist]: NIST, *De-Identifying Government Datasets: Techniques and Governance*, SP 800-188 (September 2023), abstract in the official PDF, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-188.pdf. Verified: 2026-11-27. Government guidance is not a legal determination for the fictional enterprise.
+[^foreignkeys]: SQLite project, *Foreign Key Support*, §2 and §4.3, rolling documentation, https://www.sqlite.org/foreignkeys.html. Verified: 2026-12-08.
+[^backup]: SQLite project, *SQLite Backup API*, §1, rolling documentation, https://www.sqlite.org/backup.html. Verified: 2026-12-08. The lab uses Python's SQLite backup interface locally; publisher behavior is not a retention guarantee.
+[^securedelete]: SQLite project, *PRAGMA Statements*, secure_delete limitation, rolling documentation, https://www.sqlite.org/pragma.html#pragma_secure_delete. Verified: 2026-12-08. No comprehensive secure-erasure implementation or FTS database was tested here.
+[^nist]: NIST, *De-Identifying Government Datasets: Techniques and Governance*, SP 800-188 (September 2023), official publication abstract, https://csrc.nist.gov/pubs/sp/800/188/final. Verified: 2026-12-08. Government guidance is not a legal determination for the fictional enterprise.
 
 ## 14. Practice, publication and next module
 

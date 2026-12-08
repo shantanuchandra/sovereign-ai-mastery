@@ -54,16 +54,16 @@ Source/scope: Course-authored root-cause exercise.
 
 Under the fictional factory-only rule, off-site OCR is a conflict even when final inference is local. Source, extracted text, prompts, diagnostics, backups and support paths need explicit boundaries.
 
-Keep physical location and connectivity as separate gates.
+A denied prohibited route is still a failed gate.
 
 Source/scope: Enterprise scenario assumption, not a legal conclusion.
 
 ## 8. What evidence belongs in the data-control specification?
 
-Record purpose, owner, tenant scope, lineage, approved routes, expiry, retirement, backup inventory and restore tests. Unknown copies, legal holds and physical erasure need separate evidence.
+Record purpose, owner, tenant scope, lineage, approved routes, expiry, retirement, backup inventory and restore tests. Missing registered backups remain unresolved. Legal holds and physical erasure need separate evidence.
 
 Make a bounded recommendation with owners and review dates.
 
 Source/scope: Educational draft; independent review pending.
 
-Primary source: SQLite, *SQLite Backup API*, section 1, https://www.sqlite.org/backup.html. Verified: 2026-11-27. All factory examples and retirement policies are course-authored.
+Primary source: SQLite, *SQLite Backup API*, section 1, https://www.sqlite.org/backup.html. Verified: 2026-12-08. All factory examples and retirement policies are course-authored.

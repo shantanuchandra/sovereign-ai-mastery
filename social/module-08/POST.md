@@ -14,4 +14,4 @@ Module 08 includes a synthetic, CPU-only pipeline, 28 tests and a reusable data-
 
 [Read the lesson](../../chapters/08-data-sovereignty-engineering.md) and explore the [eight-question HTML deck](CAROUSEL.html).
 
-[^backup]: SQLite project, *SQLite Backup API*, section 1, https://www.sqlite.org/backup.html. Verified: 2026-11-27. The course application is hypothetical; no customer incident or production erasure claim is asserted.
+[^backup]: SQLite project, *SQLite Backup API*, section 1, https://www.sqlite.org/backup.html. Verified: 2026-12-08. The course application is hypothetical; no customer incident or production erasure claim is asserted.
