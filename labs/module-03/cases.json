@@ -59,7 +59,63 @@
         "external_management_path": true,
         "offsite_derivative_attempt": true,
         "offline_licence_available": true,
-        "capacity_feasible": true
+        "capacity_feasible": true,
+        "routes": [
+          {
+            "kind": "source",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "preprocess",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "inference",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "retrieval",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "output",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "telemetry",
+            "site": "FACTORY-A",
+            "network_scope": "external",
+            "prohibited_attempt": "blocked"
+          },
+          {
+            "kind": "backup",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "support",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "activation_update",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          }
+        ]
       },
       "claims": [
         {
@@ -101,7 +157,63 @@
         "external_management_path": true,
         "offsite_derivative_attempt": false,
         "offline_licence_available": true,
-        "capacity_feasible": true
+        "capacity_feasible": true,
+        "routes": [
+          {
+            "kind": "source",
+            "site": "OT-FACILITY",
+            "network_scope": "none",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "preprocess",
+            "site": "OT-FACILITY",
+            "network_scope": "none",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "inference",
+            "site": "OT-FACILITY",
+            "network_scope": "none",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "retrieval",
+            "site": "OT-FACILITY",
+            "network_scope": "none",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "output",
+            "site": "OT-FACILITY",
+            "network_scope": "none",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "telemetry",
+            "site": "OT-FACILITY",
+            "network_scope": "none",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "backup",
+            "site": "OT-FACILITY",
+            "network_scope": "none",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "support",
+            "site": "OT-FACILITY",
+            "network_scope": "external",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "activation_update",
+            "site": "OT-FACILITY",
+            "network_scope": "none",
+            "prohibited_attempt": "none"
+          }
+        ]
       },
       "claims": [
         {
@@ -135,7 +247,63 @@
         "external_management_path": false,
         "offsite_derivative_attempt": false,
         "offline_licence_available": false,
-        "capacity_feasible": true
+        "capacity_feasible": true,
+        "routes": [
+          {
+            "kind": "source",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "preprocess",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "inference",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "retrieval",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "output",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "telemetry",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "backup",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "support",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "activation_update",
+            "site": "FACTORY-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          }
+        ]
       },
       "claims": [
         {

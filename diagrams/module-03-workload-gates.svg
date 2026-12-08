@@ -24,5 +24,6 @@
 <path class="edge" d="M404 652 H198 V736"/><text x="304" y="643" text-anchor="middle" class="label">NO</text>
 <path class="edge" d="M716 652 H912 V736"/><text x="818" y="643" text-anchor="middle" class="label">YES</text>
 <rect class="stop" x="30" y="739" rx="12" width="351" height="72"/><text x="205" y="769" text-anchor="middle" class="white">STOP: NOT FEASIBLE</text><text x="205" y="794" text-anchor="middle" class="white" style="font-size:15px">under current constraints</text>
-<rect class="node" x="731" y="739" rx="12" width="356" height="72"/><text x="909" y="767" text-anchor="middle" class="text">Compare eligible options</text><text x="909" y="789" text-anchor="middle" class="small">Recovery, quality, costs, exit; verify</text>
+<rect class="node" x="731" y="739" rx="12" width="356" height="96"/><text x="909" y="767" text-anchor="middle" class="text">Compare eligible options</text><text x="909" y="789" text-anchor="middle" class="small">Recovery, quality, cost and exit</text>
+<text x="909" y="813" text-anchor="middle" class="small">Conditional evidence-backed decision</text>
 </svg>
