@@ -27,11 +27,13 @@ def similarity(a,b):
 class Pipeline:
     def __init__(self,root,site='PLANT-A',country='UAE',airgap=True):
         if not isinstance(site,str) or not site.strip() or not isinstance(country,str) or not country.strip() or type(airgap) is not bool:raise ValueError('explicit site, country and Boolean connectivity policy required')
-        self.root=Path(root)
+        self.root=Path(root).absolute()
+        if any(p.is_symlink() for p in (self.root,*self.root.parents)):raise ValueError('symlink ancestor rejected')
         if self.root.is_symlink():raise ValueError('symlink root rejected')
         marker=self.root/'.module08-lab'
         policy=json.dumps({'version':2,'site':site,'country':country,'airgap':airgap},sort_keys=True)
-        if self.root.exists():
+        existing=self.root.exists()
+        if existing:
             if not marker.is_file() or marker.is_symlink():raise ValueError('not an owned lab directory')
             if marker.read_text()!=policy:raise ValueError('BLOCKED: missing or changed persisted scenario policy')
             if not (self.root/'ledger.sqlite').is_file():raise ValueError('missing deletion ledger; fail closed')
@@ -43,6 +45,10 @@ class Pipeline:
             if (self.root/name).is_symlink():raise ValueError('symlink database rejected')
         if (self.root/'store.sqlite').exists() and not (self.root/'ledger.sqlite').exists():raise ValueError('missing deletion ledger; fail closed')
         self.ledger=sqlite3.connect(self.root/'ledger.sqlite')
+        if existing:
+            tables={r[0] for r in self.ledger.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if not {'tombstones','backups','events'}.issubset(tables):
+                self.ledger.close();raise ValueError('UNVERIFIED: invalid deletion ledger; fail closed')
         self.ledger.executescript('CREATE TABLE IF NOT EXISTS tombstones(tenant TEXT,id TEXT,PRIMARY KEY(tenant,id)); CREATE TABLE IF NOT EXISTS backups(name TEXT PRIMARY KEY); CREATE TABLE IF NOT EXISTS events(action TEXT,tenant TEXT,id TEXT);')
         self.db=sqlite3.connect(self.root/'store.sqlite')
         self.db.execute('PRAGMA foreign_keys=ON')
@@ -55,6 +61,7 @@ class Pipeline:
 
     def owned_file(self,name):
         identifier(name)
+        if name in ('store','ledger'):raise ValueError('reserved database name')
         p=self.root/(name+'.sqlite')
         if p.is_symlink():raise ValueError('symlink artifact rejected')
         return p
@@ -106,10 +113,11 @@ class Pipeline:
     def snapshot(self,name):
         p=self.owned_file(name)
         if p.exists():raise ValueError('snapshot already exists')
+        with self.ledger:self.ledger.execute('INSERT INTO backups VALUES(?)',(name,))
+        # Register before copying; a failed copy remains an unresolved known artifact.
         target=sqlite3.connect(p)
         try:self.db.backup(target)
         finally:target.close()
-        with self.ledger:self.ledger.execute('INSERT INTO backups VALUES(?)',(name,))
         return p
 
     def apply_tombstones(self):
@@ -134,15 +142,21 @@ class Pipeline:
     def restore(self,name):
         p=self.owned_file(name)
         if not self.ledger.execute('SELECT 1 FROM backups WHERE name=?',(name,)).fetchone() or not p.is_file():raise ValueError('unknown or missing snapshot')
-        source=sqlite3.connect(p)
-        try:source.backup(self.db)
+        source=sqlite3.connect(p.as_uri()+'?mode=ro',uri=True)
+        try:
+            if source.execute('PRAGMA quick_check').fetchone()!=('ok',):raise ValueError('invalid snapshot')
+            if source.execute('PRAGMA foreign_key_check').fetchone():raise ValueError('snapshot lineage invalid')
+            tables={r[0] for r in source.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if tables!={'docs','chunks'}:raise ValueError('invalid snapshot schema')
+            source.backup(self.db)
         finally:source.close()
         self.apply_tombstones()
 
     def remove_snapshot(self,name):
         p=self.owned_file(name)
         if not self.ledger.execute('SELECT 1 FROM backups WHERE name=?',(name,)).fetchone():raise ValueError('unknown snapshot')
-        p.unlink(missing_ok=True)
+        if not p.is_file():raise ValueError('UNVERIFIED: registered snapshot missing; investigate disposition')
+        p.unlink()
         with self.ledger:self.ledger.execute('DELETE FROM backups WHERE name=?',(name,))
 
 

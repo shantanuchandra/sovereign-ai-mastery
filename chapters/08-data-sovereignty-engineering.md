@@ -63,13 +63,13 @@ Store parent IDs, source representation/hash and transformation identity so a st
 
 Expiry excludes records from retrieval before row removal. Retirement writes a durable tombstone to a separate ledger, then deletes the live document and child chunks/vectors. SQLite documents that foreign keys must be enabled per connection; the lab both enables and checks that setting.[^foreignkeys] The relationship alone is not proof that a control ran; tests inspect the child-row result.
 
-The SQLite Backup API documents a snapshot copy.[^backup] A snapshot taken before retirement can contain prior content. Our application layer therefore preserves its separate ledger and reapplies tombstones after restore before results are exposed. This behavior is implemented and tested here; it is not an automatic SQLite retention feature.
+The SQLite Backup API documents a snapshot copy.[^backup] A snapshot taken before retirement can contain prior content. Our application layer therefore preserves its separate ledger and reapplies tombstones after restore before results are exposed. This is application behavior, not an automatic SQLite retention feature. Register snapshots before copying, retain unresolved inventory when a registered file is missing, and reject corrupt or wrong-schema snapshots before restoring. Empty replacement ledgers fail closed; valid-looking malicious replacement or rollback is not authenticated by this lab.
 
 Deleting live rows is not a secure-erasure conclusion. SQLite's secure-delete documentation describes table-scope limitations, including potential traces in virtual-table shadow tables.[^securedelete] This lab does not use FTS or implement a comprehensive erasure procedure. Unknown copies, journals, storage snapshots and physical media remain outside its assurance.
 
 ### 8.6 Data egress, geographic controls, and cross-boundary flows
 
-Reject a declared source country, site or preprocessing destination that conflicts with the unchanged policy. Reject network transport under the physical-air-gap variant. Switching to connected operation does not relax the physical-site rule; the tests exercise that distinction.
+Reject a declared source country, site or preprocessing destination that conflicts with the unchanged policy. The owned-root marker binds the declared scenario policy across reopening. Missing or changed policy fails closed. Intake declares route scope and attempted outcome: external routes are prohibited at named premises, and all network routes are prohibited under the physical-air-gap variant, even if denied. Missing route evidence prevents ingestion. Connected operation permits declared internal networking only. These are declaration checks, not observed network isolation.
 
 The program writes under an owned local root, but cannot discover whether that folder is synchronized, remotely mounted or replicated. Inspect the actual infrastructure before making a residency claim. Keep the Module 07 lifecycle register: prompts, derived vectors, speech/OCR, diagnostics, telemetry, backups, support, activation, updates and failover all need approved paths. No support or activation service exists in this small demo; that does not establish their absence from a deployed system.
 
@@ -110,7 +110,7 @@ python3 -m unittest discover -s labs/module-08 -p 'test_*.py' -v
 
 Python 3.11+ standard library/SQLite, CPU only; no Docker, model, cloud account or cost. The demo owns a temporary directory and cleans it up. Verification here uses Python 3.13 on macOS; the course target remains Apple Silicon/16 GB. Allow 90 minutes for the lab and lifecycle mutations.
 
-Expected synthetic observations: one tenant-A result before retirement; an UNVERIFIED retirement state while a registered backup exists; zero tenant-A results after restoring that old backup with tombstones reapplied. Tenant B remains retrievable under its own supplied scope. Nineteen tests cover provenance, classification, expiry, cascade deletion, restore/reopen, input rejection and bounded snapshot handling.
+Expected synthetic observations: one tenant-A result before retirement; an UNVERIFIED retirement state while a registered backup exists; zero tenant-A results after restoring that old backup with tombstones reapplied. Tenant B remains retrievable under its own supplied scope. Twenty-eight tests cover provenance, classification, expiry, cascade deletion, restore/reopen, input rejection and bounded snapshot handling.
 
 Acceptance requires the actual output, a lineage table, one negative test and a bounded conclusion. Removing a registered snapshot can support further review; it never proves every copy or physical remnant is gone. Do not use secrets or real customer records.
 

@@ -108,6 +108,22 @@ class DataPipelineTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'BLOCKED'):other.ingest(r)
             self.assertEqual(other.db.execute('SELECT count(*) FROM docs').fetchone()[0],0)
         finally:other.close()
+    def test_symlink_ancestor_rejected(self):
+        link=Path(self.temp.name)/'alias';link.symlink_to(self.root.parent,target_is_directory=True)
+        with self.assertRaisesRegex(ValueError,'symlink'):Pipeline(link/'lab')
+    def test_empty_replaced_ledger_fails_closed(self):
+        self.ingest_all();self.p.retire('plant_a','manual_a');self.p.close()
+        ledger=self.root/'ledger.sqlite';ledger.unlink();ledger.touch()
+        with self.assertRaisesRegex(ValueError,'invalid deletion ledger'):Pipeline(self.root)
+    def test_missing_registered_snapshot_is_not_disposition(self):
+        path=self.p.snapshot('lost');path.unlink()
+        with self.assertRaisesRegex(ValueError,'UNVERIFIED'):self.p.remove_snapshot('lost')
+        self.assertEqual(self.p.retire('plant_a','manual_a')['state'],'UNVERIFIED')
+    def test_wrong_schema_snapshot_rejected_before_restore(self):
+        self.ingest_all();path=self.p.snapshot('bad');path.unlink()
+        with sqlite3.connect(path) as db:db.execute('CREATE TABLE unrelated(x)')
+        with self.assertRaisesRegex(ValueError,'invalid snapshot schema'):self.p.restore('bad')
+        self.assertTrue(self.p.query('plant_a','pump','2026-11-26'))
     def test_toy_similarity_is_bounded_and_not_semantic(self):
         self.assertAlmostEqual(similarity(vector('pump pump'),vector('pump')),1)
         self.assertEqual(similarity(vector('pump'),vector('motor')),0)
