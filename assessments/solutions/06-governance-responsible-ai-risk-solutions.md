@@ -1,6 +1,6 @@
 # Module 06 facilitator solutions and scoring rubric
 
-25 November 2026. Educational draft. This file is public in the source repository but deliberately excluded from the learner build. Author-generated answers; no independent assessor has approved them.
+Updated 8 December 2026. Educational draft. This file is public in the source repository but deliberately excluded from the learner build. Author-generated answers; no independent assessor has approved them.
 
 ## Q1. Decision rights (5 points)
 

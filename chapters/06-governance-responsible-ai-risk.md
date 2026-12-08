@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Give named people authority to restrict, stop and retest an AI system. A risk register becomes useful when each risk connects to an intended use, an observable control, versioned evidence and an accountable decision.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026; all seven public issuer pinpoints rechecked 8 December 2026. This chapter offers a course-authored operating model, not ISO certification, a legal opinion or proof of production safety. Historical author self-audits are recorded in the repository; current technical/security/source self-review recorded; editorial and independent review remain pending.
+**Educational draft; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026; all seven public issuer pinpoints rechecked 8 December 2026. This chapter offers a course-authored operating model, not ISO certification, a legal opinion or proof of production safety. Historical author self-audits are recorded in the repository; current technical/security/source self-review recorded; editorial/accessibility/assessment self-review recorded separately; independent review remains pending.
 
 | At a glance | Working scope |
 |---|---|
@@ -234,4 +234,4 @@ Use [Architecture & Learning Studio](../learning/index.html), generate a premise
 
 Change one constraint from premises to country scope and compare which routes become candidates. That counterfactual changes the scenario requirement; it does not establish legal permission. Studio keeps learning progress locally, supports explicit export and never authenticates vendor or facility claims.
 
-Explore the [eight-question HTML carousel](../social/module-06/CAROUSEL.html) and [accompanying post](../social/module-06/POST.md). Module 07 will turn these governance decisions into an end-to-end physical-to-application reference architecture, with explicit data, compute, management and control planes. The seven-topic learning package is available as a draft while independent assessment and manual accessibility review remain open.
+Explore the [eight-question HTML carousel](../social/module-06/CAROUSEL.html) and [accompanying post](../social/module-06/POST.md). Module 07 will turn these governance decisions into an end-to-end physical-to-application reference architecture, with explicit data, compute, management and control planes. The learning package remains a draft pending final educational acceptance. Independent assessment and manual accessibility review remain open.
