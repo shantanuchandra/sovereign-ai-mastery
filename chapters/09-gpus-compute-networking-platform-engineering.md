@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Size an admissible workload on the permitted compute, then test it under load and failure. Weight memory, average throughput and a healthy container each answer only part of the capacity question.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Sources inspected 27 November 2026. Enterprise examples and sizing inputs are fictional. The lab runs synthetic CPU work, not a language model or accelerator benchmark. A favorable worksheet result never certifies a deployment.
+**Educational draft; independent assessment and manual accessibility review pending.** Sources inspected 8 December 2026. Enterprise examples and sizing inputs are fictional. The lab runs synthetic CPU work, not a language model or accelerator benchmark. A favorable worksheet result never certifies a deployment.
 
 | At a glance | Scope |
 |---|---|
@@ -173,22 +173,22 @@ Budget the whole running profile. Separate placement, resource controls, identit
 
 ## 13. Source-quoted evidence ledger
 
-Primary documentation inspected 27 November 2026. Formulae, thresholds and factory assumptions are course-authored. No accelerator, Kubernetes cluster, factory or production service was assessed.
+Primary documentation inspected 8 December 2026. Formulae, thresholds and factory assumptions are course-authored. No accelerator, Kubernetes cluster, factory or production service was assessed.
 
 | ID | Exact short quotation | Source and pinpoint | Interpretation and limit | Checked |
 |---|---|---|---|---|
-| C1 | “no resource constraints” | Docker resource constraints, opening paragraph[^resources] | Configure and inspect limits; not a claim that limits prove security | 2026-11-27 |
-| C2 | “CPU throttling”; “reactively” | Kubernetes resource management, enforcement section[^kubernetes] | CPU and memory enforcement differ; no particular workload outcome inferred | 2026-11-27 |
-| C3 | “only available on Windows” | Docker Desktop GPU support, opening scope note[^gpu] | Applies to described `--gpus` passthrough, not every acceleration product | 2026-11-27 |
-| C4 | “insecure by default” | Docker port publishing, Important note[^ports] | Inspect exposure; this lab publishes no host ports | 2026-11-27 |
-| C5 | “overrides” | Docker CLI, DOCKER_CONTEXT environment-variable row[^context] | Inspect the effective context before accepting an endpoint | 2026-11-27 |
+| C1 | “no resource constraints” | Docker resource constraints, opening paragraph[^resources] | Configure and inspect limits; not a claim that limits prove security | 2026-12-08 |
+| C2 | “CPU throttling”; “reactively” | Kubernetes resource management, enforcement section[^kubernetes] | CPU and memory enforcement differ; no particular workload outcome inferred | 2026-12-08 |
+| C3 | “only available on Windows” | Docker Desktop GPU support, opening scope note[^gpu] | Applies to described `--gpus` passthrough, not every acceleration product | 2026-12-08 |
+| C4 | “insecure by default” | Docker port publishing, Important note[^ports] | Inspect exposure; this lab publishes no host ports | 2026-12-08 |
+| C5 | “overrides” | Docker CLI, DOCKER_CONTEXT environment-variable row[^context] | Inspect the effective context before accepting an endpoint | 2026-12-08 |
 
-[^resources]: Docker, *Resource constraints*, opening and CPU/memory sections, rolling documentation, https://docs.docker.com/engine/containers/resource_constraints/. Verified: 2026-11-27.
-[^kubernetes]: Kubernetes project, *Resource Management for Pods and Containers*, requests/limits and enforcement sections, rolling documentation, https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/. Verified: 2026-11-27. No Kubernetes deployment was executed here.
-[^gpu]: Docker, *GPU support in Docker Desktop for Windows*, opening note and prerequisites, rolling documentation, https://docs.docker.com/desktop/features/gpu/. Verified: 2026-11-27. Scope explicitly separates Linux-container `--gpus` passthrough from other acceleration such as Docker Model Runner; those other paths were not tested.
-[^ports]: Docker, *Port publishing and mapping*, Important note and localhost examples, rolling documentation, https://docs.docker.com/engine/network/port-publishing/. Verified: 2026-11-27. Container network configuration is not proof of the physical host's entire network boundary.
+[^resources]: Docker, *Resource constraints*, opening and CPU/memory sections, rolling documentation, https://docs.docker.com/engine/containers/resource_constraints/. Verified: 2026-12-08.
+[^kubernetes]: Kubernetes project, *Resource Management for Pods and Containers*, requests/limits and enforcement sections, rolling documentation, https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/. Verified: 2026-12-08. No Kubernetes deployment was executed here.
+[^gpu]: Docker, *GPU support in Docker Desktop for Windows*, opening note and prerequisites, rolling documentation, https://docs.docker.com/desktop/features/gpu/. Verified: 2026-12-08. Scope explicitly separates Linux-container `--gpus` passthrough from other acceleration such as Docker Model Runner; those other paths were not tested.
+[^ports]: Docker, *Port publishing and mapping*, Important note and localhost examples, rolling documentation, https://docs.docker.com/engine/network/port-publishing/. Verified: 2026-12-08. Container network configuration is not proof of the physical host's entire network boundary.
 
-[^context]: Docker, *docker CLI*, Environment variables, DOCKER_CONTEXT row, rolling documentation, https://docs.docker.com/reference/cli/docker/. Verified: 2026-11-27. This is endpoint-selection behavior, not assurance about the underlying host or build infrastructure.
+[^context]: Docker, *docker CLI*, Environment variables, DOCKER_CONTEXT row, rolling documentation, https://docs.docker.com/reference/cli/docker/. Verified: 2026-12-08. This is endpoint-selection behavior, not assurance about the underlying host or build infrastructure.
 
 ## 14. Practice, publication and next module
 

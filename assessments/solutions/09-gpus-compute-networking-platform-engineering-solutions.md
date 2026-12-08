@@ -1,6 +1,6 @@
 # Module 09 facilitator solutions and scoring rubric
 
-27 November 2026. Course-authored educational key; excluded from the public reader build, not confidential in the source repository. No independent assessment or production approval.
+8 December 2026. Course-authored educational key; excluded from the public reader build, not confidential in the source repository. No independent assessment or production approval.
 
 ## Q1. Whole running profile (5 points)
 
@@ -10,7 +10,7 @@ Weights are one allocation (1). Context, cached keys/values, concurrent sequence
 
 Kubernetes requests inform placement; limits govern runtime resource use (2). Official documentation describes CPU throttling and reactive memory enforcement, so declarations alone do not establish measured throughput or freedom from termination (1). Authorization/tenant boundaries and real physical placement need distinct controls/evidence (2).
 
-Source: Kubernetes project, *Resource Management for Pods and Containers*, requests/limits and enforcement sections, https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/. Inspected 2026-11-27. No cluster was tested in this course lab.
+Source: Kubernetes project, *Resource Management for Pods and Containers*, requests/limits and enforcement sections, https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/. Inspected 2026-12-08. No cluster was tested in this course lab.
 
 ## Q3. Reproducible arithmetic (5 points)
 
@@ -24,7 +24,7 @@ An off-site domestic backup conflicts with factory-only scope, and network activ
 
 Docker scopes described Linux-container `--gpus` passthrough to Windows with the WSL 2 backend (1). It distinguishes other acceleration, including Docker Model Runner; do not overgeneralize to every Docker-related GPU capability on macOS (1). Require exact host/runtime/backend, compatible model/kernel/precision, memory and representative task measurements, plus rights and boundary checks (2). This module tests synthetic CPU work; it supplies no CUDA/Metal/Model Runner/GPU evidence (1).
 
-Source: Docker, *GPU support in Docker Desktop for Windows*, opening scope note, https://docs.docker.com/desktop/features/gpu/. Inspected 2026-11-27. The proposed supplier/customer is hypothetical, not an actual reported incident.
+Source: Docker, *GPU support in Docker Desktop for Windows*, opening scope note, https://docs.docker.com/desktop/features/gpu/. Inspected 2026-12-08. The proposed supplier/customer is hypothetical, not an actual reported incident.
 
 ## Q6. Root-cause analysis and bounded closure (15 points)
 

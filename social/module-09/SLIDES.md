@@ -40,7 +40,7 @@ Docker scopes Linux-container --gpus passthrough to Windows with WSL 2 and descr
 
 Require an exact supported backend and measured profile.
 
-Source/scope: Docker Desktop GPU scope note, checked 27 Nov 2026.
+Source/scope: Docker Desktop GPU scope note, checked 8 Dec 2026.
 
 ## 6. Can two processes share one disaster?
 
@@ -66,4 +66,4 @@ Make the sizing decision conditional and reviewable.
 
 Source/scope: Educational draft; independent assessment pending.
 
-Primary source: Docker, *GPU support in Docker Desktop for Windows*, scope note, https://docs.docker.com/desktop/features/gpu/. Verified: 2026-11-27. Scope is Linux-container --gpus passthrough; do not generalize to other acceleration.
+Primary source: Docker, *GPU support in Docker Desktop for Windows*, scope note, https://docs.docker.com/desktop/features/gpu/. Verified: 2026-12-08. Scope is Linux-container --gpus passthrough; do not generalize to other acceleration.
