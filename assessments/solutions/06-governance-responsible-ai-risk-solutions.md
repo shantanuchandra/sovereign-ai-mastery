@@ -22,7 +22,7 @@ Use known incorrect/relevant manual passages to test whether an explanation fait
 
 Microsoft Learn describes exporting a PDF scorecard with responsible-AI metadata/insights for offline sharing. This is documented product behavior, not an observation of a deployed customer pipeline (2). It does not establish that compute, storage, telemetry, activation or support operate within an air-gapped factory (1). Request version-specific architecture, supported workload/deployment mode, full data/control routes, licence/update requirements and actual on-site/offline validation before changing the decision (2). No Azure account or deployment was tested here.
 
-Source: Microsoft Learn, *Assess AI systems by using the Responsible AI dashboard*, Azure ML API v2 documentation, introduction/components, https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?view=azureml-api-2. Inspected 2026-11-25. Do not portray the hypothetical salesperson as a documented Microsoft incident.
+Source: Microsoft Learn, *Assess AI systems by using the Responsible AI dashboard*, Azure ML API v2 documentation, introduction/components, https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?view=azureml-api-2. Inspected 2026-11-25; rechecked 2026-12-08. Do not portray the hypothetical salesperson as a documented Microsoft incident.
 
 ## Q6. Evidence transitions and root-cause analysis (15 points)
 
