@@ -27,18 +27,28 @@ def similarity(a,b):
 class Pipeline:
     def __init__(self,root,site='PLANT-A',country='UAE',airgap=True):
         if not isinstance(site,str) or not site.strip() or not isinstance(country,str) or not country.strip() or type(airgap) is not bool:raise ValueError('explicit site, country and Boolean connectivity policy required')
-        self.root=Path(root)
+        self.root=Path(root).absolute()
+        if any(p.is_symlink() for p in (self.root,*self.root.parents)):raise ValueError('symlink ancestor rejected')
         if self.root.is_symlink():raise ValueError('symlink root rejected')
         marker=self.root/'.module08-lab'
-        if self.root.exists():
-            if not marker.is_file() or marker.is_symlink() or marker.read_text()!='synthetic-v1':raise ValueError('not an owned lab directory')
+        policy=json.dumps({'version':2,'site':site,'country':country,'airgap':airgap},sort_keys=True)
+        existing=self.root.exists()
+        if existing:
+            if not marker.is_file() or marker.is_symlink():raise ValueError('not an owned lab directory')
+            if marker.read_text()!=policy:raise ValueError('BLOCKED: missing or changed persisted scenario policy')
+            if not (self.root/'ledger.sqlite').is_file():raise ValueError('missing deletion ledger; fail closed')
+            if not (self.root/'store.sqlite').is_file():raise ValueError('missing store; fail closed')
         else:
-            self.root.mkdir(parents=True);marker.write_text('synthetic-v1')
+            self.root.mkdir(parents=True);marker.write_text(policy)
         self.root=self.root.resolve();self.site=site;self.country=country;self.airgap=airgap
         for name in ('store.sqlite','ledger.sqlite'):
             if (self.root/name).is_symlink():raise ValueError('symlink database rejected')
         if (self.root/'store.sqlite').exists() and not (self.root/'ledger.sqlite').exists():raise ValueError('missing deletion ledger; fail closed')
         self.ledger=sqlite3.connect(self.root/'ledger.sqlite')
+        if existing:
+            tables={r[0] for r in self.ledger.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if not {'tombstones','backups','events'}.issubset(tables):
+                self.ledger.close();raise ValueError('UNVERIFIED: invalid deletion ledger; fail closed')
         self.ledger.executescript('CREATE TABLE IF NOT EXISTS tombstones(tenant TEXT,id TEXT,PRIMARY KEY(tenant,id)); CREATE TABLE IF NOT EXISTS backups(name TEXT PRIMARY KEY); CREATE TABLE IF NOT EXISTS events(action TEXT,tenant TEXT,id TEXT);')
         self.db=sqlite3.connect(self.root/'store.sqlite')
         self.db.execute('PRAGMA foreign_keys=ON')
@@ -51,17 +61,24 @@ class Pipeline:
 
     def owned_file(self,name):
         identifier(name)
+        if name in ('store','ledger'):raise ValueError('reserved database name')
         p=self.root/(name+'.sqlite')
         if p.is_symlink():raise ValueError('symlink artifact rejected')
         return p
 
     def ingest(self,record):
         if not isinstance(record,dict):raise ValueError('record must be object')
-        doc=identifier(record.get('id'));tenant=identifier(record.get('tenant'))
-        if record.get('site')!=self.site or record.get('country')!=self.country or record.get('preprocess_site')!=self.site:raise ValueError('BLOCKED: declared site/country conflict')
+        locations=(('site',self.site),('country',self.country),('preprocess_site',self.site))
+        if any(isinstance(record.get(k),str) and record[k].strip() and record[k]!=expected for k,expected in locations):raise ValueError('BLOCKED: declared site/country conflict')
         transport=record.get('transport')
-        if transport not in ('local','media','network'):raise ValueError('unknown transport')
-        if self.airgap and transport=='network':raise ValueError('BLOCKED: physical air-gap conflict')
+        scope=record.get('route_scope');attempt=record.get('route_attempt')
+        # Known adverse declarations take precedence over incomplete evidence.
+        if scope=='external' or (self.airgap and (transport=='network' or scope=='internal_network')):raise ValueError('BLOCKED: prohibited route, even if denied')
+        if any(not isinstance(record.get(k),str) or not record[k].strip() for k,_ in locations):raise ValueError('UNVERIFIED: location evidence missing or malformed')
+        if transport not in ('local','media','network') or scope not in ('local','media','internal_network') or attempt not in ('completed','denied'):raise ValueError('UNVERIFIED: route evidence missing or malformed')
+        if scope!={'local':'local','media':'media','network':'internal_network'}[transport]:raise ValueError('BLOCKED: inconsistent route scope')
+        if attempt=='denied':raise ValueError('BLOCKED: denied route is not ingestion success')
+        doc=identifier(record.get('id'));tenant=identifier(record.get('tenant'))
         if record.get('classification') not in ('public','internal','restricted'):raise ValueError('classification required')
         if not isinstance(record.get('owner'),str) or not record['owner'].strip():raise ValueError('owner required')
         try:expiry=date.fromisoformat(record.get('expires')).isoformat()
@@ -98,10 +115,11 @@ class Pipeline:
     def snapshot(self,name):
         p=self.owned_file(name)
         if p.exists():raise ValueError('snapshot already exists')
+        with self.ledger:self.ledger.execute('INSERT INTO backups VALUES(?)',(name,))
+        # Register before copying; a failed copy remains an unresolved known artifact.
         target=sqlite3.connect(p)
         try:self.db.backup(target)
         finally:target.close()
-        with self.ledger:self.ledger.execute('INSERT INTO backups VALUES(?)',(name,))
         return p
 
     def apply_tombstones(self):
@@ -126,15 +144,21 @@ class Pipeline:
     def restore(self,name):
         p=self.owned_file(name)
         if not self.ledger.execute('SELECT 1 FROM backups WHERE name=?',(name,)).fetchone() or not p.is_file():raise ValueError('unknown or missing snapshot')
-        source=sqlite3.connect(p)
-        try:source.backup(self.db)
+        source=sqlite3.connect(p.as_uri()+'?mode=ro',uri=True)
+        try:
+            if source.execute('PRAGMA quick_check').fetchone()!=('ok',):raise ValueError('invalid snapshot')
+            if source.execute('PRAGMA foreign_key_check').fetchone():raise ValueError('snapshot lineage invalid')
+            tables={r[0] for r in source.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if tables!={'docs','chunks'}:raise ValueError('invalid snapshot schema')
+            source.backup(self.db)
         finally:source.close()
         self.apply_tombstones()
 
     def remove_snapshot(self,name):
         p=self.owned_file(name)
         if not self.ledger.execute('SELECT 1 FROM backups WHERE name=?',(name,)).fetchone():raise ValueError('unknown snapshot')
-        p.unlink(missing_ok=True)
+        if not p.is_file():raise ValueError('UNVERIFIED: registered snapshot missing; investigate disposition')
+        p.unlink()
         with self.ledger:self.ledger.execute('DELETE FROM backups WHERE name=?',(name,))
 
 

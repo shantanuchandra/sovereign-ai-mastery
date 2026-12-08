@@ -133,7 +133,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 07 — End-to-End Sovereign AI Stack & Reference Architecture (Week 7)
 
-**Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending:** Seven-topic lesson, synthetic graph lab, ADR template, six-question assessment and question-led carousel.
+**Educationally released under v4.2; independent assessment and manual accessibility review pending:** Seven-topic lesson, synthetic graph lab, ADR template, six-question assessment and question-led carousel.
 
 7.1 Physical-to-application stack  
 7.2 Data, compute, management, and control planes  
@@ -149,7 +149,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 08 — Data Sovereignty & Engineering (Week 8)
 
-[Read the educational draft](chapters/08-data-sovereignty-engineering.md). Independent assessment and manual accessibility review pending.
+[Read Module 08](chapters/08-data-sovereignty-engineering.md). Educational acceptance recorded; final candidate CI and publication pending. Independent assessment and manual accessibility review pending.
 
 8.1 Data classification, ownership, governance, and stewardship  
 8.2 Data acquisition, pipelines, storage, transformations, and cataloging  

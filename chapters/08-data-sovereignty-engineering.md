@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Apply ownership, access, location and lifecycle rules to every derivative, not only the source file. A retrieval result is reviewable when its source, transformation, tenant scope, retention state and recovery behavior can be traced.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Primary-source inspection: 27 November 2026. All enterprise examples are fictional. The lab demonstrates logical controls with synthetic data; it does not establish legal compliance, anonymization, geographic placement or secure erasure.
+**Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.** Primary-source inspection: 8 December 2026. All enterprise examples are fictional. The lab demonstrates logical controls with synthetic data; it does not establish legal compliance, anonymization, geographic placement or secure erasure.
 
 | At a glance | Scope |
 |---|---|
@@ -63,13 +63,13 @@ Store parent IDs, source representation/hash and transformation identity so a st
 
 Expiry excludes records from retrieval before row removal. Retirement writes a durable tombstone to a separate ledger, then deletes the live document and child chunks/vectors. SQLite documents that foreign keys must be enabled per connection; the lab both enables and checks that setting.[^foreignkeys] The relationship alone is not proof that a control ran; tests inspect the child-row result.
 
-The SQLite Backup API documents a snapshot copy.[^backup] A snapshot taken before retirement can contain prior content. Our application layer therefore preserves its separate ledger and reapplies tombstones after restore before results are exposed. This behavior is implemented and tested here; it is not an automatic SQLite retention feature.
+The SQLite Backup API documents a snapshot copy.[^backup] A snapshot taken before retirement can contain prior content. Our application layer therefore preserves its separate ledger and reapplies tombstones after restore before results are exposed. This is application behavior, not an automatic SQLite retention feature. Register snapshots before copying, retain unresolved inventory when a registered file is missing, and reject corrupt or wrong-schema snapshots before restoring. Empty replacement ledgers fail closed; valid-looking malicious replacement or rollback is not authenticated by this lab.
 
 Deleting live rows is not a secure-erasure conclusion. SQLite's secure-delete documentation describes table-scope limitations, including potential traces in virtual-table shadow tables.[^securedelete] This lab does not use FTS or implement a comprehensive erasure procedure. Unknown copies, journals, storage snapshots and physical media remain outside its assurance.
 
 ### 8.6 Data egress, geographic controls, and cross-boundary flows
 
-Reject a declared source country, site or preprocessing destination that conflicts with the unchanged policy. Reject network transport under the physical-air-gap variant. Switching to connected operation does not relax the physical-site rule; the tests exercise that distinction.
+Reject a declared source country, site or preprocessing destination that conflicts with the unchanged policy. The owned-root marker binds the declared scenario policy across reopening. Missing or changed policy fails closed. Intake declares route scope and attempted outcome: external routes are prohibited at named premises, and all network routes are prohibited under the physical-air-gap variant, even if denied. Missing route or location evidence prevents ingestion as UNVERIFIED; known prohibited routes take precedence over missing identifiers or location evidence. Connected operation permits declared internal networking only. These are declaration checks, not observed network isolation.
 
 The program writes under an owned local root, but cannot discover whether that folder is synchronized, remotely mounted or replicated. Inspect the actual infrastructure before making a residency claim. Keep the Module 07 lifecycle register: prompts, derived vectors, speech/OCR, diagnostics, telemetry, backups, support, activation, updates and failover all need approved paths. No support or activation service exists in this small demo; that does not establish their absence from a deployed system.
 
@@ -91,7 +91,7 @@ flowchart LR
     B --> D
 ```
 
-*Course-authored lineage view: source documents create chunks/vectors and registered snapshots. A separate protected retirement ledger governs live deletion and retrieval; snapshot restoration reapplies that ledger. The diagram is an index into tests, not a map discovered from infrastructure.*
+*Course-authored lineage view: source documents create chunks/vectors and registered snapshots. A separate protected retirement ledger governs live deletion and retrieval; snapshot restoration reapplies that ledger. The diagram is an index into tests, not a map discovered from infrastructure. Text equivalent: intake must satisfy the unchanged site and connectivity policy before creating source rows; eligible rows produce chunks and vectors, then tenant and expiry filtering precede ranking. Register backups before copying. A missing registered copy leaves retirement UNVERIFIED; a structurally invalid snapshot is rejected before copying. Reapply the separate retirement ledger before serving restored rows. A denied prohibited route is BLOCKED, never a successful ingestion. Even favorable synthetic evidence permits review, not physical erasure or deployment approval.*
 
 ## 5. UAE/GCC case and comparison
 
@@ -110,7 +110,7 @@ python3 -m unittest discover -s labs/module-08 -p 'test_*.py' -v
 
 Python 3.11+ standard library/SQLite, CPU only; no Docker, model, cloud account or cost. The demo owns a temporary directory and cleans it up. Verification here uses Python 3.13 on macOS; the course target remains Apple Silicon/16 GB. Allow 90 minutes for the lab and lifecycle mutations.
 
-Expected synthetic observations: one tenant-A result before retirement; an UNVERIFIED retirement state while a registered backup exists; zero tenant-A results after restoring that old backup with tombstones reapplied. Tenant B remains retrievable under its own supplied scope. Nineteen tests cover provenance, classification, expiry, cascade deletion, restore/reopen, input rejection and bounded snapshot handling.
+Expected synthetic observations: one tenant-A result before retirement; an UNVERIFIED retirement state while a registered backup exists; zero tenant-A results after restoring that old backup with tombstones reapplied. Tenant B remains retrievable under its own supplied scope. Thirty tests cover provenance, classification, expiry, cascade deletion, restore/reopen, input rejection and bounded snapshot handling.
 
 Acceptance requires the actual output, a lineage table, one negative test and a bounded conclusion. Removing a registered snapshot can support further review; it never proves every copy or physical remnant is gone. Do not use secrets or real customer records.
 
@@ -164,7 +164,7 @@ Follow derivatives through transformation, retrieval, retirement and recovery. F
 
 ## 13. Source-quoted evidence ledger
 
-Primary sources inspected 27 November 2026. Course policies, factory assumptions and toy algorithms are not official standards. SQLite features are described within their documented scope; no production storage system was assessed.
+Primary sources inspected 8 December 2026. Course policies, factory assumptions and toy algorithms are not official standards. SQLite features are described within their documented scope; no production storage system was assessed.
 
 | ID | Exact short quotation | Source and pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -173,10 +173,10 @@ Primary sources inspected 27 November 2026. Course policies, factory assumptions
 | D3 | “ordinary tables” | SQLite PRAGMA secure_delete limitation[^securedelete] | Do not extrapolate one deletion setting into comprehensive erasure |
 | D4 | “potential risks” | NIST SP 800-188, abstract[^nist] | Evaluate release risks; not a universal anonymity threshold |
 
-[^foreignkeys]: SQLite project, *Foreign Key Support*, §2 and §4.3, rolling documentation, https://www.sqlite.org/foreignkeys.html. Verified: 2026-11-27.
-[^backup]: SQLite project, *SQLite Backup API*, §1, rolling documentation, https://www.sqlite.org/backup.html. Verified: 2026-11-27. The lab uses Python's SQLite backup interface locally; publisher behavior is not a retention guarantee.
-[^securedelete]: SQLite project, *PRAGMA Statements*, secure_delete limitation, rolling documentation, https://www.sqlite.org/pragma.html#pragma_secure_delete. Verified: 2026-11-27. No comprehensive secure-erasure implementation or FTS database was tested here.
-[^nist]: NIST, *De-Identifying Government Datasets: Techniques and Governance*, SP 800-188 (September 2023), abstract in the official PDF, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-188.pdf. Verified: 2026-11-27. Government guidance is not a legal determination for the fictional enterprise.
+[^foreignkeys]: SQLite project, *Foreign Key Support*, §2 and §4.3, rolling documentation, https://www.sqlite.org/foreignkeys.html. Verified: 2026-12-08.
+[^backup]: SQLite project, *SQLite Backup API*, §1, rolling documentation, https://www.sqlite.org/backup.html. Verified: 2026-12-08. The lab uses Python's SQLite backup interface locally; publisher behavior is not a retention guarantee.
+[^securedelete]: SQLite project, *PRAGMA Statements*, secure_delete limitation, rolling documentation, https://www.sqlite.org/pragma.html#pragma_secure_delete. Verified: 2026-12-08. No comprehensive secure-erasure implementation or FTS database was tested here.
+[^nist]: NIST, *De-Identifying Government Datasets: Techniques and Governance*, SP 800-188 (September 2023), official publication abstract, https://csrc.nist.gov/pubs/sp/800/188/final. Verified: 2026-12-08. Government guidance is not a legal determination for the fictional enterprise.
 
 ## 14. Practice, publication and next module
 
