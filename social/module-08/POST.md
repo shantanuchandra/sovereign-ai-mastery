@@ -10,7 +10,7 @@ Three questions for a data-control review:
 - Which derivatives and recovery copies follow the source retirement decision?
 - Can a missing backup or denied prohibited route ever count as successful control evidence? What remains unproved about physical erasure?
 
-Module 08 includes a synthetic, CPU-only pipeline, 30 tests and a reusable data-control specification. Its vectors are lexical word counts; they do not anonymize the text. All examples are fictional. Educational draft; independent assessment and manual accessibility review pending.
+Module 08 includes a synthetic, CPU-only pipeline, 30 tests and a reusable data-control specification. Its vectors are lexical word counts; they do not anonymize the text. All examples are fictional. Educational acceptance recorded; final publication pending; independent assessment and manual accessibility review pending.
 
 [Read the lesson](../../chapters/08-data-sovereignty-engineering.md) and explore the [eight-question HTML deck](CAROUSEL.html).
 

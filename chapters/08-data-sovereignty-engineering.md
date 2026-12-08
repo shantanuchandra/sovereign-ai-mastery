@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Apply ownership, access, location and lifecycle rules to every derivative, not only the source file. A retrieval result is reviewable when its source, transformation, tenant scope, retention state and recovery behavior can be traced.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Primary-source inspection: 8 December 2026. All enterprise examples are fictional. The lab demonstrates logical controls with synthetic data; it does not establish legal compliance, anonymization, geographic placement or secure erasure.
+**Educational acceptance recorded; final candidate CI and publication pending. Independent assessment and manual accessibility review pending.** Primary-source inspection: 8 December 2026. All enterprise examples are fictional. The lab demonstrates logical controls with synthetic data; it does not establish legal compliance, anonymization, geographic placement or secure erasure.
 
 | At a glance | Scope |
 |---|---|

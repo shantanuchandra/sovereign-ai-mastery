@@ -1,6 +1,6 @@
 # Module 08 question deck
 
-Educational draft; independent assessment and manual accessibility review pending. HTML is the design source.
+Educational acceptance recorded; independent assessment and manual accessibility review pending. HTML is the design source.
 
 ## 1. Which copies survive when a manual is retired?
 
@@ -64,6 +64,6 @@ Record purpose, owner, tenant scope, lineage, approved routes, expiry, retiremen
 
 Make a bounded recommendation with owners and review dates.
 
-Source/scope: Educational draft; independent review pending.
+Source/scope: Educational acceptance recorded; independent review pending.
 
 Primary source: SQLite, *SQLite Backup API*, section 1, https://www.sqlite.org/backup.html. Verified: 2026-12-08. All factory examples and retirement policies are course-authored.
