@@ -1981,3 +1981,7 @@ Exact candidate `feb9c8a09d1ff746b98652d68dcd2922e20bac38`: branch CI 4799953473
 ## Iteration 162 | 2026-12-08 | Module 03 source and evidence reconciliation
 
 Source `1edd8f94738313a2dcfc37e108bb0ae6fd5c3145`: CI 48002700619 passed at 8fd71b4; CI 48009323619 in progress at inspection. Reopened NIST AI RMF 1.0 Core §5 (revision in progress), SP 800-207 final August 2020 abstract and Ollama main README REST API section; local API example is not offline assurance. No new legal, physical, manual AT, PDF tagging or independent review. Inspected evaluator and assessment contract; strict route precedence remains intact. Next: verify source-head CI, reconcile remaining vendor claims and complete separate reviews and production checks. Lesson: source edition and runtime evidence are distinct.
+
+## Iteration 163 | 2026-12-08 | Module 03 review evidence and diagram equivalent
+
+Candidate `0ffc2ef4f9e45674faaff577086f96a3c1208c64`: CI 48010227750 SUCCESS, both same-model reviews present. Added explicit text equivalent for architecture decision graph. No new issuer retrieval, manual AT, independent or physical verification. Static diagram and full production workflow parity still require inspection. New exact-head CI not verified. Next: inspect actual static diagram and main workflow, align mandatory tests before acceptance. Lesson: prose equivalents must explain decision branches, not merely name the graphic.
