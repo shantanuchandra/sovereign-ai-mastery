@@ -10,8 +10,10 @@
 | Prerequisites | None; familiarity with cloud products helps |
 | Output | Claim register, architecture/control diagram, go/no-go memo |
 | Environment | Python 3.10+; no GPU, network credentials or cloud budget required |
-| Source review | Official sources checked 17 November 2026 |
-| Status | Learning material; **not** a certification or legal opinion |
+| Source review | Official source passages rechecked 8 December 2026 |
+| Status | Educational acceptance recorded 8 December 2026 under v4.2; independent validation pending; publication conditional on final candidate CI and merge |
+
+**Assurance boundary:** Educational material, not certification or legal advice. Independent security/source review, assessment calibration, manual assistive-technology checks and PDF tagging/reading-order checks remain outstanding. HTML is the primary reading format.
 
 ## 1. Executive brief — what decision are you making?
 
@@ -115,7 +117,7 @@ This is a **course-authored comparison**, not an official regulatory classificat
 
 **Security** evaluates a specified threat model. **Sovereignty** evaluates whether named decision rights, data flows, administrators and dependencies stay within agreed boundaries. **Privacy** governs permitted information handling, while **compliance** is an assessment against *specific* applicable obligations. The same workload may need all four lines of evidence.
 
-NIST SP 800-207 says there is “no implicit trust granted to assets or user accounts based solely on their physical or network location.” A private network is therefore not a proof of safe access.[^nist-zero-13] NIST SP 800-53 Rev. 5 catalogs security and privacy controls, but it does not certify that an AI deployment is sovereign.[^nist-controls-13] NIST AI RMF 1.0 discusses AI trustworthiness, including being “secure and resilient”; it is a risk-management framework, not a sovereignty attestation.[^nist-airmf-13]
+NIST SP 800-207 says there is “no implicit trust granted to assets or user accounts based solely on their physical or network location.” A private network is therefore not a proof of safe access.[^nist-zero-13] A security control catalog is not a certification that an AI deployment is sovereign. The original NIST SP 800-53 Rev. 5 landing page identifies a superseding December 2020 errata edition; consult that edition before selecting controls.[^nist-controls-13] NIST AI RMF 1.0 discusses AI trustworthiness, including being “secure and resilient”; it is a risk-management framework, not a sovereignty attestation.[^nist-airmf-13]
 
 | Fictional architecture | Private? | Security status | Sovereignty status | Compliance status |
 |---|---|---|---|---|
@@ -166,9 +168,9 @@ Create four records, each with owner, claim boundary, acceptance test, evidence 
 
 **Exit question:** Procurement offers “a private model, ISO-aligned security controls and in-country hosting.” Which of the four claims can be approved from that sentence alone? **None.** These are design assertions. Ask for a scoped architecture, claim owners, independent test evidence and a workload-specific legal review.
 
-[^nist-zero-13]: NIST, *Zero Trust Architecture*, SP 800-207, abstract and Section 2.1 (2020), [official publication](https://csrc.nist.gov/pubs/sp/800/207/final). Source checked 19 November 2026. The quoted principle concerns security architecture, not sovereign-AI certification.
-[^nist-controls-13]: NIST, *Security and Privacy Controls for Information Systems and Organizations*, SP 800-53 Rev. 5 (2020), [official control catalog](https://csrc.nist.gov/pubs/sp/800/53/r5/final). Source checked 19 November 2026.
-[^nist-airmf-13]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1, Section 3, trustworthy AI characteristics (2023), [official NIST text](https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/). Source checked 19 November 2026.
+[^nist-zero-13]: NIST, *Zero Trust Architecture*, SP 800-207, abstract and Section 2.1 (2020), [official publication](https://csrc.nist.gov/pubs/sp/800/207/final). Source checked 19 November 2026. The quoted principle concerns security architecture, not sovereign-AI certification. Relevant official abstract or section 3 rechecked 8 December 2026.
+[^nist-controls-13]: NIST, *Security and Privacy Controls for Information Systems and Organizations*, SP 800-53 Rev. 5 (2020), [official control catalog](https://csrc.nist.gov/pubs/sp/800/53/r5/final). Original page checked 19 November 2026; reopened 8 December 2026 and marked withdrawn/superseded by the December 2020 errata. The superseding page could not be opened; no specific control requirement is relied upon here.
+[^nist-airmf-13]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1, Section 3, trustworthy AI characteristics (2023), [official NIST text](https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/). Source checked 19 November 2026. Relevant official abstract or section 3 rechecked 8 December 2026.
 
 
 ### 1.4 National sovereignty versus enterprise-level sovereign AI
@@ -329,7 +331,7 @@ Create one record per external dependency, then attach the four sovereignty dime
 **Exit question:** Can an enterprise make a defensible sovereign-AI claim using rented servers, supplier-sourced chips and licensed model weights? **Potentially yes**, for a specifically bounded workload, if the crucial controls and tests demonstrate that outside suppliers cannot violate its requirements. Can it claim unrestricted sovereignty simply because the equipment sits inside its premises? **No.** The conclusion is a **conditional, evidence-limited architecture decision**, not legal compliance or certification.
 
 [^nist-airmf-thirdparty-15]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), **AI RMF Core, Govern 6.1–6.2, Map 4.1–4.2 and Manage 3.1–3.2**; [official Core text](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). The short quotation above is a fragment of Govern 6.2, verified 19 November 2026.
-[^nist-scrm-15]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, **SP 800-161 Rev. 1**, May 2022, updated 1 November 2024; [official updated final publication](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final), abstract. Quotation verified 19 November 2026. This is general supply-chain cybersecurity guidance, not an AI-sovereignty standard.
+[^nist-scrm-15]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, **SP 800-161 Rev. 1**, May 2022, updated 1 November 2024; [official updated final publication](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final), abstract. Quotation verified 19 November 2026. This is general supply-chain cybersecurity guidance, not an AI-sovereignty standard. Relevant official abstract or section 3 rechecked 8 December 2026.
 
 
 ### 1.6 Sovereignty, control, independence, self-sufficiency, and jurisdiction
@@ -414,10 +416,10 @@ Next select **Air-gapped factory operations** and change connectivity to **Gener
 
 **Exit check:** Can an enterprise exercise bounded sovereignty without complete self-sufficiency? **Yes, if** its specific controls and dependencies withstand the required tests. Does owning the physical machine guarantee operational independence? **No.** Does a geographic location decide legal applicability? **No.** Each proposition requires its own evidence.
 
-[^nist-zero-16]: NIST, *Zero Trust Architecture*, **SP 800-207**, abstract (August 2020), [official NIST page](https://csrc.nist.gov/pubs/sp/800/207/final). Short quotation verified **19 November 2026**. Security trust guidance; not a sovereign-AI certification.
+[^nist-zero-16]: NIST, *Zero Trust Architecture*, **SP 800-207**, abstract (August 2020), [official NIST page](https://csrc.nist.gov/pubs/sp/800/207/final). Short quotation verified **19 November 2026**. Security trust guidance; not a sovereign-AI certification. Relevant official abstract or section 3 rechecked 8 December 2026.
 [^nist-rmf-16]: NIST, *AI Risk Management Framework (AI RMF 1.0)*, **NIST AI 100-1** (2023), [AI RMF Core, Govern 2.3 and Govern 6.2](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Official text reviewed **19 November 2026**. Voluntary risk-management guidance.
-[^ec-transfer-16]: European Commission, [*Rules on international data transfers*](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/rules-international-data-transfers_en), section “International transfers of personal data,” paragraph 2. Short quotation verified **19 November 2026**.
-[^edpb-16]: European Data Protection Board, [*Guidelines 3/2018 on the territorial scope of the GDPR (Article 3)*](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-32018-territorial-scope-gdpr-article-3-version_en), adopted version (2019). Official listing found **19 November 2026**. Legal applicability in any actual case remains for counsel.
+[^ec-transfer-16]: European Commission, [*Rules on international data transfers*](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/rules-international-data-transfers_en), section “International transfers of personal data,” paragraph 2. Short quotation verified **19 November 2026**. Official guidance paragraph rechecked 8 December 2026.
+[^edpb-16]: European Data Protection Board, [*Guidelines 3/2018 on the territorial scope of the GDPR (Article 3)*](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-32018-territorial-scope-gdpr-article-3-version_en), adopted version (2019). Official listing found **19 November 2026**. Legal applicability in any actual case remains for counsel. Final-version listing rechecked 8 December 2026; full PDF not inspected in this pass.
 
 
 ### 1.7 Benefits, myths, limitations, and risk-based trade-offs
@@ -509,9 +511,9 @@ A UAE industrial group considers **Public-FAQ**, **Corporate-Policy** and **Plan
 
 **Exit test:** When does sovereignty add value? When a defined control or continuity objective matters and its benefit can be demonstrated. When does it not? When the architecture adds cost or operational risk without improving the workload's required outcome. What happens if the only available architecture violates a hard physical or air-gap constraint? **Block or declare infeasibility; never silently relax the requirement.**
 
-[^nist-benefits-17]: NIST, [*Artificial Intelligence Risk Management Framework (AI RMF 1.0)*](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10), NIST AI 100-1, **published 26 January 2023**, official abstract. Short quoted phrase and voluntary status checked **19 November 2026**. This is general risk guidance, not a sovereignty standard.
+[^nist-benefits-17]: NIST, [*Artificial Intelligence Risk Management Framework (AI RMF 1.0)*](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10), NIST AI 100-1, **published 26 January 2023**, official abstract. Short quoted phrase and voluntary status checked **19 November 2026**. This is general risk guidance, not a sovereignty standard. Relevant official abstract or section 3 rechecked 8 December 2026.
 [^nist-measure-17]: NIST, [*AI RMF Core*](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), **Measure 2.5 and 2.7**, AI RMF 1.0 (2023), checked **19 November 2026**. These outcomes concern validity, reliability, security and resilience; they do not certify a deployment.
-[^nist-zt-17]: NIST, [*Zero Trust Architecture*](https://csrc.nist.gov/pubs/sp/800/207/final), **SP 800-207**, published **11 August 2020**, abstract, checked **19 November 2026**. Short quoted phrase supports identity and resource-centric security assessment, not a claim of sovereign AI.
+[^nist-zt-17]: NIST, [*Zero Trust Architecture*](https://csrc.nist.gov/pubs/sp/800/207/final), **SP 800-207**, published **11 August 2020**, abstract, checked **19 November 2026**. Short quoted phrase supports identity and resource-centric security assessment, not a claim of sovereign AI. Relevant official abstract or section 3 rechecked 8 December 2026.
 
 ## 2. Learning objectives
 
@@ -597,15 +599,15 @@ This section deliberately separates **direct quotation** from **course interpret
 
 | Primary source | Short direct quotation | What it establishes—and does not |
 |---|---|---|
-| OECD, revised AI-system definition | “a machine-based system” [^oecd] | A formal AI-system framing; **not** a sovereign-AI certification framework |
-| NIST AI RMF 1.0 | “GOVERN, MAP, MEASURE, and MANAGE” [^nist] | Risk-management functions we can use for governance; **not** four dimensions of AI sovereignty |
-| UAE AI Office, AI Strategy 2031 | “world leaders in A.I. by 2031” [^uae] | A national strategy ambition; **not** evidence that a particular enterprise AI service is sovereign |
+| OECD, revised AI-system definition | “In November 2023” [^oecd] | The OECD records approval of a revised AI-system definition in November 2023; **not** a sovereign-AI certification framework |
+| NIST AI RMF 1.0 | “govern, map, measure, and manage” [^nist] | Risk-management functions we can use for governance; **not** four dimensions of AI sovereignty |
+| UAE AI Office, AI Strategy 2031 | “one of the world leaders in A.I. by 2031” [^uae] | A national strategy ambition; **not** evidence that a particular enterprise AI service is sovereign |
 
 **Course synthesis:** Enterprise sovereign AI is a control-and-evidence question applied to a defined system. That statement is a practical teaching definition, *not* a quotation from the sources above.
 
-[^oecd]: OECD, *Updated OECD Definition of an AI System*, explanation of revised definition (2024); [official OECD resource](https://oecd.ai/en/dashboards/policy-initiatives/updated-oecd-definition-of-an-ai-system-4108). Accessed 17 Nov 2026.
-[^nist]: NIST, *AI Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023); [publication](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10) and [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Accessed 17 Nov 2026.
-[^uae]: UAE Artificial Intelligence Office, *UAE National Strategy for Artificial Intelligence 2031*; [official strategy page](https://ai.gov.ae/strategy/). Accessed 17 Nov 2026.
+[^oecd]: OECD, *Updated OECD Definition of an AI System*, explanation of revised definition (2024); [official OECD resource](https://oecd.ai/en/dashboards/policy-initiatives/updated-oecd-definition-of-an-ai-system-4108). Rechecked 8 Dec 2026, initiative overview.
+[^nist]: NIST, *AI Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023); [publication](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10) and [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Rechecked 8 Dec 2026, section 5, AI RMF Core; revision in progress.
+[^uae]: UAE Artificial Intelligence Office, *UAE National Strategy for Artificial Intelligence 2031*; [official strategy page](https://ai.gov.ae/strategy/). Rechecked 8 Dec 2026, Executive Summary.
 
 ## 6. Architecture decisions: identify boundaries before vendors
 
@@ -637,15 +639,15 @@ These are **illustrative tendencies**, not rankings of actual vendors. Do not in
 
 **PM decision:** **Do not approve the unqualified claim.** Approve a narrower, evidenced statement such as “policy documents are stored in [verified location]” only after checking it. Create backlog items for model routing, telemetry destination, key custody, support access, and portability tests. Route legal interpretations to counsel.
 
-**What would change the decision?** Documented boundaries, successful tests, signed contractual controls where needed, and an explicit exception process. Being “in the UAE” is not enough information.
+**What would change the decision?** Documented boundaries, successful tests, signed contractual controls where needed, and an explicit exception process for non-mandatory preferences only. Hard boundaries remain vetoes; a denied prohibited attempt is not application success. Being “in the UAE” is not enough information.
 
 ## 8. Hands-on lab — test the claim chain locally
 
 The companion [Module 01 lab](../labs/module-01/README.md) uses Python only, so it runs on a 16 GB M4 Pro without GPU access.
 
-**Task:** Add two sovereignty claims to `claims.json`: one territorial and one operational. Each must have an owner, scope, a measurable criterion, a control, a test and evidence status. Run `python3 validate.py claims.json` and inspect the report.
+**Task:** Add two sovereignty claims to `claims.json`: one territorial and one operational. For a strict territorial claim, copy the structured boundary record and mutate one derivative destination, network scope and prohibited attempt independently. Each must have an owner, scope, a measurable criterion, a control, a test and evidence status. Run `python3 validate.py claims.json` and inspect the report.
 
-**Expected learning:** Missing evidence must produce `UNVERIFIED`, not `PASS`. Invalid or incomplete claim fields must be reported without inventing compliance status. A syntactically complete claim is not automatically true.
+**Expected learning:** Missing evidence must produce `UNVERIFIED`, not `PASS`. Invalid or incomplete claim fields must be reported without inventing compliance status. A syntactically complete claim is not automatically true. The synthetic TERR-002 fixture reports a denied prohibited external attempt: the claim register returns `BLOCKED`, not success. A dated record without a known outcome remains `UNVERIFIED`. The optional structured boundary record checks nine lifecycle routes, named site, network scope and prohibited attempts. Named premises allow internal networking only; a physical air gap permits none. Missing route evidence stays UNVERIFIED unless a known veto blocks the claim. The register does not discover routes or establish a physical air gap. The platform owner removes the attempted route and security reviews the normal, timeout and recovery retests.
 
 **Security boundary:** The lab uses fictional organizations and data only. Never put real secrets, access tokens, regulated documents or customer information into public coursework.
 
@@ -658,7 +660,7 @@ Write one page for a hypothetical UAE enterprise with the following headings:
 - **Candidate architectures:** three options and their dependencies.
 - **Claims and evidence:** what is demonstrated, unknown, or contractually asserted.
 - **Trade-offs and cost:** engineering ownership, inference quality, speed and exit options.
-- **Recommendation:** approved, deferred, or approved with explicitly owned exceptions.
+- **Recommendation:** approved, deferred, or approved with explicitly owned exceptions to non-mandatory preferences only. A mandatory named-premises, all-derivatives-on-site or air-gap boundary cannot be waived by an exception within the same requirement. A formally changed requirement is a new decision with new evidence.
 
 **Acceptance:** A CTO should be able to trace every significant claim to the responsible owner and an evidence-gathering action. Avoid an undifferentiated sovereignty percentage.
 
@@ -671,11 +673,11 @@ Write one page for a hypothetical UAE enterprise with the following headings:
 5. **Real-product case: Microsoft Foundry Models.** Microsoft's deployment-type documentation distinguishes stored data from inference processing and states that Global deployments may process prompts in any Azure region.[^ms-foundry] A hypothetical UAE enterprise signs a vendor agreement covering deletion, access, and subprocessors, then selects a Global deployment. Which claims could the signed agreement support? Which location claim still needs deployment configuration and runtime evidence? What must the PM obtain before launch? Treat this as an analysis of documented product behavior, **not a reported customer incident**.
 6. **Evidence-status and root-cause challenge.** Your declared requirement says prompt logs must stay in the approved geography. At kickoff, nobody has inspected the telemetry destinations. Later, a controlled failover test records logs flowing to an endpoint outside the approved set. What status is appropriate **before** the test, **after** the adverse result, and **after** a proposed fix but before retesting? Provide an RCA: observed impact, direct cause, contributing process gap, corrective control, accountable owner, verification test, and closure criterion.
 
-7. **Hard-gate versus weighted-score challenge.** A fictional plant assistant requires all restricted data and derivatives to stay within one physical premises. A regional managed endpoint scores 4.8/5 on cost, quality and uptime; a local model has not yet passed its quality benchmark. Can either option be approved for restricted-data production? State the status of each option, explain why weighted scoring is insufficient, and specify the minimum evidence needed to change the local option's status. Then explain how your answer changes if a **physically air-gapped** requirement is added.
+   **Q6 extension: Hard-gate versus weighted-score challenge.** A fictional plant assistant requires all restricted data and derivatives to stay within one physical premises. A regional managed endpoint scores 4.8/5 on cost, quality and uptime; a local model has not yet passed its quality benchmark. Can either option be approved for restricted-data production? State the status of each option, explain why weighted scoring is insufficient, and specify the minimum evidence needed to change the local option's status. Then explain how your answer changes if a **physically air-gapped** requirement is added.
 
 Solutions are maintained separately for facilitators in the repository and deliberately omitted from the learner website.
 
-[^ms-foundry]: Microsoft Learn, *Understanding deployment types in Microsoft Foundry Models*, data residency and data processing location sections; [official Microsoft documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/deployment-types). Verified 17 Nov 2026. The page states: “Global types: May be processed in any Azure region”. The quote describes a product capability, not observed traffic for this fictional organization.
+[^ms-foundry]: Microsoft Learn, *Deployment types for Microsoft Foundry Models*, data residency and data processing location sections; [official Microsoft documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/deployment-types). Rechecked 8 Dec 2026, Important note on data residency and inference; applies to Serverless API deployment types, not managed compute. The page states: “Global types: May be processed in any Azure region”. The quote describes a product capability, not observed traffic for this fictional organization.
 
 ## 11. Decision checklist
 

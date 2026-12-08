@@ -9,7 +9,11 @@
       "criterion": "Inference payload and prompt logs remain in approved locations",
       "control": "Destination restrictions and log route review",
       "test": "Inspect regional routing, failover configuration and egress logs",
-      "evidence": {"status": "missing", "source": "", "observed_at": ""}
+      "evidence": {
+        "status": "missing",
+        "source": "",
+        "observed_at": ""
+      }
     },
     {
       "id": "OPS-001",
@@ -20,7 +24,164 @@
       "criterion": "Only approved identities may administer model serving",
       "control": "Role-bound access, reviewed break-glass procedure",
       "test": "Enumerate privileged identities and test denied access",
-      "evidence": {"status": "tested", "source": "fictional-iam-test-001", "observed_at": "2026-11-17"}
+      "evidence": {
+        "status": "tested",
+        "source": "fictional-iam-test-001",
+        "observed_at": "2026-11-17",
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "TERR-002",
+      "workload": "PLANT-001",
+      "scope": "workload",
+      "dimension": "territorial",
+      "owner": "Platform lead",
+      "criterion": "All restricted artifacts remain at named premises; no external network path",
+      "control": "Destination restrictions and log route review",
+      "test": "Synthetic timeout attempted off-site diagnostics; gateway denied",
+      "evidence": {
+        "status": "tested",
+        "source": "fictional-denied-attempt",
+        "observed_at": "2026-12-07",
+        "outcome": "fail"
+      },
+      "boundary": {
+        "mode": "premises",
+        "site": "PLANT-A",
+        "routes": [
+          {
+            "kind": "source",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "preprocess",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "inference",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "retrieval",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "output",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "telemetry",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "blocked"
+          },
+          {
+            "kind": "backup",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "support",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "activation_update",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TERR-003",
+      "workload": "PLANT-001",
+      "scope": "workload",
+      "dimension": "territorial",
+      "owner": "Platform lead",
+      "criterion": "Physical air gap; all derivatives at PLANT-A",
+      "control": "Destination restrictions and log route review",
+      "test": "Synthetic internal connectivity during offline startup",
+      "evidence": {
+        "status": "tested",
+        "source": "fictional-startup",
+        "observed_at": "2026-12-07",
+        "outcome": "pass"
+      },
+      "boundary": {
+        "mode": "airgap",
+        "site": "PLANT-A",
+        "routes": [
+          {
+            "kind": "source",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "preprocess",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "inference",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "retrieval",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "output",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "telemetry",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "backup",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "support",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          },
+          {
+            "kind": "activation_update",
+            "site": "PLANT-A",
+            "network_scope": "internal",
+            "prohibited_attempt": "none"
+          }
+        ]
+      }
     }
   ]
 }
