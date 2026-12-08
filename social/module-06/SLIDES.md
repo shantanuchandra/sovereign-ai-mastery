@@ -33,7 +33,7 @@ Source/scope: Course-authored evidence model.
 ## Can a risk signature move the boundary?
 PLANT-A requires protected data and derivatives to remain in its physical factory. A diagnostic copy at a domestic vendor campus conflicts with that unchanged requirement.
 
-Block the route and assign a repair and retest.
+Even denied prohibited egress blocks release. Assign repair and retest.
 
 Source/scope: Fictional premises-only requirement.
 

@@ -10,7 +10,7 @@ Module 06 uses a fictional Arabic-English factory assistant to connect governanc
 - Do diagnostics, support and recovery respect the physical factory boundary?
 - Which incident or change reopens approval?
 
-The local lab calculates subgroup errors, checks declared control evidence and rejects known boundary conflicts. Its synthetic fixtures never certify a real deployment.
+The local lab calculates subgroup errors, checks declared control evidence and rejects known boundary conflicts, including denied prohibited egress attempts. Its synthetic fixtures never certify a real deployment.
 
 The eight-slide carousel asks one decision question per page. The chapter distinguishes NIST guidance, public ISO management-system descriptions and observations from a specific control test. Independent assessment and manual accessibility review remain pending.
 

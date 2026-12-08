@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Give named people authority to restrict, stop and retest an AI system. A risk register becomes useful when each risk connects to an intended use, an observable control, versioned evidence and an accountable decision.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026. This chapter offers a course-authored operating model, not ISO certification, a legal opinion or proof of production safety. Two distinct author self-audits are recorded in the repository; independent review has not been completed.
+**Educational acceptance recorded 8 December 2026, subject to final candidate CI and publication; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026; all seven public issuer pinpoints rechecked 8 December 2026. This chapter offers a course-authored operating model, not ISO certification, a legal opinion or proof of production safety. Historical author self-audits are recorded in the repository; current technical/security/source self-review recorded; editorial/accessibility/assessment self-review recorded separately; independent review remains pending.
 
 | At a glance | Working scope |
 |---|---|
@@ -127,19 +127,21 @@ flowchart TD
 
 *Course-authored decision graph, version 1. A known failure takes priority over incomplete evidence. Human review follows favorable evidence; monitoring reopens the scope.* The website includes a static SVG and an expandable source equivalent.
 
+**Text equivalent:** Define use, affected people and owners; test controls for the exact build and scope; review observations. If any known conflict exists, BLOCKED takes precedence even when evidence is missing. Otherwise missing evidence means UNVERIFIED. Only complete favorable declarations reach REVIEW_REQUIRED (human review, not approval). Monitor, expire and reopen on change.
+
 Create an audit readiness index keyed by system/build, intended use, control ID, observation and decision. Preserve access and retention restrictions: evidence can contain prompts, embeddings, OCR extracts and diagnostic details, so its own storage and review routes belong inside the boundary register. An auditor's request does not automatically authorize an off-site copy.
 
 ## 5. UAE/GCC case and global comparison
 
 For this fictional UAE factory, all protected information and derivatives must stay in PLANT-A. Cover inference prompts/outputs, training/evaluation material, embeddings/vector indices, speech/OCR, diagnostics, telemetry, backups, support/activation, failover and updates. Also inventory model weights, logs, update media and privileged administration within these paths. A country-resident managed service still conflicts with a factory-only requirement if any protected artifact leaves the physical site.
 
-For the air-gap variant, network isolation adds a separate constraint. Plan on-site recovery, controlled removable-media transfer, approved offline updates and activation, malware screening and operator procedures. A local model with online licence activation or remote vendor support is a blocked proposal under that unchanged rule. The lab checks declarations about these paths; actual packet capture, configuration inspection, recovery drills and media controls remain future real-world evidence.
+For the air-gap variant, network isolation adds a separate constraint. Plan on-site recovery, controlled removable-media transfer, approved offline updates and activation, malware screening and operator procedures. A local model with online licence activation or remote vendor support is a blocked proposal under that unchanged rule. A denied prohibited attempt is a blocked application outcome, not evidence of successful operation. Platform owns route inventory, security owns retest, and the accountable governance owner retains the hold. The lab checks declarations about these paths; actual packet capture, configuration inspection, recovery drills and media controls remain future real-world evidence.
 
 Compare with a fictional country-bound research assistant whose policy permits another facility in the same country. The lab permits that site difference under `country`, while rejecting it under `premises`. This demonstrates policy scoping, not a claim that a particular jurisdiction permits the processing. Carry the open applicability questions from Module 05 into legal review.
 
 ## 6. Practical lab: challenge a governance register
 
-Open the [complete lab guide](../labs/module-06/README.md). Run 16 synthetic cases and 16 regression tests locally:
+Open the [complete lab guide](../labs/module-06/README.md). Run 19 synthetic cases and 19 regression tests locally:
 
 ```bash
 python3 labs/module-06/evaluate.py labs/module-06/cases.json
@@ -150,7 +152,7 @@ Python 3.11+ is the only lab dependency. No model, Docker, GPU, cloud account, e
 
 Compare the complete record, masked-language error, undersampling, off-site diagnostics, air-gap activation and stale-build cases. Preserve the original manifest, create a proposed repair in a separate copy and show which observation justifies each status change. Do not edit `expected_status` to make a failing test pass.
 
-**Acceptance:** Calculate subgroup metrics from counts; name every known blocker and missing control; show hard conflicts surviving executive acceptance text; preserve build/date provenance; produce a bounded retest request. No output is named “compliant”, “certified” or production “pass”. A synthetic repair earns further review only.
+**Acceptance:** Calculate subgroup metrics from counts; name every known blocker and missing control; show hard conflicts surviving executive acceptance text; preserve build/date provenance; produce a bounded retest request. No output is named “compliant”, “certified” or production “pass”. A synthetic repair earns further review only. Evaluate each valid quality threshold independently; missing unrelated criteria cannot erase a known violation.
 
 ## 7. The AI PM decision playbook
 
@@ -175,6 +177,8 @@ Budget also for on-site recovery hardware, offline update testing, incident cove
 ## 10. PM deliverable and capstone connection
 
 Produce a two-page charter plus three compact tables: RACI, risk/control/evidence register and audit readiness index. Include use/exclusions, affected users, hard boundaries, delegated stop/release authority, conflict handling, incident escalation, change triggers and decision expiry. The register must contain one subgroup quality risk, one boundary risk, one oversight risk and one recovery risk.
+
+For the boundary row, record each of the ten route kinds, destination site/country, network flag, scope (none/internal/external), attempt (none/denied/succeeded), build-linked observation and retest owner. Example: a denied external diagnostic attempt at PLANT-A is BLOCKED; platform repairs the route, security retests, and the accountable owner retains the hold. Missing route evidence is UNVERIFIED unless a known conflict takes precedence. Do not substitute a firewall denial for successful application operation.
 
 **Definition of done:** Each risk has an owner and test; every evidence reference names the build/date/outcome; unresolved items have an action and retest owner; the incident procedure has a usable fallback; a release decision states residual risk and scope without certifying it. Use the separate facilitator rubric for marking. The capstone will reuse these identifiers across its PRD, architecture, release pipeline and executive defense.
 
@@ -204,7 +208,7 @@ Give governance a concrete stop action and a decision owner. Preserve subgroup f
 
 ## 13. Evidence ledger, quotations and further reading
 
-All sources inspected 25 November 2026. Quotes are short extracts; interpretations and course procedures are ours. ISO entries rely only on public summaries, not full standards. Guidance is not presented as local binding law.
+All seven sources initially inspected 25 November 2026 and rechecked 8 December 2026 at the pinpoints below. Quotes are short extracts; interpretations and course procedures are ours. ISO entries rely only on public summaries, not full standards. Guidance is not presented as local binding law.
 
 | ID | Exact short quotation | Source and pinpoint | Bounded interpretation |
 |---|---|---|---|
@@ -216,13 +220,13 @@ All sources inspected 25 November 2026. Quotes are short extracts; interpretatio
 | G6 | “Knowledge Limits” | NISTIR 8312, executive summary p. ii[^xai] | Bound explanation and operating scope |
 | G7 | “share them offline” | Microsoft Learn, dashboard introduction[^dashboard] | Describes scorecard sharing, not offline processing |
 
-[^rmf]: NIST, *AI Risk Management Framework 1.0*, Core (2023), https://airc.nist.gov/airmf-resources/airmf/5-sec-core/. Page states revision in progress. Verified: 2026-11-25.
-[^genai]: NIST, *Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile*, NIST AI 600-1 (July 2024), https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf, suggested actions MS-2.5-001 and MS-2.5-003, printed p. 31. Verified: 2026-11-25.
-[^aims]: ISO, *ISO/IEC 42001:2023*, edition 1 (December 2023), public overview and FAQ, https://www.iso.org/standard/42001. Full paid standard not inspected. Verified: 2026-11-25.
-[^risk]: ISO, *ISO/IEC 23894:2023*, edition 1 (February 2023), public abstract, https://www.iso.org/standard/77304.html. Full paid standard not inspected. Verified: 2026-11-25.
-[^oecd]: OECD, *AI Principles overview*, updated principles May 2024, https://oecd.ai/en/ai-principles, values-based principles. Verified: 2026-11-25.
-[^xai]: NIST, *Four Principles of Explainable Artificial Intelligence*, NISTIR 8312 (September 2021), executive summary p. ii, https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8312.pdf. Verified: 2026-11-25.
-[^dashboard]: Microsoft Learn, *Assess AI systems by using the Responsible AI dashboard*, Azure Machine Learning API v2 documentation, introduction and components, https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?view=azureml-api-2. Publisher-described functionality; no product deployment tested here. Verified: 2026-11-25.
+[^rmf]: NIST, *AI Risk Management Framework 1.0*, Core (2023), https://airc.nist.gov/airmf-resources/airmf/5-sec-core/. Page states revision in progress. Verified: 2026-12-08.
+[^genai]: NIST, *Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile*, NIST AI 600-1 (July 2024), https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf, suggested actions MS-2.5-001 and MS-2.5-003, printed p. 31. Verified: 2026-12-08.
+[^aims]: ISO, *ISO/IEC 42001:2023*, edition 1 (December 2023), public overview and FAQ, https://www.iso.org/standard/42001. Full paid standard not inspected. Verified: 2026-12-08 (public publisher page only).
+[^risk]: ISO, *ISO/IEC 23894:2023*, edition 1 (February 2023), public abstract, https://www.iso.org/standard/77304.html. Full paid standard not inspected. Verified: 2026-12-08 (public publisher page only).
+[^oecd]: OECD, *AI Principles overview*, updated principles May 2024, https://oecd.ai/en/ai-principles, values-based principles. Verified: 2026-12-08.
+[^xai]: NIST, *Four Principles of Explainable Artificial Intelligence*, NISTIR 8312 (September 2021), executive summary p. ii, https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8312.pdf. Verified: 2026-12-08.
+[^dashboard]: Microsoft Learn, *Assess AI systems by using the Responsible AI dashboard*, Azure Machine Learning API v2 documentation, introduction and components, https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?view=azureml-api-2. Publisher-described functionality; no product deployment tested here. Verified: 2026-12-08 (public publisher page only).
 
 ## 14. Publish, practice and what comes next
 
@@ -230,4 +234,4 @@ Use [Architecture & Learning Studio](../learning/index.html), generate a premise
 
 Change one constraint from premises to country scope and compare which routes become candidates. That counterfactual changes the scenario requirement; it does not establish legal permission. Studio keeps learning progress locally, supports explicit export and never authenticates vendor or facility claims.
 
-Explore the [eight-question HTML carousel](../social/module-06/CAROUSEL.html) and [accompanying post](../social/module-06/POST.md). Module 07 will turn these governance decisions into an end-to-end physical-to-application reference architecture, with explicit data, compute, management and control planes. The seven-topic learning package is available as a draft while independent assessment and manual accessibility review remain open.
+Explore the [eight-question HTML carousel](../social/module-06/CAROUSEL.html) and [accompanying post](../social/module-06/POST.md). Module 07 will turn these governance decisions into an end-to-end physical-to-application reference architecture, with explicit data, compute, management and control planes. The learning package has passed educational acceptance checks under v4.2, subject to final candidate CI and publication. HTML is primary; PDF tagging and reading order have not been verified. Independent assessment and manual accessibility review remain open.

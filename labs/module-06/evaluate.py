@@ -56,13 +56,19 @@ def evaluate(record):
             blockers.append('country:'+kind)
         if boundary in ('premises','airgap') and text(flow.get('site')) and text(record.get('site')) and flow['site']!=record['site']:
             blockers.append('site:'+kind)
-        if boundary=='airgap' and flow.get('network') is True:blockers.append('network:'+kind)
+        scope=flow.get('scope');attempt=flow.get('attempt')
+        if scope not in ('none','internal','external'):gaps.append('scope:'+kind)
+        if attempt not in ('none','denied','succeeded'):gaps.append('attempt:'+kind)
+        if scope=='none' and (flow.get('network') is True or attempt in ('denied','succeeded')):gaps.append('route_consistency:'+kind)
+        if scope in ('internal','external') and attempt=='succeeded' and flow.get('network') is False:gaps.append('route_consistency:'+kind)
+        if boundary in ('premises','airgap') and scope=='external':blockers.append('external:'+kind)
+        if boundary=='airgap' and (flow.get('network') is True or scope in ('internal','external') or attempt in ('denied','succeeded')):blockers.append('network:'+kind)
+        if boundary=='premises' and attempt in ('denied','succeeded') and scope not in ('internal','external'):gaps.append('attempt_scope:'+kind)
     gaps.extend('missing_flow:'+kind for kind in LIFECYCLE if kind not in seen)
     criteria=record.get('criteria');criteria=criteria if isinstance(criteria,dict) else {}
-    valid_criteria=True
     for k in ('error_limit','disparity_limit'):
         v=criteria.get(k)
-        if not number(v) or not 0<=v<=1:gaps.append('criteria:'+k);valid_criteria=False
+        if not number(v) or not 0<=v<=1:gaps.append('criteria:'+k)
     minimum=criteria.get('min_group_size')
     if type(minimum) is not int or minimum<1:gaps.append('criteria:min_group_size');valid_criteria=False
     groups=record.get('groups');seen=set();total_n=total_errors=0;complete_counts=True
@@ -79,11 +85,12 @@ def evaluate(record):
         total_n+=n;total_errors+=e
         if n==0:gaps.append('sample:'+name);continue
         rate=e/n;rates[name]=rate;exact_rates[name]=Fraction(e,n)
-        if valid_criteria:
-            if n<minimum:gaps.append('sample:'+name)
-            if exact_rates[name]>Fraction(str(criteria['error_limit'])):blockers.append('group_error:'+name)
+        if type(minimum) is int and minimum>=1 and n<minimum:gaps.append('sample:'+name)
+        limit=criteria.get('error_limit')
+        if number(limit) and 0<=limit<=1 and exact_rates[name]>Fraction(str(limit)):blockers.append('group_error:'+name)
     if total_n and complete_counts:aggregate=total_errors/total_n
-    if valid_criteria and len(exact_rates)>1 and max(exact_rates.values())-min(exact_rates.values())>Fraction(str(criteria['disparity_limit'])):
+    limit=criteria.get('disparity_limit')
+    if number(limit) and 0<=limit<=1 and len(exact_rates)>1 and max(exact_rates.values())-min(exact_rates.values())>Fraction(str(limit)):
         blockers.append('group_disparity')
     controls=record.get('controls');seen=set()
     if not isinstance(controls,list):controls=[];gaps.append('controls')

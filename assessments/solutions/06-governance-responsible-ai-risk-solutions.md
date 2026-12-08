@@ -1,6 +1,6 @@
 # Module 06 facilitator solutions and scoring rubric
 
-25 November 2026. Educational draft. This file is public in the source repository but deliberately excluded from the learner build. Author-generated answers; no independent assessor has approved them.
+Updated 8 December 2026. Educational draft. This file is public in the source repository but deliberately excluded from the learner build. Author-generated answers; no independent assessor has approved them.
 
 ## Q1. Decision rights (5 points)
 
@@ -12,7 +12,7 @@ Distinguish contextual framework functions, organizational AI management process
 
 ## Q3. Hard constraints before preferences (5 points)
 
-An off-site protected diagnostic copy conflicts with the unchanged premises rule (2). Block that design, repair the route or obtain a separate authorized policy change before reassessment (2). Compare costs/quality among feasible candidates only; weighted scores cannot erase a veto (1). Country location alone is insufficient.
+An off-site protected diagnostic copy conflicts with the unchanged premises rule (2). Block that design, repair the route or obtain a separate authorized policy change before reassessment (2). Compare costs/quality among feasible candidates only; weighted scores cannot erase a veto (1). Country location alone is insufficient. A denied prohibited attempt still requires a blocked disposition and route repair; do not award credit for treating a firewall denial as successful application operation.
 
 ## Q4. Explanation and intervention (5 points)
 
@@ -22,7 +22,7 @@ Use known incorrect/relevant manual passages to test whether an explanation fait
 
 Microsoft Learn describes exporting a PDF scorecard with responsible-AI metadata/insights for offline sharing. This is documented product behavior, not an observation of a deployed customer pipeline (2). It does not establish that compute, storage, telemetry, activation or support operate within an air-gapped factory (1). Request version-specific architecture, supported workload/deployment mode, full data/control routes, licence/update requirements and actual on-site/offline validation before changing the decision (2). No Azure account or deployment was tested here.
 
-Source: Microsoft Learn, *Assess AI systems by using the Responsible AI dashboard*, Azure ML API v2 documentation, introduction/components, https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?view=azureml-api-2. Inspected 2026-11-25. Do not portray the hypothetical salesperson as a documented Microsoft incident.
+Source: Microsoft Learn, *Assess AI systems by using the Responsible AI dashboard*, Azure ML API v2 documentation, introduction/components, https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?view=azureml-api-2. Inspected 2026-11-25; rechecked 2026-12-08. Do not portray the hypothetical salesperson as a documented Microsoft incident.
 
 ## Q6. Evidence transitions and root-cause analysis (15 points)
 
@@ -37,7 +37,7 @@ Source: Microsoft Learn, *Assess AI systems by using the Responsible AI dashboar
 
 ## Lab verification and scenario
 
-Run the evaluator and all 16 tests. Fixture outcomes: 2 REVIEW_REQUIRED, 7 UNVERIFIED and 7 BLOCKED. The complete premises record and complete air-gap record still require review. A repaired case needs versioned evidence, not changed expectations. Automated tests detect program behavior, not real control operation.
+Run the evaluator and all 19 regression test methods, including parameterized route mutations. Fixture outcomes: 2 REVIEW_REQUIRED, 8 UNVERIFIED and 9 BLOCKED. The complete premises record and complete air-gap record still require review. A repaired case needs versioned evidence, not changed expectations. Automated tests detect program behavior, not real control operation.
 
 Automatic actuation changes intended use and introduces additional action hazards. Reopen impact, authorization, tool/machine interfaces, human stop/fallback, quality and safety validation. Update the PRD and roadmap before promising the date; retaining advisory-only lookup is a valid bounded alternative.
 
