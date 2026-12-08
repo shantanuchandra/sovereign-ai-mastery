@@ -1,5 +1,7 @@
 name: Verify Module 07 architecture package
 on:
+  push:
+    branches: ['draft/module-07-educational-reconciliation']
   pull_request:
     paths:
       - 'chapters/07-*'

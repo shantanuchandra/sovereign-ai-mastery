@@ -100,7 +100,7 @@ python3 -m unittest discover -s labs/module-07 -p 'test_*.py' -v
 
 Python 3.11+, CPU only, no model, Docker, cloud account or paid service. Preparation requires obtaining the public files; the evaluation stage uses no network. Default target is the Apple Silicon/16 GB course baseline; verification here uses Python 3.14 on macOS. Allow 60–90 minutes for graph mutations and the first decision record. No cleanup bill or cloud resource remains.
 
-Fourteen tests exercise every declared lifecycle purpose, all four planes, duplicate-node conflicts, unknown edge conflicts, malformed input, build provenance and safe diagram export. The program checks declarations, not a real packet trace or facility. Favorable records remain REVIEW_REQUIRED. Known location/network conflicts and declared failed tests block. Missing ownership, paths, authorization or references remain UNVERIFIED unless a known blocker also exists.
+Eighteen test methods exercise every declared lifecycle purpose, all four planes, duplicate-node conflicts, unknown edge conflicts, malformed input, build provenance and safe diagram export. The program checks declarations, not a real packet trace or facility. Favorable records remain REVIEW_REQUIRED. Known location/network conflicts and declared failed tests block. Explicit network scope and attempt fields distinguish clean local execution from denied prohibited egress. An external network scope violates the named-premises rule even if the connection was denied; any network attempt violates the air-gap scenario. Missing or malformed scope/attempt evidence remains unverified unless a known conflict takes precedence. Missing ownership, paths, authorization or references remain UNVERIFIED unless a known blocker also exists.
 
 **Acceptance:** Submit the original and changed graph, explain each status transition, export editable Mermaid and identify one assumption the tool cannot authenticate. Show that off-site diagnostics or online activation cannot become feasible merely by changing a protection flag. Never upload customer information or credentials.
 
@@ -168,7 +168,7 @@ Inspected 25 November 2026. Quotes are short exact extracts. The four-plane taxo
 
 ## 14. Publication readiness and next module
 
-Practice in [Architecture & Learning Studio](../learning/index.html) and compare a premises-only proposal with a country-scope counterfactual. The deterministic tool proposes requirements and evidence; it does not discover infrastructure. Attempt the architecture challenge, retain the first answer and export your reasoning with the lesson link. Independent assessment and manual accessibility review remain pending. Module 04's HOLD and Module 05/06 draft limits are unchanged.
+Practice in [Architecture & Learning Studio](../learning/index.html) and compare a premises-only proposal with a country-scope counterfactual. The deterministic tool proposes requirements and evidence; it does not discover infrastructure. Attempt the architecture challenge, retain the first answer and export your reasoning with the lesson link. Independent assessment and manual accessibility review remain pending. Earlier educational releases retain their separate independent-review limitations.
 
 Read the [question-led carousel](../social/module-07/CAROUSEL.html) and [post draft](../social/module-07/POST.md). Separate facilitator solutions are excluded from the learner build.
 

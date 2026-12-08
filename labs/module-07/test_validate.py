@@ -50,6 +50,35 @@ class GraphTests(unittest.TestCase):
         output=mermaid(self.graph)
         self.assertNotIn('evil.invalid',output);self.assertEqual(output,mermaid(self.graph))
         self.assertIn('updates',output)
+    def test_each_lifecycle_denied_or_succeeded_network_attempt_blocks(self):
+        for kind in PATHS:
+            for boundary,scope in [('airgap','internal'),('airgap','external'),('premises','external')]:
+                for attempt in ('denied','succeeded'):
+                    with self.subTest(kind=kind,boundary=boundary,scope=scope,attempt=attempt):
+                        g=copy.deepcopy(self.graph);g['boundary']=boundary
+                        next(e for e in g['edges'] if e['kind']==kind).update(scope=scope,attempt=attempt)
+                        self.assertEqual(validate(g)['status'],'BLOCKED')
+    def test_scope_and_attempt_evidence_and_precedence(self):
+        for field in ('scope','attempt'):
+            for value in (None,[],{},'unknown'):
+                g=copy.deepcopy(self.graph);g['edges'][0][field]=value
+                self.assertEqual(validate(g)['status'],'UNVERIFIED')
+                g['edges'][1].update(scope='external',attempt='denied')
+                self.assertEqual(validate(g)['status'],'BLOCKED')
+        self.graph['boundary']='premises'
+        self.graph['edges'][0].update(scope='none',attempt='denied')
+        self.assertEqual(validate(self.graph)['status'],'UNVERIFIED')
+    def test_malformed_node_id_cannot_hide_known_offsite_location(self):
+        for bad in (None,[],{},'INVALID'):
+            g=copy.deepcopy(self.graph)
+            g['nodes'].append(dict(id=bad,site='OFFSITE',country='UAE'))
+            self.assertEqual(validate(g)['status'],'BLOCKED')
+    def test_premises_internal_network_and_external_scope(self):
+        self.graph['boundary']='premises'
+        self.graph['edges'][0].update(scope='internal',transport='network',attempt='succeeded')
+        self.assertEqual(validate(self.graph)['status'],'REVIEW_REQUIRED')
+        self.graph['edges'][0]['scope']='external'
+        self.assertEqual(validate(self.graph)['status'],'BLOCKED')
     def test_input_is_not_mutated_and_acceptance_does_not_override(self):
         original=copy.deepcopy(self.graph);validate(self.graph);self.assertEqual(original,self.graph)
         self.graph['edges'][0]['transport']='network';self.graph['acceptance']='CEO approved'

@@ -37,6 +37,6 @@ Source: AWS, *Connectivity through service link*, Outposts racks user guide, int
 
 ## Lab and PM marking
 
-Run all 14 tests and compare the original graph with a mutation. Require a correct status transition, editable Mermaid and an explanation of at least one tool limitation. The complete fixture's favorable declarations do not verify a facility or operator. The program's strict inventory policy scopes all declared components, even those marked nonprotected; an edge's protection Boolean does not declassify a derivative.
+Run all 18 test methods and compare the original graph with a mutation. Require a correct status transition, editable Mermaid and an explanation of at least one tool limitation. The complete fixture's favorable declarations do not verify a facility or operator. The program's strict inventory policy scopes all declared components, even those marked nonprotected; an edge's protection Boolean does not declassify a derivative. Require explicit network scope and attempt evidence for each path; denied prohibited egress blocks the application, even if containment worked.
 
 The ADR's separate 20-point rubric awards boundary/use 4, planes/privilege 4, lifecycle/evidence 6, alternatives/economics 3, and accountable bounded closure 3. Require 12/20 plus remediation of hard-gate overrides. Automatic work-order execution reopens intended use, action permissions, human stop/fallback and consequence analysis; the advisory-only assessment cannot simply be reused.

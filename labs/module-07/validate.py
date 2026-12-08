@@ -23,7 +23,8 @@ def validate(record):
     for node in source_nodes:
         if not isinstance(node,dict):gaps.append('node_record');continue
         name=node.get('id')
-        if not isinstance(name,str) or not ID.fullmatch(name):gaps.append('node_id');continue
+        valid_id=isinstance(name,str) and bool(ID.fullmatch(name))
+        if not valid_id:gaps.append('node_id');name='<invalid-id>'
         # Inspect every declaration before indexing, so duplicates cannot hide an adverse location.
         for key in ('site','country','owner','zone'):
             if not nonempty(node.get(key)):gaps.append(f'node:{name}:{key}')
@@ -34,6 +35,7 @@ def validate(record):
             blocked.append('country:'+name)
         if boundary in ('premises','airgap') and nonempty(record.get('site')) and nonempty(node.get('site')) and node['site']!=record['site']:
             blocked.append('site:'+name)
+        if not valid_id:continue
         if name in nodes:gaps.append('duplicate_node:'+name)
         else:nodes[name]=node
     present={n.get('plane') for n in nodes.values() if isinstance(n.get('plane'),str)}
@@ -61,7 +63,14 @@ def validate(record):
         if edge.get('outcome')=='fail':blocked.append(label+':failed_test')
         elif edge.get('outcome')!='pass':gaps.append(label+':outcome')
         if edge.get('transport') not in ('network','local','media'):gaps.append(label+':transport')
-        if boundary=='airgap' and edge.get('transport')=='network':blocked.append(label+':network')
+        scope= edge.get('scope');attempt=edge.get('attempt')
+        if scope not in ('none','internal','external'):gaps.append(label+':scope')
+        if attempt not in ('none','denied','succeeded'):gaps.append(label+':attempt')
+        if scope=='none' and (edge.get('transport')=='network' or attempt in ('denied','succeeded')):gaps.append(label+':route_consistency')
+        if scope in ('internal','external') and attempt=='succeeded' and edge.get('transport')!='network':gaps.append(label+':route_consistency')
+        if boundary in ('premises','airgap') and scope=='external':blocked.append(label+':external')
+        if boundary=='airgap' and (edge.get('transport')=='network' or scope in ('internal','external') or attempt in ('denied','succeeded')):blocked.append(label+':network')
+        if boundary=='premises' and attempt in ('denied','succeeded') and scope not in ('internal','external'):gaps.append(label+':attempt_scope')
         if type(edge.get('protected')) is not bool:gaps.append(label+':protected')
         if refs_valid:
             crossed=nodes[a].get('zone')!=nodes[b].get('zone')
