@@ -115,7 +115,7 @@ This is a **course-authored comparison**, not an official regulatory classificat
 
 **Security** evaluates a specified threat model. **Sovereignty** evaluates whether named decision rights, data flows, administrators and dependencies stay within agreed boundaries. **Privacy** governs permitted information handling, while **compliance** is an assessment against *specific* applicable obligations. The same workload may need all four lines of evidence.
 
-NIST SP 800-207 says there is “no implicit trust granted to assets or user accounts based solely on their physical or network location.” A private network is therefore not a proof of safe access.[^nist-zero-13] NIST SP 800-53 Rev. 5 catalogs security and privacy controls, but it does not certify that an AI deployment is sovereign.[^nist-controls-13] NIST AI RMF 1.0 discusses AI trustworthiness, including being “secure and resilient”; it is a risk-management framework, not a sovereignty attestation.[^nist-airmf-13]
+NIST SP 800-207 says there is “no implicit trust granted to assets or user accounts based solely on their physical or network location.” A private network is therefore not a proof of safe access.[^nist-zero-13] A security control catalog is not a certification that an AI deployment is sovereign. The original NIST SP 800-53 Rev. 5 landing page identifies a superseding December 2020 errata edition; consult that edition before selecting controls.[^nist-controls-13] NIST AI RMF 1.0 discusses AI trustworthiness, including being “secure and resilient”; it is a risk-management framework, not a sovereignty attestation.[^nist-airmf-13]
 
 | Fictional architecture | Private? | Security status | Sovereignty status | Compliance status |
 |---|---|---|---|---|
@@ -166,9 +166,9 @@ Create four records, each with owner, claim boundary, acceptance test, evidence 
 
 **Exit question:** Procurement offers “a private model, ISO-aligned security controls and in-country hosting.” Which of the four claims can be approved from that sentence alone? **None.** These are design assertions. Ask for a scoped architecture, claim owners, independent test evidence and a workload-specific legal review.
 
-[^nist-zero-13]: NIST, *Zero Trust Architecture*, SP 800-207, abstract and Section 2.1 (2020), [official publication](https://csrc.nist.gov/pubs/sp/800/207/final). Source checked 19 November 2026. The quoted principle concerns security architecture, not sovereign-AI certification.
-[^nist-controls-13]: NIST, *Security and Privacy Controls for Information Systems and Organizations*, SP 800-53 Rev. 5 (2020), [official control catalog](https://csrc.nist.gov/pubs/sp/800/53/r5/final). Source checked 19 November 2026.
-[^nist-airmf-13]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1, Section 3, trustworthy AI characteristics (2023), [official NIST text](https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/). Source checked 19 November 2026.
+[^nist-zero-13]: NIST, *Zero Trust Architecture*, SP 800-207, abstract and Section 2.1 (2020), [official publication](https://csrc.nist.gov/pubs/sp/800/207/final). Source checked 19 November 2026. The quoted principle concerns security architecture, not sovereign-AI certification. Relevant official abstract or section 3 rechecked 8 December 2026.
+[^nist-controls-13]: NIST, *Security and Privacy Controls for Information Systems and Organizations*, SP 800-53 Rev. 5 (2020), [official control catalog](https://csrc.nist.gov/pubs/sp/800/53/r5/final). Original page checked 19 November 2026; reopened 8 December 2026 and marked withdrawn/superseded by the December 2020 errata. The superseding page could not be opened; no specific control requirement is relied upon here.
+[^nist-airmf-13]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1, Section 3, trustworthy AI characteristics (2023), [official NIST text](https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/). Source checked 19 November 2026. Relevant official abstract or section 3 rechecked 8 December 2026.
 
 
 ### 1.4 National sovereignty versus enterprise-level sovereign AI
@@ -329,7 +329,7 @@ Create one record per external dependency, then attach the four sovereignty dime
 **Exit question:** Can an enterprise make a defensible sovereign-AI claim using rented servers, supplier-sourced chips and licensed model weights? **Potentially yes**, for a specifically bounded workload, if the crucial controls and tests demonstrate that outside suppliers cannot violate its requirements. Can it claim unrestricted sovereignty simply because the equipment sits inside its premises? **No.** The conclusion is a **conditional, evidence-limited architecture decision**, not legal compliance or certification.
 
 [^nist-airmf-thirdparty-15]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), **AI RMF Core, Govern 6.1–6.2, Map 4.1–4.2 and Manage 3.1–3.2**; [official Core text](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). The short quotation above is a fragment of Govern 6.2, verified 19 November 2026.
-[^nist-scrm-15]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, **SP 800-161 Rev. 1**, May 2022, updated 1 November 2024; [official updated final publication](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final), abstract. Quotation verified 19 November 2026. This is general supply-chain cybersecurity guidance, not an AI-sovereignty standard.
+[^nist-scrm-15]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, **SP 800-161 Rev. 1**, May 2022, updated 1 November 2024; [official updated final publication](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final), abstract. Quotation verified 19 November 2026. This is general supply-chain cybersecurity guidance, not an AI-sovereignty standard. Relevant official abstract or section 3 rechecked 8 December 2026.
 
 
 ### 1.6 Sovereignty, control, independence, self-sufficiency, and jurisdiction
@@ -414,10 +414,10 @@ Next select **Air-gapped factory operations** and change connectivity to **Gener
 
 **Exit check:** Can an enterprise exercise bounded sovereignty without complete self-sufficiency? **Yes, if** its specific controls and dependencies withstand the required tests. Does owning the physical machine guarantee operational independence? **No.** Does a geographic location decide legal applicability? **No.** Each proposition requires its own evidence.
 
-[^nist-zero-16]: NIST, *Zero Trust Architecture*, **SP 800-207**, abstract (August 2020), [official NIST page](https://csrc.nist.gov/pubs/sp/800/207/final). Short quotation verified **19 November 2026**. Security trust guidance; not a sovereign-AI certification.
+[^nist-zero-16]: NIST, *Zero Trust Architecture*, **SP 800-207**, abstract (August 2020), [official NIST page](https://csrc.nist.gov/pubs/sp/800/207/final). Short quotation verified **19 November 2026**. Security trust guidance; not a sovereign-AI certification. Relevant official abstract or section 3 rechecked 8 December 2026.
 [^nist-rmf-16]: NIST, *AI Risk Management Framework (AI RMF 1.0)*, **NIST AI 100-1** (2023), [AI RMF Core, Govern 2.3 and Govern 6.2](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Official text reviewed **19 November 2026**. Voluntary risk-management guidance.
-[^ec-transfer-16]: European Commission, [*Rules on international data transfers*](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/rules-international-data-transfers_en), section “International transfers of personal data,” paragraph 2. Short quotation verified **19 November 2026**.
-[^edpb-16]: European Data Protection Board, [*Guidelines 3/2018 on the territorial scope of the GDPR (Article 3)*](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-32018-territorial-scope-gdpr-article-3-version_en), adopted version (2019). Official listing found **19 November 2026**. Legal applicability in any actual case remains for counsel.
+[^ec-transfer-16]: European Commission, [*Rules on international data transfers*](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/rules-international-data-transfers_en), section “International transfers of personal data,” paragraph 2. Short quotation verified **19 November 2026**. Official guidance paragraph rechecked 8 December 2026.
+[^edpb-16]: European Data Protection Board, [*Guidelines 3/2018 on the territorial scope of the GDPR (Article 3)*](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-32018-territorial-scope-gdpr-article-3-version_en), adopted version (2019). Official listing found **19 November 2026**. Legal applicability in any actual case remains for counsel. Final-version listing rechecked 8 December 2026; full PDF not inspected in this pass.
 
 
 ### 1.7 Benefits, myths, limitations, and risk-based trade-offs
@@ -509,9 +509,9 @@ A UAE industrial group considers **Public-FAQ**, **Corporate-Policy** and **Plan
 
 **Exit test:** When does sovereignty add value? When a defined control or continuity objective matters and its benefit can be demonstrated. When does it not? When the architecture adds cost or operational risk without improving the workload's required outcome. What happens if the only available architecture violates a hard physical or air-gap constraint? **Block or declare infeasibility; never silently relax the requirement.**
 
-[^nist-benefits-17]: NIST, [*Artificial Intelligence Risk Management Framework (AI RMF 1.0)*](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10), NIST AI 100-1, **published 26 January 2023**, official abstract. Short quoted phrase and voluntary status checked **19 November 2026**. This is general risk guidance, not a sovereignty standard.
+[^nist-benefits-17]: NIST, [*Artificial Intelligence Risk Management Framework (AI RMF 1.0)*](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10), NIST AI 100-1, **published 26 January 2023**, official abstract. Short quoted phrase and voluntary status checked **19 November 2026**. This is general risk guidance, not a sovereignty standard. Relevant official abstract or section 3 rechecked 8 December 2026.
 [^nist-measure-17]: NIST, [*AI RMF Core*](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), **Measure 2.5 and 2.7**, AI RMF 1.0 (2023), checked **19 November 2026**. These outcomes concern validity, reliability, security and resilience; they do not certify a deployment.
-[^nist-zt-17]: NIST, [*Zero Trust Architecture*](https://csrc.nist.gov/pubs/sp/800/207/final), **SP 800-207**, published **11 August 2020**, abstract, checked **19 November 2026**. Short quoted phrase supports identity and resource-centric security assessment, not a claim of sovereign AI.
+[^nist-zt-17]: NIST, [*Zero Trust Architecture*](https://csrc.nist.gov/pubs/sp/800/207/final), **SP 800-207**, published **11 August 2020**, abstract, checked **19 November 2026**. Short quoted phrase supports identity and resource-centric security assessment, not a claim of sovereign AI. Relevant official abstract or section 3 rechecked 8 December 2026.
 
 ## 2. Learning objectives
 
