@@ -29,3 +29,5 @@ List negative tests for wrong tenant, off-site preprocessing, expired retrieval,
 Compare a local controlled pipeline, a separately scoped managed alternative and a manual fallback. Apply hard gates before cost/performance preferences. Record assumptions, residual risk, source limits and change triggers.
 
 Illustrative 20-point rubric: artifact classification/ownership (4), lineage and authorized scope (4), retention/deletion/restore evidence (6), physical and network boundaries (4), bounded decision and review trigger (2). A hard-boundary override or unsupported anonymity/erasure claim requires remediation irrespective of score. This rubric is educational, not an external certification.
+
+For each declared intake and downstream route, record scope, attempted outcome, origin/destination site and evidence owner. Treat denied prohibited attempts as BLOCKED, and incomplete evidence as UNVERIFIED; do not infer physical isolation from a persisted lab policy. Platform owns policy binding and inventory, security owns negative tests, QA owns exact-head retesting, and governance owns disposition.

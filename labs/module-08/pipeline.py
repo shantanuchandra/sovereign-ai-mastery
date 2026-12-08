@@ -30,10 +30,14 @@ class Pipeline:
         self.root=Path(root)
         if self.root.is_symlink():raise ValueError('symlink root rejected')
         marker=self.root/'.module08-lab'
+        policy=json.dumps({'version':2,'site':site,'country':country,'airgap':airgap},sort_keys=True)
         if self.root.exists():
-            if not marker.is_file() or marker.is_symlink() or marker.read_text()!='synthetic-v1':raise ValueError('not an owned lab directory')
+            if not marker.is_file() or marker.is_symlink():raise ValueError('not an owned lab directory')
+            if marker.read_text()!=policy:raise ValueError('BLOCKED: missing or changed persisted scenario policy')
+            if not (self.root/'ledger.sqlite').is_file():raise ValueError('missing deletion ledger; fail closed')
+            if not (self.root/'store.sqlite').is_file():raise ValueError('missing store; fail closed')
         else:
-            self.root.mkdir(parents=True);marker.write_text('synthetic-v1')
+            self.root.mkdir(parents=True);marker.write_text(policy)
         self.root=self.root.resolve();self.site=site;self.country=country;self.airgap=airgap
         for name in ('store.sqlite','ledger.sqlite'):
             if (self.root/name).is_symlink():raise ValueError('symlink database rejected')
@@ -60,8 +64,12 @@ class Pipeline:
         doc=identifier(record.get('id'));tenant=identifier(record.get('tenant'))
         if record.get('site')!=self.site or record.get('country')!=self.country or record.get('preprocess_site')!=self.site:raise ValueError('BLOCKED: declared site/country conflict')
         transport=record.get('transport')
-        if transport not in ('local','media','network'):raise ValueError('unknown transport')
-        if self.airgap and transport=='network':raise ValueError('BLOCKED: physical air-gap conflict')
+        scope=record.get('route_scope');attempt=record.get('route_attempt')
+        # Known adverse declarations take precedence over incomplete evidence.
+        if scope=='external' or (self.airgap and (transport=='network' or scope=='internal_network')):raise ValueError('BLOCKED: prohibited route, even if denied')
+        if transport not in ('local','media','network') or scope not in ('local','media','internal_network') or attempt not in ('completed','denied'):raise ValueError('UNVERIFIED: route evidence missing or malformed')
+        if scope!={'local':'local','media':'media','network':'internal_network'}[transport]:raise ValueError('BLOCKED: inconsistent route scope')
+        if attempt=='denied':raise ValueError('BLOCKED: denied route is not ingestion success')
         if record.get('classification') not in ('public','internal','restricted'):raise ValueError('classification required')
         if not isinstance(record.get('owner'),str) or not record['owner'].strip():raise ValueError('owner required')
         try:expiry=date.fromisoformat(record.get('expires')).isoformat()
