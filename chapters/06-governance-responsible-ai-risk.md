@@ -127,6 +127,8 @@ flowchart TD
 
 *Course-authored decision graph, version 1. A known failure takes priority over incomplete evidence. Human review follows favorable evidence; monitoring reopens the scope.* The website includes a static SVG and an expandable source equivalent.
 
+**Text equivalent:** Define use, affected people and owners; test controls for the exact build and scope; review observations. If any known conflict exists, BLOCKED takes precedence even when evidence is missing. Otherwise missing evidence means UNVERIFIED. Only complete favorable declarations reach REVIEW_REQUIRED (human review, not approval). Monitor, expire and reopen on change.
+
 Create an audit readiness index keyed by system/build, intended use, control ID, observation and decision. Preserve access and retention restrictions: evidence can contain prompts, embeddings, OCR extracts and diagnostic details, so its own storage and review routes belong inside the boundary register. An auditor's request does not automatically authorize an off-site copy.
 
 ## 5. UAE/GCC case and global comparison
@@ -175,6 +177,8 @@ Budget also for on-site recovery hardware, offline update testing, incident cove
 ## 10. PM deliverable and capstone connection
 
 Produce a two-page charter plus three compact tables: RACI, risk/control/evidence register and audit readiness index. Include use/exclusions, affected users, hard boundaries, delegated stop/release authority, conflict handling, incident escalation, change triggers and decision expiry. The register must contain one subgroup quality risk, one boundary risk, one oversight risk and one recovery risk.
+
+For the boundary row, record each of the ten route kinds, destination site/country, network flag, scope (none/internal/external), attempt (none/denied/succeeded), build-linked observation and retest owner. Example: a denied external diagnostic attempt at PLANT-A is BLOCKED; platform repairs the route, security retests, and the accountable owner retains the hold. Missing route evidence is UNVERIFIED unless a known conflict takes precedence. Do not substitute a firewall denial for successful application operation.
 
 **Definition of done:** Each risk has an owner and test; every evidence reference names the build/date/outcome; unresolved items have an action and retest owner; the incident procedure has a usable fallback; a release decision states residual risk and scope without certifying it. Use the separate facilitator rubric for marking. The capstone will reuse these identifiers across its PRD, architecture, release pipeline and executive defense.
 
