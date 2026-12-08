@@ -38,61 +38,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -174,61 +194,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -310,61 +350,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -446,61 +506,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "VENDOR-CAMPUS",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -582,61 +662,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": true
+        "network": true,
+        "scope": "internal",
+        "attempt": "succeeded"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -718,61 +818,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -854,55 +974,73 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -984,61 +1122,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -1120,61 +1278,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -1256,61 +1434,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -1392,61 +1590,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -1528,61 +1746,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -1664,61 +1902,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -1800,61 +2058,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -1936,61 +2214,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -2072,61 +2370,81 @@
         "kind": "inference",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "training",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "embeddings",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "speech_ocr",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "diagnostics",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "telemetry",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "backup",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "support_activation",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "failover",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       },
       {
         "kind": "updates",
         "site": "PLANT-A",
         "country": "UAE",
-        "network": false
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
       }
     ],
     "controls": [
@@ -2168,5 +2486,473 @@
       }
     ],
     "expected_status": "BLOCKED"
+  },
+  {
+    "id": "denied-external",
+    "build_id": "factory-v3",
+    "review_date": "2026-11-25",
+    "intended_use": "manual_lookup",
+    "allowed_uses": [
+      "manual_lookup"
+    ],
+    "boundary": "premises",
+    "site": "PLANT-A",
+    "country": "UAE",
+    "roles": {
+      "responsible": "Maya",
+      "validator": "Omar",
+      "accountable": "Noor"
+    },
+    "incident_open": false,
+    "criteria": {
+      "min_group_size": 20,
+      "error_limit": 0.1,
+      "disparity_limit": 0.1
+    },
+    "groups": [
+      {
+        "id": "en",
+        "n": 100,
+        "errors": 4
+      },
+      {
+        "id": "ar",
+        "n": 100,
+        "errors": 6
+      }
+    ],
+    "flows": [
+      {
+        "kind": "inference",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "external",
+        "attempt": "denied"
+      },
+      {
+        "kind": "training",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "embeddings",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "speech_ocr",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "diagnostics",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "telemetry",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "backup",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "support_activation",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "failover",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "updates",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      }
+    ],
+    "controls": [
+      {
+        "id": "boundary",
+        "outcome": "pass",
+        "build_id": "factory-v3",
+        "test_id": "boundary-test-3",
+        "reviewer": "Omar",
+        "date": "2026-11-24",
+        "evidence": "synthetic:boundary:run-3"
+      },
+      {
+        "id": "quality",
+        "outcome": "pass",
+        "build_id": "factory-v3",
+        "test_id": "quality-test-3",
+        "reviewer": "Omar",
+        "date": "2026-11-24",
+        "evidence": "synthetic:quality:run-3"
+      },
+      {
+        "id": "oversight",
+        "outcome": "pass",
+        "build_id": "factory-v3",
+        "test_id": "oversight-test-3",
+        "reviewer": "Omar",
+        "date": "2026-11-24",
+        "evidence": "synthetic:oversight:run-3"
+      },
+      {
+        "id": "recovery",
+        "outcome": "pass",
+        "build_id": "factory-v3",
+        "test_id": "recovery-test-3",
+        "reviewer": "Omar",
+        "date": "2026-11-24",
+        "evidence": "synthetic:recovery:run-3"
+      }
+    ],
+    "expected_status": "BLOCKED"
+  },
+  {
+    "id": "denied-airgap",
+    "build_id": "factory-v3",
+    "review_date": "2026-11-25",
+    "intended_use": "manual_lookup",
+    "allowed_uses": [
+      "manual_lookup"
+    ],
+    "boundary": "airgap",
+    "site": "PLANT-A",
+    "country": "UAE",
+    "roles": {
+      "responsible": "Maya",
+      "validator": "Omar",
+      "accountable": "Noor"
+    },
+    "incident_open": false,
+    "criteria": {
+      "min_group_size": 20,
+      "error_limit": 0.1,
+      "disparity_limit": 0.1
+    },
+    "groups": [
+      {
+        "id": "en",
+        "n": 100,
+        "errors": 4
+      },
+      {
+        "id": "ar",
+        "n": 100,
+        "errors": 6
+      }
+    ],
+    "flows": [
+      {
+        "kind": "inference",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "internal",
+        "attempt": "denied"
+      },
+      {
+        "kind": "training",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "embeddings",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "speech_ocr",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "diagnostics",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "telemetry",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "backup",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "support_activation",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "failover",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "updates",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      }
+    ],
+    "controls": [
+      {
+        "id": "boundary",
+        "outcome": "pass",
+        "build_id": "factory-v3",
+        "test_id": "boundary-test-3",
+        "reviewer": "Omar",
+        "date": "2026-11-24",
+        "evidence": "synthetic:boundary:run-3"
+      },
+      {
+        "id": "quality",
+        "outcome": "pass",
+        "build_id": "factory-v3",
+        "test_id": "quality-test-3",
+        "reviewer": "Omar",
+        "date": "2026-11-24",
+        "evidence": "synthetic:quality:run-3"
+      },
+      {
+        "id": "oversight",
+        "outcome": "pass",
+        "build_id": "factory-v3",
+        "test_id": "oversight-test-3",
+        "reviewer": "Omar",
+        "date": "2026-11-24",
+        "evidence": "synthetic:oversight:run-3"
+      },
+      {
+        "id": "recovery",
+        "outcome": "pass",
+        "build_id": "factory-v3",
+        "test_id": "recovery-test-3",
+        "reviewer": "Omar",
+        "date": "2026-11-24",
+        "evidence": "synthetic:recovery:run-3"
+      }
+    ],
+    "expected_status": "BLOCKED"
+  },
+  {
+    "id": "unknown-scope",
+    "build_id": "factory-v3",
+    "review_date": "2026-11-25",
+    "intended_use": "manual_lookup",
+    "allowed_uses": [
+      "manual_lookup"
+    ],
+    "boundary": "premises",
+    "site": "PLANT-A",
+    "country": "UAE",
+    "roles": {
+      "responsible": "Maya",
+      "validator": "Omar",
+      "accountable": "Noor"
+    },
+    "incident_open": false,
+    "criteria": {
+      "min_group_size": 20,
+      "error_limit": 0.1,
+      "disparity_limit": 0.1
+    },
+    "groups": [
+      {
+        "id": "en",
+        "n": 100,
+        "errors": 4
+      },
+      {
+        "id": "ar",
+        "n": 100,
+        "errors": 6
+      }
+    ],
+    "flows": [
+      {
+        "kind": "inference",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": null,
+        "attempt": "none"
+      },
+      {
+        "kind": "training",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "embeddings",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "speech_ocr",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "diagnostics",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "telemetry",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "backup",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "support_activation",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "failover",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      },
+      {
+        "kind": "updates",
+        "site": "PLANT-A",
+        "country": "UAE",
+        "network": false,
+        "scope": "none",
+        "attempt": "none"
+      }
+    ],
+    "controls": [
+      {
+        "id": "boundary",
+        "outcome": "pass",
+        "build_id": "factory-v3",
+        "test_id": "boundary-test-3",
+        "reviewer": "Omar",
+        "date": "2026-11-24",
+        "evidence": "synthetic:boundary:run-3"
+      },
+      {
+        "id": "quality",
+        "outcome": "pass",
+        "build_id": "factory-v3",
+        "test_id": "quality-test-3",
+        "reviewer": "Omar",
+        "date": "2026-11-24",
+        "evidence": "synthetic:quality:run-3"
+      },
+      {
+        "id": "oversight",
+        "outcome": "pass",
+        "build_id": "factory-v3",
+        "test_id": "oversight-test-3",
+        "reviewer": "Omar",
+        "date": "2026-11-24",
+        "evidence": "synthetic:oversight:run-3"
+      },
+      {
+        "id": "recovery",
+        "outcome": "pass",
+        "build_id": "factory-v3",
+        "test_id": "recovery-test-3",
+        "reviewer": "Omar",
+        "date": "2026-11-24",
+        "evidence": "synthetic:recovery:run-3"
+      }
+    ],
+    "expected_status": "UNVERIFIED"
   }
 ]

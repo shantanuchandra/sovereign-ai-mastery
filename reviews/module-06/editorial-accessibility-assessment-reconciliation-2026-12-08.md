@@ -1,0 +1,7 @@
+# Module 06 editorial/accessibility/assessment self-review
+
+8 December 2026. Same-model author-side review, distinct from technical/security/source review; not independent.
+
+Source: `9104943e5bd81bb75a87c0188936fcbb9ea42f8a`. Full parity CI 48081794311 and module CI 48081794064 succeeded. Inspected learner chapter, facilitator key, SVG, carousel HTML and post. Six questions have 5+5+5+5+5+15 = 40 points; PM rubric separately totals 20. Learner case and key agree: 98/9800 = 1%, 60/200 = 30%, 158/10000 = 1.58%, disparity 29 percentage points. Key distinguishes observed failures from hypothesized causes and assigns containment/retest owners. Hard-boundary overrides require remediation regardless of score. Fictional customer and course thresholds are bounded; source ledger retains seven prior issuer checks.
+
+Finding: SVG visible decision node did not explicitly state precedence; favorable branch used HUMAN REVIEW rather than REVIEW_REQUIRED. Corrected both and clarified description. Chapter text equivalent already specifies precedence. HTML has language, headings, named sections, focus styling, narrow-screen and print rules; post is question-led. Automated reader/PDF and link checks passed on inspected source. HTML remains primary; PDF tags/reading order and manual assistive technology not verified. No independent scoring, physical network or legal review performed. Editorial owner corrects diagram; QA verifies new head. Draft retained until final CI and issue reconciliation.
