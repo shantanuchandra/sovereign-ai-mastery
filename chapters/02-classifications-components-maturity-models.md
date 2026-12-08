@@ -7,11 +7,13 @@
 | Part / week | I — Foundations / Week 2 |
 | Audience | Enterprise AI PM making architecture and procurement decisions |
 | Prerequisite | [Module 01: Who controls the intelligence?](01-sovereign-ai-fundamentals.md) |
-| Current publication | **Educational module package ready for next curriculum chapter**, with seven sections, tested synthetic lab, assessment, separate facilitator key, social deck/post and separately documented bounded critical reviews. Independent human, assistive-technology and production compliance validation **not completed** |
+| Current publication | Educational acceptance recorded 8 December 2026 under v4.2; publication conditional on final metadata-head CI and merge; independent validation outstanding |
 | Output | Scope-to-claim matrix with a bounded recommendation |
 | Environment | Browser and Markdown, no GPU or cloud spend; fictional and synthetic data only |
-| Sources reviewed | 20 November 2026; primary-source audit recorded in QA ledger |
+| Sources reviewed | 8 December 2026; primary-source audit and historical reconciliation recorded in QA ledger |
 | Status | Educational decision framework, not legal advice or sovereignty certification |
+
+**Assurance boundary:** HTML is primary. Independent source/security review, manual assistive-technology checks, PDF tagging and reading order, and blind scoring calibration remain outstanding. The synthetic lab does not establish production compliance or actual network isolation.
 
 ## 1. Executive brief: identify whose requirement applies
 
