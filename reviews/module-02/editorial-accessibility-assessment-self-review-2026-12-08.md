@@ -1,0 +1,6 @@
+# Module 02 editorial, accessibility and assessment self-review
+
+8 December 2026. Separate same-model review, not independent. Seven TOC sections, fictional UAE cases, course ontology, accessible static eligibility SVG and prose equivalent, synthetic lab, PM classification matrix, six assessment questions and separate 40-point solution plus PM rubric inspected. Source-only regression and expanded rendered carousel/reader/PDF CI passed at prior heads (47985707311, 47986206136); latest source head `4b3d6f9f2348a73b484372838e5a5339714b0ba9` not yet accepted. Chapter, Q5 key and social materials synchronized on bounded Foundry geography wording in preceding commit. No em dashes in social source per regression. Remaining independent manual AT, visual inspection, PDF tags/reading order and blind scoring calibration not completed. HTML is primary; automated render checks do not certify accessibility. Disposition: candidate pending final exact-head CI and acceptance.
+
+### Educational disposition (8 December 2026)
+Exact source `1f3e6fb93668037124c6f6b4f11dc2ce862a0d2e`, CI 47987613881 completed SUCCESS. ACCEPT educationally under v4.2 with previously recorded scope and independent assurance limitations retained. Publication conditional on final metadata-head CI and merge.

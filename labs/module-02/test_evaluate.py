@@ -71,7 +71,7 @@ class ScoringLabTests(unittest.TestCase):
         item["candidate"]["restricted_offsite_flow"] = False
         item["dimensions"]["territorial"]["evidence"] = "configured"
         result = evaluate_case(item)
-        self.assertEqual(result["disposition"], "UNVERIFIED")
+        self.assertEqual(result["disposition"], "BLOCKED")
         self.assertNotEqual(result["disposition"], "REVIEW_REQUIRED")
 
     def test_missing_dimension_is_invalid(self):
@@ -116,6 +116,8 @@ class ScoringLabTests(unittest.TestCase):
         item = self.case("OT-02")
         item["candidate"]["network"] = "disconnected"
         item["candidate"]["external_network_path"] = False
+        for route in item["candidate"]["routes"]:
+            route["network_scope"] = "none"
         result = evaluate_case(item)
         self.assertEqual(result["disposition"], "UNVERIFIED")
         self.assertNotEqual(result["disposition"], "REVIEW_REQUIRED")
@@ -158,16 +160,33 @@ class ScoringLabTests(unittest.TestCase):
         self.assertEqual(result["disposition"], "BLOCKED")
         self.assertEqual(result["scenario_reported_coverage"], "4/4")
 
-    def test_premises_only_external_route_without_reported_restricted_flow_is_unverified(self):
-        # A route's existence is not proof of restricted-data egress, nor approval.
+    def test_premises_only_external_route_without_reported_restricted_flow_is_blocked(self):
+        # External connectivity itself violates the strict internal-only policy.
         item = self.case("LIC-02")
         item["candidate"].update(
             external_network_path=True, restricted_offsite_flow=False,
             offline_licence_available=True
         )
         result = evaluate_case(item)
-        self.assertEqual(result["disposition"], "UNVERIFIED")
+        self.assertEqual(result["disposition"], "BLOCKED")
         self.assertNotEqual(result["disposition"], "REVIEW_REQUIRED")
+
+    def test_all_lifecycle_routes_enforce_site_and_attempt(self):
+        for field, value in (("site", "OFFSITE"), ("network_scope", "external"), ("prohibited_attempt", "blocked"), ("prohibited_attempt", "succeeded")):
+            for index in range(9):
+                with self.subTest(field=field, index=index):
+                    item = self.case("LIC-02")
+                    item["candidate"]["offline_licence_available"] = True
+                    item["candidate"]["routes"][index][field] = value
+                    self.assertEqual(evaluate_case(item)["disposition"], "BLOCKED")
+
+    def test_missing_lifecycle_route_prevents_review_ready(self):
+        item = self.case("LIC-02")
+        item["candidate"]["offline_licence_available"] = True
+        item["candidate"]["routes"].pop()
+        for i, dim in enumerate(item["dimensions"].values()):
+            dim.update(stage="M4", evidence="reviewed", test_id=f"SYNTH-{i}")
+        self.assertEqual(evaluate_case(item)["disposition"], "UNVERIFIED")
 
 
 if __name__ == "__main__":

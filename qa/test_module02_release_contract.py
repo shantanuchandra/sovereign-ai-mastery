@@ -1,5 +1,6 @@
 """Source-only regression checks. They do NOT replace independent source or browser review."""
 import re
+import xml.etree.ElementTree as ET
 import unittest
 from pathlib import Path
 
@@ -22,6 +23,16 @@ class Module02ReleaseContract(unittest.TestCase):
         cls.ledger = LEDGER.read_text(encoding="utf-8")
         cls.engine = ENGINE.read_text(encoding="utf-8")
 
+    def test_accessible_eligibility_diagram(self):
+        ns = {"s": "http://www.w3.org/2000/svg"}
+        root = ET.parse(ROOT / "diagrams/module-02-eligibility.svg").getroot()
+        self.assertEqual(root.get("role"), "img")
+        title, desc = root.find("s:title", ns), root.find("s:desc", ns)
+        self.assertTrue(title.text.strip() and desc.text.strip())
+        self.assertEqual(root.get("aria-labelledby").split(), [title.get("id"), desc.get("id")])
+        self.assertIn("../diagrams/module-02-eligibility.svg", self.chapter)
+        self.assertIn("Text equivalent:", self.chapter)
+
     def test_exactly_seven_ordered_toc_sections(self):
         heads = [int(x) for x in re.findall(r"^### 2\.([1-7]) ", self.chapter, re.M)]
         self.assertEqual(heads, list(range(1, 8)))
@@ -36,12 +47,16 @@ class Module02ReleaseContract(unittest.TestCase):
     def test_actual_provider_source_is_not_equated_with_certification(self):
         q5 = self.chapter.split("**5. Real product", 1)[1].split("### Question 6", 1)[0]
         self.assertIn("Standard and Regional Provisioned", q5)
-        self.assertIn("region-specific deployment", q5)
+        self.assertIn("Azure-geography deployment", q5)
         self.assertIn("Global types: May be processed in any Azure region", q5)
         self.assertIn("single physical factory premises", q5)
-        self.assertNotIn("Azure-geography-based deployment", q5)
+        self.assertNotIn("single-region", q5)
         self.assertIn("Data Zone", self.solution)
-        self.assertIn("deployment region", self.solution)
+        self.assertIn("across regions within that geography", self.solution)
+        self.assertNotIn("single-region", self.solution)
+        self.assertNotIn("single-region", self.deck)
+        self.assertIn("8 December 2026", self.chapter)
+        self.assertIn("8 December 2026", self.solution)
 
     def test_independent_references_are_course_context_not_sovereignty_standards(self):
         for link in ["airc.nist.gov/airmf-resources/airmf/5-sec-core/",

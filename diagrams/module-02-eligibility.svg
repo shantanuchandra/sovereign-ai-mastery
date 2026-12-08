@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 650" role="img" aria-labelledby="title desc">
+<title id="title">Eligibility before maturity scoring</title>
+<desc id="desc">Inspect nine lifecycle routes and site/network constraints. Known hard vetoes block; known capacity or licensing shortfalls are not feasible; missing evidence is unverified; complete fictional evidence requires human review.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#315b55"/></marker></defs>
+<rect width="760" height="650" rx="12" fill="#fcfaf5"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#203b38" text-anchor="middle">
+<text x="380" y="37" font-size="24" font-weight="bold">Eligibility before maturity</text>
+<g fill="#e0eee9" stroke="#315b55" stroke-width="2"><rect x="160" y="60" width="440" height="64" rx="8"/><rect x="40" y="160" width="400" height="82" rx="8"/><rect x="40" y="280" width="400" height="72" rx="8"/><rect x="40" y="390" width="400" height="72" rx="8"/><rect x="40" y="514" width="400" height="80" rx="8"/></g>
+<g fill="#f9e9d9" stroke="#8e4f37" stroke-width="2"><rect x="490" y="160" width="230" height="82" rx="8"/><rect x="490" y="280" width="230" height="72" rx="8"/><rect x="490" y="390" width="230" height="72" rx="8"/></g>
+<g fill="none" stroke="#315b55" stroke-width="2" marker-end="url(#arrow)"><path d="M240 124V158"/><path d="M440 201H488"/><path d="M240 242V278"/><path d="M440 316H488"/><path d="M240 352V388"/><path d="M440 426H488"/><path d="M240 462V512"/></g>
+<text x="380" y="85">Declare named site and network boundary</text><text x="380" y="108">Inventory all nine lifecycle routes</text>
+<text x="240" y="189">Known site/network/attempt veto?</text><text x="240" y="214">Including denied prohibited attempts</text>
+<text x="605" y="207" font-weight="bold">BLOCKED</text>
+<text x="240" y="310">Known capacity or licence shortfall?</text><text x="605" y="307" font-weight="bold">NOT FEASIBLE</text><text x="605" y="332">under current constraints</text>
+<text x="240" y="420">Missing route or reviewed evidence?</text><text x="605" y="432" font-weight="bold">UNVERIFIED</text>
+<text x="240" y="546" font-weight="bold">REVIEW REQUIRED</text><text x="240" y="572">Four maturity dimensions remain separate</text>
+<g font-size="14"><text x="463" y="191">Yes</text><text x="463" y="306">Yes</text><text x="463" y="416">Yes</text><text x="262" y="265">No</text><text x="262" y="375">No</text><text x="262" y="490">No</text></g>
+<text x="380" y="627" font-size="15">Synthetic teaching model. No certification or physical assurance.</text>
+</g></svg>

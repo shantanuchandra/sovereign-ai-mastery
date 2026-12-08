@@ -2,7 +2,7 @@
 
 **Date opened:** 2026-11-20  
 **Reviewer:** GPT-6 course-maintenance self-audit; not independent source certification.  
-**Release disposition:** **OPEN / BLOCKING**. This ledger inventories claims for checking; it does **not** upgrade historical footnote assertions to independently verified facts.
+**Release disposition:** Educational source reconciliation recorded below; historical open items retained for audit trail. Independent assurance outstanding. This ledger inventories claims for checking; it does **not** upgrade historical footnote assertions to independently verified facts.
 
 ## Audit protocol
 
@@ -18,7 +18,7 @@ For each claim, reopen the **primary** URL, locate the exact passage and section
 **Interpretation guardrail:** National, sectoral, enterprise and workload scopes are explicitly **course-authored**. Neither of the two cited sources should be described as having defined or endorsed this classification. The fictional CORP-01, PLANT-02 and OT-03 scenarios are design exercises, not reports of UAE deployment or legal obligations.
 
 
-## Section 2.2: independent source spot-check, 2026-11-20
+## Section 2.2: author-side source spot-check, 2026-11-20
 
 The following quotations and versions were checked **directly against the issuer's current HTML pages** during this iteration. They support the chapter's risk-management and zero-trust interpretations, **not** its course-authored territorial/operational/technological/legal taxonomy.
 
@@ -84,3 +84,11 @@ A-03 must include observed interactive negative-case outputs; A-04/B-01 require 
 **Still not certified:** This sign-off approves the course's **bounded attributed claims**, not a particular Microsoft SKU, UAE legal compliance, network isolation, supplier performance or actual deployment. Independent legal, human, separate-model and live infrastructure review are **NOT COMPLETED**. Such review is required for real enterprise decisions, not something a fictional teaching chapter can claim. Other technical and accessibility findings are handled in their own review records.
 
 **Audit provenance:** GPT-6 self-review, not independent verification. Exact source pages were accessed 20 November 2026; the Microsoft Learn page observed at this review displays a last-updated marker of 6 August 2026. This record supersedes older partial “A-01 open” status lines above; it does not erase the audit history.
+
+## 8 December 2026 issuer reconciliation (supersedes earlier Foundry wording)
+
+Reopened Microsoft Learn [Deployment types for Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types), visible update 12 August 2026, Important note and comparison table. Current text permits Standard and Regional Provisioned processing across regions within the selected Azure geography; earlier single-region inference wording is withdrawn. Global and Data Zone distinctions retained; applies to Serverless API only. Chapter, key, carousel, post and regression synchronized. No SKU-specific or runtime assurance. Other historical source checks retained with original dates; not reopened this run. Independent review remains outstanding.
+
+## 8 December 2026 remaining issuer passages and governance reconciliation
+
+Author-side recheck, not independent: reopened OECD AI Principle 2.2 recommendation; NIST AI RMF 1.0 (2023) Core opening, Map 1.1/4.1, Govern 6.1–6.2, Measure 1.1–1.3 and Manage 1.1; SP 800-207 (August 2020) abstract; SP 800-161 Rev. 1 (May 2022, updates 1 November 2024) abstract; OSI Open Source AI Definition version 1.0 preferred form and models/weights sections. Exact fragments and surrounding scope match the ledger; NIST Core currently notes revision in progress, so this is explicitly the 2023 version, not a prediction of successor requirements. Prior Foundry issuer reconciliation remains the current provider-specific disposition; no new Microsoft retrieval in this pass. No actual SKU, licence, network, contract or legal applicability verified. Educational source gate reconciled under v4.2; independent source review remains outstanding. Earlier historical “independent” spot-check wording corrected to author-side; no independent reviewer was involved.

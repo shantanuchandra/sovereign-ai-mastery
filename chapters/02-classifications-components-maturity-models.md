@@ -7,11 +7,13 @@
 | Part / week | I — Foundations / Week 2 |
 | Audience | Enterprise AI PM making architecture and procurement decisions |
 | Prerequisite | [Module 01: Who controls the intelligence?](01-sovereign-ai-fundamentals.md) |
-| Current publication | **Educational module package ready for next curriculum chapter**, with seven sections, tested synthetic lab, assessment, separate facilitator key, social deck/post and separately documented bounded critical reviews. Independent human, assistive-technology and production compliance validation **not completed** |
+| Current publication | Educational acceptance recorded 8 December 2026 under v4.2; publication conditional on final metadata-head CI and merge; independent validation outstanding |
 | Output | Scope-to-claim matrix with a bounded recommendation |
 | Environment | Browser and Markdown, no GPU or cloud spend; fictional and synthetic data only |
-| Sources reviewed | 20 November 2026; primary-source audit recorded in QA ledger |
+| Sources reviewed | 8 December 2026; primary-source audit and historical reconciliation recorded in QA ledger |
 | Status | Educational decision framework, not legal advice or sovereignty certification |
+
+**Assurance boundary:** HTML is primary. Independent source/security review, manual assistive-technology checks, PDF tagging and reading order, and blind scoring calibration remain outstanding. The synthetic lab does not establish production compliance or actual network isolation.
 
 ## 1. Executive brief: identify whose requirement applies
 
@@ -109,8 +111,8 @@ Submit a **three-row scope matrix** identifying national/sector *context* where 
 
 **2.1 completed.** The four scopes above establish whose objectives apply. Section 2.2 below tests which control dimensions can actually enforce them.
 
-[^oecd-scope-21]: OECD.AI, *Fostering an inclusive AI-enabling ecosystem* (AI Principle 2.2), [official principle and rationale](https://oecd.ai/en/dashboards/ai-principles/P11). Exact quotation verified **19 November 2026**. A national policy principle, not an enterprise sovereignty certification.
-[^nist-scope-21]: NIST, *AI Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), [AI RMF Core, Map 1.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Exact quotation verified **19 November 2026**. Risk-context guidance, not the source of the course-authored scope taxonomy.
+[^oecd-scope-21]: OECD.AI, *Fostering an inclusive AI-enabling ecosystem* (AI Principle 2.2), [official principle and rationale](https://oecd.ai/en/dashboards/ai-principles/P11). Exact quotation verified **19 November 2026**. A national policy principle, not an enterprise sovereignty certification. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-scope-21]: NIST, *AI Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), [AI RMF Core, Map 1.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Exact quotation verified **19 November 2026**. Risk-context guidance, not the source of the course-authored scope taxonomy. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 
 ### 2.2 Control dimensions: territorial, operational, technological, legal
@@ -150,7 +152,7 @@ For each workload, draw four overlays over the same architecture. The **territor
 
 *Reading the diagram:* Every arrow is a hypothesis to verify. The diagram does not prove that telemetry, operating-system diagnostics, licence checks, network tunnels or backup destinations are local. List those as independent dependencies and confirm them by testing and review.
 
-**Invariant:** A requirement of **one physical premises** means *all restricted material and derivatives stay on that premises*. An approved country or region is a different, weaker geographic boundary for this purpose. An **air-gapped** requirement is stronger still: **no inbound or outbound network paths**, including allowlisted vendor support, update channels or remote analytics. An on-site server with unrestricted internet is not automatically an air gap or a proved premises-contained design.
+**Invariant:** A requirement of **one physical premises** means *all restricted material and derivatives stay on that premises*. An approved country or region is a different, weaker geographic boundary for this purpose. An **air-gapped** requirement is stronger still: **no inbound or outbound network paths**, including allowlisted vendor support, update channels or remote analytics. For this course's strict premises-only policy, networking is internal to the named premises only. External connectivity is a hard veto even without confirmed restricted-data export. A blocked prohibited attempt is an application failure, not successful application containment. A physically air-gapped installation permits no network connectivity at all.
 
 #### Worked UAE enterprise use case: four dimensions produce different decisions
 
@@ -204,8 +206,8 @@ Record a **separate status and owner for each dimension**. Here is a draft accep
 
 **2.2 completed.** The four dimensions above identify the controls to test. Section 2.3 below evaluates deployment classes against those controls.
 
-[^nist-core-dim22]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, **NIST AI 100-1** (2023), [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Official HTML checked **19 November 2026**; the quoted function names and checklist limitation appear near the opening of Section 5. This source does not establish the course-authored four-dimension taxonomy.
-[^nist-zt-dim22]: NIST, *Zero Trust Architecture*, **SP 800-207**, abstract (August 2020), [official final publication](https://csrc.nist.gov/pubs/sp/800/207/final). Official abstract checked **19 November 2026**; the quotation concerns physical/network trust, not AI sovereignty.
+[^nist-core-dim22]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, **NIST AI 100-1** (2023), [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Official HTML checked **19 November 2026**; the quoted function names and checklist limitation appear near the opening of Section 5. This source does not establish the course-authored four-dimension taxonomy. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-zt-dim22]: NIST, *Zero Trust Architecture*, **SP 800-207**, abstract (August 2020), [official final publication](https://csrc.nist.gov/pubs/sp/800/207/final). Official abstract checked **19 November 2026**; the quotation concerns physical/network trust, not AI sovereignty. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 
 ### 2.3 Deployment classes: public, managed sovereign, private, hybrid, air-gapped, edge
@@ -294,8 +296,8 @@ A procurement or architecture review should produce this minimum record for **EN
 
 **Sections 2.1–2.3 complete.** Section 2.4 below extends the deployment comparison into a component-by-component control and evidence map.
 
-[^nist-deploy-23]: NIST, *Zero Trust Architecture*, SP 800-207, final August 2020, [official abstract](https://csrc.nist.gov/pubs/sp/800/207/final), accessed **20 November 2026**. The short quotation concerns trust and identity, not sovereignty certification.
-[^nist-rmf-deploy-23]: NIST, *Artificial Intelligence Risk Management Framework 1.0*, NIST AI 100-1 (2023), [AI RMF Core, Map 4.1 and Govern 6.2](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), accessed **20 November 2026**. The source is voluntary risk guidance; the six-class taxonomy is course-authored.
+[^nist-deploy-23]: NIST, *Zero Trust Architecture*, SP 800-207, final August 2020, [official abstract](https://csrc.nist.gov/pubs/sp/800/207/final), accessed **20 November 2026**. The short quotation concerns trust and identity, not sovereignty certification. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-rmf-deploy-23]: NIST, *Artificial Intelligence Risk Management Framework 1.0*, NIST AI 100-1 (2023), [AI RMF Core, Map 4.1 and Govern 6.2](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), accessed **20 November 2026**. The source is voluntary risk guidance; the six-class taxonomy is course-authored. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 
 ### 2.4 Sovereign AI stack components: from facilities to operations
@@ -401,9 +403,9 @@ Next choose **Air-gapped factory operations** and attempt **General internet acc
 
 **Sections 2.1–2.4 are complete.** The next section separates model rights from hosting and platform authority.
 
-[^nist-map-stack24]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), [AI RMF Core, Map 4.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Short direct phrase checked against official NIST AI RMF results **20 November 2026**. This is AI risk mapping, not a sovereign-AI stack specification.
-[^nist-scrm-stack24]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 (May 2022, updated **1 November 2024**), [official abstract](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final). Direct phrase checked on the official HTML page **20 November 2026**. General C-SCRM guidance, not a sovereignty certification.
-[^nist-zt-stack24]: NIST, *Zero Trust Architecture*, SP 800-207 (August 2020), [official abstract](https://csrc.nist.gov/pubs/sp/800/207/final). Direct phrase checked on official HTML **20 November 2026**. The principle concerns authorization and trust rather than sovereign-AI ownership.
+[^nist-map-stack24]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), [AI RMF Core, Map 4.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Short direct phrase checked against official NIST AI RMF results **20 November 2026**. This is AI risk mapping, not a sovereign-AI stack specification. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-scrm-stack24]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 (May 2022, updated **1 November 2024**), [official abstract](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final). Direct phrase checked on the official HTML page **20 November 2026**. General C-SCRM guidance, not a sovereignty certification. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-zt-stack24]: NIST, *Zero Trust Architecture*, SP 800-207 (August 2020), [official abstract](https://csrc.nist.gov/pubs/sp/800/207/final). Direct phrase checked on official HTML **20 November 2026**. The principle concerns authorization and trust rather than sovereign-AI ownership. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 
 ### 2.5 Model ownership vs. model hosting vs. platform control
@@ -502,9 +504,9 @@ Next select **Air-gapped factory operations** and set **General internet access 
 
 **Sections 2.1–2.5 complete.** The next section maps dependencies to testable autonomy claims.
 
-[^osi-open-25]: Open Source Initiative, *The Open Source AI Definition 1.0* (adopted October 2024), sections “Preferred form to make modifications” and “Open Source models and Open Source weights”, [official OSI definition](https://opensource.org/ai/open-source-ai-definition), text checked **20 November 2026**. This source does not declare a particular model sovereign or commercially usable.
-[^nist-map-25]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), Map 4.1 and Govern 6.1, [official NIST Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), checked **20 November 2026**. Source addresses third-party technology/legal risk, not sovereignty certification.
-[^nist-scrm-25]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1, updated **1 November 2024**, [official NIST abstract](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final), checked **20 November 2026**. Use to justify supplier and dependency review; no jurisdiction-specific legal conclusion.
+[^osi-open-25]: Open Source Initiative, *The Open Source AI Definition 1.0* (adopted October 2024), sections “Preferred form to make modifications” and “Open Source models and Open Source weights”, [official OSI definition](https://opensource.org/ai/open-source-ai-definition), text checked **20 November 2026**. This source does not declare a particular model sovereign or commercially usable. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-map-25]: NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), Map 4.1 and Govern 6.1, [official NIST Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), checked **20 November 2026**. Source addresses third-party technology/legal risk, not sovereignty certification. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-scrm-25]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1, updated **1 November 2024**, [official NIST abstract](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final), checked **20 November 2026**. Use to justify supplier and dependency review; no jurisdiction-specific legal conclusion. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 
 ### 2.6 Dependency and autonomy spectrum; why one-size-fits-all labels fail
@@ -590,9 +592,9 @@ Then select **Air-gapped factory operations** and attempt **General internet acc
 
 **Evidence boundary:** The A0–A4 spectrum is course-authored. NIST AI RMF 1.0 Map 4.1 addresses third-party data/software risks.[^nist-autonomy-26] NIST SP 800-161 Rev. 1 addresses cybersecurity supply-chain risks.[^nist-scrm-autonomy-26] NIST SP 800-207 cautions against implicit trust based solely on physical or network location.[^nist-zt-autonomy-26] These sources were reviewed for prior sections on **20 November 2026**; no fresh source fetch or sovereignty certification is claimed in this iteration.
 
-[^nist-autonomy-26]: NIST, *AI Risk Management Framework 1.0*, NIST AI 100-1 (2023), [AI RMF Core, Map 4.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Previously reviewed 20 November 2026.
-[^nist-scrm-autonomy-26]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 (May 2022; updated 1 November 2024), [official publication](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final). Previously reviewed 20 November 2026.
-[^nist-zt-autonomy-26]: NIST, *Zero Trust Architecture*, SP 800-207 (August 2020), [official publication](https://csrc.nist.gov/pubs/sp/800/207/final). Previously reviewed 20 November 2026.
+[^nist-autonomy-26]: NIST, *AI Risk Management Framework 1.0*, NIST AI 100-1 (2023), [AI RMF Core, Map 4.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Previously reviewed 20 November 2026. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-scrm-autonomy-26]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 (May 2022; updated 1 November 2024), [official publication](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final). Previously reviewed 20 November 2026. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-zt-autonomy-26]: NIST, *Zero Trust Architecture*, SP 800-207 (August 2020), [official publication](https://csrc.nist.gov/pubs/sp/800/207/final). Previously reviewed 20 November 2026. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 
 ### 2.7 Sovereignty maturity, evidence, gaps, and scorecards
@@ -697,8 +699,8 @@ Next load **Air-gapped factory operations**. Change connectivity from **Air-gapp
 
 **Module 02 release checkpoint:** All seven teaching headers, [synthetic scoring lab](../labs/module-02/README.md), five-question assessment and full RCA scenario, separate facilitator solutions (excluded from the published learner website), [question-led carousel](../social/module-02/CAROUSEL.html) and [social post](../social/module-02/POST.md) have been authored. Two distinct, bounded GPT-6 self-critical reviews are recorded: A: technical/security/source and B: editorial/accessibility/assessment. Automated Node, Python, browser geometry, PDF extraction and website deployment checks have passed on [GitHub Actions workflow 44778376832](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/44778376832). **This is an educational authoring milestone, not a sovereign-AI certification or an independently audited accessible product.** Human visual/accessibility testing, distinct-model review, blind learner marking and production/legal specialist review remain **NOT COMPLETED** and must never be claimed as passed. Any new failed regression reopens the module's QA gates.
 
-[^nist-rmf-score27]: NIST, *Artificial Intelligence Risk Management Framework 1.0*, NIST AI 100-1 (2023), [AI RMF Core, Section 5, Measure 1.1–1.3 and Manage 1.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Exact short quotation and subcategory text checked **20 November 2026**. This source is voluntary AI risk-management guidance; the maturity stages, status codes and release gates above are course-authored.
-[^nist-scrm-score27]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 (May 2022, updated **1 November 2024**), [official publication and abstract](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final). Short quotation from the abstract checked **20 November 2026**. Supply-chain risk guidance, not a measure of sovereignty maturity.
+[^nist-rmf-score27]: NIST, *Artificial Intelligence Risk Management Framework 1.0*, NIST AI 100-1 (2023), [AI RMF Core, Section 5, Measure 1.1–1.3 and Manage 1.1](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Exact short quotation and subcategory text checked **20 November 2026**. This source is voluntary AI risk-management guidance; the maturity stages, status codes and release gates above are course-authored. Relevant issuer HTML passage rechecked **8 December 2026**.
+[^nist-scrm-score27]: NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 (May 2022, updated **1 November 2024**), [official publication and abstract](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final). Short quotation from the abstract checked **20 November 2026**. Supply-chain risk guidance, not a measure of sovereignty maturity. Relevant issuer HTML passage rechecked **8 December 2026**.
 
 ### Case identifiers and evidence boundaries
 
@@ -718,6 +720,12 @@ Next load **Air-gapped factory operations**. Change connectivity from **Air-gapp
 
 **Learner check:** If PLANT-02 passed a local-network test yesterday, does that prove PLANT-Q6 can use the same gateway after its T1 update? **No evidence transfers by name or resemblance alone.** State the new test and accountable owner needed to make a decision. Keep the detailed solution in the separate facilitator key.
 
+### Lifecycle eligibility decision diagram
+
+![Eligibility decision: assess named site, all nine lifecycle routes, network scope and prohibited attempts before feasibility and separate maturity evidence.](../diagrams/module-02-eligibility.svg)
+
+Text equivalent: First inspect the named site and nine lifecycle routes (source, preprocessing, inference, retrieval, output, telemetry, backup, support and activation/update). Off-site destinations, external networking at a strict premises, any networking at an air gap or a prohibited attempt produce BLOCKED, even with favorable maturity scores. If no known veto exists, check required capacity and licensing; a known shortfall yields NOT FEASIBLE UNDER CURRENT CONSTRAINTS. Missing route or review evidence yields UNVERIFIED. Complete fictional assertions without vetoes yield REVIEW_REQUIRED, not approval.
+
 ## 2A. Knowledge assessment and decision scenario
 
 **Release decision first:** The following exercises assess your ability to **reject ineligible options before comparing maturity or cost**. Do not use a single sovereignty score to excuse a physical-boundary violation. This assessment uses fictional organizations and synthetic data only. The real product in Question 5 is discussed using its actual publicly documented deployment categories, not as a verified deployment by the fictional buyer.
@@ -734,7 +742,7 @@ Next load **Air-gapped factory operations**. Change connectivity from **Air-gapp
 
 **4. Maturity versus evidence (4 points).** A scorecard gives a factory workload territorial M3, operational M2, technological M4, and legal/contractual UNKNOWN. A dated synthetic network trace demonstrates that an agent attempted to send restricted prompt fragments to a location outside the permitted physical plant. State the immediate launch disposition, what happens to the historical M3 claim, the evidence type needed for closure, and why a numerical average cannot settle the decision.
 
-**5. Real product, fictional procurement decision (6 points).** A *fictional UAE-based company* considers the documented deployment types for **Microsoft Foundry Models**. Microsoft's official deployment-type documentation distinguishes **Global**, **Data Zone**, and **Standard and Regional Provisioned (documented single-region options)**. Microsoft's description states: “Global types: May be processed in any Azure region.”[^microsoft-foundry-qa02] Explain which classes of location requirements could *potentially* be supported by a verified region-specific deployment; why a global deployment is not automatically eligible for a narrow country-only boundary; and why **none** of these remote inference deployment types can satisfy an unwaivable *single physical factory premises* or **physically air-gapped** inference requirement. List four supplier/configuration/runtime evidence items the PM must request before recommending the product for any eligible workload. Distinguish official product documentation from an executed customer contract and independently observed traffic. Do not claim that the fictional company actually deployed Microsoft Foundry or that the vendor is certified for this course's taxonomy.
+**5. Real product, fictional procurement decision (6 points).** A *fictional UAE-based company* considers the documented deployment types for **Microsoft Foundry Models**. Microsoft's official deployment-type documentation distinguishes **Global**, **Data Zone**, and **Standard and Regional Provisioned (documented Azure-geography processing options)**. Microsoft's description states: “Global types: May be processed in any Azure region.”[^microsoft-foundry-qa02] Explain which classes of location requirements could *potentially* be supported by a verified Azure-geography deployment; why a global deployment is not automatically eligible for a narrow country-only boundary; and why **none** of these remote inference deployment types can satisfy an unwaivable *single physical factory premises* or **physically air-gapped** inference requirement. List four supplier/configuration/runtime evidence items the PM must request before recommending the product for any eligible workload. Distinguish official product documentation from an executed customer contract and independently observed traffic. Do not claim that the fictional company actually deployed Microsoft Foundry or that the vendor is certified for this course's taxonomy.
 
 ### Question 6: decision scenario and root-cause investigation (18 points)
 
@@ -754,4 +762,4 @@ Prepare a decision memo that addresses **every** item below:
 
 **Assessment output:** A one-page four-dimension claim matrix, a six-part RCA and a final go/no-go memo. For Questions 1–6, cite the source of any externally derived claim. The marking guide and illustrative full solutions are not included in this learner chapter.
 
-[^microsoft-foundry-qa02]: Microsoft, *Deployment types for Microsoft Foundry Models*, official Microsoft Learn documentation, “Data residency for all deployment types”, retrieved **20 November 2026**: [product documentation](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types). This is a product-description claim for the **Serverless API deployment option**. The official page, marked **last updated 6 August 2026** and reopened **20 November 2026**, lists **Standard and Regional Provisioned** as *single-region* processing types and states that Standard processes data in its deployment region. The page also uses the term **Azure geography** elsewhere; these terms must not be collapsed into a legal country boundary. Exact model/SKU availability, support operations, telemetry, failover and contractual conditions still require separate verification. It does not establish a particular customer's deployed SKU, an observed processing path, a model's availability in a chosen region, contractual compliance, or eligibility for a factory-premises restriction.
+[^microsoft-foundry-qa02]: Microsoft, *Deployment types for Microsoft Foundry Models*, Microsoft Learn, Important data-residency note and deployment comparison, updated **12 August 2026**, retrieved **8 December 2026**: [product documentation](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types). For Serverless API, Standard and Regional Provisioned may process across regions inside the customer-selected Azure geography. At-rest placement is distinct from inference placement. A geography is not necessarily one country or site. Verify exact SKU, geography, support, telemetry, failover and contractual conditions; no customer-specific runtime or compliance is established.

@@ -9,6 +9,7 @@ STAGES = {"M0", "M1", "M2", "M3", "M4"}
 EVIDENCE = {"none", "asserted", "configured", "tested_unreviewed", "reviewed", "adverse", "expired"}
 BOUNDARIES = {"named_locations", "single_premises", "air_gapped"}
 NETWORKS = {"disconnected", "isolated", "allowlist", "private_links", "internet"}
+PATHS = {"source", "preprocess", "inference", "retrieval", "output", "telemetry", "backup", "support", "activation_update"}
 BOOLEAN_FIELDS = ("external_network_path", "restricted_offsite_flow",
                   "capacity_feasible", "offline_licence_available")
 
@@ -41,6 +42,22 @@ def evaluate_case(record):
     if boundary == "named_locations":
         if not isinstance(record.get("allowed_sites"), list) or not record.get("allowed_sites"):
             errors.append("named_locations require a non-empty allowed_sites array")
+    routes = candidate.get("routes", [])
+    if not isinstance(routes, list):
+        errors.append("candidate.routes must be an array")
+        routes = []
+    seen = set()
+    for route in routes:
+        if not isinstance(route, dict) or not isinstance(route.get("kind"), str) or route["kind"] not in PATHS or route["kind"] in seen:
+            errors.append("invalid or duplicate lifecycle route")
+            continue
+        seen.add(route["kind"])
+        if route.get("site") is not None and not isinstance(route["site"], str):
+            errors.append("route.site must be text or null")
+        if route.get("network_scope", "unknown") not in ("none", "internal", "external", "unknown"):
+            errors.append("invalid route network scope")
+        if route.get("prohibited_attempt", "unknown") not in ("none", "blocked", "succeeded", "unknown"):
+            errors.append("invalid route prohibited attempt")
     dimensions = record.get("dimensions")
     if not isinstance(dimensions, dict):
         dimensions = {}
@@ -74,6 +91,28 @@ def evaluate_case(record):
         blockers.append("air_gap_has_network_connectivity")
     if boundary == "air_gapped" and candidate["external_network_path"]:
         blockers.append("air_gap_has_external_network_path")
+    route_gaps = []
+    if boundary in ("single_premises", "air_gapped"):
+        if candidate["external_network_path"]:
+            blockers.append("external_network_path_at_strict_boundary")
+        if candidate["network"] not in ("disconnected", "isolated"):
+            blockers.append("network_class_not_internal_only")
+        for route in routes:
+            kind = route["kind"]
+            destination = route.get("site")
+            scope = route.get("network_scope", "unknown")
+            attempt = route.get("prohibited_attempt", "unknown")
+            if not destination or destination == "unknown":
+                route_gaps.append(kind + ": unknown destination")
+            elif destination != record["required_site"]:
+                blockers.append(kind + ": outside named premises")
+            if scope == "external" or (boundary == "air_gapped" and scope == "internal"):
+                blockers.append(kind + ": prohibited networking")
+            if attempt in ("blocked", "succeeded"):
+                blockers.append(kind + ": prohibited attempt " + attempt)
+            if scope == "unknown" or attempt == "unknown":
+                route_gaps.append(kind + ": unknown network or attempt evidence")
+        route_gaps.extend("missing lifecycle route: " + k for k in sorted(PATHS - seen))
     # A disclosed adverse result is treated as a blocker for this educational scenario.
     for dim in DIMENSIONS:
         if dimensions[dim]["evidence"] == "adverse":
@@ -85,7 +124,7 @@ def evaluate_case(record):
     if boundary in ("single_premises", "air_gapped") and not candidate["offline_licence_available"]:
         feasibility_gaps.append("offline_licence_or_runtime_rights_unavailable")
 
-    missing_evidence = []
+    missing_evidence = route_gaps.copy()
     reviewed = 0
     profile = {}
     for dim in DIMENSIONS:
