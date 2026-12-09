@@ -6,7 +6,7 @@ Total 40 points: Q1–Q5 five each, Q6 fifteen. Learning threshold 24/40; an unr
 
 ## Q1. Different dimensions, 5 points
 
-NIST SP 800-145 section 2 defines private cloud by exclusive organizational use while allowing different management and placement arrangements: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf, inspected 27 November 2026. Private does not establish on-site location. On-premises names placement, not every cloud characteristic. Domestic is country-level placement and does not prove BANK-A or enterprise-only administration. Award one point for each distinction and two for applying it to the explicit BANK-A requirement; do not award a legal-compliance conclusion.
+NIST SP 800-145 section 2 defines private cloud by exclusive organizational use while allowing different management and placement arrangements: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf, inspected 9 December 2026. Private does not establish on-site location. On-premises names placement, not every cloud characteristic. Domestic is country-level placement and does not prove BANK-A or enterprise-only administration. Award one point for each distinction and two for applying it to the explicit BANK-A requirement; do not award a legal-compliance conclusion.
 
 ## Q2. Full lifecycle and administrative plane, 5 points
 
@@ -22,7 +22,7 @@ A target at the lost site cannot establish independent site-loss recovery. A tar
 
 ## Q5. Real documented product, hypothetical application, 5 points
 
-AWS Outposts racks service-link documentation states that a connection to the home Region is necessary and lists management/update traffic: https://docs.aws.amazon.com/outposts/latest/userguide/service-links.html, opening and traffic list, inspected 27 November 2026. That documented connection conflicts with the hypothetical physical-air-gap rule; private transport is still connectivity. This is not a claim about every AWS product, a real bank incident or the exact behavior of all workloads during temporary disconnection. Require the precise supported product/mode, administrative/update/activation paths and evidence against the unchanged rule, or an authorized requirement revision. Award two for source scope, one for transport distinction, one for bounded evidence and one for labeling the application hypothetical. Do not accept a marketing label as proof.
+AWS Outposts racks service-link documentation states that a connection to the home Region is necessary and lists management/update traffic: https://docs.aws.amazon.com/outposts/latest/userguide/service-links.html, opening and traffic list, inspected 9 December 2026. That documented connection conflicts with the hypothetical physical-air-gap rule; private transport is still connectivity. This is not a claim about every AWS product, a real bank incident or the exact behavior of all workloads during temporary disconnection. Require the precise supported product/mode, administrative/update/activation paths and evidence against the unchanged rule, or an authorized requirement revision. Award two for source scope, one for transport distinction, one for bounded evidence and one for labeling the application hypothetical. Do not accept a marketing label as proof.
 
 ## Q6. Evidence state and RCA, 15 points
 

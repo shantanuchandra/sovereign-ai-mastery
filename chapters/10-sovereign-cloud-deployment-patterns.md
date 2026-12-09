@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Select a deployment by its permitted data, administration and recovery paths. Compare performance and cost only after those paths satisfy the stated boundary. A familiar cloud label cannot repair an incompatible support or failover route.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Primary sources inspected 27 November 2026. The bank, provider alternatives, costs, preference scores and recovery minutes below are fictional. The local lab checks declarations and simulates a timeline; it neither deploys a cloud nor measures recovery of a real system.
+**Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.** Primary sources inspected 9 December 2026. The bank, provider alternatives, costs, preference scores and recovery minutes below are fictional. The local lab checks declarations and simulates a timeline; it neither deploys a cloud nor measures recovery of a real system.
 
 | At a glance | Scope |
 |---|---|
@@ -181,23 +181,23 @@ Choose permitted routes before a label. Separate data, control and recovery oper
 
 ## 13. Source-quoted evidence ledger
 
-All four sources inspected 27 November 2026. Formulae, fixture names, costs and numerical observations are course-authored. No managed service, bank, cloud account or recovery infrastructure was inspected.
+All four sources inspected 9 December 2026. Formulae, fixture names, costs and numerical observations are course-authored. No managed service, bank, cloud account or recovery infrastructure was inspected.
 
 | ID | Exact short quotation | Source and pinpoint | Interpretation and limit | Checked |
 |---|---|---|---|---|
-| C1 | “on or off premises” | NIST SP 800-145, section 2, private cloud[^nist] | Exclusive use does not settle placement; not a sovereign-service certification | 2026-11-27 |
-| C2 | “The service link is a necessary connection” | AWS Outposts racks guide, opening paragraph[^outposts] | A private transport still connects; exact product scope matters | 2026-11-27 |
-| C3 | “treat the two independently” | AWS REL13-BP01, Implementation guidance[^recovery] | Recovery time and point need separate criteria; targets are not achieved measurements | 2026-11-27 |
-| C4 | “Terraform stores those secrets in its state and plan files” | HashiCorp, Manage sensitive data, opening paragraph[^state] | Redaction alone is insufficient; inspect backend and supported omission mechanisms | 2026-11-27 |
+| C1 | “on or off premises” | NIST SP 800-145, section 2, private cloud[^nist] | Exclusive use does not settle placement; not a sovereign-service certification | 2026-12-09 |
+| C2 | “The service link is a necessary connection” | AWS Outposts racks guide, opening paragraph[^outposts] | A private transport still connects; exact product scope matters | 2026-12-09 |
+| C3 | “treat the two independently” | AWS REL13-BP01, Implementation guidance[^recovery] | Recovery time and point need separate criteria; targets are not achieved measurements | 2026-12-09 |
+| C4 | “Terraform stores those secrets in its state and plan files” | HashiCorp, Manage sensitive data, opening paragraph[^state] | Redaction alone is insufficient; inspect backend and supported omission mechanisms | 2026-12-09 |
 
-[^nist]: Peter Mell and Timothy Grance, NIST, *The NIST Definition of Cloud Computing*, SP 800-145 (September 2011), section 2, deployment models, printed page 3, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf. Verified: 2026-11-27.
-[^outposts]: AWS, *Connectivity through service link*, Outposts racks user guide, opening and traffic list, https://docs.aws.amazon.com/outposts/latest/userguide/service-links.html. Documentation inspected as served; no publication date asserted. Verified: 2026-11-27.
-[^recovery]: AWS, *REL13-BP01 Define recovery objectives for downtime and data loss*, Implementation guidance, https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html. Documentation inspected as served; no publication date asserted. Verified: 2026-11-27.
-[^state]: HashiCorp, *Manage sensitive data in your configuration*, Terraform documentation v1.17.x as displayed, opening, Background and Hide sensitive variables and outputs, https://developer.hashicorp.com/terraform/language/manage-sensitive-data. No Terraform executable installed for this module. Verified: 2026-11-27.
+[^nist]: Peter Mell and Timothy Grance, NIST, *The NIST Definition of Cloud Computing*, SP 800-145 (September 2011), section 2, deployment models, printed page 3, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf. Verified: 2026-12-09.
+[^outposts]: AWS, *Connectivity through service link*, Outposts racks user guide, opening and traffic list, https://docs.aws.amazon.com/outposts/latest/userguide/service-links.html. Documentation inspected as served; no publication date asserted. Verified: 2026-12-09.
+[^recovery]: AWS, *REL13-BP01 Define recovery objectives for downtime and data loss*, Implementation guidance, https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html. Documentation inspected as served; no publication date asserted. Verified: 2026-12-09.
+[^state]: HashiCorp, *Manage sensitive data in your configuration*, Terraform documentation v1.17.x as displayed, opening, Background and Hide sensitive variables and outputs, https://developer.hashicorp.com/terraform/language/manage-sensitive-data. No Terraform executable installed for this module. Verified: 2026-12-09.
 
 ## 14. Publish, practice and continue
 
-Read the [eight-question HTML carousel](../social/module-10/CAROUSEL.html), its [portrait PDF](../social/module-10/QUESTIONS.pdf) and [question-led post](../social/module-10/POST.md). HTML is the preferred accessible version; the exported PDF is untagged. Source and editorial self-audits are in `reviews/module-10/`; independent review, manual assistive-technology and real infrastructure validation remain NOT COMPLETED.
+Read the [eight-question HTML carousel](../social/module-10/CAROUSEL.html), its [portrait PDF](../social/module-10/QUESTIONS.pdf) and [question-led post](../social/module-10/POST.md). HTML is the preferred accessible version; the exported PDF is untagged; reading order and manual assistive-technology behavior have not been verified. Source and editorial self-audits are in `reviews/module-10/`; independent review, manual assistive-technology and real infrastructure validation remain NOT COMPLETED.
 
 Use the [Architecture & Learning Studio](../learning/index.html) to vary placement, operators, connectivity and capacity. It is a deterministic teaching tool with browser-local state and explicit exports. Proposed paths are not discovered infrastructure. Existing question IDs, first-answer retention and scoring remain compatible; deployment guidance adds a candidate-build recovery/evidence duty.
 
