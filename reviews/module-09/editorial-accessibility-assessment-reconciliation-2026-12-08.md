@@ -1,0 +1,3 @@
+# Module 09 editorial/accessibility/assessment author-side review
+
+Same-model author review, not independent. Source 7af9c8e5f007a0c000d1f0a26517dce2467c88fd. Inspected chapter's seven topics, named static SVG and text equivalent, eight question-led HTML slides and Markdown, separate 40-point solutions and 20-point worksheet. Aligned blocked attempts and independent gate behavior; source scope retained. HTML primary; PDF tagging/reading order, manual AT and blind scoring unverified. Automated prior CI is not latest integrated evidence. Disposition draft until integrated exact-head and parity CI.

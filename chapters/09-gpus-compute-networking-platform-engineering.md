@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Size an admissible workload on the permitted compute, then test it under load and failure. Weight memory, average throughput and a healthy container each answer only part of the capacity question.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Sources inspected 27 November 2026. Enterprise examples and sizing inputs are fictional. The lab runs synthetic CPU work, not a language model or accelerator benchmark. A favorable worksheet result never certifies a deployment.
+**Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.** HTML is primary; PDF tagging and reading order have not been verified. Sources inspected 8 December 2026. Enterprise examples and sizing inputs are fictional. The lab runs synthetic CPU work, not a language model or accelerator benchmark. A favorable worksheet result never certifies a deployment.
 
 | At a glance | Scope |
 |---|---|
@@ -60,13 +60,13 @@ A cluster joins multiple machines, but each process still needs a placement, res
 
 Trace model/index distribution, checkpoint writes, storage reads, service calls and administrator traffic. For an invented transfer of `8 GiB` over an assumed effective `1 GiB/s`, `8 seconds` is a payload-only lower bound. Setup, contention, protocol overhead, verification and recovery add work. This arithmetic is not a measurement or a link-speed recommendation.
 
-For the factory case, additional capacity must stay within the accepted physical boundary. Model distribution, image registries, DNS, licence checks, diagnostics, support and failover need explicit paths. Offline artifact intake needs provenance and media controls; a running container with no network is not proof that its host, hypervisor or supply chain is physically air-gapped.
+For the factory case, additional capacity must stay within the accepted physical boundary. Model distribution, image registries, DNS, licence checks, diagnostics, support and failover need explicit paths. Declare scope and attempted outcome for all fourteen routes. External network routes violate the named-premises scenario; all network routes violate its physical-air-gap variant, even if the attempt is denied. Incomplete evidence without a known conflict is UNVERIFIED. Offline artifact intake needs provenance and media controls; a running container with no network is not proof that its host, hypervisor or supply chain is physically air-gapped.
 
 ### 9.4 Docker, Kubernetes, and infrastructure fundamentals
 
 An image packages application files and runtime dependencies. A container is a running instance with configured resource and access boundaries. Docker documents that a container has no resource constraints by default.[^resources] Set limits deliberately and inspect the actual running configuration rather than assuming the Dockerfile imposed them.
 
-The lab uses a read-only root filesystem, a non-root user, dropped capabilities, a process limit, a 128 MiB memory limit, a one-CPU quota and no network namespace connectivity beyond loopback. It publishes no host ports and mounts no host directories. Docker's port documentation warns about publishing ports; the lab avoids publishing altogether and probes with an owned `docker exec` process.[^ports] This is a bounded configuration test, not a general isolation or intrusion-resistance assessment. The runner checks the selected engine endpoint using Docker's context-over-host precedence.[^context] A Unix socket is a target-selection guard, not geographic proof.
+The lab uses a read-only root filesystem, a non-root user, dropped capabilities, a process limit, a 128 MiB memory limit, a one-CPU quota and no network namespace connectivity beyond loopback. It publishes no host ports and mounts no host directories. Docker's port documentation warns about publishing ports; the lab avoids publishing altogether and probes with an owned `docker exec` process.[^ports] The runner checks the no-new-privileges setting in the inspected configuration. This is a bounded configuration test, not a general isolation or intrusion-resistance assessment. Builder infrastructure and physical placement require separate evidence. The runner checks the selected engine endpoint using Docker's context-over-host precedence.[^context] A Unix socket is a target-selection guard, not geographic proof.
 
 In Kubernetes, resource **requests** inform placement and **limits** constrain runtime use. The official guide describes CPU limit enforcement through throttling and memory enforcement as reactive.[^kubernetes] A Pod can therefore be healthy at startup yet fail under real load. This module does not deploy Kubernetes; its worksheet asks which resource declarations and runtime observations would be required.
 
@@ -101,7 +101,7 @@ flowchart TD
     T --> E[Evidence review and bounded decision]
 ```
 
-*Course-authored decision sequence. Known location, connectivity, memory or declared acceptance conflicts block the proposal. Missing or stale evidence remains unknown. Favorable supplied test declarations still require review; the diagram is not discovered infrastructure.*
+*Course-authored decision sequence. Known location, connectivity, memory or declared acceptance conflicts block the proposal. Missing or stale evidence remains UNVERIFIED. Evaluate each hard gate using its own valid inputs; a missing cost input cannot clear a known memory, replica or route conflict. A denied prohibited route remains BLOCKED. Favorable supplied test declarations still require review; the diagram is not discovered infrastructure.*
 
 ## 5. UAE/GCC case and comparison
 
@@ -121,7 +121,7 @@ python3 -m unittest discover -s labs/module-09 -p 'test_*.py' -v
 python3 labs/module-09/run_container.py
 ```
 
-The estimator returns UNVERIFIED for the supplied fixture because performance is assumed. Known route, memory, load/spare and declared latency/error failures block; favorable current-build test declarations reach REVIEW_REQUIRED at most. Twenty-five tests exercise arithmetic, invalid inputs, all lifecycle paths, overload reporting and the actual loopback service.
+The estimator returns UNVERIFIED for the supplied fixture because performance is assumed. Known route, memory, load/spare and declared latency/error failures block even when unrelated inputs are missing; favorable current-build test declarations reach REVIEW_REQUIRED at most. Twenty-nine tests exercise arithmetic, invalid inputs, all lifecycle paths, overload reporting and the actual loopback service.
 
 The host exercise starts and stops its own service. Container preparation downloads an official Python image, resolves its digest and builds from that digest. Runtime has no published port, external network or host mount. The runner inspects constraints, probes serial/concurrent work and removes its own container/tag; base images and build cache may remain. No global prune runs. See the guide for evidence status and failure cleanup. Allow 90 minutes; no GPU, model or paid account is required.
 
@@ -173,22 +173,22 @@ Budget the whole running profile. Separate placement, resource controls, identit
 
 ## 13. Source-quoted evidence ledger
 
-Primary documentation inspected 27 November 2026. Formulae, thresholds and factory assumptions are course-authored. No accelerator, Kubernetes cluster, factory or production service was assessed.
+Primary documentation inspected 8 December 2026. Formulae, thresholds and factory assumptions are course-authored. No accelerator, Kubernetes cluster, factory or production service was assessed.
 
 | ID | Exact short quotation | Source and pinpoint | Interpretation and limit | Checked |
 |---|---|---|---|---|
-| C1 | “no resource constraints” | Docker resource constraints, opening paragraph[^resources] | Configure and inspect limits; not a claim that limits prove security | 2026-11-27 |
-| C2 | “CPU throttling”; “reactively” | Kubernetes resource management, enforcement section[^kubernetes] | CPU and memory enforcement differ; no particular workload outcome inferred | 2026-11-27 |
-| C3 | “only available on Windows” | Docker Desktop GPU support, opening scope note[^gpu] | Applies to described `--gpus` passthrough, not every acceleration product | 2026-11-27 |
-| C4 | “insecure by default” | Docker port publishing, Important note[^ports] | Inspect exposure; this lab publishes no host ports | 2026-11-27 |
-| C5 | “overrides” | Docker CLI, DOCKER_CONTEXT environment-variable row[^context] | Inspect the effective context before accepting an endpoint | 2026-11-27 |
+| C1 | “no resource constraints” | Docker resource constraints, opening paragraph[^resources] | Configure and inspect limits; not a claim that limits prove security | 2026-12-08 |
+| C2 | “CPU throttling”; “reactively” | Kubernetes resource management, enforcement section[^kubernetes] | CPU and memory enforcement differ; no particular workload outcome inferred | 2026-12-08 |
+| C3 | “only available on Windows” | Docker Desktop GPU support, opening scope note[^gpu] | Applies to described `--gpus` passthrough, not every acceleration product | 2026-12-08 |
+| C4 | “insecure by default” | Docker port publishing, Important note[^ports] | Inspect exposure; this lab publishes no host ports | 2026-12-08 |
+| C5 | “overrides” | Docker CLI, DOCKER_CONTEXT environment-variable row[^context] | Inspect the effective context before accepting an endpoint | 2026-12-08 |
 
-[^resources]: Docker, *Resource constraints*, opening and CPU/memory sections, rolling documentation, https://docs.docker.com/engine/containers/resource_constraints/. Verified: 2026-11-27.
-[^kubernetes]: Kubernetes project, *Resource Management for Pods and Containers*, requests/limits and enforcement sections, rolling documentation, https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/. Verified: 2026-11-27. No Kubernetes deployment was executed here.
-[^gpu]: Docker, *GPU support in Docker Desktop for Windows*, opening note and prerequisites, rolling documentation, https://docs.docker.com/desktop/features/gpu/. Verified: 2026-11-27. Scope explicitly separates Linux-container `--gpus` passthrough from other acceleration such as Docker Model Runner; those other paths were not tested.
-[^ports]: Docker, *Port publishing and mapping*, Important note and localhost examples, rolling documentation, https://docs.docker.com/engine/network/port-publishing/. Verified: 2026-11-27. Container network configuration is not proof of the physical host's entire network boundary.
+[^resources]: Docker, *Resource constraints*, opening and CPU/memory sections, rolling documentation, https://docs.docker.com/engine/containers/resource_constraints/. Verified: 2026-12-08.
+[^kubernetes]: Kubernetes project, *Resource Management for Pods and Containers*, requests/limits and enforcement sections, rolling documentation, https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/. Verified: 2026-12-08. No Kubernetes deployment was executed here.
+[^gpu]: Docker, *GPU support in Docker Desktop for Windows*, opening note and prerequisites, rolling documentation, https://docs.docker.com/desktop/features/gpu/. Verified: 2026-12-08. Scope explicitly separates Linux-container `--gpus` passthrough from other acceleration such as Docker Model Runner; those other paths were not tested.
+[^ports]: Docker, *Port publishing and mapping*, Important note and localhost examples, rolling documentation, https://docs.docker.com/engine/network/port-publishing/. Verified: 2026-12-08. Container network configuration is not proof of the physical host's entire network boundary.
 
-[^context]: Docker, *docker CLI*, Environment variables, DOCKER_CONTEXT row, rolling documentation, https://docs.docker.com/reference/cli/docker/. Verified: 2026-11-27. This is endpoint-selection behavior, not assurance about the underlying host or build infrastructure.
+[^context]: Docker, *docker CLI*, Environment variables, DOCKER_CONTEXT row, rolling documentation, https://docs.docker.com/reference/cli/docker/. Verified: 2026-12-08. This is endpoint-selection behavior, not assurance about the underlying host or build infrastructure.
 
 ## 14. Practice, publication and next module
 
