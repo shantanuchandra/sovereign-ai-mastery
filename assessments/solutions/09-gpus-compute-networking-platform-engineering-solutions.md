@@ -1,6 +1,6 @@
 # Module 09 facilitator solutions and scoring rubric
 
-27 November 2026. Course-authored educational key; excluded from the public reader build, not confidential in the source repository. No independent assessment or production approval.
+8 December 2026. Course-authored educational key; excluded from the public reader build, not confidential in the source repository. No independent assessment or production approval.
 
 ## Q1. Whole running profile (5 points)
 
@@ -10,7 +10,7 @@ Weights are one allocation (1). Context, cached keys/values, concurrent sequence
 
 Kubernetes requests inform placement; limits govern runtime resource use (2). Official documentation describes CPU throttling and reactive memory enforcement, so declarations alone do not establish measured throughput or freedom from termination (1). Authorization/tenant boundaries and real physical placement need distinct controls/evidence (2).
 
-Source: Kubernetes project, *Resource Management for Pods and Containers*, requests/limits and enforcement sections, https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/. Inspected 2026-11-27. No cluster was tested in this course lab.
+Source: Kubernetes project, *Resource Management for Pods and Containers*, requests/limits and enforcement sections, https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/. Inspected 2026-12-08. No cluster was tested in this course lab.
 
 ## Q3. Reproducible arithmetic (5 points)
 
@@ -18,13 +18,13 @@ Weights `7e9 × 4 / 8 / 2^30 ≈ 3.2596 GiB`; KV `2 × 32 × 8 × 128 × 4096 ×
 
 ## Q4. Independent boundary gates (5 points)
 
-An off-site domestic backup conflicts with factory-only scope, and network activation conflicts with the strict air-gap variant (2). More compute does not relocate those paths or authorize their use (1). Contain/block the proposal, preserve derivative and lifecycle constraints, assign owners and require repair/retest or an explicitly authorized changed requirement (2). No legal-compliance conclusion follows.
+An off-site domestic backup conflicts with factory-only scope, and network activation conflicts with the strict air-gap variant (2). More compute does not relocate those paths or authorize their use (1). Denied prohibited attempts remain BLOCKED, and an unrelated missing input cannot erase a known hard failure. Contain/block the proposal, preserve derivative and lifecycle constraints, assign owners and require repair/retest or an explicitly authorized changed requirement (2). No legal-compliance conclusion follows.
 
 ## Q5. Documented product scope, hypothetical proposal (5 points)
 
 Docker scopes described Linux-container `--gpus` passthrough to Windows with the WSL 2 backend (1). It distinguishes other acceleration, including Docker Model Runner; do not overgeneralize to every Docker-related GPU capability on macOS (1). Require exact host/runtime/backend, compatible model/kernel/precision, memory and representative task measurements, plus rights and boundary checks (2). This module tests synthetic CPU work; it supplies no CUDA/Metal/Model Runner/GPU evidence (1).
 
-Source: Docker, *GPU support in Docker Desktop for Windows*, opening scope note, https://docs.docker.com/desktop/features/gpu/. Inspected 2026-11-27. The proposed supplier/customer is hypothetical, not an actual reported incident.
+Source: Docker, *GPU support in Docker Desktop for Windows*, opening scope note, https://docs.docker.com/desktop/features/gpu/. Inspected 2026-12-08. The proposed supplier/customer is hypothetical, not an actual reported incident.
 
 ## Q6. Root-cause analysis and bounded closure (15 points)
 
@@ -39,6 +39,6 @@ Source: Docker, *GPU support in Docker Desktop for Windows*, opening scope note,
 
 ## Lab observations and PM deliverable
 
-The fixture returns UNVERIFIED with weights 3.2596 GiB, KV 2 GiB, 8.7116 GiB including added margin, two required installed replicas and invented cost 20.18 AED per 1,000 assumed successes. These are arithmetic checks. The 25 tests also exercise invalid inputs, every lifecycle destination and actual loopback behavior. The native runner should complete serial 32/32 work; concurrent results vary and must include errors. The Docker path separately inspects configured constraints, records resolved base digest and removes its owned container/tag. Local Mac Docker execution is NOT COMPLETED when its engine is stopped; inspect the matching Linux CI result before claiming container evidence. Neither path benchmarks a model or measures physical residency.
+The fixture returns UNVERIFIED with weights 3.2596 GiB, KV 2 GiB, 8.7116 GiB including added margin, two required installed replicas and invented cost 20.18 AED per 1,000 assumed successes. These are arithmetic checks. The 29 tests also exercise invalid inputs, every lifecycle destination and actual loopback behavior. The native runner should complete serial 32/32 work; concurrent results vary and must include errors. The Docker path separately inspects configured constraints, records resolved base digest and removes its owned container/tag. Local Mac Docker execution is NOT COMPLETED when its engine is stopped; inspect the matching Linux CI result before claiming container evidence. Neither path benchmarks a model or measures physical residency.
 
 PM rubric (20 points): profile/memory 5; load/error/failure evidence 5; boundaries/operations 4; costs/provenance 3; decision/ownership 3. Require 12/20 plus hard-gate remediation. For the co-location scenario, identify shared host/memory/power/failure domains, combined allocations and measured failover behavior. A second process on the same laptop is not an independent disaster-recovery site.

@@ -59,16 +59,32 @@ class CapacityTests(unittest.TestCase):
             self.assertEqual(self.result(profile_evidence='deployment_test', **change)['state'], 'BLOCKED')
     def test_boolean_nan_and_infinity_are_not_numbers(self):
         for value in [True, float('nan'), float('inf'), 10**1000, '12']:
-            with self.assertRaises(ValueError):
-                self.result(available_memory_gib=value)
+            self.assertEqual(self.result(available_memory_gib=value)['state'], 'UNVERIFIED')
     def test_zero_divisors_ranges_and_fractional_counts(self):
         for change in [dict(profile_rps=0), dict(target_utilization=1), dict(monthly_successful_requests=0), dict(context_tokens=1.5), dict(spare_replicas=-1), dict(headroom_fraction=-.2)]:
-            with self.assertRaises(ValueError):
-                self.result(**change)
+            self.assertEqual(self.result(**change)['state'], 'UNVERIFIED')
+    def test_denied_external_attempt_each_route(self):
+        for i in range(len(self.case['routes'])):
+            c=copy.deepcopy(self.case);c['physical_airgap']=False
+            c['routes'][i].update(scope='external',attempt='denied',network=True)
+            self.assertEqual(estimate(c)['state'],'BLOCKED')
+    def test_known_conflict_survives_missing_numbers_and_route_id(self):
+        c=copy.deepcopy(self.case);c['available_memory_gib']=None
+        c['routes'][0].update(id=None,scope='external',attempt='denied')
+        r=estimate(c)
+        self.assertEqual(r['state'],'BLOCKED')
+        self.assertNotIn('weights_gib',r)
+    def test_missing_route_scope_is_unverified(self):
+        self.case['routes'][0].pop('scope')
+        self.assertEqual(self.result(profile_evidence='synthetic_test')['state'],'UNVERIFIED')
+    def test_unrelated_missing_cost_cannot_hide_memory_or_replica_failure(self):
+        for changes in (dict(available_memory_gib=4),dict(installed_replicas=1)):
+            r=self.result(fixed_monthly_cost=None,**changes)
+            self.assertEqual(r['state'],'BLOCKED')
+            self.assertNotIn('monthly_total_cost',r)
     def test_malformed_policies_and_routes(self):
         for change in [dict(physical_airgap='false'), dict(required_site=''), dict(routes=[False]), dict(profile_evidence='certified')]:
-            with self.assertRaises(ValueError):
-                self.result(**change)
+            self.assertEqual(self.result(**change)['state'], 'UNVERIFIED')
 
 if __name__ == '__main__':
     unittest.main()

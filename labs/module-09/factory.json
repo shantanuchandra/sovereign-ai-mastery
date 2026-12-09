@@ -39,85 +39,113 @@
       "id": "ingestion",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "training",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "embeddings",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "speech_ocr",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "inference",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "outputs",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "diagnostics",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "telemetry",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "backup",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "support",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "activation",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "updates",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "failover",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     },
     {
       "id": "retirement",
       "site": "PLANT-A",
       "country": "UAE",
-      "network": false
+      "network": false,
+      "scope": "local",
+      "attempt": "completed"
     }
   ],
   "notice": "Invented planning inputs, not an actual model configuration, benchmark, tariff, quote or budget."

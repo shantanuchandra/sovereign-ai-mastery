@@ -1,6 +1,6 @@
 # Curriculum progress manifest
 
-Updated 2026-12-08. States follow STYLE_GUIDE v4.2. Existing public learner pages are not equivalent to an accepted educational release. A source head is an evidence reference, not necessarily the latest documentation-only commit.
+Updated 2026-12-09. States follow STYLE_GUIDE v4.2. Existing public learner pages are not equivalent to an accepted educational release. A source head is an evidence reference, not necessarily the latest documentation-only commit.
 
 | Modules | Branch / evidence head | Required assets / evidence | Educational status | Independent assurance | Next action |
 |---|---|---|---|---|---|
@@ -11,7 +11,8 @@ Updated 2026-12-08. States follow STYLE_GUIDE v4.2. Existing public learner page
 | 05 | main 13b440055d0bbf5c2816c4c7ff00ae51dfac59df; candidate cdb60f63e8628c6d7fcbbe4fc73e278085b18239 | Candidate CI 47756489267, main Pages 47757629201 and Studio 47757629281 all passed; PR #32 merged | Educationally released 2026-12-07 | Issue #8 open; independent legal/security/manual AT/PDF tags and scoring outstanding | Independent review separately |
 | 06 | main 5eece80d192ddd7f393b02b9e0a14aa48899f2c3; candidate 0478457f1a9b1d5b491cd896787fda754cff37b5 | PR #38 merged; final CI 48117347233 / 48117347286 and exact-main Pages 48118472284 / Studio 48118472340 passed | Educationally released | Issue #37 open; independent security/legal, manual AT/PDF tags and scoring outstanding | Independent review separately |
 | 07 | main 37bd9c18f1e5d9cec232c84f4426798fe3751ef9; candidate 92663a0fb6f162e7a69cd1ce341876704900592b | PR #39 merged; final CI 48142010121 / 48142009886 passed; main CI 48143359557 / 48143359631 passed | Educationally released | Independent physical/security/legal, manual AT/PDF tags and scoring outstanding | Independent review separately |
-| 08 | draft/module-08-educational-reconciliation; tested 4c8488f32944da8f69afc7f436fab4526c412a64 | Issue #40; exact module CI 48145865743 and parity 48145865686 passed; 30 methods, four issuer pinpoints, static SVG and both author-side reviews | Educationally accepted; final metadata-head CI repair and deployment pending | Independent physical/security/legal, manual AT/PDF tags/order and scoring outstanding | Final head b77bc35 module CI 48146957308 failed exact disclosure assertion; repaired wording, verify new CI before merge |
-| 09–24 | main | Existing assets not audited under v4.2 | Draft readiness not established | Not established | Inventory before editing |
+| 08 | main ef861577fc67469e9a55835486a048e45e634161; candidate 2e712ab7c17dfee071288fc024eb3d6ec79f3588 | PR #42 merged; final push CI 48147305619 / 48147305538 and all twelve PR workflows passed; main Pages 48148311352 and Studio 48148311391 passed | Educationally released | Independent physical/security/legal/manual AT/PDF/scoring outstanding | Independent review separately |
+| 09 | draft/module-09-educational-reconciliation; acceptance evidence ce91ace6f9b4b6e0a3e1dca5083f3ca54639a301 | 29 methods; actual Linux Docker; five issuer pinpoints verified 2026-12-08; both author reviews; acceptance-head package 48217904459 and parity 48217904520 passed | Draft; educational acceptance recorded, final metadata CI and publication pending | Issue #41 retained; independent physical/security/legal/scoring, manual AT/PDF tagging and order outstanding | Open release PR, verify exact-head CI, merge and verify deployment |
+| 10–24 | main | Existing assets not audited under v4.2 | Draft readiness not established | Not established | Inventory before editing |
 
 No independent assurance, production compliance or accessibility certification is inferred from automated checks. Do not overwrite existing modules based on this partial inventory.
