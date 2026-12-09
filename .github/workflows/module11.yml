@@ -1,5 +1,8 @@
 name: Verify Module 11 model strategy package
 on:
+  push:
+    branches:
+      - 'draft/module-11-educational-reconciliation'
   pull_request:
     paths:
       - 'chapters/11-*'

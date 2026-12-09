@@ -29,11 +29,28 @@ def decide(candidate):
         elif value==forbidden:blocked.append(key+' conflicts with declared rule')
     if candidate.get('provenance') is not True:gaps.append('provenance review missing')
     if not isinstance(candidate.get('build'),str) or not candidate['build'].strip() or candidate['build']!=candidate.get('evaluated_build'):gaps.append('evaluated build does not match candidate')
-    try:groups=score_rows(candidate.get('rows',[]))
-    except ValueError as e:groups={};gaps.append(str(e))
+    # Bind candidate evidence to the fixed eight-case teaching contract.
+    # Unrelated malformed/missing rows cannot erase a known valid case failure.
+    contract={row['id']:row for row in json.loads(Path(__file__).with_name('cases.json').read_text())}
+    rows=candidate.get('rows',[])
+    valid=[];seen=set();failed=set()
+    if not isinstance(rows,list) or len(rows)>1000:
+        gaps.append('rows must be a bounded list');rows=[]
+    for row in rows:
+        if not isinstance(row,dict) or not isinstance(row.get('id'),str):
+            gaps.append('invalid case identity');continue
+        ident=row['id'];spec=contract.get(ident)
+        if spec is None or any(row.get(k)!=spec[k] for k in ('language','expected','prompt')) or not isinstance(row.get('output'),str):
+            gaps.append('unexpected or changed case: '+ident[:100]);continue
+        if normalize(row['output'])!=normalize(spec['expected']):failed.add(spec['language'])
+        if ident in seen:
+            gaps.append('duplicate case: '+ident);continue
+        seen.add(ident);valid.append(row)
+    groups=score_rows(valid)
     for language in ('en','ar'):
         if language not in groups:gaps.append(language+' denominator missing')
-        elif groups[language]['passed']!=groups[language]['total']:blocked.append(language+' exact-match criterion not met')
+        elif groups[language]['total']!=4:gaps.append(language+' requires all four fixed cases')
+        if language in failed:blocked.append(language+' exact-match criterion not met')
     return dict(status='BLOCKED' if blocked else 'UNVERIFIED' if gaps else 'REVIEW_REQUIRED',blocked=blocked,gaps=gaps,groups=groups,scope='Declared educational fixture; not observed physical or legal assurance')
 
 def verify_manifest(root,manifest):

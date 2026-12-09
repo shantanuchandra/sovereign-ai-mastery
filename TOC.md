@@ -181,7 +181,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 10 — Sovereign Cloud & Deployment Patterns (Week 10)
 
-[Read Module 10](chapters/10-sovereign-cloud-deployment-patterns.md). Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.
+[Read Module 10](chapters/10-sovereign-cloud-deployment-patterns.md). Educationally released under v4.2; independent assessment and manual accessibility review pending.
 
 10.1 Public cloud, sovereign-managed cloud, private cloud, and on-premises  
 10.2 Hybrid, edge, and distributed designs  
