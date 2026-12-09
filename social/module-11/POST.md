@@ -12,4 +12,4 @@ Would a cold restart and repeatable exit test reveal more than a portable file f
 
 Could you use [Module 11 and its source ledger](../../chapters/11-sovereign-models-model-strategy.md), [real local-model lab](../../labs/module-11/README.md) and [eight-question deck](CAROUSEL.html) to make those gaps reviewable?
 
-Would you retain the educational-draft label, fictional BANK-A assumptions and pending independent/manual review when sharing it? Sources checked 9 December 2026; no real bank deployment or production benchmark is claimed.
+Would you retain the educational acceptance and pending publication label, fictional BANK-A assumptions and pending independent/manual review when sharing it? Sources checked 9 December 2026; no real bank deployment or production benchmark is claimed.

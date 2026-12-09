@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Choose an admissible model and a complete operating bundle before comparing quality and cost. Downloadable weights do not establish permission, Arabic task quality, a working exit or a private deployment.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Primary sources checked 9 December 2026. BANK-A, its policy, quality criteria and commercial examples are fictional. The lab runs a real small public model on eight synthetic prompts. Its output is an observation about that exact run, not production accuracy or an enterprise recommendation.
+**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Primary sources checked 9 December 2026. BANK-A, its policy, quality criteria and commercial examples are fictional. The lab runs a real small public model on eight synthetic prompts. Its output is an observation about that exact run, not production accuracy or an enterprise recommendation.
 
 | At a glance | Scope |
 |---|---|

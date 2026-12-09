@@ -1,6 +1,6 @@
 # Eight model-choice questions
 
-Educational draft; fictional bank, real small-model experiment. Sources inspected 9 December 2026; full quotes/links are in the chapter.
+Educational acceptance recorded; publication pending; fictional bank, real small-model experiment. Sources inspected 9 December 2026; full quotes/links are in the chapter.
 
 ## 1. Do downloadable weights settle the model decision?
 
@@ -64,4 +64,4 @@ Reconstruct the licensed bundle, restart within the allowed boundary and repeat 
 
 Decision: Record the build, owner, evidence gaps and retest.
 
-Source/scope: Educational draft; independent assessment and manual review pending.
+Source/scope: Educational acceptance recorded; publication pending; independent assessment and manual review pending.
