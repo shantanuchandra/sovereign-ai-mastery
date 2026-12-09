@@ -166,4 +166,20 @@ class DeploymentTests(unittest.TestCase):
         self.c['routes'][0].update(purpose=None,site='OFFSITE')
         self.assertEqual(assess(self.p,self.c)['status'],'BLOCKED')
 
+    def test_unknown_sites_are_not_confirmed_site_loss(self):
+        self.p.update(scope='country',failure_scope='site')
+        for event in self.c['recovery']['events']:event['site']='UNKNOWN'
+        result=assess(self.p,self.c)
+        self.assertEqual(result['status'],'UNVERIFIED')
+        self.assertFalse(result['conflicts'])
+    def test_missing_location_does_not_hide_timing_veto(self):
+        for key,limit in [('rto_minutes',3),('rpo_minutes',1)]:
+            c=copy.deepcopy(self.c);p=copy.deepcopy(self.p)
+            p[key]=limit
+            del c['recovery']['events'][0]['site']
+            result=assess(p,c)
+            self.assertEqual(result['status'],'BLOCKED')
+            self.assertTrue(any(key in x for x in result['conflicts']))
+            self.assertTrue(result['gaps'])
+
 if __name__=='__main__':unittest.main()

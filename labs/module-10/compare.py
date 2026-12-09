@@ -27,16 +27,21 @@ def place(item):
     if not isinstance(item,dict):raise ValueError('location entry must be an object')
     return text(item.get('site'),'site'),text(item.get('country'),'country')
 
-def simulate(events):
+def _timing(events):
     if not isinstance(events,list) or len(events)!=3:
         raise ValueError('exactly checkpoint, failure and restore events required')
     times=[]
     for item,kind in zip(events,('checkpoint','failure','restore')):
         if not isinstance(item,dict) or item.get('kind')!=kind:raise ValueError('invalid event order or kind')
-        place(item);times.append(number(item.get('at'),'event minute',1_000_000))
+        times.append(number(item.get('at'),'event minute',1_000_000))
     if times!=sorted(times):raise ValueError('event times must be nondecreasing')
     return {'rto_minutes':times[2]-times[1],'rpo_minutes':times[1]-times[0],
             'evidence':'deterministic simulation of supplied minutes, not a measured recovery'}
+
+def simulate(events):
+    result=_timing(events)
+    for item in events:place(item)
+    return result
 
 def assess(policy,candidate):
     if not isinstance(policy,dict) or not isinstance(candidate,dict):raise ValueError('objects required')
@@ -88,7 +93,7 @@ def assess(policy,candidate):
                 if policy['failure_scope']=='site' and isinstance(fail_site,str) and fail_site.strip() and fail_site!='UNKNOWN' and fail_site==restore_site:
                     adverse.append('site-loss recovery remains at failed site')
             try:
-                timing=simulate(events)
+                timing=_timing(events)
                 for key in ('rto_minutes','rpo_minutes'):
                     if timing[key]>policy[key]:adverse.append(key+': simulated result exceeds objective')
             except ValueError:
@@ -159,7 +164,7 @@ def _assess_candidate(policy,candidate,allowed):
     target=text(recovery.get('target_domain'),'target_domain')
     if 'UNKNOWN' in (failed,target):gaps.append('failure domain unknown')
     if failed==target and failed!='UNKNOWN':conflicts.append('recovery shares declared failed domain')
-    if policy['failure_scope']=='site' and recovery['events'][1]['site']==recovery['events'][2]['site']:
+    if policy['failure_scope']=='site' and recovery['events'][1]['site']!='UNKNOWN' and recovery['events'][1]['site']==recovery['events'][2]['site']:
         conflicts.append('site-loss recovery remains at failed site')
     for key in ('rto_minutes','rpo_minutes'):
         if result[key]>policy[key]:conflicts.append(key+': simulated result exceeds objective')
