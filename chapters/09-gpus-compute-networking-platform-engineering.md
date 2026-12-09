@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Size an admissible workload on the permitted compute, then test it under load and failure. Weight memory, average throughput and a healthy container each answer only part of the capacity question.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Sources inspected 8 December 2026. Enterprise examples and sizing inputs are fictional. The lab runs synthetic CPU work, not a language model or accelerator benchmark. A favorable worksheet result never certifies a deployment.
+**Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.** HTML is primary; PDF tagging and reading order have not been verified. Sources inspected 8 December 2026. Enterprise examples and sizing inputs are fictional. The lab runs synthetic CPU work, not a language model or accelerator benchmark. A favorable worksheet result never certifies a deployment.
 
 | At a glance | Scope |
 |---|---|
