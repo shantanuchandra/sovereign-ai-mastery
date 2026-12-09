@@ -4,7 +4,7 @@
 
 ## Decision brief
 
-Name the workload, users, task and languages. State physical site, operator/connectivity and protected derivatives, including prompts, OCR/speech, embeddings, outputs, diagnostics, telemetry, backup, support, activation/update and failover. Identify the authority who can approve a boundary change. Retain a BLOCKED alternative as an exclusion rather than removing it from the comparison.
+Name the workload, users, task and languages. State physical site, operator/connectivity and protected derivatives, including prompts, OCR/speech, embeddings, outputs, diagnostics, telemetry, backup, support, activation/update and failover. Identify the authority who can approve a boundary change. For the fixed teaching fixture, record all eleven lifecycle routes with site, network, remote operator and attempted-egress declarations; a denied prohibited attempt is still BLOCKED. Retain a BLOCKED alternative as an exclusion rather than removing it from the comparison.
 
 | Candidate | Rights and bundle | Quality evidence | Boundary / disposition |
 |---|---|---|---|
