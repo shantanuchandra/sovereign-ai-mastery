@@ -8,7 +8,7 @@ NIST allows private-cloud placement on or off premises. A fictional BANK-A-only 
 
 Decision: Separate exclusive use, placement and control.
 
-Source/scope: NIST SP 800-145, section 2; checked 27 Nov 2026.
+Source/scope: NIST SP 800-145, section 2; checked 9 Dec 2026.
 
 ## 2. Can the highest score select a forbidden design?
 
@@ -22,7 +22,7 @@ Source/scope: Course-authored comparison; no provider eligibility claim.
 
 Trace derivatives, telemetry, support, activation, updates, backups, failover and infrastructure state. Normal operation is only one mode to inspect. Normal Degraded Update Recovery
 
-Decision: Give every protected route an owner and permitted destination.
+Decision: Record scope, destination and attempted outcome. Denied prohibited routes still block.
 
 Source/scope: Fictional bank requirement; not a legal conclusion.
 
@@ -48,7 +48,7 @@ AWS documents a necessary connection between Outposts racks and the home Region,
 
 Decision: Inspect the exact product and operating mode.
 
-Source/scope: AWS Outposts racks guide; checked 27 Nov 2026.
+Source/scope: AWS Outposts racks guide; checked 9 Dec 2026.
 
 ## 7. Where does infrastructure state belong?
 
@@ -56,7 +56,7 @@ Terraform redaction does not by itself omit sensitive values from state or plans
 
 Decision: Keep secrets and real state out of public learning artifacts.
 
-Source/scope: HashiCorp sensitive-data guide; checked 27 Nov 2026.
+Source/scope: HashiCorp sensitive-data guide; checked 9 Dec 2026.
 
 ## 8. What evidence could reverse your choice?
 

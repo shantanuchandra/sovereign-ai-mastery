@@ -27,16 +27,21 @@ def place(item):
     if not isinstance(item,dict):raise ValueError('location entry must be an object')
     return text(item.get('site'),'site'),text(item.get('country'),'country')
 
-def simulate(events):
+def _timing(events):
     if not isinstance(events,list) or len(events)!=3:
         raise ValueError('exactly checkpoint, failure and restore events required')
     times=[]
     for item,kind in zip(events,('checkpoint','failure','restore')):
         if not isinstance(item,dict) or item.get('kind')!=kind:raise ValueError('invalid event order or kind')
-        place(item);times.append(number(item.get('at'),'event minute',1_000_000))
+        times.append(number(item.get('at'),'event minute',1_000_000))
     if times!=sorted(times):raise ValueError('event times must be nondecreasing')
     return {'rto_minutes':times[2]-times[1],'rpo_minutes':times[1]-times[0],
             'evidence':'deterministic simulation of supplied minutes, not a measured recovery'}
+
+def simulate(events):
+    result=_timing(events)
+    for item in events:place(item)
+    return result
 
 def assess(policy,candidate):
     if not isinstance(policy,dict) or not isinstance(candidate,dict):raise ValueError('objects required')
@@ -48,6 +53,65 @@ def assess(policy,candidate):
     if not isinstance(allowed,list) or not allowed or any(x not in OPERATORS for x in allowed):
         raise ValueError('explicit recognized allowed operators required')
     for key in ('rto_minutes','rpo_minutes'):number(policy.get(key),key,1_000_000)
+    # Collect known adverse declarations before strict candidate validation.
+    # A malformed unrelated field must not hide a known boundary violation.
+    adverse=[]
+    def preflight(item,label):
+        if not isinstance(item,dict):return
+        country=item.get('country');site=item.get('site')
+        if isinstance(country,str) and country.strip() and country!='UNKNOWN' and country!=policy['country']:
+            adverse.append(label+': outside allowed country')
+        if policy['scope']=='premises' and isinstance(site,str) and site.strip() and site!='UNKNOWN' and site!=policy['site']:
+            adverse.append(label+': outside physical premises')
+    declared=candidate.get('routes')
+    if isinstance(declared,list) and len(declared)<=200:
+        for route in declared:
+            if not isinstance(route,dict):continue
+            label=str(route.get('purpose','unknown route'))[:200]
+            preflight(route,label)
+            scope=route.get('scope')
+            if policy['airgap'] and (route.get('network') is True or scope in ('internal_network','external')):
+                adverse.append(label+': network path conflicts with air gap, even if denied')
+            if policy['scope']=='premises' and scope=='external':
+                adverse.append(label+': external path conflicts with premises, even if denied')
+            operator=route.get('operator')
+            if operator in OPERATORS and operator not in allowed:
+                adverse.append(label+': unapproved operator')
+            if operator=='provider_remote' and (policy['scope']=='premises' or policy['airgap']):
+                adverse.append(label+': remote administration conflicts with physical boundary')
+    recovery=candidate.get('recovery')
+    if isinstance(recovery,dict):
+        events=recovery.get('events')
+        if isinstance(events,list) and len(events)<=200:
+            for event in events:preflight(event,'recovery event')
+        failed=recovery.get('failed_domain');target=recovery.get('target_domain')
+        if isinstance(failed,str) and failed.strip() and failed!='UNKNOWN' and failed==target:
+            adverse.append('recovery shares declared failed domain')
+        if isinstance(events,list) and len(events)==3:
+            if all(isinstance(e,dict) for e in events):
+                fail_site=events[1].get('site');restore_site=events[2].get('site')
+                if policy['failure_scope']=='site' and isinstance(fail_site,str) and fail_site.strip() and fail_site!='UNKNOWN' and fail_site==restore_site:
+                    adverse.append('site-loss recovery remains at failed site')
+            try:
+                timing=_timing(events)
+                for key in ('rto_minutes','rpo_minutes'):
+                    if timing[key]>policy[key]:adverse.append(key+': simulated result exceeds objective')
+            except ValueError:
+                pass
+    try:
+        result=_assess_candidate(policy,candidate,allowed)
+    except ValueError as exc:
+        if not adverse:raise
+        return {'id':candidate.get('id') if isinstance(candidate.get('id'),str) else 'UNKNOWN',
+                'status':'BLOCKED','conflicts':adverse,'gaps':[str(exc)],'recovery':None,
+                'fit_score':None,'monthly_cost_aed':None,
+                'limit':'Known prohibited declarations survive incomplete evidence; no deployment is approved.'}
+    for conflict in adverse:
+        if conflict not in result['conflicts']:result['conflicts'].append(conflict)
+    if result['conflicts']:result['status']='BLOCKED'
+    return result
+
+def _assess_candidate(policy,candidate,allowed):
     ident=text(candidate.get('id'),'id');text(candidate.get('pattern'),'pattern')
     text(candidate.get('build'),'build');text(candidate.get('observed_build'),'observed_build')
     score=number(candidate.get('fit_score'),'fit_score',100)
@@ -69,7 +133,16 @@ def assess(policy,candidate):
         purpose=text(route.get('purpose'),'purpose') if isinstance(route,dict) else ''
         check_location(route,purpose)
         network=flag(route.get('network'),'network')
-        if policy['airgap'] and network:conflicts.append(purpose+': network path conflicts with air gap')
+        scope=route.get('scope');attempt=route.get('attempt')
+        if scope not in ('local','media','internal_network','external') or attempt not in ('completed','denied'):
+            gaps.append(purpose+': missing or unknown route scope/attempt')
+        elif network!=(scope in ('internal_network','external')):
+            gaps.append(purpose+': inconsistent network scope')
+        if attempt=='denied':gaps.append(purpose+': attempted route denied; operation not successful')
+        if policy['airgap'] and (network or scope in ('internal_network','external')):
+            conflicts.append(purpose+': network path conflicts with air gap, even if denied')
+        if policy['scope']=='premises' and scope=='external':
+            conflicts.append(purpose+': external path conflicts with premises, even if denied')
         operator=text(route.get('operator'),'operator')
         if operator not in OPERATORS:gaps.append(purpose+': operator unknown')
         elif operator not in allowed:conflicts.append(purpose+': unapproved operator')
@@ -91,7 +164,7 @@ def assess(policy,candidate):
     target=text(recovery.get('target_domain'),'target_domain')
     if 'UNKNOWN' in (failed,target):gaps.append('failure domain unknown')
     if failed==target and failed!='UNKNOWN':conflicts.append('recovery shares declared failed domain')
-    if policy['failure_scope']=='site' and recovery['events'][1]['site']==recovery['events'][2]['site']:
+    if policy['failure_scope']=='site' and recovery['events'][1]['site']!='UNKNOWN' and recovery['events'][1]['site']==recovery['events'][2]['site']:
         conflicts.append('site-loss recovery remains at failed site')
     for key in ('rto_minutes','rpo_minutes'):
         if result[key]>policy[key]:conflicts.append(key+': simulated result exceeds objective')

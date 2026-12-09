@@ -1,5 +1,8 @@
 name: Verify Module 10 deployment patterns package
 on:
+  push:
+    branches:
+      - 'draft/module-10-educational-reconciliation'
   pull_request:
     paths:
       - 'chapters/10-*'

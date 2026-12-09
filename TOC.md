@@ -165,7 +165,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 09 — GPUs, Compute, Networking & Platform Engineering (Week 9)
 
-[Read Module 09](chapters/09-gpus-compute-networking-platform-engineering.md). Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.
+[Read Module 09](chapters/09-gpus-compute-networking-platform-engineering.md). Educationally released under v4.2; independent assessment and manual accessibility review pending.
 
 9.1 GPUs, accelerator types, and memory constraints  
 9.2 Compute profiles: training, fine-tuning, batch and online inference  
@@ -181,7 +181,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 10 — Sovereign Cloud & Deployment Patterns (Week 10)
 
-[Read the educational draft](chapters/10-sovereign-cloud-deployment-patterns.md). Independent assessment and manual accessibility review pending.
+[Read Module 10](chapters/10-sovereign-cloud-deployment-patterns.md). Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.
 
 10.1 Public cloud, sovereign-managed cloud, private cloud, and on-premises  
 10.2 Hybrid, edge, and distributed designs  

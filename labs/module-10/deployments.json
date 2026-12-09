@@ -29,105 +29,135 @@
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "training",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "embeddings",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "speech_ocr",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "inference",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "outputs",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "diagnostics",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "telemetry",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "backup",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "support",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "activation",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "updates",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "failover",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "retirement",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "iac_state",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         }
       ],
       "recovery": {
@@ -170,105 +200,135 @@
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "training",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "embeddings",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "speech_ocr",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "inference",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "outputs",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "diagnostics",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "telemetry",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "backup",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "support",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "activation",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "updates",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "failover",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "retirement",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "iac_state",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         }
       ],
       "recovery": {
@@ -311,105 +371,135 @@
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "training",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "embeddings",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "speech_ocr",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "inference",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "outputs",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "diagnostics",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "telemetry",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "backup",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "support",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "activation",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "updates",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "failover",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         },
         {
           "purpose": "retirement",
           "site": "BANK-A",
           "country": "AE",
           "network": false,
-          "operator": "enterprise"
+          "operator": "enterprise",
+          "scope": "local",
+          "attempt": "completed"
         },
         {
           "purpose": "iac_state",
           "site": "DC-B",
           "country": "AE",
           "network": true,
-          "operator": "provider_remote"
+          "operator": "provider_remote",
+          "scope": "external",
+          "attempt": "completed"
         }
       ],
       "recovery": {

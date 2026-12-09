@@ -134,4 +134,52 @@ class DeploymentTests(unittest.TestCase):
         self.c['routes'][0]['operator']='provider_remote'
         self.assertEqual(assess(self.p,self.c)['status'],'BLOCKED')
 
+    def test_denied_external_route_blocks_at_named_premises(self):
+        for purpose in ROUTES:
+            c=copy.deepcopy(self.c)
+            next(x for x in c['routes'] if x['purpose']==purpose).update(scope='external',attempt='denied',network=True)
+            self.assertEqual(assess(self.p,c)['status'],'BLOCKED',purpose)
+    def test_internal_route_only_admissible_when_not_airgapped(self):
+        self.c['routes'][0].update(scope='internal_network',network=True)
+        self.assertEqual(assess(self.p,self.c)['status'],'REVIEW_REQUIRED')
+        self.p['airgap']=True;self.c['routes'][0]['attempt']='denied'
+        self.assertEqual(assess(self.p,self.c)['status'],'BLOCKED')
+    def test_denied_local_operation_is_not_success(self):
+        self.c['routes'][0]['attempt']='denied'
+        self.assertEqual(assess(self.p,self.c)['status'],'UNVERIFIED')
+    def test_scope_consistency_and_missing_evidence(self):
+        for updates in [dict(scope='internal_network'),dict(scope=None),dict(attempt=None)]:
+            c=copy.deepcopy(self.c);c['routes'][0].update(updates)
+            self.assertEqual(compare(self.p,[c])['ranked_candidates'],[])
+    def test_invalid_cost_does_not_hide_known_route_or_recovery_veto(self):
+        for changes in ('route','recovery','rpo'):
+            c=copy.deepcopy(self.c);c['monthly_cost_aed']=None
+            if changes=='route':c['routes'][0].update(scope='external',attempt='denied',network=True)
+            elif changes=='recovery':c['recovery']['events'][-1]['site']='OFFSITE'
+            else:c['recovery']['events'][0]['at']=0
+            result=assess(self.p,c)
+            self.assertEqual(result['status'],'BLOCKED');self.assertTrue(result['gaps'])
+    def test_invalid_timeline_does_not_hide_known_site_conflict(self):
+        self.c['recovery']['events'][-1].update(site='OFFSITE',at=-1)
+        self.assertEqual(assess(self.p,self.c)['status'],'BLOCKED')
+    def test_invalid_purpose_does_not_hide_offsite_route(self):
+        self.c['routes'][0].update(purpose=None,site='OFFSITE')
+        self.assertEqual(assess(self.p,self.c)['status'],'BLOCKED')
+
+    def test_unknown_sites_are_not_confirmed_site_loss(self):
+        self.p.update(scope='country',failure_scope='site')
+        for event in self.c['recovery']['events']:event['site']='UNKNOWN'
+        result=assess(self.p,self.c)
+        self.assertEqual(result['status'],'UNVERIFIED')
+        self.assertFalse(result['conflicts'])
+    def test_missing_location_does_not_hide_timing_veto(self):
+        for key,limit in [('rto_minutes',3),('rpo_minutes',1)]:
+            c=copy.deepcopy(self.c);p=copy.deepcopy(self.p)
+            p[key]=limit
+            del c['recovery']['events'][0]['site']
+            result=assess(p,c)
+            self.assertEqual(result['status'],'BLOCKED')
+            self.assertTrue(any(key in x for x in result['conflicts']))
+            self.assertTrue(result['gaps'])
+
 if __name__=='__main__':unittest.main()
