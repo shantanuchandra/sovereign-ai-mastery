@@ -69,7 +69,7 @@ Inventory the administrative plane with the same care as inference. Who can read
 
 Separate package preparation from production runtime. Connected preparation might acquire a permitted artifact and record its digest, licence, provenance and dependency manifest. Intake into an isolated environment needs authenticity checks, approval, scanning, rollback and accountable media handling. A digest can detect a changed artifact against a trusted reference; it does not establish who created the reference or whether the software is safe.
 
-The lab makes no network requests and obtains no artifacts. Its `network` and `operator` fields are declarations to challenge. Changing those JSON values does not enforce a firewall or revoke an administrator. Missing inventory stays UNVERIFIED; a known forbidden destination stays BLOCKED even on an unknown or duplicate route.
+The lab makes no network requests and obtains no artifacts. Its route `scope`, `network`, `attempt` and `operator` fields are declarations to challenge. Scope distinguishes local, media, internal network and external paths. Named premises forbid external paths; a physical air gap forbids even internal network paths. A prohibited attempted path stays BLOCKED even if denied; a denied otherwise permitted operation is incomplete evidence, not success. Inconsistent scope and network fields prevent ranking. Changing JSON does not enforce a firewall or revoke an administrator. Known conflicts survive unrelated malformed candidate values or recovery timelines; missing evidence alone cannot establish a conflict.
 
 ### 10.5 Availability zones, resilience, and disaster recovery
 
@@ -127,9 +127,9 @@ python3 labs/module-10/compare.py
 python3 -m unittest discover -s labs/module-10 -p 'test_*.py' -v
 ```
 
-The default result is local-private REVIEW_REQUIRED, managed and hybrid BLOCKED, with only local-private ranked. Compare all fifteen protected route declarations and the checkpoint/failure/restore events against the diagram. Change one field at a time: premises to country, allowed operator, network permission, recovery site, objective, missing purpose or stale build. Retain before/after results and explain why each status changed.
+The default result is local-private REVIEW_REQUIRED, managed and hybrid BLOCKED, with only local-private ranked. Compare all fifteen protected route declarations and the checkpoint/failure/restore events against the diagram. Change one condition at a time: premises to country, allowed operator, route scope and attempted outcome, recovery site, objective, missing purpose or stale build. For an air-gap negative case, declare an internal-network attempt with network true and attempt denied; for a premises-only case, declare an external attempt denied. Both must block. Retain before/after results and explain why each status changed.
 
-Acceptance is a tested learning result with explicit limits: reproduce the four-minute/two-minute simulation, preserve known conflicts when classification is incomplete, exclude blocked or unverified candidates from ranking, and demonstrate the site-loss/single-site conflict. Allow 60–90 minutes. The program reads a bounded fixture and writes JSON to standard output. It creates no cloud resources, opens no service, reads no credentials and needs no cleanup beyond any output file the learner chooses to save.
+Acceptance is a tested learning result with explicit limits: reproduce the four-minute/two-minute simulation, preserve known conflicts when classification or unrelated candidate evidence is incomplete, exclude blocked or unverified candidates from ranking, and demonstrate the site-loss/single-site conflict. Allow 60–90 minutes. The program reads a bounded fixture and writes JSON to standard output. It creates no cloud resources, opens no service, reads no credentials and needs no cleanup beyond any output file the learner chooses to save.
 
 ## 7. AI PM decision playbook
 

@@ -22,7 +22,7 @@ Source/scope: Course-authored comparison; no provider eligibility claim.
 
 Trace derivatives, telemetry, support, activation, updates, backups, failover and infrastructure state. Normal operation is only one mode to inspect. Normal Degraded Update Recovery
 
-Decision: Give every protected route an owner and permitted destination.
+Decision: Record scope, destination and attempted outcome. Denied prohibited routes still block.
 
 Source/scope: Fictional bank requirement; not a legal conclusion.
 

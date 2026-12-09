@@ -13,7 +13,7 @@ Educational template for a fictional UAE bank. Use synthetic information only. T
 
 ## 2. Hard-gate inventory
 
-For each alternative, attach all fifteen route declarations, including support, activation, failover and IaC state. Identify location, network path, operator, artifacts, evidence and owner. Record unknowns; keep known conflicts blocked regardless of score. Include normal, degraded, recovery and update operation.
+For each alternative, attach all fifteen route declarations, including support, activation, failover and IaC state. Identify location, route scope, network Boolean, attempted outcome, operator, artifacts, evidence and owner. For denied attempts retain intended destination and disposition; do not record successful operation. Check scope/network consistency and preserve hard conflicts even if cost or recovery evidence is incomplete. Record unknowns; keep known conflicts blocked regardless of score. Include normal, degraded, recovery and update operation.
 
 | Alternative | Placement/operator/network conflicts | Recovery conflicts | Missing evidence |
 |---|---|---|---|

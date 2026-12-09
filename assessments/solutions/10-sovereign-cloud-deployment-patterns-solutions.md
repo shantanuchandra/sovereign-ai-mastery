@@ -34,7 +34,7 @@ AWS Outposts racks service-link documentation states that a connection to the ho
 
 ## Lab verification and adverse mutations
 
-Default compare output ranks only local-private; the other two are BLOCKED even though their fictional scores are higher. Thirty tests exercise all fifteen purpose boundaries, network/operator changes, unknown/duplicate/missing routes, recovery scope/time/domain, route/event consistency, stale/assumed evidence, malformed inputs and duplicate candidate IDs. A source label such as deployment_test does not authenticate a drill. Country-only changes remove only site restrictions; air-gap/operator gates remain. Same-site recovery under site-loss blocks, and off-site recovery under premises-only blocks.
+Default compare output ranks only local-private; the other two are BLOCKED even though their fictional scores are higher. Regression methods exercise all fifteen purpose boundaries, network/operator changes, unknown/duplicate/missing routes, recovery scope/time/domain, route/event consistency, stale/assumed evidence, malformed inputs and duplicate candidate IDs. Explicit route scope and attempted outcome are required; external paths under premises-only rules and any network path under physical air gap remain blocked even if denied. A denied otherwise permitted operation is unverified. Malformed unrelated candidate values cannot erase known boundary or independent recovery conflicts. A source label such as deployment_test does not authenticate a drill. Country-only changes remove only site restrictions; air-gap/operator gates remain. Same-site recovery under site-loss blocks, and off-site recovery under premises-only blocks.
 
 ## PM deliverable rubric and scenario
 
