@@ -42,9 +42,9 @@ Copy the fixture to a learner-owned file and record one mutation per run. Preser
 | Tighten RTO to 3 or RPO to 1 minute | Separate recovery objective failure |
 | Set evidence to assumed or mismatch observed build | UNVERIFIED and excluded from ranking |
 
-Schema errors raise ValueError: malformed numbers/booleans/enums, missing required object fields, unbounded lists or invalid event order/cardinality. Unknown route/operator classifications create gaps rather than silently assigning them. `UNKNOWN` destinations create gaps, while a separately known country/site conflict still blocks. Input labels never authenticate their evidence.
+Each route declares scope (`local`, `media`, `internal_network`, `external`), network Boolean and attempt (`completed`, `denied`). Named premises prohibit external routes; physical air gap prohibits internal and external network routes, even if denied. A denied permitted operation leaves a gap, never success. Inconsistent or missing scope/attempt prevents ranking. Known boundary and recovery conflicts take precedence over unrelated malformed candidate fields. Otherwise schema errors raise ValueError: malformed numbers/booleans/enums, missing required object fields, unbounded lists or invalid event order/cardinality. Unknown route/operator classifications create gaps rather than silently assigning them. `UNKNOWN` destinations create gaps, while a separately known country/site conflict still blocks. Input labels never authenticate their evidence.
 
-Checkpoint, failure and restoration destinations must agree with the corresponding backup, inference and failover declarations; disagreement creates an evidence gap. Unknown failure domains remain unverified. A remote-administration label conflicts with premises-only or physical-air-gap operation even if mistakenly included in the policy's operator list. Thirty tests include these adverse cases.
+Checkpoint, failure and restoration destinations must agree with the corresponding backup, inference and failover declarations; disagreement creates an evidence gap. Unknown failure domains remain unverified. A remote-administration label conflicts with premises-only or physical-air-gap operation even if mistakenly included in the policy's operator list. The regression suite includes these adverse cases.
 
 ## Submission and limits
 
