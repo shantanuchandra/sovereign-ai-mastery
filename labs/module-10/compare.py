@@ -48,6 +48,48 @@ def assess(policy,candidate):
     if not isinstance(allowed,list) or not allowed or any(x not in OPERATORS for x in allowed):
         raise ValueError('explicit recognized allowed operators required')
     for key in ('rto_minutes','rpo_minutes'):number(policy.get(key),key,1_000_000)
+    # Collect known adverse declarations before strict candidate validation.
+    # A malformed unrelated field must not hide a known boundary violation.
+    adverse=[]
+    def preflight(item,label):
+        if not isinstance(item,dict):return
+        country=item.get('country');site=item.get('site')
+        if isinstance(country,str) and country.strip() and country!='UNKNOWN' and country!=policy['country']:
+            adverse.append(label+': outside allowed country')
+        if policy['scope']=='premises' and isinstance(site,str) and site.strip() and site!='UNKNOWN' and site!=policy['site']:
+            adverse.append(label+': outside physical premises')
+    declared=candidate.get('routes')
+    if isinstance(declared,list) and len(declared)<=200:
+        for route in declared:
+            if not isinstance(route,dict):continue
+            label=str(route.get('purpose','unknown route'))[:200]
+            preflight(route,label)
+            if policy['airgap'] and route.get('network') is True:
+                adverse.append(label+': network path conflicts with air gap')
+            operator=route.get('operator')
+            if operator in OPERATORS and operator not in allowed:
+                adverse.append(label+': unapproved operator')
+            if operator=='provider_remote' and (policy['scope']=='premises' or policy['airgap']):
+                adverse.append(label+': remote administration conflicts with physical boundary')
+    recovery=candidate.get('recovery')
+    if isinstance(recovery,dict):
+        events=recovery.get('events')
+        if isinstance(events,list) and len(events)<=200:
+            for event in events:preflight(event,'recovery event')
+        failed=recovery.get('failed_domain');target=recovery.get('target_domain')
+        if isinstance(failed,str) and failed.strip() and failed!='UNKNOWN' and failed==target:
+            adverse.append('recovery shares declared failed domain')
+    try:
+        result=_assess_candidate(policy,candidate,allowed)
+    except ValueError as exc:
+        if not adverse:raise
+        return {'id':candidate.get('id') if isinstance(candidate.get('id'),str) else 'UNKNOWN',
+                'status':'BLOCKED','conflicts':adverse,'gaps':[str(exc)],'recovery':None,
+                'fit_score':None,'monthly_cost_aed':None,
+                'limit':'Known prohibited declarations survive incomplete evidence; no deployment is approved.'}
+    return result
+
+def _assess_candidate(policy,candidate,allowed):
     ident=text(candidate.get('id'),'id');text(candidate.get('pattern'),'pattern')
     text(candidate.get('build'),'build');text(candidate.get('observed_build'),'observed_build')
     score=number(candidate.get('fit_score'),'fit_score',100)
