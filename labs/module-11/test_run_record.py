@@ -21,4 +21,6 @@ class RunRecordTests(unittest.TestCase):
         self.run['status']='ACCEPTED';self.assertRaises(ValueError,check_run,self.run)
     def test_missing_tokenizer(self):
         del self.run['artifact_hashes']['tokenizer.json'];self.assertRaises(ValueError,check_run,self.run)
+    def test_network_attempt_rejected(self):
+        self.run['network_attempts']=1;self.assertRaises(ValueError,check_run,self.run)
 if __name__=='__main__':unittest.main()

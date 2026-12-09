@@ -63,5 +63,73 @@
       "expected": "BANK-A",
       "output": "BANK-A"
     }
-  ]
+  ],
+  "routes": {
+    "prompts": {
+      "site": "BANK-A",
+      "network": false,
+      "remote_operator": false,
+      "attempted_egress": false
+    },
+    "outputs": {
+      "site": "BANK-A",
+      "network": false,
+      "remote_operator": false,
+      "attempted_egress": false
+    },
+    "weights": {
+      "site": "BANK-A",
+      "network": false,
+      "remote_operator": false,
+      "attempted_egress": false
+    },
+    "embeddings": {
+      "site": "BANK-A",
+      "network": false,
+      "remote_operator": false,
+      "attempted_egress": false
+    },
+    "speech_ocr": {
+      "site": "BANK-A",
+      "network": false,
+      "remote_operator": false,
+      "attempted_egress": false
+    },
+    "diagnostics": {
+      "site": "BANK-A",
+      "network": false,
+      "remote_operator": false,
+      "attempted_egress": false
+    },
+    "telemetry": {
+      "site": "BANK-A",
+      "network": false,
+      "remote_operator": false,
+      "attempted_egress": false
+    },
+    "backups": {
+      "site": "BANK-A",
+      "network": false,
+      "remote_operator": false,
+      "attempted_egress": false
+    },
+    "support": {
+      "site": "BANK-A",
+      "network": false,
+      "remote_operator": false,
+      "attempted_egress": false
+    },
+    "activation_update": {
+      "site": "BANK-A",
+      "network": false,
+      "remote_operator": false,
+      "attempted_egress": false
+    },
+    "recovery": {
+      "site": "BANK-A",
+      "network": false,
+      "remote_operator": false,
+      "attempted_egress": false
+    }
+  }
 }

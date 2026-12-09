@@ -22,7 +22,7 @@ The program refuses a nonempty destination and produces `manifest.json`. Do not 
 
 ## Local evaluation and data flow
 
-The second program verifies the exact file inventory and hashes before loading. It enables library offline options, local-file-only loading, safetensors and `trust_remote_code=False`. It denies Python `connect`, `create_connection` and `getaddrinfo` calls for the model run. This is a process-level guard, not a physical air gap or OS packet capture. Native-library, other-process, OS and supply-chain behavior remain separate review tasks. Prepare packages/model artifacts in an authorized connected staging environment before transferring them into a genuinely disconnected facility.
+The second program verifies the exact file inventory and hashes before loading. It enables library offline options, local-file-only loading, safetensors and `trust_remote_code=False`. It denies Python `connect`, `connect_ex`, `create_connection` and `getaddrinfo` calls for the model run. A counted attempt prevents a completed evidence record even if a library catches the denial. The historical November record predates the counter; its absence is not proof of zero attempts. This is a process-level guard, not a physical air gap or OS packet capture. Native-library, other-process, OS and supply-chain behavior remain separate review tasks. Prepare packages/model artifacts in an authorized connected staging environment before transferring them into a genuinely disconnected facility.
 
 All prompts, tokens, outputs, temporary inference state and result JSON remain process/local-file artifacts under the stated workflow. No API or fallback endpoint is configured. This workflow does not test OCR, speech, embeddings, telemetry, update/activation, backup, remote support or recovery services; an enterprise must keep each protected path within its rule and test them separately. Do not infer those controls from a successful generation call.
 
@@ -36,7 +36,7 @@ The retained Apple Silicon CPU run produced eight nonempty continuations: Englis
 
 Normalization applies Unicode NFKC, case folding and whitespace collapse. Punctuation, explanations and substring matches receive no automatic credit. A correct answer plus extra text can fail a literal-output contract without demonstrating a factual error. Inspect raw responses and have a qualified person separate format, semantic, language and task failures. The expected label is a test specification, not a claim about how every valid response must be written.
 
-The experiment completes when all eight cases have inspectable outputs, settings and counts, even if quality fails. The fictional candidate policy in `evaluate.py` separately requires all four fixed cases per language (exact case IDs, prompts and expected labels) and 100% exact match in each language, a BANK-A site, no network or remote operator, a declared positive licence review, provenance and a matching evaluated build. This deliberately strict teaching criterion has four examples per language and no statistical generalization. Its strongest favourable result is REVIEW_REQUIRED, never PASS or accepted. It checks declarations; it does not discover sites, enforce licences or validate reviewer authority.
+The experiment completes when all eight cases have inspectable outputs, settings and counts, even if quality fails. The fictional candidate policy in `evaluate.py` separately requires all four fixed cases per language (exact case IDs, prompts and expected labels) and 100% exact match in each language, a BANK-A site, no network or remote operator, a declared positive licence review, provenance and a matching evaluated build. Each of eleven protected lifecycle routes must declare BANK-A, no network, no remote operator and no attempted egress. These are fictional declarations, not measured controls. This deliberately strict teaching criterion has four examples per language and no statistical generalization. Its strongest favourable result is REVIEW_REQUIRED, never PASS or accepted. It checks declarations; it does not discover sites, enforce licences or validate reviewer authority.
 
 ```bash
 python3 labs/module-11/evaluate.py labs/module-11/candidate.json
@@ -55,6 +55,7 @@ The fixture is invented and demonstrates a favourable declaration requiring revi
 | Four English cases only, or one per language | Evaluate candidate | Incomplete fixed-case coverage, UNVERIFIED |
 | Change a case prompt or expected label | Evaluate candidate | Unverified case identity; known valid-case failures remain BLOCKED |
 | Off-site candidate plus missing rights | Evaluate candidate | BLOCKED retains location conflict |
+| Denied telemetry egress plus missing backup declaration | Evaluate candidate | BLOCKED, with missing backup evidence retained |
 | Arabic format failure | Inspect raw result | Exact failure; semantic cause needs review |
 | Installer/download unavailable | Keep failure log | NOT COMPLETED, no fabricated result |
 

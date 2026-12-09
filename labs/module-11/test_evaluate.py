@@ -1,5 +1,5 @@
 import unittest
-from evaluate import score_rows, decide, verify_manifest
+from evaluate import score_rows, decide, verify_manifest, ROUTES
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import hashlib,json
@@ -8,7 +8,7 @@ class EvaluationTests(unittest.TestCase):
     def rows(self):
         return [dict(x,output=x['expected']) for x in json.loads(Path(__file__).with_name('cases.json').read_text())]
     def candidate(self):
-        return dict(site='BANK-A',network=False,remote_operator=False,license_review=True,provenance=True,build='abc',evaluated_build='abc',rows=self.rows())
+        return dict(site='BANK-A',network=False,remote_operator=False,license_review=True,provenance=True,build='abc',evaluated_build='abc',rows=self.rows(),routes={k:dict(site='BANK-A',network=False,remote_operator=False,attempted_egress=False) for k in ROUTES})
     def test_network_guard(self):
         from run_local import deny_network
         self.assertRaises(RuntimeError,deny_network,('example.invalid',443))
@@ -71,4 +71,26 @@ class EvaluationTests(unittest.TestCase):
     def test_unknown_case_cannot_replace_missing_case(self):
         c=self.candidate();c['rows'][0]['id']='invented'
         self.assertEqual(decide(c)['status'],'UNVERIFIED')
+    def test_missing_route(self):
+        c=self.candidate();del c['routes']['backups']
+        self.assertEqual(decide(c)['status'],'UNVERIFIED')
+    def test_denied_attempt_blocks_even_with_missing_route(self):
+        c=self.candidate();del c['routes']['backups'];c['routes']['telemetry']['attempted_egress']=True
+        self.assertEqual(decide(c)['status'],'BLOCKED')
+    def test_offsite_derivative(self):
+        c=self.candidate();c['routes']['embeddings']['site']='DC-B'
+        self.assertEqual(decide(c)['status'],'BLOCKED')
+    def test_unknown_route_site(self):
+        c=self.candidate();c['routes']['weights']['site']=' unknown '
+        self.assertEqual(decide(c)['status'],'UNVERIFIED')
+    def test_malformed_candidate(self):
+        self.assertEqual(decide(None)['status'],'UNVERIFIED')
+    def test_unexpected_route_conflict(self):
+        c=self.candidate();c['routes']['extra']=dict(site='DC-B',network=False,remote_operator=False,attempted_egress=False)
+        self.assertEqual(decide(c)['status'],'BLOCKED')
+    def test_caught_network_attempt_not_clean(self):
+        from run_local import NetworkGuard
+        guard=NetworkGuard()
+        with self.assertRaises(RuntimeError):guard.deny('example.invalid')
+        with self.assertRaises(RuntimeError):guard.require_clean()
 if __name__=='__main__':unittest.main()

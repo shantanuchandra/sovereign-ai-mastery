@@ -17,11 +17,31 @@ def score_rows(rows):
         g['passed']+=normalize(r['output'])==normalize(r['expected'])
     return {k:dict(v,rate=v['passed']/v['total']) for k,v in groups.items()}
 
+ROUTES=["prompts","outputs","weights","embeddings","speech_ocr","diagnostics","telemetry","backups","support","activation_update","recovery"]
 def decide(candidate):
     """Fixed fictional BANK-A air-gap policy, 100% exact match per language."""
     blocked=[];gaps=[]
+    if not isinstance(candidate,dict):
+        return dict(status='UNVERIFIED',blocked=[],gaps=['candidate must be an object'],groups={},scope='Declared educational fixture')
+    routes=candidate.get('routes')
+    if not isinstance(routes,dict):
+        gaps.append('lifecycle routes missing');routes={}
+    for name in sorted(set(ROUTES)|set(routes)):
+        route=routes.get(name)
+        if name not in ROUTES:gaps.append('unexpected route: '+name)
+        if not isinstance(route,dict):
+            gaps.append(name+' route missing or invalid');continue
+        site=route.get('site')
+        if not isinstance(site,str) or not site.strip() or site.strip().upper()=='UNKNOWN':
+            gaps.append(name+' site unknown')
+        elif site!='BANK-A':blocked.append(name+' outside BANK-A')
+        for key in ('network','remote_operator','attempted_egress'):
+            value=route.get(key)
+            if type(value) is not bool:gaps.append(name+' '+key+' missing or invalid')
+            elif value:blocked.append(name+' '+key+' conflicts with rule')
+
     site=candidate.get('site')
-    if not isinstance(site,str) or not site.strip() or site=='UNKNOWN':gaps.append('physical site unknown')
+    if not isinstance(site,str) or not site.strip() or site.strip().upper()=='UNKNOWN':gaps.append('physical site unknown')
     elif site!='BANK-A':blocked.append('outside BANK-A')
     for key,forbidden in [('network',True),('remote_operator',True),('license_review',False)]:
         value=candidate.get(key)

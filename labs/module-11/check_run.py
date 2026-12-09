@@ -23,6 +23,7 @@ def check_run(run):
     if run['exact_match']!=score_rows(run['rows']):raise ValueError('score does not match raw output')
     if run['device']!='cpu' or run['dtype']!='float32' or run['threads']!=2 or run['max_new_tokens']!=24 or run['do_sample'] is not False:raise ValueError('unexpected run settings')
     if run['status']!='REVIEW_REQUIRED':raise ValueError('experiment cannot approve deployment')
+    if 'network_attempts' in run and (type(run['network_attempts']) is not int or run['network_attempts']!=0):raise ValueError('network attempt or invalid counter')
     return True
 if __name__=='__main__':
     check_run(json.loads(Path(sys.argv[1]).read_text()));print('Verified actual run record: 8 cases, build/settings, raw-output scores; no quality acceptance claim')
