@@ -1,6 +1,6 @@
 # Eight model-choice questions
 
-Educational draft; fictional bank, real small-model experiment. Sources inspected 27 November 2026; full quotes/links are in the chapter.
+Educational draft; fictional bank, real small-model experiment. Sources inspected 9 December 2026; full quotes/links are in the chapter.
 
 ## 1. Do downloadable weights settle the model decision?
 
@@ -16,11 +16,11 @@ Tokenizer, template, configuration, runtime, adapters and dependency versions be
 
 Decision: Rebuild the bundle, then repeat task tests.
 
-Source/scope: Transformers chat-template documentation, checked 27 Nov 2026.
+Source/scope: Transformers chat-template documentation, checked 9 Dec 2026.
 
 ## 3. Can four English answers prove bilingual quality?
 
-No Arabic denominator means missing evidence. Even four Arabic cases are only a tiny observed sample.
+All four fixed cases per language are required. Eight complete cases are still a tiny sample.
 
 Decision: Keep raw responses and separate language counts.
 
@@ -30,7 +30,7 @@ Source/scope: Eight course-authored synthetic prompts; no production benchmark.
 
 A fallback that calls an external API crosses the unchanged physical and network boundary, even when its score is better.
 
-Decision: Block the route and retain the requirement.
+Decision: A denied prohibited attempt is still BLOCKED. Retain the requirement.
 
 Source/scope: Fictional BANK-A policy; not a legal conclusion.
 
@@ -40,11 +40,11 @@ The real Jais family card requires a custom model class in its example. The bank
 
 Decision: Pin and review the actual code and dependencies.
 
-Source/scope: Jais family card, Getting started, checked 27 Nov 2026.
+Source/scope: Jais family card, Getting started, checked 9 Dec 2026.
 
 ## 6. What did the small-model lab actually test?
 
-Real CPU generation, eight synthetic prompts, local artifact hashes and separate exact-label counts. Python socket denial is a process guard.
+Real CPU generation, eight synthetic prompts, local artifact hashes and separate exact-label counts. Python socket denial is a process guard. A caught denial invalidates a new run.
 
 Decision: Do not call that physical isolation or bank acceptance.
 

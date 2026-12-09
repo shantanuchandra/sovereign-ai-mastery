@@ -34,6 +34,12 @@ class ModelPublication(unittest.TestCase):
         self.assertNotIn('Planned module',plan.get_text())
         self.assertEqual(len(plan.select('input[type="checkbox"]')),240)
         self.assertIn('independent assessment and manual accessibility review pending',s.get_text())
+    def test_social_boundary_and_source_alignment(self):
+        for name in ['CAROUSEL.html','POST.md','SLIDES.md']:
+            text=(ROOT/'social/module-11'/name).read_text()
+            self.assertIn('denied prohibited attempt is still BLOCKED',text)
+            self.assertIn('9 December 2026',text)
+            self.assertNotIn('27 Nov',text)
     def test_social_questions_and_style(self):
         for name in ['CAROUSEL.html','POST.md','SLIDES.md']:
             text=(ROOT/'social/module-11'/name).read_text();self.assertNotIn('—',text)

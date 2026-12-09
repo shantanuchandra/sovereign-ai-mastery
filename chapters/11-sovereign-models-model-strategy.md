@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Choose an admissible model and a complete operating bundle before comparing quality and cost. Downloadable weights do not establish permission, Arabic task quality, a working exit or a private deployment.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Primary sources checked 10 December 2026. BANK-A, its policy, quality criteria and commercial examples are fictional. The lab runs a real small public model on eight synthetic prompts. Its output is an observation about that exact run, not production accuracy or an enterprise recommendation.
+**Educational draft; independent assessment and manual accessibility review pending.** Primary sources checked 9 December 2026. BANK-A, its policy, quality criteria and commercial examples are fictional. The lab runs a real small public model on eight synthetic prompts. Its output is an observation about that exact run, not production accuracy or an enterprise recommendation.
 
 | At a glance | Scope |
 |---|---|
@@ -179,7 +179,7 @@ A model choice is a rights, bundle, task and operating decision. Keep hard const
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-The quotations below are exact short extracts checked 10 December 2026; interpretations are editorial. Product documentation is a provider statement, not an independent deployment audit.
+The quotations below are exact short extracts checked 9 December 2026; interpretations are editorial. Product documentation is a provider statement, not an independent deployment audit.
 
 | Claim | Exact short extract | Primary source / pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -191,13 +191,13 @@ The quotations below are exact short extracts checked 10 December 2026; interpre
 | C6 | “primarily understand and generate content in English” | SmolLM2 card, Limitations[^smollm] | Teaching choice does not establish Arabic suitability |
 | C7 | “requires a custom model class” | Jais family card, Getting started[^jais] | Code review needed; this lab does not execute it |
 
-[^attention]: Vaswani et al., *Attention Is All You Need*, arXiv:1706.03762v7, revised 2 August 2023, abstract, https://arxiv.org/abs/1706.03762v7. Verified: 2026-12-10.
-[^osi]: Open Source Initiative, *Open Source AI Definition*, version 1.0, preferred form to make modifications, https://opensource.org/ai/open-source-ai-definition. Publication date not established here. Verified: 2026-12-10.
-[^apache]: Apache Software Foundation, *Apache License, Version 2.0*, January 2004, sections 4 and 7, https://www.apache.org/licenses/LICENSE-2.0. Verified: 2026-12-10. Qualified rights review remains required.
-[^template]: Hugging Face, *Transformers: Chat templates*, documentation inspected 2026-11-27, https://huggingface.co/docs/transformers/main/en/chat_templating. Main documentation may differ from the pinned lab package; the lab records its tested runtime and actual template behavior.
-[^download]: Hugging Face, *Download files from the Hub*, specific version and filter sections, https://huggingface.co/docs/huggingface_hub/guides/download. Verified: 2026-12-10; no publication date asserted.
-[^smollm]: HuggingFaceTB, *SmolLM2-135M-Instruct model card*, commit 12fd25f77366fa6b3b4b768ec3050bf629380bac, Model Summary, Limitations and License, https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/README.md. Verified: 2026-12-10. Provider claims; local measurements are separately recorded.
-[^jais]: Inception/Cerebras, *Jais Family Model Card*, Details and Getting started, https://huggingface.co/inception42/jais-family-590m-chat. Verified: 2026-12-10; original inceptionai URL redirected to inception42. No weights/custom code executed for this example.
+[^attention]: Vaswani et al., *Attention Is All You Need*, arXiv:1706.03762v7, revised 2 August 2023, abstract, https://arxiv.org/abs/1706.03762v7. Verified: 2026-12-09.
+[^osi]: Open Source Initiative, *Open Source AI Definition*, version 1.0, preferred form to make modifications, https://opensource.org/ai/open-source-ai-definition. Publication date not established here. Verified: 2026-12-09.
+[^apache]: Apache Software Foundation, *Apache License, Version 2.0*, January 2004, sections 4 and 7, https://www.apache.org/licenses/LICENSE-2.0. Verified: 2026-12-09. Qualified rights review remains required.
+[^template]: Hugging Face, *Transformers: Chat templates*, main documentation inspected 2026-12-09, https://huggingface.co/docs/transformers/main/en/chat_templating. Main documentation may differ from the pinned lab package; the lab records its tested runtime and actual template behavior.
+[^download]: Hugging Face, *Download files from the Hub*, specific version and filter sections, https://huggingface.co/docs/huggingface_hub/guides/download. Verified: 2026-12-09; no publication date asserted.
+[^smollm]: HuggingFaceTB, *SmolLM2-135M-Instruct model card*, commit 12fd25f77366fa6b3b4b768ec3050bf629380bac, Model Summary, Limitations and License, https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/README.md. Verified: 2026-12-09. Provider claims; local measurements are separately recorded.
+[^jais]: Inception/Cerebras, *Jais Family Model Card*, Details and Getting started, https://huggingface.co/inception42/jais-family-590m-chat. Verified: 2026-12-09; original inceptionai URL redirected to inception42. No weights/custom code executed for this example.
 
 ## 14. Website, social derivative and next steps
 
