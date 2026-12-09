@@ -1,5 +1,8 @@
 name: Verify Module 11 model strategy package
 on:
+  push:
+    branches:
+      - 'draft/module-11-educational-reconciliation'
   pull_request:
     paths:
       - 'chapters/11-*'
@@ -42,7 +45,7 @@ jobs:
           /tmp/module11-model-env/bin/pip install 'transformers==4.57.3'
           /tmp/module11-model-env/bin/python labs/module-11/prepare.py /tmp/module11-model
           /tmp/module11-model-env/bin/python labs/module-11/run_local.py /tmp/module11-model artifacts/module11/ci-model-run.json
-          python labs/module-11/check_run.py artifacts/module11/ci-model-run.json
+          python labs/module-11/check_run.py artifacts/module11/ci-model-run.json --require-counter
       - name: Build and verify curriculum routes and assessment separation
         run: |
           python scripts/build_site.py

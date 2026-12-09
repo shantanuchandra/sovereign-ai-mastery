@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Select a deployment by its permitted data, administration and recovery paths. Compare performance and cost only after those paths satisfy the stated boundary. A familiar cloud label cannot repair an incompatible support or failover route.
 
-**Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.** Primary sources inspected 9 December 2026. The bank, provider alternatives, costs, preference scores and recovery minutes below are fictional. The local lab checks declarations and simulates a timeline; it neither deploys a cloud nor measures recovery of a real system.
+**Educationally released under v4.2; independent assessment and manual accessibility review pending.** Primary sources inspected 9 December 2026. The bank, provider alternatives, costs, preference scores and recovery minutes below are fictional. The local lab checks declarations and simulates a timeline; it neither deploys a cloud nor measures recovery of a real system.
 
 | At a glance | Scope |
 |---|---|

@@ -181,7 +181,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 10 — Sovereign Cloud & Deployment Patterns (Week 10)
 
-[Read Module 10](chapters/10-sovereign-cloud-deployment-patterns.md). Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.
+[Read Module 10](chapters/10-sovereign-cloud-deployment-patterns.md). Educationally released under v4.2; independent assessment and manual accessibility review pending.
 
 10.1 Public cloud, sovereign-managed cloud, private cloud, and on-premises  
 10.2 Hybrid, edge, and distributed designs  
@@ -199,7 +199,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 11 — Sovereign Models & Model Strategy (Week 11)
 
-[Read the authored educational draft](chapters/11-sovereign-models-model-strategy.md). Independent/manual review remains pending.
+[Read Module 11](chapters/11-sovereign-models-model-strategy.md). Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.
 
 11.1 Transformer/LLM essentials for product and architecture decisions  
 11.2 Open-source, open-weight, and proprietary model distinctions  
