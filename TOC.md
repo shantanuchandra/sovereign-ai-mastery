@@ -215,6 +215,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 12 — Sovereign RAG Systems (Week 12)
 
+[Read Module 12](chapters/12-sovereign-rag-systems.md). Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.
+
 12.1 Retrieval-augmented generation architecture  
 12.2 Loading, parsing, chunking, embeddings, and indexing  
 12.3 Search approaches, reranking, and retrieval quality  

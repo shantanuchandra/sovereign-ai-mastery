@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Restrict the evidence a user can retrieve before ranking or generation. A local model with a globally searchable index can disclose a forbidden document without any data crossing a national border.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Primary sources checked 10 December 2026. BANK-A, tenant policies and acceptance thresholds are fictional. The lab includes real sparse-vector retrieval and one actual local-model generation. Its six synthetic retrieval cases and one English model response are teaching observations, not an enterprise security or bilingual-quality benchmark.
+**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Primary sources checked 10 December 2026. BANK-A, tenant policies and acceptance thresholds are fictional. The lab includes real sparse-vector retrieval and one actual local-model generation. Its six synthetic retrieval cases and one English model response are teaching observations, not an enterprise security or bilingual-quality benchmark.
 
 | At a glance | Scope |
 |---|---|

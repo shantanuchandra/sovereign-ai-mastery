@@ -1,6 +1,6 @@
 # Module 12 question carousel source
 
-Educational draft; 10 December 2026. Eight HTML-authored portrait slides. Exact question headings, readable sources and measured print/reflow checks are required. PDF is untagged; HTML preferred.
+Educational acceptance recorded; publication pending; 10 December 2026. Eight HTML-authored portrait slides. Exact question headings, readable sources and measured print/reflow checks are required. PDF is untagged; HTML preferred.
 
 ## 1. Can a local model still disclose another tenant’s data?
 
@@ -64,4 +64,4 @@ Test tenant/group denial, revocation, stale versions, abstention, language slice
 
 Decision: A denied prohibited attempt is still BLOCKED. Name owners and retest.
 
-Scope/source: Educational draft; independent/manual assurance pending
+Scope/source: Educational acceptance recorded; publication pending; independent/manual assurance pending
