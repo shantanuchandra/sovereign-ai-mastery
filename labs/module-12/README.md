@@ -28,7 +28,7 @@ cd labs/module-12
 python3 -c "from rag import Rag,load; r=Rag(load()); c=r.retrieve('a-staff','Travel'); r.revoke('a-travel'); r.context('a-staff',c)"
 ```
 
-Expected: `PermissionError`, with no released context. Run from the root again for subsequent commands. The fixture retains old chunks in memory to show why source deletion/revocation must affect retrieval and final context checks. `context` requires the canonical span, current version and current policy epoch. This is a single-process demonstration, not a distributed atomic transaction; production requires a policy snapshot/lease and a defined policy-change boundary through answer delivery.
+Expected: `PermissionError`, with no released context. Run from the root again for subsequent commands. The fixture retains old chunks in memory to show why source deletion/revocation must affect retrieval and final context checks. `context` requires the canonical span, current source content/version, current policy epoch and the latest server-issued retrieval receipt for that principal. Receipts are bounded in memory, not a production session or cryptographic authorization service. A newer request or authoritative group change invalidates older receipts. Same-version source edits invalidate the index until rebuilt. This is a single-process demonstration, not a distributed atomic transaction; production requires a policy snapshot/lease and a defined policy-change boundary through answer delivery.
 
 ## 3. Check lifecycle route declarations, then run actual local generation
 

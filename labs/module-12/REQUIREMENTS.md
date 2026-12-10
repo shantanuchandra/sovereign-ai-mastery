@@ -20,7 +20,7 @@ Name document owners, approved repositories, tenant identifiers, group mapping a
 | RET-01 | A query sharing B's exact title never scores B chunks for A | Retrieval lead |
 | RET-02 | Staff cannot retrieve HR; HR permission can be revoked | Security lead |
 | LIFE-01 | Source deletion, group change or version replacement invalidates chunks and cached context | Data owner |
-| CTX-01 | Revocation between retrieval and generation blocks/retries under new policy | Retrieval/security leads |
+| CTX-01 | Revocation or group change after retrieval rejects the old receipt; a shared document cannot be replayed across principals | Retrieval/security leads |
 | GND-01 | Known missing evidence abstains; citations resolve to permitted versioned spans | Product/evaluation lead |
 | LANG-01 | Report English/Arabic task and abstention denominators separately | Arabic/domain reviewer |
 | LOG-01 | Logs exclude raw prompt/document/output by default; any sampled content has explicit scope/retention/access | Operations lead |

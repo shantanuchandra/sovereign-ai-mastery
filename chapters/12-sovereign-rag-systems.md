@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Restrict the evidence a user can retrieve before ranking or generation. A local model with a globally searchable index can disclose a forbidden document without any data crossing a national border.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Primary sources checked 28 November 2026. BANK-A, tenant policies and acceptance thresholds are fictional. The lab includes real sparse-vector retrieval and one actual local-model generation. Its six synthetic retrieval cases and one English model response are teaching observations, not an enterprise security or bilingual-quality benchmark.
+**Educational draft; independent assessment and manual accessibility review pending.** Primary sources checked 10 December 2026. BANK-A, tenant policies and acceptance thresholds are fictional. The lab includes real sparse-vector retrieval and one actual local-model generation. Its six synthetic retrieval cases and one English model response are teaching observations, not an enterprise security or bilingual-quality benchmark.
 
 | At a glance | Scope |
 |---|---|
@@ -79,7 +79,7 @@ Resolve identity from a trusted authentication boundary. A question containing �
 
 PostgreSQL 18 documents that enabled row security with no applicable policy uses default deny; it also documents owner, superuser and `BYPASSRLS` exceptions.[^rls] A database badge therefore does not establish the deployed application's effective access behavior. Inspect its actual connection role and policy composition, then test denial through the real retrieval route. The lab uses a fixed identity registry and Python checks; it does not run PostgreSQL or implement a production identity provider.
 
-Permissions can change between search and generation. The lab binds chunks to a policy epoch and source version, then rechecks at context construction; revocation makes an old result unusable. In a distributed service, define how policy snapshots, leases or transactions extend to answer delivery and queued requests. A single-process fixture is not evidence that a remote ACL event will arrive within a required deadline.
+Permissions can change between search and generation. The lab binds chunks to a policy epoch and source version, then rechecks at context construction; revocation makes an old result unusable. The teaching fixture also requires the exact latest per-principal retrieval receipt and checks source content against its indexed snapshot. Group changes invalidate receipts even after regrant; a same-version text edit invalidates old chunks. This bounded in-process receipt store illustrates request binding, not an authentication service, distributed lease or proof of delivery-time authorization. In a distributed service, define how policy snapshots, leases or transactions extend to answer delivery and queued requests. A single-process fixture is not evidence that a remote ACL event will arrive within a required deadline.
 
 ### 12.5 Tenant isolation, sensitive data and data flow controls
 
@@ -177,7 +177,7 @@ Authorize before relevance scoring; preserve provenance and permission state thr
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-Exact brief extracts below were checked 28 November 2026. Interpretations and course controls are editorial. PostgreSQL 18 is the inspected version, not a claim that it is latest; the lab does not execute that database. OWASP 2025 is an explicitly versioned security reference, not a claim to the latest list.
+Exact brief extracts below were checked 10 December 2026. Interpretations and course controls are editorial. PostgreSQL 18 is the inspected version, not a claim that it is latest; the lab does not execute that database. OWASP 2025 is an explicitly versioned security reference, not a claim to the latest list.
 
 | Claim | Exact short extract | Primary pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -185,9 +185,9 @@ Exact brief extracts below were checked 28 November 2026. Interpretations and co
 | C2 | “a default-deny policy is used” | PostgreSQL 18, section 5.9[^rls] | Applies when RLS is enabled with no applicable policy; bypass exceptions require inspection |
 | C3 | “they do not fully mitigate prompt injection vulnerabilities” | OWASP LLM01:2025, introductory discussion[^injection] | RAG is not an injection guarantee; fixture quarantine is narrower |
 
-[^rag]: Patrick Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*, arXiv:2005.11401v4, revised 12 April 2021, abstract; accepted NeurIPS 2020, https://arxiv.org/abs/2005.11401v4. Verified: 2026-11-28. Historical research; no reproduced benchmark claimed.
-[^rls]: PostgreSQL Global Development Group, *PostgreSQL 18 Documentation*, section 5.9, Row Security Policies, enabled/default-deny behavior and bypass-role paragraphs, https://www.postgresql.org/docs/18/ddl-rowsecurity.html. Verified: 2026-11-28. Version-specific product documentation; deployed roles/policies still need testing.
-[^injection]: OWASP Gen AI Security Project, *LLM01:2025 Prompt Injection*, introductory discussion, indirect injections and prevention/mitigation sections, https://genai.owasp.org/llmrisk/llm01-prompt-injection/. Verified: 2026-11-28. Security guidance, not certification or proof of implemented defense.
+[^rag]: Patrick Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*, arXiv:2005.11401v4, revised 12 April 2021, abstract; accepted NeurIPS 2020, https://arxiv.org/abs/2005.11401v4. Verified: 2026-12-10. Historical research; no reproduced benchmark claimed.
+[^rls]: PostgreSQL Global Development Group, *PostgreSQL 18 Documentation*, section 5.9, Row Security Policies, enabled/default-deny behavior and bypass-role paragraphs, https://www.postgresql.org/docs/18/ddl-rowsecurity.html. Verified: 2026-12-10. Version-specific product documentation; deployed roles/policies still need testing.
+[^injection]: OWASP Gen AI Security Project, *LLM01:2025 Prompt Injection*, introductory discussion, indirect injections and prevention/mitigation sections, https://genai.owasp.org/llmrisk/llm01-prompt-injection/. Verified: 2026-12-10. Security guidance, not certification or proof of implemented defense.
 
 The actual model's pinned card, rights, template, preparation and artifact references are in [Module 11](11-sovereign-models-model-strategy.md). Module 12 reuses that inspected bundle and records its nine hashes/settings; no new model-rights approval is claimed.
 
