@@ -9,11 +9,11 @@ The Module 12 lab runs real sparse-vector retrieval across synthetic tenants and
 Which evidence would you ask for before a pilot proceeds?
 
 - Authoritative identity and permissions before candidate scoring.
-- Revocation and version tests across context, cache and queued work.
+- Principal-bound retrieval receipts, revocation and tenant/ACL/version drift tests across context, cache and queued work.
 - Separate retrieval, grounding, language and task-format criteria.
-- Every OCR, embedding, reranking, diagnostic, support and recovery destination.
+- Every OCR, embedding, reranking, diagnostic, support and recovery destination. A denied prohibited attempt is still BLOCKED.
 
-The eight-question carousel and lesson distinguish the fixture from production assurance. PostgreSQL 18 and OWASP LLM01:2025 are version-specific references checked 28 November 2026; no deployment certification is claimed. Independent review remains pending.
+The eight-question carousel and lesson distinguish the fixture from production assurance. PostgreSQL 18 and OWASP LLM01:2025 are version-specific references checked 10 December 2026; no deployment certification is claimed. Independent review remains pending.
 
 [Read Module 12 and its evidence ledger](https://shantanuchandra.github.io/sovereign-ai-mastery/modules/12-sovereign-rag-systems.html).
 

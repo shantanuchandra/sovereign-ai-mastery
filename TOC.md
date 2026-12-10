@@ -199,7 +199,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 11 — Sovereign Models & Model Strategy (Week 11)
 
-[Read Module 11](chapters/11-sovereign-models-model-strategy.md). Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.
+[Read Module 11](chapters/11-sovereign-models-model-strategy.md). Educationally released under v4.2; independent assessment and manual accessibility review pending.
 
 11.1 Transformer/LLM essentials for product and architecture decisions  
 11.2 Open-source, open-weight, and proprietary model distinctions  
@@ -214,6 +214,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 **Assessment:** Five knowledge questions + one decision scenario; solutions in `assessments/solutions/11-...-solutions.md` (use the chapter slug).
 
 ### Module 12 — Sovereign RAG Systems (Week 12)
+
+[Read Module 12](chapters/12-sovereign-rag-systems.md). Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.
 
 12.1 Retrieval-augmented generation architecture  
 12.2 Loading, parsing, chunking, embeddings, and indexing  

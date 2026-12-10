@@ -12,7 +12,7 @@ A forbidden document can displace an allowed one in global top-k. Post-filtering
 
 ## Q3.
 
-Bind chunks to source/tenant/group mapping, document version and policy snapshot/epoch. Update effective membership and invalidate or reject queued/cached contexts and responses when revoked. Cache keys need equivalent identity/tenant/access scope and build/policy dependencies; names alone do not demonstrate invalidation. Test revocation before search, between search/context/delivery, warm cache, queued retries and changed source versions. The single-process fixture rejects old-epoch context but does not establish distributed delivery semantics. Award 2 for lifecycle/scope, 2 for adverse tests, 1 for the distributed limitation: **5 points**.
+Bind chunks to source/tenant/group mapping, document version and policy snapshot/epoch. Update effective membership and invalidate or reject queued/cached contexts and responses when revoked. Cache keys need equivalent identity/tenant/access scope and build/policy dependencies; names alone do not demonstrate invalidation. Test revocation before search, between search/context/delivery, warm cache, queued retries and changed source versions. The single-process fixture rejects old-epoch context and cross-principal or superseded retrieval receipts, including group revocation/regrant and same-version text, source tenant/ACL or indexed-span drift. It does not establish distributed delivery semantics. Award 2 for lifecycle/scope, 2 for adverse tests, 1 for the distributed limitation: **5 points**.
 
 ## Q4.
 
@@ -40,6 +40,6 @@ Award 3 for correct before/after disposition, 3 for containment/full paths, 3 fo
 
 ## Lab expected evidence and PM rubric
 
-`observed-retrieval.json`: six expected-document-or-abstention cases hit, one Arabic retrieval case, no model inference in that baseline. `observed-model-run.json`: real local SmolLM2 output “The answer is: 7 days before departure”, exact-format failure despite correct numeric fact, withheld release. Forty-four standard-library tests include adverse retrieval and record mutations. A validator establishes file consistency, not execution authenticity or facility isolation.
+`observed-retrieval.json`: six expected-document-or-abstention cases hit, one Arabic retrieval case, no model inference in that baseline. `observed-model-run.json`: real local SmolLM2 output “The answer is: 7 days before departure”, exact-format failure despite correct numeric fact, withheld release. Standard-library tests include adverse retrieval and record mutations. A validator establishes file consistency, not execution authenticity or facility isolation.
 
 PM artifact has 20 points, 0–4 each for boundary/alternatives, identity/ACL lifecycle, measurable retrieval/grounding/language criteria, full operational paths, and owners/evidence/incident/exit. Suggested 12/20 never overrides known conflicts. Independent legal, security, domain/language, accessibility and production review remain pending.

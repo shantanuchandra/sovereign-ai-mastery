@@ -7,6 +7,58 @@ import rag
 
 class RetrievalTests(unittest.TestCase):
     def setUp(self): self.rag = rag.Rag(rag.load())
+    def test_group_revocation_invalidates_context(self):
+        chunks=self.rag.retrieve('a-hr','Payroll')
+        self.rag.set_groups('a-hr',['staff'])
+        with self.assertRaises(PermissionError): self.rag.context('a-hr',chunks)
+        self.assertEqual(self.rag.answer('a-hr','Payroll exception ceiling')['status'],'ABSTAIN')
+    def test_group_regrant_does_not_restore_old_receipt(self):
+        chunks=self.rag.retrieve('a-hr','Payroll')
+        self.rag.set_groups('a-hr',['staff']);self.rag.set_groups('a-hr',['staff','hr'])
+        with self.assertRaises(PermissionError): self.rag.context('a-hr',chunks)
+    def test_shared_document_cross_principal_receipt(self):
+        a=self.rag.retrieve('a-staff','Travel');self.rag.retrieve('a-hr','Travel')
+        with self.assertRaises(PermissionError): self.rag.context('a-hr',a)
+    def test_cross_instance_receipt(self):
+        a=self.rag.retrieve('a-staff','Travel');other=rag.Rag(rag.load());other.retrieve('a-staff','Travel')
+        with self.assertRaises(PermissionError): other.context('a-staff',a)
+    def test_latest_retrieval_supersedes_prior(self):
+        a=self.rag.retrieve('a-staff','Travel');self.rag.retrieve('a-staff','Travel')
+        with self.assertRaises(PermissionError): self.rag.context('a-staff',a)
+    def test_unissued_canonical_context(self):
+        a=[dict(self.rag.chunks[0],epoch=self.rag.epoch)]
+        with self.assertRaises(PermissionError): self.rag.context('a-staff',a)
+    def test_malformed_context_fails_closed(self):
+        for chunks in (None,{},[None],[{}]*6):
+            with self.assertRaises(PermissionError): self.rag.context('a-staff',chunks)
+    def test_same_version_text_change_invalidates_old_index(self):
+        chunks=self.rag.retrieve('a-staff','Travel')
+        self.rag.documents['a-travel']['text']='Changed without a new version'
+        with self.assertRaises(PermissionError): self.rag.context('a-staff',chunks)
+        self.assertEqual(self.rag.retrieve('a-staff','Travel'),[])
+    def test_corrupt_active_state_fails_closed(self):
+        self.rag.documents['a-travel']['active']='true'
+        self.assertEqual(self.rag.retrieve('a-staff','Travel'),[])
+    def test_tenant_relabel_does_not_transfer_indexed_text(self):
+        self.rag.documents['b-travel']['tenant']='A'
+        result=self.rag.retrieve('a-staff','Travel',top_k=5)
+        self.assertTrue(all(c['doc']!='b-travel' for c in result))
+    def test_acl_widening_requires_rebuild(self):
+        doc=next(d for d in self.rag.documents.values() if 'hr' in d['groups'] and 'staff' not in d['groups'])
+        doc['groups']=['staff','hr']
+        self.assertEqual(self.rag.answer('a-staff','Payroll exception ceiling')['status'],'ABSTAIN')
+    def test_source_metadata_change_invalidates_receipt(self):
+        chunks=self.rag.retrieve('a-staff','Travel')
+        self.rag.documents['a-travel']['groups']=['staff','hr']
+        with self.assertRaises(PermissionError): self.rag.context('a-staff',chunks)
+    def test_indexed_span_mutation_never_scored(self):
+        chunk=next(c for c in self.rag.chunks if c['doc']=='a-travel')
+        chunk['text']='Travel B-ONLY fabricated protected span'
+        result=self.rag.retrieve('a-staff','Travel',top_k=5)
+        self.assertTrue(all(c['id']!=chunk['id'] for c in result))
+    def test_malformed_source_metadata_fails_closed(self):
+        self.rag.documents['a-travel']['groups']=[{}]
+        self.assertEqual(self.rag.retrieve('a-staff','Travel'),[])
     def test_six_cases(self):
         record = rag.evaluate()
         self.assertEqual(record['expected_document_hits'], 6)

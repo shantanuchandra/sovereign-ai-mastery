@@ -19,8 +19,8 @@ Name document owners, approved repositories, tenant identifiers, group mapping a
 | AUTH-01 | Wrong/missing identity fails closed before any document lookup | Identity lead |
 | RET-01 | A query sharing B's exact title never scores B chunks for A | Retrieval lead |
 | RET-02 | Staff cannot retrieve HR; HR permission can be revoked | Security lead |
-| LIFE-01 | Source deletion, group change or version replacement invalidates chunks and cached context | Data owner |
-| CTX-01 | Revocation between retrieval and generation blocks/retries under new policy | Retrieval/security leads |
+| LIFE-01 | Source deletion, membership change or source version/content/tenant/ACL drift invalidates chunks or receipts; rebuild from authorized metadata | Data owner |
+| CTX-01 | Revocation or group change after retrieval rejects the old receipt; a shared document cannot be replayed across principals | Retrieval/security leads |
 | GND-01 | Known missing evidence abstains; citations resolve to permitted versioned spans | Product/evaluation lead |
 | LANG-01 | Report English/Arabic task and abstention denominators separately | Arabic/domain reviewer |
 | LOG-01 | Logs exclude raw prompt/document/output by default; any sampled content has explicit scope/retention/access | Operations lead |
@@ -33,6 +33,8 @@ Thresholds for latency, freshness, availability, grounding and refusal must be a
 ## Full data and operating boundary
 
 Inventory source files, parsers/OCR, normalized text, chunks, sparse/neural embeddings, index replicas, reranker requests, prompts, model outputs, diagnostics, crash dumps, telemetry, cache entries, backups, media transfer, update staging, licence activation, support sessions and failover copies. For each, name exact physical destination, operator, access path, retention/deletion, key owner, startup/restart behavior and evidence. Offline preparation occurs in separately authorized staging; use reviewed manifests/media and verify inside the disconnected zone. Do not label the connected teaching laptop physically air-gapped.
+
+Record all seventeen route declarations in `boundary.py` as a teaching example. A denied prohibited attempt is BLOCKED, not successful application execution; missing evidence cannot erase a known conflict. The declaration checker does not authenticate actual route evidence. Platform owns route inventory and guarded-call handling; security owns adverse tests; QA owns retest.
 
 ## Release record
 

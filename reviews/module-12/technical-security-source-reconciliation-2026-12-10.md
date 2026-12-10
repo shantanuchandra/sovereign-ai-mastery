@@ -1,0 +1,11 @@
+# Module 12 technical, security and source reconciliation
+
+10 December 2026. Same-model author-side review, not independent validation. Pinned source eed67246b564d5b188767eb934be01ecbfb141c9.
+
+Exact package [48464232270](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/48464232270) (15 steps) and parity [48464232264](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/48464232264) (45 steps) passed; inspected all job steps, including fresh CPU generation and adverse lab cases. Reopened Lewis et al. arXiv:2005.11401v4 abstract (12 April 2021 revision), PostgreSQL 18 §5.9 enabled/default-deny and bypass-role paragraphs, OWASP LLM01:2025 introductory RAG limitation. The three ledger quotations and version-specific scope match. No legal advice or PostgreSQL runtime test claimed.
+
+Reviewed pre-score tenant/group/source eligibility, latest per-principal receipts, group revocation/regrant, same-version source drift and withheld raw generation evidence. Seventeen declared lifecycle routes retain known hard conflicts despite missing declarations; denied prohibited attempts block. Fresh CPU evidence requires a zero guarded-call counter, and caught denial invalidates execution. The runner's favorable route declaration is synthetic, not an observation or independently authenticated boundary record. Historical observations are unchanged.
+
+Finding: source metadata and canonical indexed span were not fully bound to the index build. A tenant or ACL relabel could make previously ineligible material searchable. Corrected by binding source identity, tenant, ACL, trust, content and version and canonical span; five added regression methods cover relabel, widening, stale receipt, span mutation and malformed metadata. These are consistency checks in a trusted single process, not tamper-proof storage or a real identity/metadata service. New exact-head CI required. Data owner approves source metadata/rebuild; retrieval owns index contract; security owns adverse cases; QA owns retest.
+
+No independent rights/legal/security, production authentication, distributed delivery/cache revocation, approved-hostile-content defense, Arabic/domain assessment, physical network/OS, manual AT or PDF tagging/order assurance. No new local execution. Educational acceptance remains conditional on exact new head passing and publication.
