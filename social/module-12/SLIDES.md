@@ -38,7 +38,7 @@ Scope/source: Lewis et al., RAG, arXiv:2005.11401v4; checked 10 Dec 2026
 
 Previously authorized context can become stale. Cached responses and queued work need a defined revocation boundary too.
 
-Decision: Bind context to the latest principal receipt and current policy.
+Decision: Bind context to the latest receipt and unchanged source metadata.
 
 Scope/source: Fixture rechecks before context; distributed delivery remains untested
 

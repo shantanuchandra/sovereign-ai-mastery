@@ -9,7 +9,7 @@ The Module 12 lab runs real sparse-vector retrieval across synthetic tenants and
 Which evidence would you ask for before a pilot proceeds?
 
 - Authoritative identity and permissions before candidate scoring.
-- Principal-bound retrieval receipts, revocation and version tests across context, cache and queued work.
+- Principal-bound retrieval receipts, revocation and tenant/ACL/version drift tests across context, cache and queued work.
 - Separate retrieval, grounding, language and task-format criteria.
 - Every OCR, embedding, reranking, diagnostic, support and recovery destination. A denied prohibited attempt is still BLOCKED.
 

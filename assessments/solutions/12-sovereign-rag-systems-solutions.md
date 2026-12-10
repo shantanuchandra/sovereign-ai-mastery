@@ -12,7 +12,7 @@ A forbidden document can displace an allowed one in global top-k. Post-filtering
 
 ## Q3.
 
-Bind chunks to source/tenant/group mapping, document version and policy snapshot/epoch. Update effective membership and invalidate or reject queued/cached contexts and responses when revoked. Cache keys need equivalent identity/tenant/access scope and build/policy dependencies; names alone do not demonstrate invalidation. Test revocation before search, between search/context/delivery, warm cache, queued retries and changed source versions. The single-process fixture rejects old-epoch context and cross-principal or superseded retrieval receipts, including group revocation/regrant and same-version text drift. It does not establish distributed delivery semantics. Award 2 for lifecycle/scope, 2 for adverse tests, 1 for the distributed limitation: **5 points**.
+Bind chunks to source/tenant/group mapping, document version and policy snapshot/epoch. Update effective membership and invalidate or reject queued/cached contexts and responses when revoked. Cache keys need equivalent identity/tenant/access scope and build/policy dependencies; names alone do not demonstrate invalidation. Test revocation before search, between search/context/delivery, warm cache, queued retries and changed source versions. The single-process fixture rejects old-epoch context and cross-principal or superseded retrieval receipts, including group revocation/regrant and same-version text, source tenant/ACL or indexed-span drift. It does not establish distributed delivery semantics. Award 2 for lifecycle/scope, 2 for adverse tests, 1 for the distributed limitation: **5 points**.
 
 ## Q4.
 

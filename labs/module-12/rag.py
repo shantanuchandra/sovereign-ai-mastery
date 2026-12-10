@@ -53,7 +53,7 @@ class Rag:
         self.documents = {d['id']: dict(d, groups=list(d['groups'])) for d in documents}
         self.epoch = 1
         self.principals = dict(PRINCIPALS)
-        self._indexed_sources = {d['id']: (d['version'],d['text']) for d in documents}
+        self._indexed_sources = {d['id']: self._source_signature(d) for d in documents}
         self._issued = {}  # Latest retrieval only, one bounded receipt per fixture principal.
         self.audit = []
         self.chunks = []
@@ -65,6 +65,15 @@ class Rag:
                                     'version': doc['version'], 'text': text})
                 if offset + 24 >= len(words):
                     break
+
+        self._indexed_chunks = {c['id']: (c['doc'],c['version'],c['text']) for c in self.chunks}
+
+    @staticmethod
+    def _source_signature(doc):
+        # Treat access metadata changes as requiring an explicitly reviewed rebuild.
+        if not isinstance(doc,dict) or not isinstance(doc.get('groups'),list): return None
+        if any(not isinstance(g,str) or g not in {'staff','hr'} for g in doc['groups']): return None
+        return (doc.get('id'),doc.get('tenant'),tuple(sorted(doc['groups'])),doc.get('version'),doc.get('text'),doc.get('trusted'))
 
     def _advance_policy(self):
         self.epoch += 1
@@ -79,8 +88,12 @@ class Rag:
         self._advance_policy()
 
     def _current_source(self, chunk):
+        if not isinstance(chunk,dict) or any(not isinstance(chunk.get(k),str) for k in ('id','doc','version','text')): return False
         doc=self.documents.get(chunk['doc'])
-        return doc is not None and self._indexed_sources.get(chunk['doc']) == (doc.get('version'),doc.get('text')) and chunk['version']==doc.get('version')
+        signature=self._source_signature(doc)
+        return (signature is not None and signature==self._indexed_sources.get(chunk['doc'])
+                and self._indexed_chunks.get(chunk['id'])==(chunk['doc'],chunk['version'],chunk['text'])
+                and chunk['version']==doc.get('version'))
 
     def revoke(self, doc_id):
         self.documents[doc_id]['active'] = False

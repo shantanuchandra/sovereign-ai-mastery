@@ -19,7 +19,7 @@ Name document owners, approved repositories, tenant identifiers, group mapping a
 | AUTH-01 | Wrong/missing identity fails closed before any document lookup | Identity lead |
 | RET-01 | A query sharing B's exact title never scores B chunks for A | Retrieval lead |
 | RET-02 | Staff cannot retrieve HR; HR permission can be revoked | Security lead |
-| LIFE-01 | Source deletion, group change or version replacement invalidates chunks and cached context | Data owner |
+| LIFE-01 | Source deletion, membership change or source version/content/tenant/ACL drift invalidates chunks or receipts; rebuild from authorized metadata | Data owner |
 | CTX-01 | Revocation or group change after retrieval rejects the old receipt; a shared document cannot be replayed across principals | Retrieval/security leads |
 | GND-01 | Known missing evidence abstains; citations resolve to permitted versioned spans | Product/evaluation lead |
 | LANG-01 | Report English/Arabic task and abstention denominators separately | Arabic/domain reviewer |
