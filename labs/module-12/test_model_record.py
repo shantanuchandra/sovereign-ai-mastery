@@ -1,8 +1,19 @@
 import copy,json,unittest
 from pathlib import Path
-from run_local_model import build_prompt,check_record
+from run_local_model import build_prompt,check_record,NetworkGuard
 class ModelRecordTests(unittest.TestCase):
     def setUp(self): self.record=json.loads(Path(__file__).with_name('observed-model-run.json').read_text())
+    def test_fresh_counter_required(self):
+        with self.assertRaises(ValueError): check_record(self.record,require_counter=True)
+        self.record['network_attempts']=0;self.assertTrue(check_record(self.record,require_counter=True))
+    def test_adverse_counter(self):
+        for value in (1,-1,True,'0',None):
+            self.record['network_attempts']=value
+            with self.assertRaises(ValueError): check_record(self.record)
+    def test_swallowed_network_denial(self):
+        guard=NetworkGuard()
+        with self.assertRaises(RuntimeError): guard.deny()
+        with self.assertRaises(RuntimeError): guard.require_clean()
     def test_observed_record(self): self.assertTrue(check_record(self.record))
     def test_context_only_authorized(self):
         prompt,chunks=build_prompt();self.assertEqual([c['id'] for c in chunks],['a-travel:0'])

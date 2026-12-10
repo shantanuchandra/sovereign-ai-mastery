@@ -30,7 +30,10 @@ python3 -c "from rag import Rag,load; r=Rag(load()); c=r.retrieve('a-staff','Tra
 
 Expected: `PermissionError`, with no released context. Run from the root again for subsequent commands. The fixture retains old chunks in memory to show why source deletion/revocation must affect retrieval and final context checks. `context` requires the canonical span, current version and current policy epoch. This is a single-process demonstration, not a distributed atomic transaction; production requires a policy snapshot/lease and a defined policy-change boundary through answer delivery.
 
-## 3. Run actual local generation
+## 3. Check lifecycle route declarations, then run actual local generation
+
+From the lab directory, run `python3 -c "from boundary import assess,local_fixture; r=local_fixture(); r['embeddings']['attempted_egress']=True; print(assess(r))"`. Expect BLOCKED even if transport denied the attempt. All seventeen protected paths must declare exact site, network, remote operator and attempted-egress state. Missing evidence is UNVERIFIED; a known conflict takes precedence. The favorable synthetic fixture reaches REVIEW_REQUIRED, not verified physical placement. The runner requires a clean guarded-call counter for fresh records, including connect_ex; a caught denial cannot become a successful generation. Historical records are retained without inventing counters.
+
 
 Use the Module 11 online preparation instructions first if its bundle is unavailable. Do not download or install anything inside a declared disconnected zone. With the existing teaching environment and model directory, replace paths for your machine:
 
@@ -50,7 +53,7 @@ The synthetic source says seven days. The declared exact-answer criterion permit
 
 ## 4. Inspect evidence and adverse tests
 
-Forty-four standard-library tests cover six cases, cross-tenant/group denial, caller/query confusion, authorization before tokenization, quarantine, retained old chunks, immediate revocation, context tampering, version drift, unknown identity/terms, Arabic retrieval, schema/size bounds, content-free audit fields and observed-record consistency. Model-record mutation tests reject invented scores, changed prompt/context/model/fixture, false release, missing hash inventory, nonfinite timing and output-token violations.
+Standard-library tests cover six cases, cross-tenant/group denial, caller/query confusion, authorization before tokenization, quarantine, retained old chunks, immediate revocation, context tampering, version drift, unknown identity/terms, Arabic retrieval, schema/size bounds, content-free audit fields and observed-record consistency. Model-record mutation tests reject invented scores, changed prompt/context/model/fixture, false release, missing hash inventory, nonfinite timing and output-token violations.
 
 `check_record` recomputes record consistency, not execution authenticity or artifact provenance. Re-run the generator to produce new evidence rather than editing retained raw output. No model weights, real credentials or private documents are committed.
 

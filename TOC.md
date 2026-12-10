@@ -199,7 +199,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 11 — Sovereign Models & Model Strategy (Week 11)
 
-[Read Module 11](chapters/11-sovereign-models-model-strategy.md). Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.
+[Read Module 11](chapters/11-sovereign-models-model-strategy.md). Educationally released under v4.2; independent assessment and manual accessibility review pending.
 
 11.1 Transformer/LLM essentials for product and architecture decisions  
 11.2 Open-source, open-weight, and proprietary model distinctions  

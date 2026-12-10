@@ -1,5 +1,8 @@
 name: Verify Modules 12–14 models and agents
 on:
+  push:
+    branches:
+      - 'draft/module-12-educational-reconciliation'
   pull_request:
     paths:
       - 'chapters/12-*'
@@ -54,7 +57,7 @@ jobs:
           /tmp/modules12-13-model-env/bin/pip install 'transformers==4.57.3'
           /tmp/modules12-13-model-env/bin/python labs/module-11/prepare.py /tmp/modules12-13-model
           /tmp/modules12-13-model-env/bin/python labs/module-12/run_local_model.py /tmp/modules12-13-model artifacts/modules12-14/ci-rag-run.json
-          python labs/module-12/check_run.py artifacts/modules12-14/ci-rag-run.json
+          python labs/module-12/check_run.py artifacts/modules12-14/ci-rag-run.json --require-counter
           /tmp/modules12-13-model-env/bin/python labs/module-13/run_tuning.py /tmp/modules12-13-model artifacts/modules12-14/ci-tuning-run.json
           python labs/module-13/experiment.py artifacts/modules12-14/ci-tuning-run.json
           python labs/module-14/gated_agent.py > artifacts/modules12-14/ci-agent-run.json

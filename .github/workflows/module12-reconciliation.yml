@@ -1,0 +1,254 @@
+name: Validate Module 12 reconciliation (no deployment)
+on:
+  push:
+    branches:
+      - 'draft/module-12-educational-reconciliation'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out book source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install static site builder dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'mistune>=3,<4'
+      - name: Validate adaptive learning rules
+        run: |
+          node --test learning/tests/*.test.mjs
+          node --check learning/studio-engine.mjs
+          node --check learning/studio-ui.mjs
+      - name: Check Python builder syntax
+        run: python -m py_compile scripts/build_site.py
+      - name: Validate Module 02 scoring lab
+        run: |
+          python -m py_compile labs/module-02/evaluate.py labs/module-02/test_evaluate.py
+          python -m unittest discover -s labs/module-02 -p 'test_*.py' -v
+          python labs/module-02/evaluate.py labs/module-02/cases.json > /tmp/module02-scorecard.json
+          test -s /tmp/module02-scorecard.json
+      - name: Validate Module 09 compute lab
+        run: |
+          python -m unittest discover -s labs/module-09 -p 'test_*.py' -v
+          python labs/module-09/run_container.py > /tmp/module09-container.json
+      - name: Validate Module 10 deployment comparison and simulation
+        run: |
+          python -m unittest discover -s labs/module-10 -p 'test_*.py' -v
+          python labs/module-10/compare.py > /tmp/module10-decisions.json
+      - name: Validate Module 11 model evaluation and observed evidence
+        run: |
+          python -m unittest discover -s labs/module-11 -p 'test_*.py' -v
+          python labs/module-11/check_run.py labs/module-11/observed-local-run.json
+          python labs/module-11/evaluate.py labs/module-11/candidate.json > /tmp/module11-decisions.json
+      - name: Validate Modules 12–24 labs and retained observations
+        run: |
+          python -m unittest discover -s labs/module-12 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-13 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-14 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-15 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-16 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-17 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-18 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-19 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-20 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-21 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-22 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-23 -p 'test_*.py' -v
+          python -m unittest discover -s labs/module-24 -p 'test_*.py' -v
+      - name: Validate Module 08 data lifecycle lab
+        run: python -m unittest discover -s labs/module-08 -p 'test_*.py' -v
+      - name: Validate Module 07 architecture lab
+        run: python -m unittest discover -s labs/module-07 -p 'test_*.py' -v
+      - name: Validate Module 06 governance lab
+        run: |
+          python -m unittest discover -s labs/module-06 -p 'test_*.py' -v
+          python labs/module-06/evaluate.py labs/module-06/cases.json > /tmp/module06-decisions.json
+      - name: Validate Module 05 legal-question evidence lab
+        run: |
+          python -m unittest discover -s labs/module-05 -p 'test_*.py' -v
+          python labs/module-05/evaluate.py labs/module-05/cases.json > /tmp/module05-decisions.json
+      - name: Validate Module 04 GCC evidence lab
+        run: |
+          python -m py_compile labs/module-04/evaluate.py labs/module-04/test_evaluate.py
+          python -m unittest discover -s labs/module-04 -p 'test_*.py' -v
+          python labs/module-04/evaluate.py labs/module-04/cases.json > /tmp/module04-decisions.json
+          test -s /tmp/module04-decisions.json
+      - name: Validate Module 03 requirements lab
+        run: |
+          python -m py_compile labs/module-03/evaluate.py labs/module-03/test_evaluate.py
+          python -m unittest discover -s labs/module-03 -p 'test_*.py' -v
+          python labs/module-03/evaluate.py labs/module-03/cases.json > /tmp/module03-decisions.json
+          test -s /tmp/module03-decisions.json
+      - name: Validate Module 03 assessment contract
+        run: python -m unittest discover -s qa -p 'test_module03_assessment_contract.py' -v
+      - name: Validate Module 03 social accessibility source and mutation contract
+        run: python -m unittest discover -s qa -p 'test_module03_social_contract.py' -v
+      - name: Validate Module 04 source inventory contract
+        run: python -m unittest discover -s qa -p 'test_module04_source_ledger.py' -v
+      - name: Validate Module 04 social publication contract
+        run: python -m unittest discover -s qa -p 'test_module04_social_contract.py' -v
+      - name: Validate Module 02 release content contract
+        run: python -m unittest discover -s qa -p 'test_module02_release_contract.py' -v
+      - name: Validate Module 02 carousel static print and accessibility contract
+        run: python -m unittest discover -s social/module-02 -p 'test_carousel.py' -v
+      - name: Install local browser QA dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'playwright>=1.55,<2' 'pypdf>=5,<7'
+          python -m playwright install --with-deps chromium
+      - name: Verify actual Module 02 PDF export and responsive clipping
+        run: python social/module-02/test_rendered_carousel.py
+      - name: Verify actual Module 03 carousel reflow and PDF text
+        run: python social/module-03/test_rendered_carousel.py
+      - name: Verify actual Module 04 carousel reflow and PDF text
+        run: python social/module-04/test_rendered_carousel.py
+      - name: Build from Markdown source
+        run: python scripts/build_site.py
+      - name: Verify rendered architecture and adaptive tutor
+        run: python learning/tests/test_rendered_studio.py
+      - name: Verify hourly study plan and Module 05 output contract
+        run: |
+          python -m unittest discover -s qa -p 'test_module05_learning_contract.py' -v
+          python learning/tests/test_rendered_study_plan.py
+          python social/module-05/test_rendered_carousel.py
+          python social/module-05/export_pdf.py
+          test -s dist/social/module-05/QUESTIONS.pdf
+      - name: Verify Module 09 reader and portrait PDF
+        run: |
+          python -m unittest discover -s qa -p 'test_module09_learning_contract.py' -v
+          python social/module-09/test_rendered_carousel.py
+          python social/module-09/export_pdf.py
+      - name: Verify Module 10 reader and portrait PDF
+        run: |
+          python -m unittest discover -s qa -p 'test_module10_learning_contract.py' -v
+          python social/module-10/test_rendered_carousel.py
+          python social/module-10/export_pdf.py
+      - name: Verify Modules 12–24 reader and portrait PDFs
+        run: |
+          python -m unittest discover -s qa -p 'test_modules12_14_learning_contract.py' -v
+          python social/module-12/test_rendered_carousel.py
+          python social/module-12/export_pdf.py
+          python social/module-13/test_rendered_carousel.py
+          python social/module-13/export_pdf.py
+          python social/module-14/test_rendered_carousel.py
+          python social/module-14/export_pdf.py
+          python social/module-15/test_rendered_carousel.py
+          python social/module-15/export_pdf.py
+          python social/module-16/test_rendered_carousel.py
+          python social/module-16/export_pdf.py
+          python social/module-17/test_rendered_carousel.py
+          python social/module-17/export_pdf.py
+          python -m unittest discover -s qa -p 'test_modules18_20_learning_contract.py' -v
+          python social/module-18/test_rendered_carousel.py
+          python social/module-18/export_pdf.py
+          python social/module-19/test_rendered_carousel.py
+          python social/module-19/export_pdf.py
+          python social/module-20/test_rendered_carousel.py
+          python social/module-20/export_pdf.py
+          python -m unittest discover -s qa -p 'test_modules21_24_learning_contract.py' -v
+          python social/module-21/test_rendered_carousel.py
+          python social/module-21/export_pdf.py
+          python social/module-22/test_rendered_carousel.py
+          python social/module-22/export_pdf.py
+          python social/module-23/test_rendered_carousel.py
+          python social/module-23/export_pdf.py
+          python social/module-24/test_rendered_carousel.py
+          python social/module-24/export_pdf.py
+      - name: Verify Module 11 reader and portrait PDF
+        run: |
+          python -m unittest discover -s qa -p 'test_module11_learning_contract.py' -v
+          python social/module-11/test_rendered_carousel.py
+          python social/module-11/export_pdf.py
+      - name: Verify Module 08 reader and portrait PDF
+        run: |
+          python -m unittest discover -s qa -p 'test_module08_learning_contract.py' -v
+          python social/module-08/test_rendered_carousel.py
+          python social/module-08/export_pdf.py
+      - name: Verify Module 07 reader and portrait PDF
+        run: |
+          python -m unittest discover -s qa -p 'test_module07_learning_contract.py' -v
+          python social/module-07/test_rendered_carousel.py
+          python social/module-07/export_pdf.py
+      - name: Verify Module 06 reader and portrait PDF
+        run: |
+          python -m unittest discover -s qa -p 'test_module06_learning_contract.py' -v
+          python social/module-06/test_rendered_carousel.py
+          python social/module-06/export_pdf.py
+          test -s dist/social/module-06/QUESTIONS.pdf
+      - name: Publish Module 02 portrait PDF
+        run: |
+          python social/module-02/export_pdf.py
+          test -s dist/social/module-02/QUESTIONS.pdf
+      - name: Publish Module 03 portrait PDF
+        run: |
+          python social/module-03/export_pdf.py
+          test -s dist/social/module-03/QUESTIONS.pdf
+          test -s dist/social/module-04/CAROUSEL.html
+          test -s dist/social/module-04/POST.html
+          grep -q 'module-04/CAROUSEL.html' dist/modules/04-uae-gcc-global-sovereign-ai-ecosystems.html
+          grep -q 'module-04/POST.html' dist/modules/04-uae-gcc-global-sovereign-ai-ecosystems.html
+          if grep -R -l 'Facilitator solutions and marking rubric' dist/social/module-04; then
+            echo '::error::Module 04 facilitator solutions leaked into public social assets'
+            exit 1
+          fi
+      - name: Publish Module 04 portrait PDF
+        run: |
+          python social/module-04/export_pdf.py
+          test -s dist/social/module-04/QUESTIONS.pdf
+      - name: Verify rendered diagrams and onboarding
+        run: |
+          test -s dist/index.html
+          test -s dist/onboarding/index.html
+          test -s dist/learning/index.html
+          test -s dist/learning/studio-engine.mjs
+          test -s dist/learning/studio-ui.mjs
+          test -s dist/modules/01-sovereign-ai-fundamentals.html
+          test -s dist/modules/02-classifications-components-maturity-models.html
+          test -s dist/modules/03-enterprise-sovereignty-requirements-strategy.html
+          test -s dist/modules/04-uae-gcc-global-sovereign-ai-ecosystems.html
+          grep -q 'India, EU, US, and China: comparative approaches' dist/modules/04-uae-gcc-global-sovereign-ai-ecosystems.html
+          grep -q 'Other GCC opportunities and regional comparisons' dist/modules/04-uae-gcc-global-sovereign-ai-ecosystems.html
+          grep -q 'What enterprise problems justify sovereignty investments' dist/modules/03-enterprise-sovereignty-requirements-strategy.html
+          test -s dist/labs/module-02/index.html
+          test -s dist/labs/module-03/index.html
+          test -s dist/labs/module-04/index.html
+          grep -q 'dated ecosystem evidence' dist/labs/module-04/index.html
+          grep -q 'turn an enterprise request into an acceptance decision' dist/labs/module-03/index.html
+          test -s dist/social/module-02/CAROUSEL.html
+          grep -q 'href="QUESTIONS.pdf"' dist/social/module-02/CAROUSEL.html
+          test -s dist/social/module-02/QUESTIONS.pdf
+          test -s dist/social/module-02/POST.html
+          test -s dist/social/module-03/CAROUSEL.html
+          test -s dist/social/module-03/POST.html
+          test -s dist/social/module-03/QUESTIONS.pdf
+          grep -q 'href="QUESTIONS.pdf"' dist/social/module-03/CAROUSEL.html
+          grep -q 'modules/03-enterprise-sovereignty-requirements-strategy.html' dist/social/module-03/CAROUSEL.html
+          grep -q 'module-03/CAROUSEL.html' dist/modules/03-enterprise-sovereignty-requirements-strategy.html
+          grep -q 'module-03/POST.html' dist/modules/03-enterprise-sovereignty-requirements-strategy.html
+          if grep -R -l 'Facilitator solutions and marking rubric' dist/social/module-03 dist/modules/03-enterprise-sovereignty-requirements-strategy.html; then
+            echo "::error::Module 03 facilitator solutions leaked into learner site"
+            exit 1
+          fi
+          grep -q 'module-02/CAROUSEL.html' dist/modules/02-classifications-components-maturity-models.html
+          grep -q 'module-02/POST.html' dist/modules/02-classifications-components-maturity-models.html
+          grep -q 'The eight-slide carousel explains' dist/social/module-02/POST.html
+          grep -q 'Microsoft Learn, Deployment types for Microsoft Foundry Models' dist/social/module-02/CAROUSEL.html
+          if grep -R -l 'Facilitator solutions and marking rubric' dist/modules dist/social/module-02; then
+            echo "::error::Facilitator solutions leaked into learner site"
+            exit 1
+          fi
+          grep -q 'score claims, not marketing labels' dist/labs/module-02/index.html
+          grep -q 'Sovereignty by scope' dist/modules/02-classifications-components-maturity-models.html
+          grep -q '02-classifications-components-maturity-models.html' dist/index.html
+          test -s dist/diagrams/module-01-claim-chain.svg
+          test -s dist/diagrams/sovereignty-ontology.svg
+          grep -q 'diagram-rendered' dist/modules/01-sovereign-ai-fundamentals.html
+          grep -q 'diagram-rendered' dist/taxonomy/ONTOLOGY.html
+          ! grep -q 'class="mermaid"' dist/modules/01-sovereign-ai-fundamentals.html
+      - name: Verify all generated local links and fragments
+        run: |
+          python scripts/verify_site_links.py --self-test
+          python scripts/verify_site_links.py dist

@@ -34,6 +34,8 @@ Thresholds for latency, freshness, availability, grounding and refusal must be a
 
 Inventory source files, parsers/OCR, normalized text, chunks, sparse/neural embeddings, index replicas, reranker requests, prompts, model outputs, diagnostics, crash dumps, telemetry, cache entries, backups, media transfer, update staging, licence activation, support sessions and failover copies. For each, name exact physical destination, operator, access path, retention/deletion, key owner, startup/restart behavior and evidence. Offline preparation occurs in separately authorized staging; use reviewed manifests/media and verify inside the disconnected zone. Do not label the connected teaching laptop physically air-gapped.
 
+Record all seventeen route declarations in `boundary.py` as a teaching example. A denied prohibited attempt is BLOCKED, not successful application execution; missing evidence cannot erase a known conflict. The declaration checker does not authenticate actual route evidence. Platform owns route inventory and guarded-call handling; security owns adverse tests; QA owns retest.
+
 ## Release record
 
 Current teaching evidence: synthetic retrieval fixture and actual one-English-prompt local generation. Generation factual content is correct but exact-format check fails. No independent production/security/legal/accessibility review is complete. Disposition: **REVIEW_REQUIRED, no production release**. Owners must attach dated evidence and approval; do not tick this template as an automated certification.
