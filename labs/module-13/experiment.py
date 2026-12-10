@@ -78,6 +78,18 @@ def decide(candidate):
         if candidate.get(key) is not True: gaps.append(key+' missing')
     try: summary=summarize(candidate.get('rows'))
     except (ValueError,TypeError,KeyError) as e: summary={};gaps.append('invalid measurements: '+str(e))
+    cases=json.loads(Path(__file__).with_name('cases.json').read_text())
+    mapping={c['id']:c for c in cases}
+    rows=candidate.get('rows')
+    if isinstance(rows,list) and summary:
+        expected={(p,c['id'],i) for p in PROFILES for c in cases for i in range(REPEATS)}
+        actual={(row['threads'],row['id'],row['repeat']) for row in rows}
+        if actual != expected: gaps.append('incomplete canonical measurement matrix')
+        for row in rows:
+            c=mapping.get(row['id'])
+            if c is None or any(row.get(k)!=c[k] for k in ('prompt','language','expected')):
+                gaps.append('noncanonical case evidence')
+                break
     for profile in map(str,PROFILES):
         if profile not in summary: gaps.append('profile '+profile+' missing');continue
         for lang in ('en','ar'):
@@ -112,6 +124,7 @@ def validate_record(record, cases):
     if record.get('summary') != summary: raise ValueError('summary inconsistent with raw observations')
     if record.get('status') != 'REVIEW_REQUIRED': raise ValueError('experiment cannot claim approval')
     if record.get('network_guard') != 'Python connect/create_connection/getaddrinfo denied; not OS isolation': raise ValueError('network scope')
+    if 'network_attempts' in record and (type(record['network_attempts']) is not int or record['network_attempts']!=0): raise ValueError('network attempts')
     return summary
 
 

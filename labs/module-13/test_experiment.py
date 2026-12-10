@@ -63,6 +63,21 @@ class MeasurementTests(unittest.TestCase):
         c=self.candidate();c['rows']=[x for x in c['rows'] if x['language']=='en'];self.assertEqual(decide(c)['status'],'UNVERIFIED')
     def test_one_failed_arabic_blocks(self):
         c=self.candidate();next(x for x in c['rows'] if x['language']=='ar')['output']='not label';self.assertEqual(decide(c)['status'],'BLOCKED')
+    def test_partial_matrix_unverified(self):
+        c=self.candidate();c['rows'].pop()
+        self.assertEqual(decide(c)['status'],'UNVERIFIED')
+    def test_fabricated_expected_unverified(self):
+        c=self.candidate();c['rows'][0].update(expected='fabricated',output='fabricated')
+        self.assertEqual(decide(c)['status'],'UNVERIFIED')
+    def test_network_attempt_record_rejected(self):
+        self.invalid(lambda r:r.update(network_attempts=1))
+    def test_boolean_network_count_rejected(self):
+        self.invalid(lambda r:r.update(network_attempts=False))
+    def test_denied_call_counted(self):
+        import run_tuning
+        before=run_tuning.network_attempts
+        with self.assertRaises(RuntimeError): run_tuning.deny_network()
+        self.assertEqual(run_tuning.network_attempts,before+1)
     def test_observed_results_not_declared_accepted(self):
         c=self.candidate();c['rows']=self.record['rows'];self.assertNotEqual(decide(c)['status'],'APPROVED')
 
