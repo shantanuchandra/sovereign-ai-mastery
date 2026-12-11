@@ -2172,3 +2172,8 @@ Pinned ad93128202f78489e0202a252a10f3728b1f33cd; both baseline push workflows pa
 ## Module 13 lifecycle declaration reconciliation | 2026-12-11
 
 Pinned 49fa1d9aa752ead96f44efacdcc47e9108ea60d5; package 48740394554 and parity 48740394557 passed. Added eleven route declarations with conflict precedence including denied attempts and unexpected routes, six negative test methods, aligned chapter/lab/PM and removed stale Module 04 HOLD statement. Reopened LoRA v2 abstract and PyTorch 2.9 thread warning; extracts match on 2026-12-11. Remaining four ledger sources and full separate reviews pending. RCA: top-level boundary declarations omitted individual derivative routes. Platform/security own inventory, QA owns retest. No local execution or independent/physical/manual AT/PDF validation. Parallel reads, single writer; no delegated agents. Next: exact-head CI, remaining source verification and full reviews.
+
+
+## Module 13 source ledger reconciliation | 2026-12-11
+
+Pinned 5aa0b9bcc966467e83bf9bfad88672f3f34efb44; package 48757246898 and parity 48757246831 passed. Reopened all six primary URLs from chapter ledger and matched extracts: LoRA v2 abstract, PEFT main advantages/merge section, Transformers 4.57.3 overview and hardware table, PyTorch 2.9 thread warning, HELM v2 abstract, pinned SmolLM2 card Limitations and License. Updated actual verification dates; no new benchmark or legal claim. Technical source subreview complete; full technical and editorial reviews pending. No independent, physical, manual AT or PDF tagging validation. Next: exact-head CI and full separate reviews. Single writer, parallel reads, no delegated agents.
