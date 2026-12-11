@@ -57,3 +57,6 @@ The process loses all state on restart and generates a new key; old grants becom
 A real connector may complete a write and lose its response. Record UNKNOWN_OUTCOME, query the authoritative resource using the original request identity, and reconcile before retrying. Production needs durable intent/result records and appropriate downstream idempotency/concurrency controls. The lab's synchronous memory operation has no such external timeout; the chapter discusses that separate design requirement without fabricating a test.
 
 Retain wanted synthetic output; cleanup consists only of deleting your own saved output if no longer needed. Do not remove shared environments or models. Complete the [control-spec](CONTROL_SPEC.md), then return to [Module 14](../../chapters/14-agents-apis-enterprise-integrations.md).
+
+
+The teaching clock is injected by trusted infrastructure, not by the model. Within the process, reject rollback of the clock; grants bind issuance and expiry and are valid only in that interval. Malformed inputs and non-ASCII fixture identifiers/signatures fail closed; rejected request fingerprints use a fixed marker if serialization fails. A known boundary conflict takes priority over malformed action fields. This is not a durable or distributed trusted time service.

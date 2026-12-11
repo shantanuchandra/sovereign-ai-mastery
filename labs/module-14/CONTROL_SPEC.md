@@ -71,3 +71,6 @@ Five criteria, 0–4 each, total 20: scoped identity/delegation; exact tool/reso
 ## Capstone handoff
 
 Attach the control-spec, abuse register, actual test record, unresolved gaps and named owners to the architecture decision. Feed data and control boundaries, tool definitions, principals, approvals and unknown-outcome cases into Module 15 threat modeling. Do not transform a completed synthetic lab into production acceptance.
+
+
+The teaching clock is injected by trusted infrastructure, not by the model. Within the process, reject rollback of the clock; grants bind issuance and expiry and are valid only in that interval. Malformed inputs and non-ASCII fixture identifiers/signatures fail closed; rejected request fingerprints use a fixed marker if serialization fails. A known boundary conflict takes priority over malformed action fields. This is not a durable or distributed trusted time service.

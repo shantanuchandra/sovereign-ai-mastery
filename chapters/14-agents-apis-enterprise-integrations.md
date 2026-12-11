@@ -199,3 +199,6 @@ Exact brief extracts checked 28 November 2026; interpretations are course analys
 Read the [lab](../labs/module-14/README.md), [control-spec](../labs/module-14/CONTROL_SPEC.md), [eight-question carousel](../social/module-14/CAROUSEL.html), [portrait PDF](../social/module-14/QUESTIONS.pdf) and [post draft](../social/module-14/POST.md). HTML is preferred; PDF is untagged. Two same-author development audits separate completed checks from independent/manual review still pending.
 
 The [Architecture & Learning Studio](../learning/index.html) is a deterministic browser-only teaching tool. Use workload, tenant, operator and connectivity constraints to expose conflicts; generated plans cannot prove actual authorization, compliance or facility capability. An action-control specification belongs with exported architecture and evidence gaps. Next: Module 15 AI Security & Threat Modeling.
+
+
+The teaching clock is injected by trusted infrastructure, not by the model. Within the process, reject rollback of the clock; grants bind issuance and expiry and are valid only in that interval. Malformed inputs and non-ASCII fixture identifiers/signatures fail closed; rejected request fingerprints use a fixed marker if serialization fails. A known boundary conflict takes priority over malformed action fields. This is not a durable or distributed trusted time service.

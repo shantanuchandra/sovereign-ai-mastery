@@ -71,6 +71,7 @@ class Grant:
     grant_id: str
     action_digest: str
     approver: str
+    issued: int
     expires: int
     signature: str
 
@@ -104,38 +105,49 @@ class GatedAgent:
         self.audit_available = True
         self.tool_calls = 0
         self._lock = threading.Lock()
+        self._last_clock = -1
 
     def _event(self, action, status, reason):
         if not self.audit_available:
             raise Denied("audit_unavailable")
         # Fixed reason codes and digest only; never serialize tokens, params, prompt, body or approval signature.
-        self.audit.append({"request_digest": digest(action.request_id), "action_digest": self._audit_digest(action),
+        self.audit.append({"request_digest": self._safe_digest(action.request_id), "action_digest": self._audit_digest(action),
                            "tenant": action.tenant if action.tenant in ("A", "B") else "unknown",
                            "status": status, "reason": reason})
+
+    @staticmethod
+    def _safe_digest(value):
+        try:
+            return digest(value)
+        except (ValueError, TypeError, UnicodeError, RecursionError):
+            return "unserializable-rejected-input"
 
     @staticmethod
     def _audit_digest(action):
         try:
             return digest(action.__dict__)
-        except (ValueError, TypeError):
+        except (ValueError, TypeError, UnicodeError, RecursionError):
             return "unserializable-rejected-input"
 
     def _check(self, action, session, credential, now):
-        if type(now) is not int or now < 0:
+        state = boundary_state(self.boundary)
+        if state != "DECLARED_ONLY":
+            raise Denied("boundary_" + state.lower())
+        if type(now) is not int or now < 0 or now < self._last_clock:
             raise Denied("invalid_clock")
+        self._last_clock = now
         if not isinstance(action, Action) or type(action.version) is not int or action.version < 1:
             raise Denied("invalid_schema")
         if not all(isinstance(v, str) for v in (action.request_id, action.tenant, action.user, action.agent, action.tool, action.resource, action.policy, session, credential)):
             raise Denied("invalid_schema")
-        if not isinstance(action.request_id, str) or not 1 <= len(action.request_id) <= 64:
+        if not all(v.isascii() for v in (action.request_id, action.tenant, action.user, action.agent, action.tool, action.resource, action.policy)):
+            raise Denied("invalid_schema")
+        if not 1 <= len(action.request_id) <= 64:
             raise Denied("invalid_request_id")
         if action.tenant not in ("A", "B") or action.tool not in ("ticket.read", "ticket.close"):
             raise Denied("tool_or_tenant_denied")
         if not isinstance(action.params, dict) or action.params != ({} if action.tool == "ticket.read" else {"status": "closed"}):
             raise Denied("invalid_parameters")
-        state = boundary_state(self.boundary)
-        if state != "DECLARED_ONLY":
-            raise Denied("boundary_" + state.lower())
         if action.policy != self.policy:
             raise Denied("stale_policy")
         user = self.users.get(self.sessions.get(session))
@@ -155,8 +167,8 @@ class GatedAgent:
         if (action.tenant, action.request_id) in self._requests:
             raise Denied("request_replay")
 
-    def _sign(self, grant_id, action_digest, approver, expires):
-        payload = canonical([grant_id, action_digest, approver, expires]).encode()
+    def _sign(self, grant_id, action_digest, approver, issued, expires):
+        payload = canonical([grant_id, action_digest, approver, issued, expires]).encode()
         return hmac.new(self._key, payload, hashlib.sha256).hexdigest()
 
     def approve(self, action, session, credential, reviewer_session, now, ttl=60):
@@ -173,7 +185,7 @@ class GatedAgent:
             if type(ttl) is not int or not 1 <= ttl <= 300 or action.tool != "ticket.close":
                 raise Denied("approval_scope_denied")
             grant_id, action_digest, expires = secrets.token_hex(16), digest(action.__dict__), now + ttl
-            grant = Grant(grant_id, action_digest, reviewer_id, expires, self._sign(grant_id, action_digest, reviewer_id, expires))
+            grant = Grant(grant_id, action_digest, reviewer_id, now, expires, self._sign(grant_id, action_digest, reviewer_id, now, expires))
             self._event(action, "APPROVED", "bound_exact_action")
             self._grants[grant_id] = grant
             return grant
@@ -185,15 +197,15 @@ class GatedAgent:
             try:
                 self._check(action, session, credential, now)
                 if action.tool == "ticket.close":
-                    if not isinstance(grant, Grant) or type(grant.expires) is not int or not all(isinstance(v, str) for v in (grant.grant_id, grant.action_digest, grant.approver, grant.signature)):
+                    if not isinstance(grant, Grant) or type(grant.issued) is not int or type(grant.expires) is not int or not all(isinstance(v, str) and v.isascii() for v in (grant.grant_id, grant.action_digest, grant.approver, grant.signature)):
                         raise Denied("approval_required")
-                    expected = self._sign(grant.grant_id, grant.action_digest, grant.approver, grant.expires)
+                    expected = self._sign(grant.grant_id, grant.action_digest, grant.approver, grant.issued, grant.expires)
                     if not hmac.compare_digest(expected, grant.signature) or self._grants.get(grant.grant_id) != grant:
                         raise Denied("approval_invalid")
                     reviewer = self.users.get(grant.approver)
                     if not reviewer or reviewer["role"] != "approver" or reviewer["tenant"] != action.tenant:
                         raise Denied("approver_revoked")
-                    if now >= grant.expires or grant.action_digest != digest(action.__dict__) or grant.grant_id in self._spent:
+                    if not grant.issued <= now < grant.expires or grant.action_digest != digest(action.__dict__) or grant.grant_id in self._spent:
                         raise Denied("approval_expired_mismatched_or_spent")
                 # This record is intent, not success. Failure to append blocks invocation.
                 self._event(action, "AUTHORIZED", "validated_before_tool")
