@@ -1,6 +1,6 @@
 # Module 13 lab: measure local inference tuning
 
-**Educational draft.** Run real CPU generation with one and two intra-operation threads, keeping model, template, dtype and cases fixed. This is inference tuning, not quantization, LoRA training, service load testing or production approval. Use only the course's eight synthetic prompts, four English and four Arabic. Independent, qualified language/domain and production reviews remain pending.
+**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Run real CPU generation with one and two intra-operation threads, keeping model, template, dtype and cases fixed. This is inference tuning, not quantization, LoRA training, service load testing or production approval. Use only the course's eight synthetic prompts, four English and four Arabic. Independent, qualified language/domain and production reviews remain pending.
 
 ## Environment, preparation and cost
 

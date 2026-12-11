@@ -1,6 +1,6 @@
 # Curriculum progress manifest
 
-Updated 2026-12-10. States follow STYLE_GUIDE v4.2. Existing public learner pages are not equivalent to an accepted educational release. A source head is an evidence reference, not necessarily the latest documentation-only commit.
+Updated 2026-12-11. States follow STYLE_GUIDE v4.2. Existing public learner pages are not equivalent to an accepted educational release. A source head is an evidence reference, not necessarily the latest documentation-only commit.
 
 | Modules | Branch / evidence head | Required assets / evidence | Educational status | Independent assurance | Next action |
 |---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Updated 2026-12-10. States follow STYLE_GUIDE v4.2. Existing public learner page
 | 10 | main d21197fd1bfa9b13db38e2e3af79d46f4df59c03; candidate 402695af160ff178853a3f797fe71b620404e666 | PR #45 merged; 2 push and 12 PR checks passed; exact-main Pages 48349511568 and Studio 48349511546 passed | Educationally released | Issue #43 retained; independent security/legal/scoring, physical assurance, manual AT/PDF tags/order outstanding | Independent review separately |
 | 11 | main 11c46908e79619d305f991599b1b1da69af5f092; candidate f277b58097d8f7c89d574cb0e368f091af0dc1fe | PR #46 merged; exact-main Pages 48421177305 and Studio 48421177272 passed | Educationally released | Independent physical/security/legal/scoring/manual AT/PDF tags/order outstanding | Independent review separately |
 | 12 | main d36f6a9303fc8b12990d9b8b652a1f51e5575f82 | PR #47 merged; exact-main Pages 48628447526 and Studio 48628447360 passed | Educationally released | Independent physical/security/legal/scoring/manual AT/PDF tags/order outstanding | Independent review separately |
-| 13 | draft/module-13-educational-reconciliation; evidence d33ac15b4d9376caafb4d1dfe8cc056f02ea39e9 | Both CI 48761502580 / 48761502502 passed; six sources rechecked; separate author reviews recorded; mixed malformed-row/conflict regression added; final CI pending | Draft, acceptance pending corrective retest | Independent security/legal/scoring/Arabic, physical, manual AT/PDF tags/order pending | Verify corrective exact-head CI then record educational acceptance and PR |
+| 13 | draft/module-13-educational-reconciliation; implementation 84ec3494a25f89af4cb9746d163e27d451fdac67 | Both corrective CI 48772985543 / 48772985329 passed; primary sources, assets and two author reviews complete; conditional acceptance recorded | Draft branch, educational acceptance recorded; publication pending | Independent security/legal/scoring/Arabic, physical, manual AT/PDF tags/order pending | Final metadata-head CI, PR checks, merge and exact-main deployment |
 | 14–24 | main | Existing assets not audited under v4.2 | Draft readiness not established | Not established | Inventory before editing |
 
 No independent assurance, production compliance or accessibility certification is inferred from automated checks. Do not overwrite existing modules based on this partial inventory.

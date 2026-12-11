@@ -64,5 +64,5 @@ Require eligible paths, representative task and language evidence, exact build i
 
 **Decision:** Record gaps, owners and a dated retest.
 
-Source/scope: Educational draft; independent and production reviews pending.
+Source/scope: Educational acceptance; independent and production reviews pending.
 

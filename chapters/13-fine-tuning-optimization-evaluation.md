@@ -1,9 +1,9 @@
-<!-- Module: 13 | Part: IV | Week: 13 | Status: draft | Author: course development agent | Updated: 2026-12-11 | Source review: 2026-12-11 | Independent review: NOT COMPLETED -->
+<!-- Module: 13 | Part: IV | Week: 13 | Status: educational acceptance recorded | Author: course development agent | Updated: 2026-12-11 | Source review: 2026-12-11 | Independent review: NOT COMPLETED -->
 # Module 13 — Fine-tuning, optimization and evaluation
 
 > **Executive thesis:** Diagnose the failure before changing the model. Compare optimization candidates only after boundary, data-rights and task-quality gates; a faster failed answer remains a failed answer.
 
-**Educational draft.** Sources and a real small-model CPU experiment are inspectable. Independent assessment, qualified Arabic/domain review and production assurance are NOT COMPLETED. This chapter supplies no legal clearance.
+**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Sources and a real small-model CPU experiment are inspectable. Independent assessment, qualified Arabic/domain review and production assurance are NOT COMPLETED. This chapter supplies no legal clearance.
 
 **At a glance**
 
