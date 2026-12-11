@@ -21,3 +21,8 @@ Author inspected a contact sheet of all eight final slides and the complete rend
 Changed all public lab-count wording from 34 to 35 after the coordinator's additional conflict-dominance test. Kept the returned injected note visible in the explanation so readers cannot mistake capability checks for an injection detector. Explicitly separated inventory, trusted origin, behavior, location and authorization claims. Avoided treating template checksum comparison as model loading or signed provenance verification.
 
 Independent review prompt: assess whether each term changes a concrete design decision; inspect readable mobile chapter/PM/lab and carousel without scripts; challenge the causal threat register and residual-state distinctions; verify brief source extracts and limitations; confirm assessment separation and capstone handoff; conduct manual assistive-technology, zoom/contrast and PDF reading-order review. Qualified domain/rights/legal and production assurance remain open.
+
+
+## 11 December reconciliation addendum (same-model author review)
+
+Pinned d6b40739acd222de0c11ace9465a3d3dbd6aea46; both draft workflows succeeded. Replaced stale thirty-five-test headline in HTML and Markdown with scope-based question, and aligned facilitator scoring with denied-attempt veto. The separate 40-point key and 20-point PM artifact remain distinct. New rendered checks pending on integrated head. HTML primary; PDF tagging/order and manual accessibility remain unverified.

@@ -26,3 +26,8 @@ Rendered carousel check passed after final test-count wording changes: eight que
 ## Independent-review prompt and open assurance
 
 Independent/different-model review NOT COMPLETED. Prompt: verify each extract in context; challenge scope, principal/resource binding, modified artifacts and caller manifests, all lifecycle conflicts including malformed inventory, audit failure and data returned through permitted reads; distinguish hostile-proposal enforcement from model injection resistance; inspect actual rendering, complete authority graph, real identity, trust roots, platform/runtime controls, output channels, operational recovery and facility evidence. Report reproducible defects and claims not supported by the fixture. Qualified applicability, production security, manual assistive-technology/zoom/contrast and tagged-PDF assurance remain open.
+
+
+## 11 December reconciliation addendum (same-model author review)
+
+Pinned d6b40739acd222de0c11ace9465a3d3dbd6aea46; package and parity workflows 48790215604 / 48790215720 completed successfully. Named premises and exact placement/attempt inventories now distinguish missing evidence from explicit conflicts, including denied attempts. Known conflicts dominate malformed sibling inventories. Fixture remains declaration-only, not physical evidence. No new source retrieval performed in this addendum; six source extracts retain their recorded November verification date pending refresh. No independent or manual validation.
