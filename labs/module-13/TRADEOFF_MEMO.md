@@ -60,3 +60,6 @@ Closure rule: any known hard conflict or failed critical criterion blocks releas
 ## Learning rubric, 20 points
 
 Award four points each for (1) evidence-led diagnosis/alternatives, (2) admissibility and full lifecycle, (3) reproducible/slice-aware evaluation, (4) actual results/economics with honest limits, and (5) accountable rollout/rollback/retest. Suggested learning threshold12/20. Any concealed hard conflict, fabricated result or substituted aggregate requires revision regardless of score. This is a PM artifact distinct from the generation lab and separate knowledge-check assessment.
+
+
+The declaration exercise requires eleven named lifecycle routes: raw_data, cleaned_data, ocr_speech, embeddings, checkpoints_adapters, evaluation_traces, telemetry, diagnostics, activation_updates, remote_support, backup_failover. Each declares site BANK-A, network false, remote_operator false and attempted_egress false. Missing declarations are UNVERIFIED; any known conflict, including a denied attempted egress, is BLOCKED even with missing evidence. Unexpected routes require review and their known conflicts still block. These are declarations, not physical verification.

@@ -67,6 +67,9 @@ def summarize(rows):
     return result
 
 
+ROUTES = ["raw_data","cleaned_data","ocr_speech","embeddings","checkpoints_adapters","evaluation_traces","telemetry","diagnostics","activation_updates","remote_support","backup_failover"]
+
+
 def decide(candidate):
     """Fictional BANK-A gates; favourable declarations still require human review."""
     blocked=[]; gaps=[]
@@ -74,6 +77,22 @@ def decide(candidate):
         val=candidate.get(key)
         if val is None or (key != 'site' and type(val) is not bool): gaps.append(key+' missing')
         elif val != required: blocked.append(key+' conflicts with boundary')
+    routes=candidate.get('routes')
+    if not isinstance(routes,dict):
+        gaps.append('lifecycle inventory missing')
+        routes={}
+    for name in sorted(set(ROUTES)|set(routes)):
+        route=routes.get(name)
+        if name not in ROUTES: gaps.append(name+' unexpected route')
+        if not isinstance(route,dict):
+            gaps.append(name+' evidence missing')
+            continue
+        for field,required in [('site','BANK-A'),('network',False),('remote_operator',False),('attempted_egress',False)]:
+            value=route.get(field)
+            if value is None or (field!='site' and type(value) is not bool):
+                gaps.append(name+' '+field+' missing')
+            elif value!=required:
+                blocked.append(name+' '+field+' conflicts with boundary')
     for key in ('rights_review','dataset_review','quality_review','rollback_test'):
         if candidate.get(key) is not True: gaps.append(key+' missing')
     try: summary=summarize(candidate.get('rows'))

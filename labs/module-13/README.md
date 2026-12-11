@@ -66,3 +66,6 @@ Acceptance means the real experiment produced inspectable complete evidence, inc
 Optional extension: measure a supported quantization recipe on the actual target hardware with the same held-out cases and a new artifact identity. Optional cloud LoRA is **NOT PERFORMED**: define approved data/site/operator paths, intended-use review, budget cap, stopping rule and deletion/checkpoint plan before provisioning anything. No cloud resources were created by this lab.
 
 After retaining evidence, remove only task-owned temporary environment/artifact/result paths that you have inspected. Do not delete shared caches or pre-existing models automatically. Complete the distinct [PM memo](TRADEOFF_MEMO.md), then return to [Module 13](../../chapters/13-fine-tuning-optimization-evaluation.md).
+
+
+The declaration exercise requires eleven named lifecycle routes: raw_data, cleaned_data, ocr_speech, embeddings, checkpoints_adapters, evaluation_traces, telemetry, diagnostics, activation_updates, remote_support, backup_failover. Each declares site BANK-A, network false, remote_operator false and attempted_egress false. Missing declarations are UNVERIFIED; any known conflict, including a denied attempted egress, is BLOCKED even with missing evidence. Unexpected routes require review and their known conflicts still block. These are declarations, not physical verification.

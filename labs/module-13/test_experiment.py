@@ -4,7 +4,7 @@ import math
 import tempfile
 import unittest
 from pathlib import Path
-from experiment import FILES,MODEL,REVISION,decide,digest,summarize,validate_record,verify_manifest
+from experiment import ROUTES,FILES,MODEL,REVISION,decide,digest,summarize,validate_record,verify_manifest
 
 HERE=Path(__file__).parent
 
@@ -52,7 +52,28 @@ class MeasurementTests(unittest.TestCase):
     def candidate(self):
         r=copy.deepcopy(self.record['rows'])
         for row in r:row['output']=row['expected']
-        return dict(site='BANK-A',network=False,remote_operator=False,rights_review=True,dataset_review=True,quality_review=True,rollback_test=True,rows=r)
+        return dict(site='BANK-A',network=False,remote_operator=False,rights_review=True,dataset_review=True,quality_review=True,rollback_test=True,rows=r,routes={name:dict(site='BANK-A',network=False,remote_operator=False,attempted_egress=False) for name in ROUTES})
+    def test_missing_route_unverified(self):
+        c=self.candidate();c['routes'].pop('embeddings')
+        self.assertEqual(decide(c)['status'],'UNVERIFIED')
+    def test_each_route_offsite_blocks(self):
+        for name in ROUTES:
+            with self.subTest(name=name):
+                c=self.candidate();c['routes'][name]['site']='OTHER'
+                self.assertEqual(decide(c)['status'],'BLOCKED')
+    def test_denied_attempt_blocks_despite_missing_route(self):
+        c=self.candidate();c['routes'].pop('embeddings');c['routes']['telemetry']['attempted_egress']=True
+        self.assertEqual(decide(c)['status'],'BLOCKED')
+    def test_unexpected_route_conflict_blocks(self):
+        c=self.candidate();c['routes']['extra']=dict(site='OTHER')
+        self.assertEqual(decide(c)['status'],'BLOCKED')
+    def test_route_network_and_remote_operator_block(self):
+        for field in ('network','remote_operator'):
+            c=self.candidate();c['routes']['remote_support'][field]=True
+            self.assertEqual(decide(c)['status'],'BLOCKED')
+    def test_unknown_route_field_unverified(self):
+        c=self.candidate();c['routes']['raw_data']['network']=None
+        self.assertEqual(decide(c)['status'],'UNVERIFIED')
     def test_favourable_fixture_requires_review(self): self.assertEqual(decide(self.candidate())['status'],'REVIEW_REQUIRED')
     def test_site_conflict_dominates_missing_review(self):
         c=self.candidate();c.update(site='UAE-CLOUD',rights_review=None)

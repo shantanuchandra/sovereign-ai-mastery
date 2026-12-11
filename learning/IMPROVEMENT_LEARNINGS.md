@@ -2167,3 +2167,8 @@ Pinned 0a06632ad53d097b934aec4b386fb4abd39b3b21: Actions returned zero runs. RCA
 ## Module 13 fresh observation contract | 2026-12-11
 
 Pinned ad93128202f78489e0202a252a10f3728b1f33cd; both baseline push workflows passed. Require explicit zero network-attempt counter in new runner and package CI verification, preserve historical record and add missing-counter regression. Lab instructions aligned. RCA: historical compatibility permitted missing counters in fresh evidence. Platform owns runner, QA owns CI retest. Lifecycle declaration enforcement and separate full reviews/source verification remain outstanding. No local execution, independent or physical validation, manual AT or PDF tagging review. Single writer, parallel reads, no delegated agents. Next: inspect exact-head CI and implement lifecycle route vetoes with negative tests.
+
+
+## Module 13 lifecycle declaration reconciliation | 2026-12-11
+
+Pinned 49fa1d9aa752ead96f44efacdcc47e9108ea60d5; package 48740394554 and parity 48740394557 passed. Added eleven route declarations with conflict precedence including denied attempts and unexpected routes, six negative test methods, aligned chapter/lab/PM and removed stale Module 04 HOLD statement. Reopened LoRA v2 abstract and PyTorch 2.9 thread warning; extracts match on 2026-12-11. Remaining four ledger sources and full separate reviews pending. RCA: top-level boundary declarations omitted individual derivative routes. Platform/security own inventory, QA owns retest. No local execution or independent/physical/manual AT/PDF validation. Parallel reads, single writer; no delegated agents. Next: exact-head CI, remaining source verification and full reviews.

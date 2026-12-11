@@ -3,7 +3,7 @@
 
 > **Executive thesis:** Diagnose the failure before changing the model. Compare optimization candidates only after boundary, data-rights and task-quality gates; a faster failed answer remains a failed answer.
 
-**Educational draft.** Sources and a real small-model CPU experiment are inspectable. Independent assessment, qualified Arabic/domain review and production assurance are NOT COMPLETED. Module 04 remains on HOLD; this chapter supplies no legal clearance.
+**Educational draft.** Sources and a real small-model CPU experiment are inspectable. Independent assessment, qualified Arabic/domain review and production assurance are NOT COMPLETED. This chapter supplies no legal clearance.
 
 **At a glance**
 
@@ -135,7 +135,7 @@ python3.13 -m venv /tmp/sovereign-model13-env
 /tmp/sovereign-model13-env/bin/pip install -r labs/module-13/requirements.txt
 /tmp/sovereign-model13-env/bin/python labs/module-11/prepare.py /tmp/sovereign-model13-artifacts
 /tmp/sovereign-model13-env/bin/python labs/module-13/run_tuning.py /tmp/sovereign-model13-artifacts /tmp/model13-observation.json
-python3 labs/module-13/experiment.py /tmp/model13-observation.json
+python3 labs/module-13/experiment.py /tmp/model13-observation.json --require-counter
 python3 -m unittest discover -s labs/module-13 -p 'test_*.py'
 ```
 
@@ -150,6 +150,8 @@ Acceptance requires nine-file identity, 48 unique case/profile/repeat rows, fixe
 Product defines successful tasks and unacceptable consequences; language/domain specialists own qualitative review; model engineering owns build/experiment; platform owns capacity/rollback; security owns data/control paths; counsel owns use/training-data disposition. One notebook author cannot close every approval.
 
 Ask which failure the intervention targets, what the aggregate hides, which clock/load were measured, which acceptable tasks form the cost denominator and where every derivative can exist. Put evidence beside each answer in the [memo](../labs/module-13/TRADEOFF_MEMO.md). Favourable declarations reach REVIEW_REQUIRED, not certification.
+
+The declaration exercise requires eleven named lifecycle routes: raw_data, cleaned_data, ocr_speech, embeddings, checkpoints_adapters, evaluation_traces, telemetry, diagnostics, activation_updates, remote_support, backup_failover. Each declares site BANK-A, network false, remote_operator false and attempted_egress false. Missing declarations are UNVERIFIED; any known conflict, including a denied attempted egress, is BLOCKED even with missing evidence. Unexpected routes require review and their known conflicts still block. These are declarations, not physical verification.
 
 ## 8. Economics, operating model and trade-offs
 
