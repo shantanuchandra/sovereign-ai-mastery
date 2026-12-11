@@ -1,6 +1,6 @@
 # Curriculum progress manifest
 
-Updated 2026-12-11. States follow STYLE_GUIDE v4.2. Existing public learner pages are not equivalent to an accepted educational release. A source head is an evidence reference, not necessarily the latest documentation-only commit.
+Updated 2026-12-12. States follow STYLE_GUIDE v4.2. Existing public learner pages are not equivalent to an accepted educational release. A source head is an evidence reference, not necessarily the latest documentation-only commit.
 
 | Modules | Branch / evidence head | Required assets / evidence | Educational status | Independent assurance | Next action |
 |---|---|---|---|---|---|
@@ -19,7 +19,7 @@ Updated 2026-12-11. States follow STYLE_GUIDE v4.2. Existing public learner page
 | 13 | main 6eb230a2c3fc235b0d36891563a59a55310f8004 | PR #48 merged; 2 push and 12 PR checks passed; main Studio 48783467230 and Pages 48783467293 passed | Educationally released | Independent security/legal/scoring/Arabic, physical, manual AT/PDF tags/order pending | Independent review separately |
 | 14 | main 124cccccd8b0d6dd8adaec754c819c41f9be4ef6 | PR #49 merged; exact-main Pages 48792741172 and Studio 48792741319 passed | Educationally released | Independent legal/security/scoring, actual IAM/physical/distributed recovery, manual AT/PDF tags/order pending | Independent review separately |
 | 15 | main ddcf197f253b53558dd34c75ec3a718b7edb0c05 | PR #50 merged; main Studio 48859108655 and Pages 48859108885 passed | Educationally released | Independent reviews pending | Independent review separately |
-| 16 | draft/module-16-educational-reconciliation; tested head 9c2731097f2a28d424269036d8efb98f0144454a | Package 48859205624 and parity 48859205272 passed; malformed resource/revision regression and rubric alignment added | Draft | Independent reviews pending | New exact-head CI, source refresh, reviews |
+| 16 | draft/module-16-educational-reconciliation; tested head d6ab81e9b39f1c0c81c4a655d2c0829158dbc7e0 | Package 48869835914 and parity 48869836090 passed; source ledger and final reviews not yet committed; TOC navigation missing | Draft | Independent legal/security/scoring, physical, manual AT/PDF tags/order pending | Reconcile source ledger and chapter HOLD wording, verify learner navigation and record distinct reviews before acceptance |
 | 17–24 | main | Existing assets not audited under v4.2 | Draft readiness not established | Not established | Inventory before editing |
 
 No independent assurance, production compliance or accessibility certification is inferred from automated checks. Do not overwrite existing modules based on this partial inventory.
