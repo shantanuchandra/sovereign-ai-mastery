@@ -2157,3 +2157,8 @@ Owner-authorized v4.2 acceptance for implementation 99f4a45363a07c98eac03b9187d4
 ## Module 13 initial security and measurement repair | 2026-12-11
 
 Pinned main d36f6a9303fc8b12990d9b8b652a1f51e5575f82; Module 12 exact-main Pages 48628447526 and Studio 48628447360 success. PR #47 merged; six reviewer issues retained. Module 13: enforce canonical measurement matrix and case identity in decision, count denied Python network calls including connect_ex, reject nonzero worker count even when caught. Five regression methods added; retained observations unchanged and predate counter. RCA: nonempty slices were mistaken for complete evidence and exceptions for proof of no attempts. Evaluation owner owns case contract; runtime owner owns guard; QA owns retest. No local tests or new CI verified, no independent assurance, source recheck or separate delegated agents. Parallel reads, single writer. Next: full lifecycle route hard vetoes, versioned fresh evidence contract, branch-scoped CI and separate reviews. Lesson: completeness and eligibility are separate from favorable measurements.
+
+
+## Module 13 branch CI repair | 2026-12-11
+
+Pinned 0a06632ad53d097b934aec4b386fb4abd39b3b21: Actions returned zero runs. RCA: package push filter named only Module 12; QA owns trigger coverage. Extend package trigger and clone existing no-deployment production parity workflow for Module 13. Exact new head checks pending; no local execution or independent review. Existing six issues retained. Next: inspect exact-head CI, implement lifecycle hard vetoes and mandatory fresh counter contract; recheck sources and separate reviews. Parallel reads, single writer; no delegated agents. Lesson: a committed test is not executed evidence.
