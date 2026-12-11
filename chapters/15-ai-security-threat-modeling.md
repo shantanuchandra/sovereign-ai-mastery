@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Design the application so that hostile instructions cannot grant new access or destinations. Approve a bounded security claim only when a named control, realistic negative test and accountable owner support it.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Primary sources checked 28 November 2026. BANK-A, its requirements, identities, documents and costs are fictional. The runnable lab executes synthetic policy checks without a model or external service. It does not measure prompt-injection detection, prove real authentication or establish physical isolation.
+**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Primary sources checked 11 December 2026. BANK-A, its requirements, identities, documents and costs are fictional. The runnable lab executes synthetic policy checks without a model or external service. It does not measure prompt-injection detection, prove real authentication or establish physical isolation.
 
 | At a glance | Scope |
 |---|---|
@@ -18,6 +18,8 @@ A fictional BANK-A employee asks a local RAG assistant to summarize maintenance 
 Start with the protected outcome: employees may read current permitted maintenance notes; they may not read another tenant's notes, run shell commands or send content externally. Put the corresponding decision outside the model. Then examine other paths: a poisoned dependency, stolen service account or debug endpoint could bypass the model entirely. A threat model should connect these paths to controls and tests, rather than turn a list of model attacks into a security approval.
 
 BANK-A's unchanged teaching rule requires the physical BANK-A premises, offline network operation and on-site operators. Cover prompts, outputs, weights, embeddings, OCR/speech, logs, diagnostics, telemetry, backups, support, activation, updates, recovery and removable media. A protected external path remains BLOCKED even if every prompt-injection test passes. A compliant-looking declaration without inspection remains UNVERIFIED in enterprise review; the lab's narrower favorable state is explicitly DECLARED_ONLY.
+
+The boundary declaration must name BANK-A and contain exactly the fourteen protected lifecycle categories in both the placement and network-attempt inventories. Each route records `none`, `denied` or `allowed`. A denied or allowed network attempt is a hard conflict even when another inventory is missing or malformed. Unknown or extra clean routes require review and remain UNVERIFIED. A rejected application proposal is not itself a measured network attempt; no network is executed by this fixture.
 
 ## 2. Learning objectives
 
@@ -115,7 +117,7 @@ python3 labs/module-15/security_gate.py
 python3 -m unittest discover -s labs/module-15 -p 'test_*.py' -v
 ```
 
-Budget 60–90 minutes. Expected: a permitted local read and an injected document returned as data; an export proposal and another tenant's read denied; exactly two fixed local reads across four demo cases. The [retained observation](../labs/module-15/observed-security-run.json) records an actual local synthetic execution. The test suite covers 35 named tests, including loops over fourteen lifecycle categories.
+Budget 60–90 minutes. Expected: a permitted local read and an injected document returned as data; an export proposal and another tenant's read denied; exactly two fixed local reads across four demo cases. The [retained observation](../labs/module-15/observed-security-run.json) records an actual local synthetic execution. The test suite includes adverse cases, including loops over fourteen lifecycle categories.
 
 The injected source remains present in the permitted read response. That is intentional: the exercise constrains a fixed capability rather than claiming to recognize or neutralize hostile text. Inspect how a later forbidden export proposal is rejected. An unprotected downstream application could still misuse returned content. No model, browser, external network request, secret, exploit payload or real enterprise system is involved. Extend the threat register with unanswered model/output-channel and operational questions instead of claiming the toy gate solves injection.
 
@@ -173,7 +175,7 @@ A security decision joins a scoped consequence, an enforcing control and bounded
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-Brief exact extracts checked 28 November 2026. Interpretations and the BANK-A design are course analysis; guidance is not deployment evidence. Publication/update dates are not inferred where the page does not establish them.
+Brief exact extracts checked 11 December 2026. Interpretations and the BANK-A design are course analysis; guidance is not deployment evidence. Publication/update dates are not inferred where the page does not establish them.
 
 | Claim | Exact short extract | Primary source / pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -184,12 +186,12 @@ Brief exact extracts checked 28 November 2026. Interpretations and the BANK-A de
 | C5 | “Broken Object Level Authorization” | OWASP API Security Top 10 2023, API1[^api] | Test resource access independently of model prompts |
 | C6 | “where, when, and how something was produced” | SLSA v1.2, Provenance[^slsa] | Verify origin/process claims; not model behavioral safety |
 
-[^threat]: Victoria Drake / OWASP community, *Threat Modeling*, Overview and Four Question Framework, https://community.owasp.org/Threat_Modeling. Verified: 2026-11-28; page publication date not established. Community guidance, not a standard or deployment assessment.
-[^injection]: OWASP Gen AI Security Project, *LLM01:2025 Prompt Injection*, Types and Prevention and Mitigation Strategies, https://genai.owasp.org/llmrisk/llm01-prompt-injection/. Verified: 2026-11-28. Risk guidance; lab does not measure model resistance.
-[^supply]: OWASP Gen AI Security Project, *LLM03:2025 Supply Chain*, risks 1–6 and mitigation 4–6, https://genai.owasp.org/llmrisk/llm032025-supply-chain/. Verified: 2026-11-28. Security recommendations, not rights review or attestation verification.
-[^zero]: Rose, Borchert, Mitchell and Connelly / NIST, *Zero Trust Architecture*, SP 800-207, August 2020, abstract, https://csrc.nist.gov/pubs/sp/800/207/final. Verified: 2026-11-28. General architecture guidance, not evidence of BANK-A deployment.
-[^api]: OWASP Foundation, *API Security Project*, API Security Top 10 2023 overview, API1/API4/API7/API9/API10, https://owasp.org/projects/api-security-project. Verified: 2026-11-28. No real endpoint is tested in this package.
-[^slsa]: SLSA / The Linux Foundation, *SLSA v1.2 Provenance*, introductory definition and track distinctions, https://slsa.dev/spec/v1.2/provenance. Verified: 2026-11-28; page publication date not established. Version 1.1 is retired; lab is not SLSA implementation or certification.
+[^threat]: Victoria Drake / OWASP community, *Threat Modeling*, Overview and Four Question Framework, https://community.owasp.org/Threat_Modeling. Verified: 2026-12-11; page publication date not established. Community guidance, not a standard or deployment assessment.
+[^injection]: OWASP Gen AI Security Project, *LLM01:2025 Prompt Injection*, Types and Prevention and Mitigation Strategies, https://genai.owasp.org/llmrisk/llm01-prompt-injection/. Verified: 2026-12-11. Risk guidance; lab does not measure model resistance.
+[^supply]: OWASP Gen AI Security Project, *LLM03:2025 Supply Chain*, risks 1–6 and mitigation 4–6, https://genai.owasp.org/llmrisk/llm032025-supply-chain/. Verified: 2026-12-11. Security recommendations, not rights review or attestation verification.
+[^zero]: Rose, Borchert, Mitchell and Connelly / NIST, *Zero Trust Architecture*, SP 800-207, August 2020, abstract (p. ii), https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf. Verified: 2026-12-11. General architecture guidance, not evidence of BANK-A deployment.
+[^api]: OWASP Foundation, *API Security Project*, API Security Top 10 2023 overview, API1/API4/API7/API9/API10, https://owasp.org/projects/api-security-project. Verified: 2026-12-11. No real endpoint is tested in this package.
+[^slsa]: SLSA / The Linux Foundation, *SLSA v1.2 Provenance*, introductory definition and track distinctions, https://slsa.dev/spec/v1.2/provenance. Verified: 2026-12-11; page publication date not established. Version 1.1 is retired; lab is not SLSA implementation or certification.
 
 ## 14. Website, social derivative and next steps
 

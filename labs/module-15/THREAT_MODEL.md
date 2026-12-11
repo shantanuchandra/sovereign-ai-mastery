@@ -1,6 +1,6 @@
 # Module 15 PM deliverable: threat model and validation register
 
-**Editable course template; not a standard, certification or security approval.** BANK-A is fictional. Preserve Module 04 HOLD and separate qualified legal review. Budget 60–90 minutes after the lab.
+**Editable course template; not a standard, certification or security approval.** BANK-A is fictional. Separate qualified legal and independent security review remain pending. Budget 60–90 minutes after the lab.
 
 ## 1. Protected outcome and scope
 
@@ -9,6 +9,8 @@
 - Protected consequences: disclosure, alteration, unavailability and loss of evidence:
 - Physical/data/operator/network boundary, including derivatives and recovery:
 - Explicit exclusions, assumptions and what evidence would challenge them:
+
+The boundary declaration must name BANK-A and contain exactly the fourteen protected lifecycle categories in both the placement and network-attempt inventories. Each route records `none`, `denied` or `allowed`. A denied or allowed network attempt is a hard conflict even when another inventory is missing or malformed. Unknown or extra clean routes require review and remain UNVERIFIED. A rejected application proposal is not itself a measured network attempt; no network is executed by this fixture.
 
 ## 2. Architecture and authority
 

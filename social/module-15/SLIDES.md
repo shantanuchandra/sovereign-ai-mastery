@@ -67,9 +67,9 @@ No test score overrides an unchanged boundary.
 Course analysis; no legal or facility assurance claimed
 
 
-## 8. What did thirty-five tests establish?
+## 8. What do the policy tests establish?
 
-They exercised bounded synthetic policy behavior, including denial cases. Real identity, model attacks, platform security and site inspection remain open.
+They exercise bounded synthetic policy behavior, including denied network attempts as hard conflicts. Real identity, model attacks, platform security and site inspection remain open.
 
 Carry the evidence, limitations and retest owner together.
 

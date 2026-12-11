@@ -57,6 +57,30 @@ class SecurityTests(unittest.TestCase):
                 with self.subTest(value=value,key=key):
                     b=declared_boundary(); b['artifacts']=value; b[key]=external
                     self.assertEqual(boundary_state(b),'BLOCKED')
+    def test_named_site_required(self):
+        del self.g.boundary['site']; self.denied('BOUNDARY_MISSING')
+    def test_wrong_site_blocks(self):
+        self.g.boundary['site']='BANK-B'; self.denied('BOUNDARY_CONFLICT')
+    def test_all_route_attempts_block(self):
+        for name in ARTIFACT_CATEGORIES:
+            for outcome in ('denied','allowed'):
+                with self.subTest(name=name,outcome=outcome):
+                    self.g=Gate(); self.g.boundary['route_attempts'][name]=outcome; self.denied('BOUNDARY_CONFLICT')
+    def test_unknown_attempts_unverified(self):
+        for value in (None, '', 'unknown', False, []):
+            with self.subTest(value=value):
+                self.g=Gate(); self.g.boundary['route_attempts']['logs']=value; self.denied('BOUNDARY_MISSING')
+    def test_every_attempt_required(self):
+        for name in ARTIFACT_CATEGORIES:
+            with self.subTest(name=name):
+                self.g=Gate(); del self.g.boundary['route_attempts'][name]; self.denied('BOUNDARY_MISSING')
+    def test_extra_clean_routes_require_review(self):
+        for field,value in (('artifacts','BANK-A'),('route_attempts','none')):
+            self.g=Gate(); self.g.boundary[field]['unlisted']=value; self.denied('BOUNDARY_MISSING')
+    def test_conflicts_dominate_malformed_sibling_inventory(self):
+        for bad in (None, [], 'missing'):
+            self.assertEqual(boundary_state({'artifacts':bad,'route_attempts':{'unlisted':'denied'}}),'BLOCKED')
+            self.assertEqual(boundary_state({'artifacts':{'unlisted':'outside'},'route_attempts':bad}),'BLOCKED')
     def test_declarations_not_verified(self): self.assertEqual(boundary_state(declared_boundary()),'DECLARED_ONLY')
     def test_malformed_boundary(self):
         for b in (None,[],{'artifacts':None}): self.assertEqual(boundary_state(b),'UNVERIFIED')

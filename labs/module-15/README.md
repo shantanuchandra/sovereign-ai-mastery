@@ -27,9 +27,11 @@ The four demonstration cases perform two fixed local reads and deny an export an
 6. Change any of fourteen protected lifecycle locations to outside BANK-A. BLOCKED dominates missing data. Remove a location without a conflict: UNVERIFIED. Favorable declarations yield DECLARED_ONLY, never facility approval.
 7. Disable audit availability. Reads fail closed before the call counter changes. The in-memory fixed-code audit is neither durable nor tamper-evident.
 
+The boundary declaration must name BANK-A and contain exactly the fourteen protected lifecycle categories in both the placement and network-attempt inventories. Each route records `none`, `denied` or `allowed`. A denied or allowed network attempt is a hard conflict even when another inventory is missing or malformed. Unknown or extra clean routes require review and remain UNVERIFIED. A rejected application proposal is not itself a measured network attempt; no network is executed by this fixture.
+
 ## Acceptance and limitations
 
-All 35 named tests must pass, including loops for all fourteen protected categories. Retain failures, reasons, source revision and changes with the [PM threat model](THREAT_MODEL.md). A passing suite supports this fixture's bounded control behavior. There is no real RAG retrieval, model attack-success rate, data-loss prevention, signature/provenance verification, browser output protection, adversarial process isolation, identity provider, container scan, network inspection or physical air-gap verification.
+All named tests must pass, including loops for all fourteen protected categories. Retain failures, reasons, source revision and changes with the [PM threat model](THREAT_MODEL.md). A passing suite supports this fixture's bounded control behavior. There is no real RAG retrieval, model attack-success rate, data-loss prevention, signature/provenance verification, browser output protection, adversarial process isolation, identity provider, container scan, network inspection or physical air-gap verification.
 
 The process has no network operations; that is a source property, not OS enforcement. The sample byte string is harmless and is never loaded as executable model code. Use synthetic local data for extensions; do not scan other systems or use a real secret. Production requires independent threat review, authenticated boundaries, complete output-channel controls, durable audit, realistic abuse tests and deployment evidence.
 
