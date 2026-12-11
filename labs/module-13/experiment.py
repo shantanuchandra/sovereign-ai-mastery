@@ -41,10 +41,12 @@ def summarize(rows):
         raise ValueError('bounded nonempty measurement list required')
     seen = set(); groups = {}
     for row in rows:
+        if not isinstance(row,dict): raise ValueError('measurement row must be an object')
         if row.get('threads') not in PROFILES or type(row.get('threads')) is not int:
             raise ValueError('unexpected profile')
         if type(row.get('repeat')) is not int or row['repeat'] not in range(REPEATS):
             raise ValueError('unexpected repeat')
+        if not isinstance(row.get('id'),str): raise ValueError('case identity must be text')
         key = (row['threads'], row.get('id'), row['repeat'])
         if key in seen: raise ValueError('duplicate measurement')
         seen.add(key)
@@ -67,6 +69,9 @@ def summarize(rows):
     return result
 
 
+ROUTES = ["raw_data","cleaned_data","ocr_speech","embeddings","checkpoints_adapters","evaluation_traces","telemetry","diagnostics","activation_updates","remote_support","backup_failover"]
+
+
 def decide(candidate):
     """Fictional BANK-A gates; favourable declarations still require human review."""
     blocked=[]; gaps=[]
@@ -74,10 +79,38 @@ def decide(candidate):
         val=candidate.get(key)
         if val is None or (key != 'site' and type(val) is not bool): gaps.append(key+' missing')
         elif val != required: blocked.append(key+' conflicts with boundary')
+    routes=candidate.get('routes')
+    if not isinstance(routes,dict):
+        gaps.append('lifecycle inventory missing')
+        routes={}
+    for name in sorted(set(ROUTES)|set(routes)):
+        route=routes.get(name)
+        if name not in ROUTES: gaps.append(name+' unexpected route')
+        if not isinstance(route,dict):
+            gaps.append(name+' evidence missing')
+            continue
+        for field,required in [('site','BANK-A'),('network',False),('remote_operator',False),('attempted_egress',False)]:
+            value=route.get(field)
+            if value is None or (field!='site' and type(value) is not bool):
+                gaps.append(name+' '+field+' missing')
+            elif value!=required:
+                blocked.append(name+' '+field+' conflicts with boundary')
     for key in ('rights_review','dataset_review','quality_review','rollback_test'):
         if candidate.get(key) is not True: gaps.append(key+' missing')
     try: summary=summarize(candidate.get('rows'))
     except (ValueError,TypeError,KeyError) as e: summary={};gaps.append('invalid measurements: '+str(e))
+    cases=json.loads(Path(__file__).with_name('cases.json').read_text())
+    mapping={c['id']:c for c in cases}
+    rows=candidate.get('rows')
+    if isinstance(rows,list) and summary:
+        expected={(p,c['id'],i) for p in PROFILES for c in cases for i in range(REPEATS)}
+        actual={(row['threads'],row['id'],row['repeat']) for row in rows}
+        if actual != expected: gaps.append('incomplete canonical measurement matrix')
+        for row in rows:
+            c=mapping.get(row['id'])
+            if c is None or any(row.get(k)!=c[k] for k in ('prompt','language','expected')):
+                gaps.append('noncanonical case evidence')
+                break
     for profile in map(str,PROFILES):
         if profile not in summary: gaps.append('profile '+profile+' missing');continue
         for lang in ('en','ar'):
@@ -87,7 +120,7 @@ def decide(candidate):
     return {'status':'BLOCKED' if blocked else 'UNVERIFIED' if gaps else 'REVIEW_REQUIRED','blocked':blocked,'gaps':gaps,'summary':summary,'scope':'Course-authored declarations; no production approval'}
 
 
-def validate_record(record, cases):
+def validate_record(record, cases, *, require_counter=False):
     """Detect inconsistent evidence, not forgery or real facility controls."""
     if record.get('schema') != 'module13-inference-v1': raise ValueError('schema')
     if record.get('model') != MODEL or record.get('revision') != REVISION: raise ValueError('model identity')
@@ -112,6 +145,8 @@ def validate_record(record, cases):
     if record.get('summary') != summary: raise ValueError('summary inconsistent with raw observations')
     if record.get('status') != 'REVIEW_REQUIRED': raise ValueError('experiment cannot claim approval')
     if record.get('network_guard') != 'Python connect/create_connection/getaddrinfo denied; not OS isolation': raise ValueError('network scope')
+    if require_counter and 'network_attempts' not in record: raise ValueError('fresh network counter required')
+    if 'network_attempts' in record and (type(record['network_attempts']) is not int or record['network_attempts']!=0): raise ValueError('network attempts')
     return summary
 
 
@@ -119,4 +154,4 @@ if __name__ == '__main__':
     import sys
     record=json.loads(Path(sys.argv[1]).read_text())
     cases=json.loads(Path(__file__).with_name('cases.json').read_text())
-    print(json.dumps(validate_record(record,cases),ensure_ascii=False,indent=2))
+    print(json.dumps(validate_record(record,cases,require_counter='--require-counter' in sys.argv[2:]),ensure_ascii=False,indent=2))

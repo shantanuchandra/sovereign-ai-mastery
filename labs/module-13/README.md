@@ -1,6 +1,6 @@
 # Module 13 lab: measure local inference tuning
 
-**Educational draft.** Run real CPU generation with one and two intra-operation threads, keeping model, template, dtype and cases fixed. This is inference tuning, not quantization, LoRA training, service load testing or production approval. Use only the course's eight synthetic prompts, four English and four Arabic. Independent, qualified language/domain and production reviews remain pending.
+**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Run real CPU generation with one and two intra-operation threads, keeping model, template, dtype and cases fixed. This is inference tuning, not quantization, LoRA training, service load testing or production approval. Use only the course's eight synthetic prompts, four English and four Arabic. Independent, qualified language/domain and production reviews remain pending.
 
 ## Environment, preparation and cost
 
@@ -13,7 +13,7 @@ python3.13 -m venv /tmp/sovereign-model13-env
 /tmp/sovereign-model13-env/bin/pip install -r labs/module-13/requirements.txt
 /tmp/sovereign-model13-env/bin/python labs/module-11/prepare.py /tmp/sovereign-model13-artifacts
 /tmp/sovereign-model13-env/bin/python labs/module-13/run_tuning.py /tmp/sovereign-model13-artifacts /tmp/model13-observation.json
-python3 labs/module-13/experiment.py /tmp/model13-observation.json
+python3 labs/module-13/experiment.py /tmp/model13-observation.json --require-counter
 python3 -m unittest discover -s labs/module-13 -p 'test_*.py' -v
 ```
 
@@ -21,7 +21,7 @@ Preparation is **online**. The reused Module 11 preparation script obtains nine 
 
 ## Experiment procedure and data flow
 
-The parent validates the model/revision/inventory and hashes before launching two bounded subprocesses, one for each thread count. Each child verifies the bundle again, loads safetensors locally with `trust_remote_code=False`, configures threads before model work and uses offline library options. Python `connect`, `create_connection` and `getaddrinfo` are denied. This guards this Python path, not native/OS/other-process behavior or physical isolation.
+The parent validates the model/revision/inventory and hashes before launching two bounded subprocesses, one for each thread count. Each child verifies the bundle again, loads safetensors locally with `trust_remote_code=False`, configures threads before model work and uses offline library options. Python `connect`, `connect_ex`, `create_connection` and `getaddrinfo` are denied in new runs. Any counted attempt invalidates the worker even if the denial is caught. Historical observations predate this counter and do not establish zero attempts. The decision gate requires the canonical case/profile/repeat matrix, not merely nonempty language slices. This guards this Python path, not native/OS/other-process behavior or physical isolation.
 
 Each child warms up once on the first case, then measures all eight cases three times. Settings remain float32 CPU, greedy generation, enabled KV cache and at most 24 new tokens. Time covers `model.generate` only, after tokenization; load times are recorded separately. Raw decoded continuations exclude the prompt. Results include artifact/case hashes, runtime/platform, settings, 48 rows and raw-derived summaries. All prompts/outputs are synthetic local artifacts. There is no inference API, remote fallback, external judge, tracker or training.
 
@@ -44,7 +44,7 @@ Aggregate generated token rates are retained as total generated tokens divided b
 
 ## Verification and failure exercises
 
-The standalone checker recomputes summaries and requires the exact case/profile/repeat matrix, case content/hash, fixed settings, runtime, nine artifact hashes, finite timing and educational status. It checks internal consistency, not forensic authenticity of a hand-edited record or physical facilities.
+The standalone checker recomputes summaries and requires the exact case/profile/repeat matrix, case content/hash, fixed settings, runtime, nine artifact hashes, finite timing and educational status. Fresh observations must use the explicit `--require-counter` option; the historical record is checked without it and no counter is invented. It checks internal consistency, not forensic authenticity of a hand-edited record or physical facilities.
 
 | Mutation | Expected outcome |
 |---|---|
@@ -66,3 +66,6 @@ Acceptance means the real experiment produced inspectable complete evidence, inc
 Optional extension: measure a supported quantization recipe on the actual target hardware with the same held-out cases and a new artifact identity. Optional cloud LoRA is **NOT PERFORMED**: define approved data/site/operator paths, intended-use review, budget cap, stopping rule and deletion/checkpoint plan before provisioning anything. No cloud resources were created by this lab.
 
 After retaining evidence, remove only task-owned temporary environment/artifact/result paths that you have inspected. Do not delete shared caches or pre-existing models automatically. Complete the distinct [PM memo](TRADEOFF_MEMO.md), then return to [Module 13](../../chapters/13-fine-tuning-optimization-evaluation.md).
+
+
+The declaration exercise requires eleven named lifecycle routes: raw_data, cleaned_data, ocr_speech, embeddings, checkpoints_adapters, evaluation_traces, telemetry, diagnostics, activation_updates, remote_support, backup_failover. Each declares site BANK-A, network false, remote_operator false and attempted_egress false. Missing declarations are UNVERIFIED; any known conflict, including a denied attempted egress, is BLOCKED even with missing evidence. Unexpected routes require review and their known conflicts still block. These are declarations, not physical verification.

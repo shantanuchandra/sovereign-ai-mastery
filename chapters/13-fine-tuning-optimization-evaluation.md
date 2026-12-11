@@ -1,9 +1,9 @@
-<!-- Module: 13 | Part: IV | Week: 13 | Status: draft | Author: course development agent | Updated: 2026-11-28 | Source review: 2026-11-28 | Independent review: NOT COMPLETED -->
+<!-- Module: 13 | Part: IV | Week: 13 | Status: educational acceptance recorded | Author: course development agent | Updated: 2026-12-11 | Source review: 2026-12-11 | Independent review: NOT COMPLETED -->
 # Module 13 — Fine-tuning, optimization and evaluation
 
 > **Executive thesis:** Diagnose the failure before changing the model. Compare optimization candidates only after boundary, data-rights and task-quality gates; a faster failed answer remains a failed answer.
 
-**Educational draft.** Sources and a real small-model CPU experiment are inspectable. Independent assessment, qualified Arabic/domain review and production assurance are NOT COMPLETED. Module 04 remains on HOLD; this chapter supplies no legal clearance.
+**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Sources and a real small-model CPU experiment are inspectable. Independent assessment, qualified Arabic/domain review and production assurance are NOT COMPLETED. This chapter supplies no legal clearance.
 
 **At a glance**
 
@@ -15,7 +15,7 @@
 | Prerequisites | [Model strategy](11-sovereign-models-model-strategy.md), [sovereign RAG](12-sovereign-rag-systems.md) |
 | Key artifact | [Optimization trade-off memo and evaluation plan](../labs/module-13/TRADEOFF_MEMO.md) |
 | Lab | Python 3.13, CPU, pinned public model, synthetic cases; no GPU, Docker or paid service |
-| Source review | 28 November 2026 |
+| Source review | 11 December 2026 |
 
 ## 1. Executive brief: choose the intervention that addresses the failure
 
@@ -135,7 +135,7 @@ python3.13 -m venv /tmp/sovereign-model13-env
 /tmp/sovereign-model13-env/bin/pip install -r labs/module-13/requirements.txt
 /tmp/sovereign-model13-env/bin/python labs/module-11/prepare.py /tmp/sovereign-model13-artifacts
 /tmp/sovereign-model13-env/bin/python labs/module-13/run_tuning.py /tmp/sovereign-model13-artifacts /tmp/model13-observation.json
-python3 labs/module-13/experiment.py /tmp/model13-observation.json
+python3 labs/module-13/experiment.py /tmp/model13-observation.json --require-counter
 python3 -m unittest discover -s labs/module-13 -p 'test_*.py'
 ```
 
@@ -150,6 +150,8 @@ Acceptance requires nine-file identity, 48 unique case/profile/repeat rows, fixe
 Product defines successful tasks and unacceptable consequences; language/domain specialists own qualitative review; model engineering owns build/experiment; platform owns capacity/rollback; security owns data/control paths; counsel owns use/training-data disposition. One notebook author cannot close every approval.
 
 Ask which failure the intervention targets, what the aggregate hides, which clock/load were measured, which acceptable tasks form the cost denominator and where every derivative can exist. Put evidence beside each answer in the [memo](../labs/module-13/TRADEOFF_MEMO.md). Favourable declarations reach REVIEW_REQUIRED, not certification.
+
+The declaration exercise requires eleven named lifecycle routes: raw_data, cleaned_data, ocr_speech, embeddings, checkpoints_adapters, evaluation_traces, telemetry, diagnostics, activation_updates, remote_support, backup_failover. Each declares site BANK-A, network false, remote_operator false and attempted_egress false. Missing declarations are UNVERIFIED; any known conflict, including a denied attempted egress, is BLOCKED even with missing evidence. Unexpected routes require review and their known conflicts still block. These are declarations, not physical verification.
 
 ## 8. Economics, operating model and trade-offs
 
@@ -200,7 +202,7 @@ Choose from failure evidence. Freeze build and workload, retain raw responses an
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-Exact excerpts checked 28 November 2026; interpretations and gates are course-authored. Documentation describes intended behavior, not independent verification of this bank or deployment.
+Exact excerpts rechecked 11 December 2026; interpretations and gates are course-authored. Documentation describes intended behavior, not independent verification of this bank or deployment.
 
 | Claim | Exact short extract | Source / pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -211,12 +213,12 @@ Exact excerpts checked 28 November 2026; interpretations and gates are course-au
 | C5 | “we adopt a multi-metric approach” | HELM abstract[^helm] | Accuracy alone is insufficient |
 | C6 | “primarily understand and generate content in English” | SmolLM2 Limitations[^smollm] | Arabic suitability remains unestablished |
 
-[^lora]: Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models*, arXiv:2106.09685v2, revised 16 October 2021, abstract, https://arxiv.org/abs/2106.09685v2. Verified: 2026-11-28. Research results not transferred to the lab.
-[^peft]: Hugging Face, *PEFT: LoRA*, main documentation, advantages/merging, https://huggingface.co/docs/peft/main/en/conceptual_guides/lora. Verified: 2026-11-28. Mutable main requires source installation; conceptual reference only, no PEFT execution here.
-[^quant]: Hugging Face, *Transformers 4.57.3: Quantization overview*, introduction and hardware-method table, https://huggingface.co/docs/transformers/v4.57.3/en/quantization/overview. Verified: 2026-11-28. Retest actual recipe compatibility; no quantized run here.
-[^threads]: PyTorch contributors, *PyTorch 2.9: torch.set_num_threads*, function/warning, https://docs.pytorch.org/docs/2.9/generated/torch.set_num_threads.html. Verified: 2026-11-28. API contract, not performance prediction.
-[^helm]: Liang et al., *Holistic Evaluation of Language Models*, arXiv:2211.09110v2, revised 1 October 2023; TMLR 2023, abstract, https://arxiv.org/abs/2211.09110v2. Verified: 2026-11-28. Original study, not this task's certification.
-[^smollm]: HuggingFaceTB, *SmolLM2-135M-Instruct model card*, commit 12fd25f77366fa6b3b4b768ec3050bf629380bac, Limitations/License, https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/README.md. Verified: 2026-11-28. Apache-2.0 declaration links full terms; intended-use review separate.
+[^lora]: Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models*, arXiv:2106.09685v2, revised 16 October 2021, abstract, https://arxiv.org/abs/2106.09685v2. Verified: 2026-12-11. Research results not transferred to the lab.
+[^peft]: Hugging Face, *PEFT: LoRA*, main documentation, advantages/merging, https://huggingface.co/docs/peft/main/en/conceptual_guides/lora. Verified: 2026-12-11. Mutable main requires source installation; conceptual reference only, no PEFT execution here.
+[^quant]: Hugging Face, *Transformers 4.57.3: Quantization overview*, introduction and hardware-method table, https://huggingface.co/docs/transformers/v4.57.3/en/quantization/overview. Verified: 2026-12-11. Retest actual recipe compatibility; no quantized run here.
+[^threads]: PyTorch contributors, *PyTorch 2.9: torch.set_num_threads*, function/warning, https://docs.pytorch.org/docs/2.9/generated/torch.set_num_threads.html. Verified: 2026-12-11. API contract, not performance prediction.
+[^helm]: Liang et al., *Holistic Evaluation of Language Models*, arXiv:2211.09110v2, revised 1 October 2023; TMLR 2023, abstract, https://arxiv.org/abs/2211.09110v2. Verified: 2026-12-11. Original study, not this task's certification.
+[^smollm]: HuggingFaceTB, *SmolLM2-135M-Instruct model card*, commit 12fd25f77366fa6b3b4b768ec3050bf629380bac, Limitations/License, https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/README.md. Verified: 2026-12-11. Apache-2.0 declaration links full terms; intended-use review separate.
 
 ## 14. Website, social derivative and next steps
 

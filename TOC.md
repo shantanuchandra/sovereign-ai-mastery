@@ -243,6 +243,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 **PM deliverable:** Optimization trade-off memo and evaluation plan.  
 **Assessment:** Five knowledge questions + one decision scenario; solutions in `assessments/solutions/13-...-solutions.md` (use the chapter slug).
 
+[Read Module 13](chapters/13-fine-tuning-optimization-evaluation.md). Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.
+
 ### Module 14 — Agents, APIs & Enterprise Integrations (Week 14)
 
 14.1 Assistants, workflows, and agents  
