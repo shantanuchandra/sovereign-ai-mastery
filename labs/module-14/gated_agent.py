@@ -30,8 +30,14 @@ def boundary_state(declaration):
     paths = declaration.get("artifacts")
     if isinstance(paths, dict):
         conflicts = conflicts or any(value not in (None, "BANK-A") for value in paths.values())
+    attempts = declaration.get("route_attempts")
+    if isinstance(attempts, dict):
+        # Denial is not evidence of a clean offline path. Inspect even unexpected routes.
+        conflicts = conflicts or any(value in ("denied", "allowed") for value in attempts.values())
     if conflicts:
         return "BLOCKED"
+    if not isinstance(attempts, dict) or set(attempts) != set(ARTIFACTS) or any(attempts[a] != "none" for a in ARTIFACTS):
+        return "UNVERIFIED"
     if declaration.get("site") != "BANK-A" or declaration.get("network") != "offline" or declaration.get("operator") != "onsite":
         return "UNVERIFIED"
     if not isinstance(paths, dict) or set(paths) != set(ARTIFACTS) or any(paths[a] != "BANK-A" for a in ARTIFACTS):
@@ -43,7 +49,8 @@ def boundary_state(declaration):
 
 def fixture_boundary():
     return {"site": "BANK-A", "network": "offline", "operator": "onsite",
-            "artifacts": {name: "BANK-A" for name in ARTIFACTS}, "offline_media_reviewed": True}
+            "artifacts": {name: "BANK-A" for name in ARTIFACTS},
+            "route_attempts": {name: "none" for name in ARTIFACTS}, "offline_media_reviewed": True}
 
 
 @dataclass(frozen=True)

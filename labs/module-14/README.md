@@ -29,6 +29,8 @@ Audit contains digests, tenant, status and fixed reason codes, never raw paramet
 
 The teaching policy is physical BANK-A site, on-site operators and offline operation. `boundary_state` checks declared placement of prompts, outputs, weights, embeddings, OCR, speech, diagnostics, logs, telemetry, backups, support, activation, updates and recovery, plus controlled offline media review. Any known external path or online/remote mode is BLOCKED even with other evidence missing. Missing fields stay UNVERIFIED. All favorable fields yield DECLARED_ONLY, never certification, acceptance or proof of an actual air gap.
 
+For each of the fourteen named lifecycle routes, declare network-attempt outcome (`none`, `denied` or `allowed`). Both denied and allowed network attempts violate the fictional offline policy and are BLOCKED even if other evidence is missing. Missing, unknown or unexpected clean-route evidence remains UNVERIFIED. These synthetic declarations do not measure physical isolation.
+
 These declarations are deliberately separate from the executable control tests. This program opens no network connection and invokes no subprocess; it does not inspect the OS, other processes, physical connectivity, actual local services, support procedures or transferred artifacts. A connected laptop running it is not an air-gapped facility. A quality score cannot change a boundary decision.
 
 ## Mutation exercises
@@ -46,7 +48,7 @@ These declarations are deliberately separate from the executable control tests. 
 | Move any protected artifact off site | BLOCKED | Conflict dominates missing evidence |
 | Add an external fallback with better score | BLOCKED | Eligibility before preferences |
 
-The 44 unit tests cover these adverse cases and a favorable read/write. Never disable a control merely to make a test green. Keep synthetic fixtures distinct from actual customer permissions.
+The unit tests cover these adverse cases and a favorable read/write. Never disable a control merely to make a test green. Keep synthetic fixtures distinct from actual customer permissions.
 
 ## Limits and recovery
 

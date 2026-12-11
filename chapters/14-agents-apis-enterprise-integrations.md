@@ -19,6 +19,8 @@ Keep proposal, authorization, approval and execution separate. Resolve the authe
 
 BANK-A also requires processing at the physical BANK-A site without a network connection or remote operator. Country-level storage does not meet this unchanged scenario. Inventory prompts, outputs, weights, embeddings, OCR/speech, diagnostics, logs, telemetry, backups, support, activation, updates and recovery. Any protected off-site path blocks the design. No quality score or signed approval can override that conflict.
 
+For each of the fourteen named lifecycle routes, declare network-attempt outcome (`none`, `denied` or `allowed`). Both denied and allowed network attempts violate the fictional offline policy and are BLOCKED even if other evidence is missing. Missing, unknown or unexpected clean-route evidence remains UNVERIFIED. These synthetic declarations do not measure physical isolation.
+
 ## 2. Learning objectives
 
 Distinguish assistants, workflows and agents by who chooses the next step; specify typed tools and orchestration bounds; separate model-gateway policy from downstream authorization; model user, agent, credential and tenant identities; bind approvals to exact high-impact actions; design enterprise integration failure and recovery behavior; and define a developer contract preserving tenant isolation, idempotency and inspectable evidence.

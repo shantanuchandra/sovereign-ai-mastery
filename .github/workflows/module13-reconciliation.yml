@@ -1,8 +1,9 @@
-name: Validate Module 13 reconciliation (no deployment)
+name: Validate Modules 13–14 reconciliation (no deployment)
 on:
   push:
     branches:
       - 'draft/module-13-educational-reconciliation'
+      - 'draft/module-14-educational-reconciliation'
 permissions:
   contents: read
 jobs:

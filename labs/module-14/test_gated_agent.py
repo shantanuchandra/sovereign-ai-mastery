@@ -205,6 +205,37 @@ class GateTests(unittest.TestCase):
         declaration["offline_media_reviewed"] = False
         self.assertEqual(boundary_state(declaration), "UNVERIFIED")
 
+    def test_each_denied_or_allowed_route_attempt_blocks(self):
+        for name in ARTIFACTS:
+            for outcome in ("denied", "allowed"):
+                with self.subTest(name=name, outcome=outcome):
+                    declaration = fixture_boundary()
+                    declaration["route_attempts"][name] = outcome
+                    self.assertEqual(boundary_state(declaration), "BLOCKED")
+
+    def test_attempt_conflict_dominates_missing_artifacts(self):
+        self.assertEqual(boundary_state({"route_attempts": {"telemetry": "denied"}}), "BLOCKED")
+
+    def test_unexpected_route_attempt_blocks(self):
+        declaration = fixture_boundary()
+        declaration["route_attempts"]["unlisted"] = "allowed"
+        self.assertEqual(boundary_state(declaration), "BLOCKED")
+
+    def test_incomplete_or_unknown_attempts_unverified(self):
+        for outcome in (None, "unknown", False, []):
+            declaration = fixture_boundary()
+            declaration["route_attempts"]["logs"] = outcome
+            self.assertEqual(boundary_state(declaration), "UNVERIFIED")
+        declaration = fixture_boundary()
+        del declaration["route_attempts"]
+        self.assertEqual(boundary_state(declaration), "UNVERIFIED")
+
+    def test_attempt_after_approval_blocks_execution(self):
+        grant = self.approval()
+        self.e.boundary["route_attempts"]["support"] = "denied"
+        self.deny(grant=grant)
+        self.assertEqual(self.e.tickets["A-1"]["version"], 1)
+
     def test_declaration_never_certified(self):
         self.assertEqual(boundary_state(fixture_boundary()), "DECLARED_ONLY")
 

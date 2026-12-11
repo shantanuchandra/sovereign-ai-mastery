@@ -26,6 +26,8 @@ Identify initiating user, delegated agent, tenant, gateway client and downstream
 
 Reviewer eligibility: separate approver in same tenant, currently authorized. Consent screen must show actor, resource/version, exact changes, consequences and expiry. Require fresh consent after changes. Approval signs/binds tenant, user, agent, tool, resource/version, parameters, request ID and policy revision; grant has ID, approver and expiry. No model claim, conversation Boolean or detached signature substitutes for identity and permission checks.
 
+For each of the fourteen named lifecycle routes, declare network-attempt outcome (`none`, `denied` or `allowed`). Both denied and allowed network attempts violate the fictional offline policy and are BLOCKED even if other evidence is missing. Missing, unknown or unexpected clean-route evidence remains UNVERIFIED. These synthetic declarations do not measure physical isolation.
+
 ## Execution and recovery contract
 
 1. Validate typed proposal and trusted identities; reject hard boundary conflicts/missing authority.
