@@ -80,6 +80,10 @@ class Denied(Exception):
     pass
 
 
+class UnknownOutcome(Exception):
+    """Authorized attempt with no confirmed result delivered to the caller."""
+
+
 class GatedAgent:
     """In-memory single-process reference; fixtures stand in for trusted infrastructure."""
     def __init__(self, boundary=None):
@@ -106,6 +110,9 @@ class GatedAgent:
         self.tool_calls = 0
         self._lock = threading.Lock()
         self._last_clock = -1
+        self._pending = {}
+        self._receipts = {}
+        self._fault = None  # trusted synthetic fault injection; never proposal input
 
     def _event(self, action, status, reason):
         if not self.audit_available:
@@ -162,6 +169,8 @@ class GatedAgent:
         ticket = self.tickets.get(action.resource)
         if not ticket or ticket["tenant"] != action.tenant:
             raise Denied("resource_denied")
+        if action.tool == "ticket.close" and (action.tenant, action.resource) in self._pending:
+            raise Denied("unresolved_outcome")
         if ticket["version"] != action.version:
             raise Denied("stale_resource")
         if (action.tenant, action.request_id) in self._requests:
@@ -215,8 +224,28 @@ class GatedAgent:
                 self.tool_calls += 1
                 ticket = self.tickets[action.resource]
                 if action.tool == "ticket.close":
-                    ticket["status"] = "closed"
-                    ticket["version"] += 1
+                    resource_key = (action.tenant, action.resource)
+                    request_key = (action.tenant, action.request_id)
+                    self._pending[resource_key] = action
+                    try:
+                        if self._fault == "before_effect":
+                            raise TimeoutError("synthetic timeout")
+                        ticket["status"] = "closed"
+                        ticket["version"] += 1
+                        result = {"status": ticket["status"], "version": ticket["version"]}
+                        # Simulated authoritative downstream receipt, not a caller assertion.
+                        self._receipts[request_key] = (digest(action.__dict__), copy.deepcopy(result))
+                        if self._fault == "after_effect":
+                            raise TimeoutError("synthetic timeout")
+                        if self._fault == "audit_after_effect":
+                            self.audit_available = False
+                        self._event(action, "COMPLETED", "synthetic_tool_returned")
+                    except (TimeoutError, Denied):
+                        if self.audit_available:
+                            self._event(action, "UNKNOWN_OUTCOME", "result_not_confirmed")
+                        raise UnknownOutcome("reconciliation_required") from None
+                    del self._pending[resource_key]
+                    return result
                 result = {"status": ticket["status"], "version": ticket["version"]}
                 self._event(action, "COMPLETED", "synthetic_tool_returned")
                 return result
@@ -224,6 +253,29 @@ class GatedAgent:
                 if isinstance(action, Action):
                     self._event(action, "DENIED", str(exc))
                 raise
+
+
+    def reconcile(self, action, reviewer_session):
+        """Trusted synthetic status query: no repeat tool call or caller-provided receipt."""
+        with self._lock:
+            state = boundary_state(self.boundary)
+            if state != "DECLARED_ONLY":
+                raise Denied("boundary_" + state.lower())
+            if not isinstance(action, Action) or not all(isinstance(v, str) for v in (action.tenant, action.resource, action.request_id, reviewer_session)):
+                raise Denied("invalid_schema")
+            reviewer = self.users.get(self.sessions.get(reviewer_session))
+            if not reviewer or reviewer["role"] != "approver" or reviewer["tenant"] != action.tenant:
+                raise Denied("approver_denied")
+            key = (action.tenant, action.resource)
+            pending = self._pending.get(key)
+            if pending is None or self._audit_digest(action) != digest(pending.__dict__):
+                raise Denied("unknown_action")
+            receipt = self._receipts.get((pending.tenant, pending.request_id))
+            if receipt is None or receipt[0] != digest(pending.__dict__):
+                raise UnknownOutcome("reconciliation_required")
+            self._event(pending, "RECONCILED", "authoritative_receipt_matched")
+            del self._pending[key]
+            return copy.deepcopy(receipt[1])
 
 
 def example(tool="ticket.close", request_id="demo-close"):

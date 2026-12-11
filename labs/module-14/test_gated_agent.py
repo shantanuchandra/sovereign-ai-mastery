@@ -3,7 +3,7 @@ import json
 import threading
 import unittest
 from dataclasses import replace
-from gated_agent import ARTIFACTS, Action, Denied, GatedAgent, boundary_state, demo, example, fixture_boundary
+from gated_agent import ARTIFACTS, Action, Denied, UnknownOutcome, GatedAgent, boundary_state, demo, example, fixture_boundary
 
 
 class GateTests(unittest.TestCase):
@@ -173,6 +173,59 @@ class GateTests(unittest.TestCase):
 
     def test_no_extra_url_parameter(self):
         self.deny(action=replace(self.a, params={"status": "closed", "callback": "https://example.invalid"}))
+
+    def test_lost_response_reconciles_without_reinvocation(self):
+        grant = self.approval()
+        self.e._fault = "after_effect"
+        with self.assertRaises(UnknownOutcome):
+            self.invoke(grant=grant)
+        self.assertEqual(self.e.tickets["A-1"]["version"], 2)
+        self.assertEqual(self.e.audit[-1]["status"], "UNKNOWN_OUTCOME")
+        self.deny(grant=grant)
+        with self.assertRaisesRegex(Denied, "unresolved_outcome"):
+            self.e.approve(replace(self.a, request_id="fresh", version=2), "session-A", "credential-A", "review-A", 1002)
+        self.assertEqual(self.e.reconcile(self.a, "review-A"), {"status": "closed", "version": 2})
+        self.assertEqual(self.e.audit[-1]["status"], "RECONCILED")
+        self.assertEqual(self.e.tool_calls, 1)
+        with self.assertRaises(Denied):
+            self.e.reconcile(self.a, "review-A")
+
+    def test_timeout_before_effect_remains_unresolved(self):
+        grant = self.approval()
+        self.e._fault = "before_effect"
+        with self.assertRaises(UnknownOutcome):
+            self.invoke(grant=grant)
+        self.assertEqual(self.e.tickets["A-1"]["version"], 1)
+        with self.assertRaises(UnknownOutcome):
+            self.e.reconcile(self.a, "review-A")
+        self.deny(grant=grant)
+        self.assertEqual(self.e.tool_calls, 1)
+
+    def test_missing_result_audit_does_not_claim_denial(self):
+        grant = self.approval()
+        self.e._fault = "audit_after_effect"
+        with self.assertRaises(UnknownOutcome):
+            self.invoke(grant=grant)
+        self.assertEqual(self.e.audit[-1]["status"], "AUTHORIZED")
+        self.assertEqual(self.e.tickets["A-1"]["version"], 2)
+        with self.assertRaises(Denied):
+            self.e.reconcile(self.a, "review-A")
+        self.e.audit_available = True
+        self.assertEqual(self.e.reconcile(self.a, "review-A")["version"], 2)
+        self.assertEqual(self.e.tool_calls, 1)
+
+    def test_reconciliation_checks_tenant_action_and_boundary(self):
+        grant = self.approval()
+        self.e._fault = "after_effect"
+        with self.assertRaises(UnknownOutcome):
+            self.invoke(grant=grant)
+        for action, reviewer in ((self.a, "review-B"), (self.a, "session-A"), (replace(self.a, request_id="other"), "review-A")):
+            with self.assertRaises(Denied):
+                self.e.reconcile(action, reviewer)
+        self.e.boundary["route_attempts"]["logs"] = "denied"
+        with self.assertRaisesRegex(Denied, "boundary_blocked"):
+            self.e.reconcile(self.a, "review-A")
+        self.assertEqual(self.e.tool_calls, 1)
 
     def test_audit_unavailable_blocks_write(self):
         grant = self.approval()

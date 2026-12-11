@@ -63,6 +63,8 @@ The orchestrator parses a proposal, validates a strict schema and passes a norma
 
 Parallel reads require per-call identity and a total budget; one success does not authorize a failed sibling. Retrying a write requires an idempotency or reconciliation contract. A timeout can mean no execution, completed execution with a lost response, or partial completion. Keep an UNKNOWN_OUTCOME state until a trusted status query resolves it; do not blindly repeat a payment, entitlement change or notification.
 
+A trusted fixture can inject a timeout before the effect, a lost response after a write, or audit failure after a write. Once an authorized write is attempted, the gate preserves UNKNOWN_OUTCOME and quarantines further writes to that resource until a same-tenant reviewer reconciles the original action against a matching synthetic downstream receipt. No receipt means unresolved, not proof of no write. The receipt and quarantine are in-memory only; no distributed or crash-safe guarantee follows. Reconciliation never re-invokes the write.
+
 ### 14.3 Model gateways, routing, access policies and audit logs
 
 A model gateway can enforce permitted destinations, quotas, request classes and routing. It does not establish that a CRM record belongs to the user or that a ticket may be closed. Put resource authorization in the tool/downstream boundary too. OWASP's complete-mediation guidance assigns validation to downstream systems rather than model judgment.[^agency]

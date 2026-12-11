@@ -38,7 +38,7 @@ For each of the fourteen named lifecycle routes, declare network-attempt outcome
 6. Record observed result. If response is lost, keep UNKNOWN_OUTCOME and reconcile with the authoritative resource before retrying.
 7. Retain tenant-scoped evidence under approved access/retention rules; rotate credentials and invalidate pending grants after relevant changes.
 
-Lab implementation uses one memory lock and an ephemeral key; steps 4–7 require additional production implementation and failure injection. Owner: enterprise application engineering with security and operations. No claim of exactly-once distributed execution.
+Lab implementation uses one memory lock and an ephemeral key; steps 4–7 require durable production implementation and distributed failure injection. A trusted fixture can inject a timeout before the effect, a lost response after a write, or audit failure after a write. Once an authorized write is attempted, the gate preserves UNKNOWN_OUTCOME and quarantines further writes to that resource until a same-tenant reviewer reconciles the original action against a matching synthetic downstream receipt. No receipt means unresolved, not proof of no write. The receipt and quarantine are in-memory only; no distributed or crash-safe guarantee follows. Reconciliation never re-invokes the write. Owner: enterprise application engineering with security and operations. No claim of exactly-once distributed execution.
 
 ## Abuse-case register
 

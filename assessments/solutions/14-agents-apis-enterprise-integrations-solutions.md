@@ -16,7 +16,7 @@ Bind tenant, user, agent, tool/version, resource/version, parameters, request ID
 
 ## Q4. Lost response
 
-Use UNKNOWN_OUTCOME after an ambiguous downstream timeout. Preserve the original identity and intent record, inspect authoritative status and reconcile before retrying. A local log, queue acknowledgment or process lock cannot prove an external write did not occur. Durable idempotency, concurrency and reconciliation are separate target-system contracts. Stop additional high-impact actions if status cannot be established.
+Use UNKNOWN_OUTCOME after an ambiguous downstream timeout. Preserve the original identity and intent record, inspect authoritative status and reconcile before retrying. A local log, queue acknowledgment or process lock cannot prove an external write did not occur. Durable idempotency, concurrency and reconciliation are separate target-system contracts. Stop additional high-impact actions if status cannot be established. A trusted fixture can inject a timeout before the effect, a lost response after a write, or audit failure after a write. Once an authorized write is attempted, the gate preserves UNKNOWN_OUTCOME and quarantines further writes to that resource until a same-tenant reviewer reconciles the original action against a matching synthetic downstream receipt. No receipt means unresolved, not proof of no write. The receipt and quarantine are in-memory only; no distributed or crash-safe guarantee follows. Reconciliation never re-invokes the write.
 
 ## Q5. Worked real-interface answer
 
@@ -40,7 +40,7 @@ Primary source: Amazon Web Services, *Return control to the agent developer by s
 
 ## Lab verification
 
-Run `python3 -m unittest discover -s labs/module-14 -p 'test_*.py' -v`: 44 tests. Run `python3 labs/module-14/gated_agent.py`: four attempted cases, outcomes DENIED/COMPLETED/DENIED/DENIED, exactly one tool call. Approval and replay reason codes can reflect the first failed guard (for example stale resource before spent grant); tests also directly cover spent-grant rejection. Grant IDs/ephemeral keys vary, so compare semantic outcomes rather than byte equality.
+Run `python3 -m unittest discover -s labs/module-14 -p 'test_*.py' -v`. Run `python3 labs/module-14/gated_agent.py`: four attempted cases, outcomes DENIED/COMPLETED/DENIED/DENIED, exactly one tool call. Approval and replay reason codes can reflect the first failed guard (for example stale resource before spent grant); tests also directly cover spent-grant rejection. Grant IDs/ephemeral keys vary, so compare semantic outcomes rather than byte equality.
 
 Audit has APPROVED, AUTHORIZED, COMPLETED and DENIED records. AUTHORIZED is intent, not success; a missing result must not be inferred completed. Favorable boundary is DECLARED_ONLY. Each external protected-artifact mutation is BLOCKED; missing fields UNVERIFIED. Standard-library fixture proves neither OAuth correctness nor physical isolation or durable distributed behavior.
 
