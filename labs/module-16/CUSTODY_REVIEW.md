@@ -4,7 +4,7 @@
 
 ## 1. Decision and boundary
 
-Record workload/outcome, subject organization, jurisdictions for qualified review, named site or permitted service boundary, protected artifacts, users/operators, recovery target, decision owner, date and version. Distinguish BANK-A's physical-site rule from the multinational's expressly changed managed-service policy. State BLOCKED conflicts before scoring.
+Record workload/outcome, subject organization, jurisdictions for qualified review, named site or permitted service boundary, protected artifacts, users/operators, recovery target, decision owner, date and version. Distinguish BANK-A's physical-site rule from the multinational's expressly changed managed-service policy. State BLOCKED conflicts before scoring. Record every lifecycle route attempt: denied and allowed network attempts both block the unchanged offline policy; missing evidence is UNVERIFIED. A denied attempt is not a successful application outcome.
 
 | Candidate | Effective data access | Key custody and policy administration | Complete operating boundary | Decision/gap owner |
 |---|---|---|---|---|

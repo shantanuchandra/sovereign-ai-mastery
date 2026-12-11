@@ -125,4 +125,16 @@ class PolicyTests(unittest.TestCase):
     def test_malformed_identity_and_time(self):
         for session,now in (([],100),('s-reader',float('nan')),('s-reader',True),('s-reader',-1)):
             self.assertRaises(Denied,self.g.access,session,'A-doc',now)
+    def test_malformed_resource_and_key(self):
+        for value in ([], {}, None):
+            self.assertRaises(Denied,self.g.access,'s-reader',value)
+            self.assertRaises(Denied,self.g.approve_rotation,'s-c1',value,1)
+            self.assertRaises(Denied,self.g.rotate,'s-admin',value,1,[])
+    def test_revision_type(self):
+        gs=self.grants(); old=copy.deepcopy(self.g.keys)
+        for value in (True,1.0,[],None,0):
+            self.assertRaises(Denied,self.g.approve_rotation,'s-c1','A-key',value)
+            self.assertRaises(Denied,self.g.rotate,'s-admin','A-key',value,gs)
+        self.assertEqual(old,self.g.keys)
+        self.assertTrue(all(not self.g.grants[g]['used'] for g in gs))
 if __name__ == '__main__': unittest.main()

@@ -80,6 +80,8 @@ class CustodyGate:
         with self.lock:
             self._ready()
             actor, user = self._actor(session, now)
+            if not isinstance(resource, str):
+                raise Denied('PERMISSION')
             item = self.resources.get(resource)
             if not item or item['tenant'] != user['tenant'] or 'reader' not in user['roles'] or user['clearance'] < item['classification']:
                 raise Denied('PERMISSION')
@@ -93,6 +95,8 @@ class CustodyGate:
         with self.lock:
             self._ready()
             actor, user = self._actor(session, now)
+            if not isinstance(key_id, str) or type(expected_revision) is not int or expected_revision < 1:
+                raise Denied('KEY_OR_REVISION')
             key = self.keys.get(key_id)
             if not key or key['tenant'] != user['tenant'] or 'custodian' not in user['roles']:
                 raise Denied('APPROVER')
@@ -107,6 +111,8 @@ class CustodyGate:
         with self.lock:
             self._ready()
             actor, user = self._actor(session, now)
+            if not isinstance(key_id, str) or type(expected_revision) is not int or expected_revision < 1:
+                raise Denied('KEY_OR_REVISION')
             key = self.keys.get(key_id)
             if not key or key['tenant'] != user['tenant'] or 'key-admin' not in user['roles']:
                 raise Denied('ADMIN')
