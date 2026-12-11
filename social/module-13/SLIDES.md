@@ -1,6 +1,6 @@
 # Module 13 question carousel
 
-HTML is the design source. Eight portrait 4:5 question slides; PDF is derived and untagged. Independent/manual review pending. Sources checked 28 November 2026, full references in the chapter.
+HTML is the design source. Eight portrait 4:5 question slides; PDF is derived and untagged. Independent/manual review pending. Sources checked 11 December 2026, full references in the chapter.
 
 ## 1. Which failure are you trying to repair?
 

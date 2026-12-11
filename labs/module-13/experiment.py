@@ -41,10 +41,12 @@ def summarize(rows):
         raise ValueError('bounded nonempty measurement list required')
     seen = set(); groups = {}
     for row in rows:
+        if not isinstance(row,dict): raise ValueError('measurement row must be an object')
         if row.get('threads') not in PROFILES or type(row.get('threads')) is not int:
             raise ValueError('unexpected profile')
         if type(row.get('repeat')) is not int or row['repeat'] not in range(REPEATS):
             raise ValueError('unexpected repeat')
+        if not isinstance(row.get('id'),str): raise ValueError('case identity must be text')
         key = (row['threads'], row.get('id'), row['repeat'])
         if key in seen: raise ValueError('duplicate measurement')
         seen.add(key)

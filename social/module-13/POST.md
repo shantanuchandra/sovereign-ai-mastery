@@ -10,4 +10,4 @@ Which missing denominator would change your deployment decision?
 
 Read the lesson: https://shantanuchandra.github.io/sovereign-ai-mastery/modules/13-fine-tuning-optimization-evaluation.html
 
-Sources checked 28 November 2026: Hu et al., LoRA; Hugging Face PEFT and Transformers 4.57.3; PyTorch 2.9; HELM; pinned SmolLM2 card. Pinpoint links and exact extracts are in the lesson. Draft for review; not posted.
+Sources checked 11 December 2026: Hu et al., LoRA; Hugging Face PEFT and Transformers 4.57.3; PyTorch 2.9; HELM; pinned SmolLM2 card. Pinpoint links and exact extracts are in the lesson. Draft for review; not posted.

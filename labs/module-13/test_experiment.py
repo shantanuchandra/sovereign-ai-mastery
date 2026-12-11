@@ -53,6 +53,12 @@ class MeasurementTests(unittest.TestCase):
         r=copy.deepcopy(self.record['rows'])
         for row in r:row['output']=row['expected']
         return dict(site='BANK-A',network=False,remote_operator=False,rights_review=True,dataset_review=True,quality_review=True,rollback_test=True,rows=r,routes={name:dict(site='BANK-A',network=False,remote_operator=False,attempted_egress=False) for name in ROUTES})
+    def test_malformed_measurement_does_not_hide_route_conflict(self):
+        for malformed in (None, [], {'threads':1,'repeat':0,'id':[]}):
+            c=self.candidate();c['rows'][0]=malformed
+            self.assertEqual(decide(c)['status'],'UNVERIFIED')
+            c['routes']['telemetry']['attempted_egress']=True
+            self.assertEqual(decide(c)['status'],'BLOCKED')
     def test_missing_route_unverified(self):
         c=self.candidate();c['routes'].pop('embeddings')
         self.assertEqual(decide(c)['status'],'UNVERIFIED')

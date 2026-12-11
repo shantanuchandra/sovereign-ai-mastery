@@ -32,7 +32,7 @@ Qualified Arabic/domain specialists must assess semantic appropriateness and ris
 
 ## Q5. Real documentation, hypothetical deployment
 
-**Source-backed:** Hugging Face's *Transformers 4.57.3 Quantization overview*, introduction and method/hardware table, explains lower-precision weight storage and differing support. Verified 28 November 2026: https://huggingface.co/docs/transformers/v4.57.3/en/quantization/overview. This is original product documentation, not an independent hardware evaluation. The fictional BANK-A proposal is not a real reported incident.
+**Source-backed:** Hugging Face's *Transformers 4.57.3 Quantization overview*, introduction and method/hardware table, explains lower-precision weight storage and differing support. Verified 11 December 2026: https://huggingface.co/docs/transformers/v4.57.3/en/quantization/overview. This is original product documentation, not an independent hardware evaluation. The fictional BANK-A proposal is not a real reported incident.
 
 Check exact method/library/version, CPU architecture and backend compatibility, model layers, serialization/loading and needed calibration before selecting a recipe. Reject an unsupported recipe rather than silently switching to a remote GPU. On the approved actual host, compare the verified baseline and new artifact using held-out task/safety/language slices, elapsed service clocks, real peak memory, load/response lengths and recovery. Smaller serialized weights alone measure neither process memory nor acceptable answers nor energy.
 
