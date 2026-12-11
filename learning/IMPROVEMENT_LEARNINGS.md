@@ -2222,3 +2222,8 @@ Verified exact main 124cccccd8b0d6dd8adaec754c819c41f9be4ef6: Pages 48792741172 
 ## Module 15 conditional educational acceptance | 2026-12-11
 
 11 December 2026: conditional educational acceptance under STYLE_GUIDE v4.2 for integrated source 678f878665adc46ccc45158ba977beb4bceb0e86. Both exact-head push workflows 48815148108 and 48815148172 passed. Six ledger extracts rechecked on issuer pages (NIST official PDF, abstract p. ii); no new legal claims. Prior separate technical and editorial same-model reviews retained; integrated CI confirms package and parity checks. No independent legal/security/scoring, real IAM or physical isolation, manual AT or PDF tagging/order validation. Final metadata-head CI, PR and deployment remain mandatory. Six reviewer issues #7 #8 #37 #40 #41 #43 retained. Parallel reads, single writer; no delegated agents. QA owns final checks, coordinator owns publication. Next: open PR after exact-head checks, merge and verify deployment.
+
+
+## Module 15 navigation reconciliation | 2026-12-11
+
+Acceptance head a216f98b6ac65dae77cb9356d2f158a32f18f0f2 passed both exact-head push workflows 48837450972 and 48837451005. TOC inspection found the chapter link absent, not merely stale wording; restored it with conditional publication label. No new source or independent review claims. Six reviewer issues retained. QA owns final navigation-head checks; coordinator owns expected-head PR merge and deployment verification. Parallel reads, single writer, no delegated agents. Next: verify new head and PR checks before merge.

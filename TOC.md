@@ -265,6 +265,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 15 — AI Security & Threat Modeling (Week 15)
 
+[Read Module 15](chapters/15-ai-security-threat-modeling.md). Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.
+
 15.1 Threat models, trust boundaries, and attack surfaces  
 15.2 Direct/indirect prompt injection and exfiltration  
 15.3 Model supply chain, poisoned assets, and artifact integrity  
