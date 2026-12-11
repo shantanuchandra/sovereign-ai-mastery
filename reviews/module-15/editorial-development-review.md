@@ -26,3 +26,8 @@ Independent review prompt: assess whether each term changes a concrete design de
 ## 11 December reconciliation addendum (same-model author review)
 
 Pinned d6b40739acd222de0c11ace9465a3d3dbd6aea46; both draft workflows succeeded. Replaced stale thirty-five-test headline in HTML and Markdown with scope-based question, and aligned facilitator scoring with denied-attempt veto. The separate 40-point key and 20-point PM artifact remain distinct. New rendered checks pending on integrated head. HTML primary; PDF tagging/order and manual accessibility remain unverified.
+
+
+## Integrated editorial acceptance (same-model author review)
+
+11 December 2026: conditional educational acceptance under STYLE_GUIDE v4.2 for integrated source 678f878665adc46ccc45158ba977beb4bceb0e86. Both exact-head push workflows 48815148108 and 48815148172 passed. Six ledger extracts rechecked on issuer pages (NIST official PDF, abstract p. ii); no new legal claims. Prior separate technical and editorial same-model reviews retained; integrated CI confirms package and parity checks. No independent legal/security/scoring, real IAM or physical isolation, manual AT or PDF tagging/order validation. Final metadata-head CI, PR and deployment remain mandatory. Prior scope-based social wording and separate 40-point facilitator rubric remain aligned with the 20-point PM deliverable. HTML primary; automated checks do not certify accessibility.

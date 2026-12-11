@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Design the application so that hostile instructions cannot grant new access or destinations. Approve a bounded security claim only when a named control, realistic negative test and accountable owner support it.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Primary sources checked 28 November 2026. BANK-A, its requirements, identities, documents and costs are fictional. The runnable lab executes synthetic policy checks without a model or external service. It does not measure prompt-injection detection, prove real authentication or establish physical isolation.
+**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Primary sources checked 11 December 2026. BANK-A, its requirements, identities, documents and costs are fictional. The runnable lab executes synthetic policy checks without a model or external service. It does not measure prompt-injection detection, prove real authentication or establish physical isolation.
 
 | At a glance | Scope |
 |---|---|
@@ -175,7 +175,7 @@ A security decision joins a scoped consequence, an enforcing control and bounded
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-Brief exact extracts checked 28 November 2026. Interpretations and the BANK-A design are course analysis; guidance is not deployment evidence. Publication/update dates are not inferred where the page does not establish them.
+Brief exact extracts checked 11 December 2026. Interpretations and the BANK-A design are course analysis; guidance is not deployment evidence. Publication/update dates are not inferred where the page does not establish them.
 
 | Claim | Exact short extract | Primary source / pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -186,12 +186,12 @@ Brief exact extracts checked 28 November 2026. Interpretations and the BANK-A de
 | C5 | “Broken Object Level Authorization” | OWASP API Security Top 10 2023, API1[^api] | Test resource access independently of model prompts |
 | C6 | “where, when, and how something was produced” | SLSA v1.2, Provenance[^slsa] | Verify origin/process claims; not model behavioral safety |
 
-[^threat]: Victoria Drake / OWASP community, *Threat Modeling*, Overview and Four Question Framework, https://community.owasp.org/Threat_Modeling. Verified: 2026-11-28; page publication date not established. Community guidance, not a standard or deployment assessment.
-[^injection]: OWASP Gen AI Security Project, *LLM01:2025 Prompt Injection*, Types and Prevention and Mitigation Strategies, https://genai.owasp.org/llmrisk/llm01-prompt-injection/. Verified: 2026-11-28. Risk guidance; lab does not measure model resistance.
-[^supply]: OWASP Gen AI Security Project, *LLM03:2025 Supply Chain*, risks 1–6 and mitigation 4–6, https://genai.owasp.org/llmrisk/llm032025-supply-chain/. Verified: 2026-11-28. Security recommendations, not rights review or attestation verification.
-[^zero]: Rose, Borchert, Mitchell and Connelly / NIST, *Zero Trust Architecture*, SP 800-207, August 2020, abstract, https://csrc.nist.gov/pubs/sp/800/207/final. Verified: 2026-11-28. General architecture guidance, not evidence of BANK-A deployment.
-[^api]: OWASP Foundation, *API Security Project*, API Security Top 10 2023 overview, API1/API4/API7/API9/API10, https://owasp.org/projects/api-security-project. Verified: 2026-11-28. No real endpoint is tested in this package.
-[^slsa]: SLSA / The Linux Foundation, *SLSA v1.2 Provenance*, introductory definition and track distinctions, https://slsa.dev/spec/v1.2/provenance. Verified: 2026-11-28; page publication date not established. Version 1.1 is retired; lab is not SLSA implementation or certification.
+[^threat]: Victoria Drake / OWASP community, *Threat Modeling*, Overview and Four Question Framework, https://community.owasp.org/Threat_Modeling. Verified: 2026-12-11; page publication date not established. Community guidance, not a standard or deployment assessment.
+[^injection]: OWASP Gen AI Security Project, *LLM01:2025 Prompt Injection*, Types and Prevention and Mitigation Strategies, https://genai.owasp.org/llmrisk/llm01-prompt-injection/. Verified: 2026-12-11. Risk guidance; lab does not measure model resistance.
+[^supply]: OWASP Gen AI Security Project, *LLM03:2025 Supply Chain*, risks 1–6 and mitigation 4–6, https://genai.owasp.org/llmrisk/llm032025-supply-chain/. Verified: 2026-12-11. Security recommendations, not rights review or attestation verification.
+[^zero]: Rose, Borchert, Mitchell and Connelly / NIST, *Zero Trust Architecture*, SP 800-207, August 2020, abstract (p. ii), https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf. Verified: 2026-12-11. General architecture guidance, not evidence of BANK-A deployment.
+[^api]: OWASP Foundation, *API Security Project*, API Security Top 10 2023 overview, API1/API4/API7/API9/API10, https://owasp.org/projects/api-security-project. Verified: 2026-12-11. No real endpoint is tested in this package.
+[^slsa]: SLSA / The Linux Foundation, *SLSA v1.2 Provenance*, introductory definition and track distinctions, https://slsa.dev/spec/v1.2/provenance. Verified: 2026-12-11; page publication date not established. Version 1.1 is retired; lab is not SLSA implementation or certification.
 
 ## 14. Website, social derivative and next steps
 

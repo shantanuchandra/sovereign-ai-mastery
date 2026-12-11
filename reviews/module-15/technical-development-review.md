@@ -31,3 +31,8 @@ Independent/different-model review NOT COMPLETED. Prompt: verify each extract in
 ## 11 December reconciliation addendum (same-model author review)
 
 Pinned d6b40739acd222de0c11ace9465a3d3dbd6aea46; package and parity workflows 48790215604 / 48790215720 completed successfully. Named premises and exact placement/attempt inventories now distinguish missing evidence from explicit conflicts, including denied attempts. Known conflicts dominate malformed sibling inventories. Fixture remains declaration-only, not physical evidence. No new source retrieval performed in this addendum; six source extracts retain their recorded November verification date pending refresh. No independent or manual validation.
+
+
+## Integrated source and technical acceptance (same-model author review)
+
+11 December 2026: conditional educational acceptance under STYLE_GUIDE v4.2 for integrated source 678f878665adc46ccc45158ba977beb4bceb0e86. Both exact-head push workflows 48815148108 and 48815148172 passed. Six ledger extracts rechecked on issuer pages (NIST official PDF, abstract p. ii); no new legal claims. Prior separate technical and editorial same-model reviews retained; integrated CI confirms package and parity checks. No independent legal/security/scoring, real IAM or physical isolation, manual AT or PDF tagging/order validation. Final metadata-head CI, PR and deployment remain mandatory. Source pinpoints: OWASP Four Question Framework, LLM01 mitigation 4, LLM03 risk 5, NIST abstract, API1:2023, SLSA v1.2 Provenance introduction. All six short extracts matched. The declared boundary is not measured network evidence; denied attempts remain hard conflicts. No new lab execution locally.
