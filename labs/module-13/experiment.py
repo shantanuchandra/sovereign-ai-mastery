@@ -99,7 +99,7 @@ def decide(candidate):
     return {'status':'BLOCKED' if blocked else 'UNVERIFIED' if gaps else 'REVIEW_REQUIRED','blocked':blocked,'gaps':gaps,'summary':summary,'scope':'Course-authored declarations; no production approval'}
 
 
-def validate_record(record, cases):
+def validate_record(record, cases, *, require_counter=False):
     """Detect inconsistent evidence, not forgery or real facility controls."""
     if record.get('schema') != 'module13-inference-v1': raise ValueError('schema')
     if record.get('model') != MODEL or record.get('revision') != REVISION: raise ValueError('model identity')
@@ -124,6 +124,7 @@ def validate_record(record, cases):
     if record.get('summary') != summary: raise ValueError('summary inconsistent with raw observations')
     if record.get('status') != 'REVIEW_REQUIRED': raise ValueError('experiment cannot claim approval')
     if record.get('network_guard') != 'Python connect/create_connection/getaddrinfo denied; not OS isolation': raise ValueError('network scope')
+    if require_counter and 'network_attempts' not in record: raise ValueError('fresh network counter required')
     if 'network_attempts' in record and (type(record['network_attempts']) is not int or record['network_attempts']!=0): raise ValueError('network attempts')
     return summary
 
@@ -132,4 +133,4 @@ if __name__ == '__main__':
     import sys
     record=json.loads(Path(sys.argv[1]).read_text())
     cases=json.loads(Path(__file__).with_name('cases.json').read_text())
-    print(json.dumps(validate_record(record,cases),ensure_ascii=False,indent=2))
+    print(json.dumps(validate_record(record,cases,require_counter='--require-counter' in sys.argv[2:]),ensure_ascii=False,indent=2))

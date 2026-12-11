@@ -69,6 +69,12 @@ class MeasurementTests(unittest.TestCase):
     def test_fabricated_expected_unverified(self):
         c=self.candidate();c['rows'][0].update(expected='fabricated',output='fabricated')
         self.assertEqual(decide(c)['status'],'UNVERIFIED')
+    def test_fresh_counter_required(self):
+        r=copy.deepcopy(self.record);r.pop('network_attempts',None)
+        with self.assertRaises(ValueError): validate_record(r,self.cases,require_counter=True)
+        self.assertTrue(validate_record(r,self.cases))
+        r['network_attempts']=0
+        self.assertTrue(validate_record(r,self.cases,require_counter=True))
     def test_network_attempt_record_rejected(self):
         self.invalid(lambda r:r.update(network_attempts=1))
     def test_boolean_network_count_rejected(self):

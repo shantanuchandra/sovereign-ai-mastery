@@ -65,7 +65,7 @@ def main():
             if type(result.get('network_attempts')) is not int or result['network_attempts']!=0: raise ValueError('worker network attempts')
             rows.extend(result['rows']);loads[str(threads)]=result['load_seconds']
     record=dict(schema='module13-inference-v1',started_utc=started,model=MODEL,revision=REVISION,artifact_hashes=manifest['files'],cases_sha256=digest(Path(__file__).with_name('cases.json')),platform=platform.platform(),machine=platform.machine(),python=platform.python_version(),torch=result['torch'],transformers=result['transformers'],settings=dict(device='cpu',dtype='float32',do_sample=False,max_new_tokens=MAX_NEW_TOKENS,use_cache=True,repeats=REPEATS,warmups_per_profile=1,profile_order=[1,2]),load_seconds=loads,rows=rows,summary=summarize(rows),network_guard='Python connect/create_connection/getaddrinfo denied; not OS isolation',network_attempts=0,status='REVIEW_REQUIRED',limits='Eight synthetic cases repeated three times per profile; profile order not counterbalanced; no production quality/load/p95, energy, peak-memory, quantization or training claim')
-    validate_record(record,json.loads(Path(__file__).with_name('cases.json').read_text()))
+    validate_record(record,json.loads(Path(__file__).with_name('cases.json').read_text()),require_counter=True)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     with a.output.open('x') as f: f.write(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(record['summary'],indent=2));print(a.output)

@@ -2162,3 +2162,8 @@ Pinned main d36f6a9303fc8b12990d9b8b652a1f51e5575f82; Module 12 exact-main Pages
 ## Module 13 branch CI repair | 2026-12-11
 
 Pinned 0a06632ad53d097b934aec4b386fb4abd39b3b21: Actions returned zero runs. RCA: package push filter named only Module 12; QA owns trigger coverage. Extend package trigger and clone existing no-deployment production parity workflow for Module 13. Exact new head checks pending; no local execution or independent review. Existing six issues retained. Next: inspect exact-head CI, implement lifecycle hard vetoes and mandatory fresh counter contract; recheck sources and separate reviews. Parallel reads, single writer; no delegated agents. Lesson: a committed test is not executed evidence.
+
+
+## Module 13 fresh observation contract | 2026-12-11
+
+Pinned ad93128202f78489e0202a252a10f3728b1f33cd; both baseline push workflows passed. Require explicit zero network-attempt counter in new runner and package CI verification, preserve historical record and add missing-counter regression. Lab instructions aligned. RCA: historical compatibility permitted missing counters in fresh evidence. Platform owns runner, QA owns CI retest. Lifecycle declaration enforcement and separate full reviews/source verification remain outstanding. No local execution, independent or physical validation, manual AT or PDF tagging review. Single writer, parallel reads, no delegated agents. Next: inspect exact-head CI and implement lifecycle route vetoes with negative tests.

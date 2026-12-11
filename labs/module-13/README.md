@@ -13,7 +13,7 @@ python3.13 -m venv /tmp/sovereign-model13-env
 /tmp/sovereign-model13-env/bin/pip install -r labs/module-13/requirements.txt
 /tmp/sovereign-model13-env/bin/python labs/module-11/prepare.py /tmp/sovereign-model13-artifacts
 /tmp/sovereign-model13-env/bin/python labs/module-13/run_tuning.py /tmp/sovereign-model13-artifacts /tmp/model13-observation.json
-python3 labs/module-13/experiment.py /tmp/model13-observation.json
+python3 labs/module-13/experiment.py /tmp/model13-observation.json --require-counter
 python3 -m unittest discover -s labs/module-13 -p 'test_*.py' -v
 ```
 
@@ -44,7 +44,7 @@ Aggregate generated token rates are retained as total generated tokens divided b
 
 ## Verification and failure exercises
 
-The standalone checker recomputes summaries and requires the exact case/profile/repeat matrix, case content/hash, fixed settings, runtime, nine artifact hashes, finite timing and educational status. It checks internal consistency, not forensic authenticity of a hand-edited record or physical facilities.
+The standalone checker recomputes summaries and requires the exact case/profile/repeat matrix, case content/hash, fixed settings, runtime, nine artifact hashes, finite timing and educational status. Fresh observations must use the explicit `--require-counter` option; the historical record is checked without it and no counter is invented. It checks internal consistency, not forensic authenticity of a hand-edited record or physical facilities.
 
 | Mutation | Expected outcome |
 |---|---|
