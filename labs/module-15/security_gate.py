@@ -14,23 +14,31 @@ ARTIFACT_CATEGORIES = ('prompts','outputs','weights','embeddings','ocr_speech','
 
 
 def declared_boundary():
-    return {'network': 'offline', 'operator': 'on-site',
-            'artifacts': {name: 'BANK-A' for name in ARTIFACT_CATEGORIES}}
+    return {'site': 'BANK-A', 'network': 'offline', 'operator': 'on-site',
+            'artifacts': {name: 'BANK-A' for name in ARTIFACT_CATEGORIES},
+            'route_attempts': {name: 'none' for name in ARTIFACT_CATEGORIES}}
 
 
 def boundary_state(boundary):
     """Conflict dominates absent evidence. Declarations never establish a facility."""
     if not isinstance(boundary, dict):
         return 'UNVERIFIED'
-    values = [boundary.get('network'), boundary.get('operator')]
-    if any(v not in (None, '', expected) for v, expected in zip(values, ('offline','on-site'))):
+    values = [boundary.get('site'), boundary.get('network'), boundary.get('operator')]
+    expected = ['BANK-A', 'offline', 'on-site']
+    artifacts = boundary.get('artifacts')
+    attempts = boundary.get('route_attempts')
+    # Inspect known conflicts independently of malformed or absent sibling evidence.
+    if any(v not in (None, '', target) for v, target in zip(values, expected)):
         return 'BLOCKED'
-    artifacts = boundary.get('artifacts', {})
-    if not isinstance(artifacts, dict):
+    if isinstance(artifacts, dict) and any(v not in (None, '', 'BANK-A') for v in artifacts.values()):
+        return 'BLOCKED'
+    if isinstance(attempts, dict) and any(v in ('denied', 'allowed') for v in attempts.values()):
+        return 'BLOCKED'
+    if values != expected:
         return 'UNVERIFIED'
-    if any(v not in (None, '', 'BANK-A') for v in artifacts.values()):
-        return 'BLOCKED'
-    if values != ['offline','on-site'] or any(artifacts.get(k) != 'BANK-A' for k in ARTIFACT_CATEGORIES):
+    if not isinstance(artifacts, dict) or set(artifacts) != set(ARTIFACT_CATEGORIES) or any(v != 'BANK-A' for v in artifacts.values()):
+        return 'UNVERIFIED'
+    if not isinstance(attempts, dict) or set(attempts) != set(ARTIFACT_CATEGORIES) or any(v != 'none' for v in attempts.values()):
         return 'UNVERIFIED'
     return 'DECLARED_ONLY'
 

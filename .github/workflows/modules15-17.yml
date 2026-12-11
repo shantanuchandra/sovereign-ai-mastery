@@ -1,5 +1,8 @@
 name: Verify Modules 15–17 security, custody and operations
 on:
+  push:
+    branches:
+      - 'draft/module-15-educational-reconciliation'
   pull_request:
     paths:
       - 'chapters/15-*'

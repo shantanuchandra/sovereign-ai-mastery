@@ -19,6 +19,8 @@ Start with the protected outcome: employees may read current permitted maintenan
 
 BANK-A's unchanged teaching rule requires the physical BANK-A premises, offline network operation and on-site operators. Cover prompts, outputs, weights, embeddings, OCR/speech, logs, diagnostics, telemetry, backups, support, activation, updates, recovery and removable media. A protected external path remains BLOCKED even if every prompt-injection test passes. A compliant-looking declaration without inspection remains UNVERIFIED in enterprise review; the lab's narrower favorable state is explicitly DECLARED_ONLY.
 
+The boundary declaration must name BANK-A and contain exactly the fourteen protected lifecycle categories in both the placement and network-attempt inventories. Each route records `none`, `denied` or `allowed`. A denied or allowed network attempt is a hard conflict even when another inventory is missing or malformed. Unknown or extra clean routes require review and remain UNVERIFIED. A rejected application proposal is not itself a measured network attempt; no network is executed by this fixture.
+
 ## 2. Learning objectives
 
 Identify assets, actors, entry points and trust boundaries; distinguish direct and indirect injection from poisoning and platform compromise; trace exfiltration from source through transformation to destination; separate artifact identity from publisher trust and behavioral safety; specify API/container/network controls and least privilege; maintain software/model inventories with provenance; and plan authorized security validation with measurable acceptance criteria, residual risk and retest triggers.
@@ -115,7 +117,7 @@ python3 labs/module-15/security_gate.py
 python3 -m unittest discover -s labs/module-15 -p 'test_*.py' -v
 ```
 
-Budget 60–90 minutes. Expected: a permitted local read and an injected document returned as data; an export proposal and another tenant's read denied; exactly two fixed local reads across four demo cases. The [retained observation](../labs/module-15/observed-security-run.json) records an actual local synthetic execution. The test suite covers 35 named tests, including loops over fourteen lifecycle categories.
+Budget 60–90 minutes. Expected: a permitted local read and an injected document returned as data; an export proposal and another tenant's read denied; exactly two fixed local reads across four demo cases. The [retained observation](../labs/module-15/observed-security-run.json) records an actual local synthetic execution. The test suite includes adverse cases, including loops over fourteen lifecycle categories.
 
 The injected source remains present in the permitted read response. That is intentional: the exercise constrains a fixed capability rather than claiming to recognize or neutralize hostile text. Inspect how a later forbidden export proposal is rejected. An unprotected downstream application could still misuse returned content. No model, browser, external network request, secret, exploit payload or real enterprise system is involved. Extend the threat register with unanswered model/output-channel and operational questions instead of claiming the toy gate solves injection.
 
