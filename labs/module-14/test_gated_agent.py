@@ -3,7 +3,7 @@ import json
 import threading
 import unittest
 from dataclasses import replace
-from gated_agent import ARTIFACTS, Action, Denied, GatedAgent, boundary_state, demo, example, fixture_boundary
+from gated_agent import ARTIFACTS, Action, Denied, UnknownOutcome, GatedAgent, boundary_state, demo, example, fixture_boundary
 
 
 class GateTests(unittest.TestCase):
@@ -84,6 +84,30 @@ class GateTests(unittest.TestCase):
     def test_approval_exact_expiry(self):
         self.deny(grant=self.approval(ttl=2), now=1002)
 
+    def test_clock_before_issue_denied(self):
+        self.deny(grant=self.approval(), now=999)
+
+    def test_clock_rollback_after_denial(self):
+        grant = self.approval(ttl=2)
+        self.deny(grant=grant, now=1002)
+        self.deny(grant=grant, now=1001)
+
+    def test_tampered_issued_time(self):
+        self.deny(grant=replace(self.approval(), issued=0))
+
+    def test_non_ascii_signature_denied(self):
+        self.deny(grant=replace(self.approval(), signature="é"))
+
+    def test_malformed_request_id_audit_safe(self):
+        self.deny(action=replace(self.a, request_id={1, 2}))
+        self.assertEqual(self.e.audit[-1]["request_digest"], "unserializable-rejected-input")
+
+    def test_boundary_conflict_precedes_malformed_action(self):
+        self.e.boundary["route_attempts"]["logs"] = "denied"
+        with self.assertRaisesRegex(Denied, "boundary_blocked"):
+            self.invoke(action=replace(self.a, request_id={1, 2}))
+        self.assertEqual(self.e.tool_calls, 0)
+
     def test_tampered_signature(self):
         self.deny(grant=replace(self.approval(), signature="0" * 64))
 
@@ -150,6 +174,59 @@ class GateTests(unittest.TestCase):
     def test_no_extra_url_parameter(self):
         self.deny(action=replace(self.a, params={"status": "closed", "callback": "https://example.invalid"}))
 
+    def test_lost_response_reconciles_without_reinvocation(self):
+        grant = self.approval()
+        self.e._fault = "after_effect"
+        with self.assertRaises(UnknownOutcome):
+            self.invoke(grant=grant)
+        self.assertEqual(self.e.tickets["A-1"]["version"], 2)
+        self.assertEqual(self.e.audit[-1]["status"], "UNKNOWN_OUTCOME")
+        self.deny(grant=grant)
+        with self.assertRaisesRegex(Denied, "unresolved_outcome"):
+            self.e.approve(replace(self.a, request_id="fresh", version=2), "session-A", "credential-A", "review-A", 1002)
+        self.assertEqual(self.e.reconcile(self.a, "review-A"), {"status": "closed", "version": 2})
+        self.assertEqual(self.e.audit[-1]["status"], "RECONCILED")
+        self.assertEqual(self.e.tool_calls, 1)
+        with self.assertRaises(Denied):
+            self.e.reconcile(self.a, "review-A")
+
+    def test_timeout_before_effect_remains_unresolved(self):
+        grant = self.approval()
+        self.e._fault = "before_effect"
+        with self.assertRaises(UnknownOutcome):
+            self.invoke(grant=grant)
+        self.assertEqual(self.e.tickets["A-1"]["version"], 1)
+        with self.assertRaises(UnknownOutcome):
+            self.e.reconcile(self.a, "review-A")
+        self.deny(grant=grant)
+        self.assertEqual(self.e.tool_calls, 1)
+
+    def test_missing_result_audit_does_not_claim_denial(self):
+        grant = self.approval()
+        self.e._fault = "audit_after_effect"
+        with self.assertRaises(UnknownOutcome):
+            self.invoke(grant=grant)
+        self.assertEqual(self.e.audit[-1]["status"], "AUTHORIZED")
+        self.assertEqual(self.e.tickets["A-1"]["version"], 2)
+        with self.assertRaises(Denied):
+            self.e.reconcile(self.a, "review-A")
+        self.e.audit_available = True
+        self.assertEqual(self.e.reconcile(self.a, "review-A")["version"], 2)
+        self.assertEqual(self.e.tool_calls, 1)
+
+    def test_reconciliation_checks_tenant_action_and_boundary(self):
+        grant = self.approval()
+        self.e._fault = "after_effect"
+        with self.assertRaises(UnknownOutcome):
+            self.invoke(grant=grant)
+        for action, reviewer in ((self.a, "review-B"), (self.a, "session-A"), (replace(self.a, request_id="other"), "review-A")):
+            with self.assertRaises(Denied):
+                self.e.reconcile(action, reviewer)
+        self.e.boundary["route_attempts"]["logs"] = "denied"
+        with self.assertRaisesRegex(Denied, "boundary_blocked"):
+            self.e.reconcile(self.a, "review-A")
+        self.assertEqual(self.e.tool_calls, 1)
+
     def test_audit_unavailable_blocks_write(self):
         grant = self.approval()
         self.e.audit_available = False
@@ -204,6 +281,37 @@ class GateTests(unittest.TestCase):
         declaration = fixture_boundary()
         declaration["offline_media_reviewed"] = False
         self.assertEqual(boundary_state(declaration), "UNVERIFIED")
+
+    def test_each_denied_or_allowed_route_attempt_blocks(self):
+        for name in ARTIFACTS:
+            for outcome in ("denied", "allowed"):
+                with self.subTest(name=name, outcome=outcome):
+                    declaration = fixture_boundary()
+                    declaration["route_attempts"][name] = outcome
+                    self.assertEqual(boundary_state(declaration), "BLOCKED")
+
+    def test_attempt_conflict_dominates_missing_artifacts(self):
+        self.assertEqual(boundary_state({"route_attempts": {"telemetry": "denied"}}), "BLOCKED")
+
+    def test_unexpected_route_attempt_blocks(self):
+        declaration = fixture_boundary()
+        declaration["route_attempts"]["unlisted"] = "allowed"
+        self.assertEqual(boundary_state(declaration), "BLOCKED")
+
+    def test_incomplete_or_unknown_attempts_unverified(self):
+        for outcome in (None, "unknown", False, []):
+            declaration = fixture_boundary()
+            declaration["route_attempts"]["logs"] = outcome
+            self.assertEqual(boundary_state(declaration), "UNVERIFIED")
+        declaration = fixture_boundary()
+        del declaration["route_attempts"]
+        self.assertEqual(boundary_state(declaration), "UNVERIFIED")
+
+    def test_attempt_after_approval_blocks_execution(self):
+        grant = self.approval()
+        self.e.boundary["route_attempts"]["support"] = "denied"
+        self.deny(grant=grant)
+        self.assertEqual(self.e.tickets["A-1"]["version"], 1)
 
     def test_declaration_never_certified(self):
         self.assertEqual(boundary_state(fixture_boundary()), "DECLARED_ONLY")

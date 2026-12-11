@@ -243,7 +243,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 **PM deliverable:** Optimization trade-off memo and evaluation plan.  
 **Assessment:** Five knowledge questions + one decision scenario; solutions in `assessments/solutions/13-...-solutions.md` (use the chapter slug).
 
-[Read Module 13](chapters/13-fine-tuning-optimization-evaluation.md). Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.
+[Read Module 13](chapters/13-fine-tuning-optimization-evaluation.md). Educationally released under v4.2; independent assessment and manual accessibility review pending.
 
 ### Module 14 — Agents, APIs & Enterprise Integrations (Week 14)
 
@@ -260,6 +260,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 **Assessment:** Five knowledge questions + one decision scenario; solutions in `assessments/solutions/14-...-solutions.md` (use the chapter slug).
 
 ## Part V — Security, Privacy & Operations (Weeks 15–18)
+
+[Read Module 14](chapters/14-agents-apis-enterprise-integrations.md). Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.
 
 ### Module 15 — AI Security & Threat Modeling (Week 15)
 

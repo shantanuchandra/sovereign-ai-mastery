@@ -24,7 +24,9 @@ Identify initiating user, delegated agent, tenant, gateway client and downstream
 | ticket.close | Own-tenant resource/version; exactly status=closed | Same ordinary checks plus close scope, exact-action single-use grant |
 | Unknown operation | Not registered | Denied, no generic fallback |
 
-Reviewer eligibility: separate approver in same tenant, currently authorized. Consent screen must show actor, resource/version, exact changes, consequences and expiry. Require fresh consent after changes. Approval signs/binds tenant, user, agent, tool, resource/version, parameters, request ID and policy revision; grant has ID, approver and expiry. No model claim, conversation Boolean or detached signature substitutes for identity and permission checks.
+Reviewer eligibility: separate approver in same tenant, currently authorized. Consent screen must show actor, resource/version, exact changes, consequences and expiry. Require fresh consent after changes. Approval signs/binds tenant, user, agent, tool, resource/version, parameters, request ID and policy revision; grant has ID, approver, issuance and expiry. No model claim, conversation Boolean or detached signature substitutes for identity and permission checks.
+
+For each of the fourteen named lifecycle routes, declare network-attempt outcome (`none`, `denied` or `allowed`). Both denied and allowed network attempts violate the fictional offline policy and are BLOCKED even if other evidence is missing. Missing, unknown or unexpected clean-route evidence remains UNVERIFIED. These synthetic declarations do not measure physical isolation.
 
 ## Execution and recovery contract
 
@@ -36,7 +38,7 @@ Reviewer eligibility: separate approver in same tenant, currently authorized. Co
 6. Record observed result. If response is lost, keep UNKNOWN_OUTCOME and reconcile with the authoritative resource before retrying.
 7. Retain tenant-scoped evidence under approved access/retention rules; rotate credentials and invalidate pending grants after relevant changes.
 
-Lab implementation uses one memory lock and an ephemeral key; steps 4–7 require additional production implementation and failure injection. Owner: enterprise application engineering with security and operations. No claim of exactly-once distributed execution.
+Lab implementation uses one memory lock and an ephemeral key; steps 4–7 require durable production implementation and distributed failure injection. A trusted fixture can inject a timeout before the effect, a lost response after a write, or audit failure after a write. Once an authorized write is attempted, the gate preserves UNKNOWN_OUTCOME and quarantines further writes to that resource until a same-tenant reviewer reconciles the original action against a matching synthetic downstream receipt. No receipt means unresolved, not proof of no write. The receipt and quarantine are in-memory only; no distributed or crash-safe guarantee follows. Reconciliation never re-invokes the write. Owner: enterprise application engineering with security and operations. No claim of exactly-once distributed execution.
 
 ## Abuse-case register
 
@@ -69,3 +71,6 @@ Five criteria, 0–4 each, total 20: scoped identity/delegation; exact tool/reso
 ## Capstone handoff
 
 Attach the control-spec, abuse register, actual test record, unresolved gaps and named owners to the architecture decision. Feed data and control boundaries, tool definitions, principals, approvals and unknown-outcome cases into Module 15 threat modeling. Do not transform a completed synthetic lab into production acceptance.
+
+
+The teaching clock is injected by trusted infrastructure, not by the model. Within the process, reject rollback of the clock; grants bind issuance and expiry and are valid only in that interval. Malformed inputs and non-ASCII fixture identifiers/signatures fail closed; rejected request fingerprints use a fixed marker if serialization fails. A known boundary conflict takes priority over malformed action fields. This is not a durable or distributed trusted time service.

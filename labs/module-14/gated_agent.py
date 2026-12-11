@@ -30,8 +30,14 @@ def boundary_state(declaration):
     paths = declaration.get("artifacts")
     if isinstance(paths, dict):
         conflicts = conflicts or any(value not in (None, "BANK-A") for value in paths.values())
+    attempts = declaration.get("route_attempts")
+    if isinstance(attempts, dict):
+        # Denial is not evidence of a clean offline path. Inspect even unexpected routes.
+        conflicts = conflicts or any(value in ("denied", "allowed") for value in attempts.values())
     if conflicts:
         return "BLOCKED"
+    if not isinstance(attempts, dict) or set(attempts) != set(ARTIFACTS) or any(attempts[a] != "none" for a in ARTIFACTS):
+        return "UNVERIFIED"
     if declaration.get("site") != "BANK-A" or declaration.get("network") != "offline" or declaration.get("operator") != "onsite":
         return "UNVERIFIED"
     if not isinstance(paths, dict) or set(paths) != set(ARTIFACTS) or any(paths[a] != "BANK-A" for a in ARTIFACTS):
@@ -43,7 +49,8 @@ def boundary_state(declaration):
 
 def fixture_boundary():
     return {"site": "BANK-A", "network": "offline", "operator": "onsite",
-            "artifacts": {name: "BANK-A" for name in ARTIFACTS}, "offline_media_reviewed": True}
+            "artifacts": {name: "BANK-A" for name in ARTIFACTS},
+            "route_attempts": {name: "none" for name in ARTIFACTS}, "offline_media_reviewed": True}
 
 
 @dataclass(frozen=True)
@@ -64,12 +71,17 @@ class Grant:
     grant_id: str
     action_digest: str
     approver: str
+    issued: int
     expires: int
     signature: str
 
 
 class Denied(Exception):
     pass
+
+
+class UnknownOutcome(Exception):
+    """Authorized attempt with no confirmed result delivered to the caller."""
 
 
 class GatedAgent:
@@ -97,38 +109,52 @@ class GatedAgent:
         self.audit_available = True
         self.tool_calls = 0
         self._lock = threading.Lock()
+        self._last_clock = -1
+        self._pending = {}
+        self._receipts = {}
+        self._fault = None  # trusted synthetic fault injection; never proposal input
 
     def _event(self, action, status, reason):
         if not self.audit_available:
             raise Denied("audit_unavailable")
         # Fixed reason codes and digest only; never serialize tokens, params, prompt, body or approval signature.
-        self.audit.append({"request_digest": digest(action.request_id), "action_digest": self._audit_digest(action),
+        self.audit.append({"request_digest": self._safe_digest(action.request_id), "action_digest": self._audit_digest(action),
                            "tenant": action.tenant if action.tenant in ("A", "B") else "unknown",
                            "status": status, "reason": reason})
+
+    @staticmethod
+    def _safe_digest(value):
+        try:
+            return digest(value)
+        except (ValueError, TypeError, UnicodeError, RecursionError):
+            return "unserializable-rejected-input"
 
     @staticmethod
     def _audit_digest(action):
         try:
             return digest(action.__dict__)
-        except (ValueError, TypeError):
+        except (ValueError, TypeError, UnicodeError, RecursionError):
             return "unserializable-rejected-input"
 
     def _check(self, action, session, credential, now):
-        if type(now) is not int or now < 0:
+        state = boundary_state(self.boundary)
+        if state != "DECLARED_ONLY":
+            raise Denied("boundary_" + state.lower())
+        if type(now) is not int or now < 0 or now < self._last_clock:
             raise Denied("invalid_clock")
+        self._last_clock = now
         if not isinstance(action, Action) or type(action.version) is not int or action.version < 1:
             raise Denied("invalid_schema")
         if not all(isinstance(v, str) for v in (action.request_id, action.tenant, action.user, action.agent, action.tool, action.resource, action.policy, session, credential)):
             raise Denied("invalid_schema")
-        if not isinstance(action.request_id, str) or not 1 <= len(action.request_id) <= 64:
+        if not all(v.isascii() for v in (action.request_id, action.tenant, action.user, action.agent, action.tool, action.resource, action.policy)):
+            raise Denied("invalid_schema")
+        if not 1 <= len(action.request_id) <= 64:
             raise Denied("invalid_request_id")
         if action.tenant not in ("A", "B") or action.tool not in ("ticket.read", "ticket.close"):
             raise Denied("tool_or_tenant_denied")
         if not isinstance(action.params, dict) or action.params != ({} if action.tool == "ticket.read" else {"status": "closed"}):
             raise Denied("invalid_parameters")
-        state = boundary_state(self.boundary)
-        if state != "DECLARED_ONLY":
-            raise Denied("boundary_" + state.lower())
         if action.policy != self.policy:
             raise Denied("stale_policy")
         user = self.users.get(self.sessions.get(session))
@@ -143,13 +169,15 @@ class GatedAgent:
         ticket = self.tickets.get(action.resource)
         if not ticket or ticket["tenant"] != action.tenant:
             raise Denied("resource_denied")
+        if action.tool == "ticket.close" and (action.tenant, action.resource) in self._pending:
+            raise Denied("unresolved_outcome")
         if ticket["version"] != action.version:
             raise Denied("stale_resource")
         if (action.tenant, action.request_id) in self._requests:
             raise Denied("request_replay")
 
-    def _sign(self, grant_id, action_digest, approver, expires):
-        payload = canonical([grant_id, action_digest, approver, expires]).encode()
+    def _sign(self, grant_id, action_digest, approver, issued, expires):
+        payload = canonical([grant_id, action_digest, approver, issued, expires]).encode()
         return hmac.new(self._key, payload, hashlib.sha256).hexdigest()
 
     def approve(self, action, session, credential, reviewer_session, now, ttl=60):
@@ -166,7 +194,7 @@ class GatedAgent:
             if type(ttl) is not int or not 1 <= ttl <= 300 or action.tool != "ticket.close":
                 raise Denied("approval_scope_denied")
             grant_id, action_digest, expires = secrets.token_hex(16), digest(action.__dict__), now + ttl
-            grant = Grant(grant_id, action_digest, reviewer_id, expires, self._sign(grant_id, action_digest, reviewer_id, expires))
+            grant = Grant(grant_id, action_digest, reviewer_id, now, expires, self._sign(grant_id, action_digest, reviewer_id, now, expires))
             self._event(action, "APPROVED", "bound_exact_action")
             self._grants[grant_id] = grant
             return grant
@@ -178,15 +206,15 @@ class GatedAgent:
             try:
                 self._check(action, session, credential, now)
                 if action.tool == "ticket.close":
-                    if not isinstance(grant, Grant) or type(grant.expires) is not int or not all(isinstance(v, str) for v in (grant.grant_id, grant.action_digest, grant.approver, grant.signature)):
+                    if not isinstance(grant, Grant) or type(grant.issued) is not int or type(grant.expires) is not int or not all(isinstance(v, str) and v.isascii() for v in (grant.grant_id, grant.action_digest, grant.approver, grant.signature)):
                         raise Denied("approval_required")
-                    expected = self._sign(grant.grant_id, grant.action_digest, grant.approver, grant.expires)
+                    expected = self._sign(grant.grant_id, grant.action_digest, grant.approver, grant.issued, grant.expires)
                     if not hmac.compare_digest(expected, grant.signature) or self._grants.get(grant.grant_id) != grant:
                         raise Denied("approval_invalid")
                     reviewer = self.users.get(grant.approver)
                     if not reviewer or reviewer["role"] != "approver" or reviewer["tenant"] != action.tenant:
                         raise Denied("approver_revoked")
-                    if now >= grant.expires or grant.action_digest != digest(action.__dict__) or grant.grant_id in self._spent:
+                    if not grant.issued <= now < grant.expires or grant.action_digest != digest(action.__dict__) or grant.grant_id in self._spent:
                         raise Denied("approval_expired_mismatched_or_spent")
                 # This record is intent, not success. Failure to append blocks invocation.
                 self._event(action, "AUTHORIZED", "validated_before_tool")
@@ -196,8 +224,28 @@ class GatedAgent:
                 self.tool_calls += 1
                 ticket = self.tickets[action.resource]
                 if action.tool == "ticket.close":
-                    ticket["status"] = "closed"
-                    ticket["version"] += 1
+                    resource_key = (action.tenant, action.resource)
+                    request_key = (action.tenant, action.request_id)
+                    self._pending[resource_key] = action
+                    try:
+                        if self._fault == "before_effect":
+                            raise TimeoutError("synthetic timeout")
+                        ticket["status"] = "closed"
+                        ticket["version"] += 1
+                        result = {"status": ticket["status"], "version": ticket["version"]}
+                        # Simulated authoritative downstream receipt, not a caller assertion.
+                        self._receipts[request_key] = (digest(action.__dict__), copy.deepcopy(result))
+                        if self._fault == "after_effect":
+                            raise TimeoutError("synthetic timeout")
+                        if self._fault == "audit_after_effect":
+                            self.audit_available = False
+                        self._event(action, "COMPLETED", "synthetic_tool_returned")
+                    except (TimeoutError, Denied):
+                        if self.audit_available:
+                            self._event(action, "UNKNOWN_OUTCOME", "result_not_confirmed")
+                        raise UnknownOutcome("reconciliation_required") from None
+                    del self._pending[resource_key]
+                    return result
                 result = {"status": ticket["status"], "version": ticket["version"]}
                 self._event(action, "COMPLETED", "synthetic_tool_returned")
                 return result
@@ -205,6 +253,29 @@ class GatedAgent:
                 if isinstance(action, Action):
                     self._event(action, "DENIED", str(exc))
                 raise
+
+
+    def reconcile(self, action, reviewer_session):
+        """Trusted synthetic status query: no repeat tool call or caller-provided receipt."""
+        with self._lock:
+            state = boundary_state(self.boundary)
+            if state != "DECLARED_ONLY":
+                raise Denied("boundary_" + state.lower())
+            if not isinstance(action, Action) or not all(isinstance(v, str) for v in (action.tenant, action.resource, action.request_id, reviewer_session)):
+                raise Denied("invalid_schema")
+            reviewer = self.users.get(self.sessions.get(reviewer_session))
+            if not reviewer or reviewer["role"] != "approver" or reviewer["tenant"] != action.tenant:
+                raise Denied("approver_denied")
+            key = (action.tenant, action.resource)
+            pending = self._pending.get(key)
+            if pending is None or self._audit_digest(action) != digest(pending.__dict__):
+                raise Denied("unknown_action")
+            receipt = self._receipts.get((pending.tenant, pending.request_id))
+            if receipt is None or receipt[0] != digest(pending.__dict__):
+                raise UnknownOutcome("reconciliation_required")
+            self._event(pending, "RECONCILED", "authoritative_receipt_matched")
+            del self._pending[key]
+            return copy.deepcopy(receipt[1])
 
 
 def example(tool="ticket.close", request_id="demo-close"):

@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Give the application a narrow, independently enforced action boundary before giving a model discretion over the next step. A plausible tool call, a valid credential and a human approval are three different decisions.
 
-**Educational draft; independent assessment and manual accessibility review pending.** Primary sources checked 28 November 2026. BANK-A, its tickets, policies and economics are fictional. The lab executes real control logic against in-memory synthetic tools; it calls no language model, enterprise system or paid service.
+**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Primary sources checked 11 December 2026. BANK-A, its tickets, policies and economics are fictional. The lab executes real control logic against in-memory synthetic tools; it calls no language model, enterprise system or paid service.
 
 | At a glance | Scope |
 |---|---|
@@ -18,6 +18,8 @@ A fictional UAE bank wants an assistant to read a maintenance ticket and recomme
 Keep proposal, authorization, approval and execution separate. Resolve the authenticated user from trusted infrastructure; bind an agent to that user's permitted delegation; obtain a credential for the actual downstream audience; authorize the tenant, resource and action; then consume an approval for that exact action. Recheck policy and resource version immediately before execution. The model can propose arguments but cannot issue its own authority.
 
 BANK-A also requires processing at the physical BANK-A site without a network connection or remote operator. Country-level storage does not meet this unchanged scenario. Inventory prompts, outputs, weights, embeddings, OCR/speech, diagnostics, logs, telemetry, backups, support, activation, updates and recovery. Any protected off-site path blocks the design. No quality score or signed approval can override that conflict.
+
+For each of the fourteen named lifecycle routes, declare network-attempt outcome (`none`, `denied` or `allowed`). Both denied and allowed network attempts violate the fictional offline policy and are BLOCKED even if other evidence is missing. Missing, unknown or unexpected clean-route evidence remains UNVERIFIED. These synthetic declarations do not measure physical isolation.
 
 ## 2. Learning objectives
 
@@ -60,6 +62,8 @@ A tool is an application interface, not arbitrary code the model may invent. Def
 The orchestrator parses a proposal, validates a strict schema and passes a normalized action to policy enforcement. Tool output is untrusted data. A retrieved ticket containing instructions to send credentials must not expand the registered tool set or gain authority. Separate instructions from retrieved content, but retain authorization at invocation even if that prompt boundary fails.
 
 Parallel reads require per-call identity and a total budget; one success does not authorize a failed sibling. Retrying a write requires an idempotency or reconciliation contract. A timeout can mean no execution, completed execution with a lost response, or partial completion. Keep an UNKNOWN_OUTCOME state until a trusted status query resolves it; do not blindly repeat a payment, entitlement change or notification.
+
+A trusted fixture can inject a timeout before the effect, a lost response after a write, or audit failure after a write. Once an authorized write is attempted, the gate preserves UNKNOWN_OUTCOME and quarantines further writes to that resource until a same-tenant reviewer reconciles the original action against a matching synthetic downstream receipt. No receipt means unresolved, not proof of no write. The receipt and quarantine are in-memory only; no distributed or crash-safe guarantee follows. Reconciliation never re-invokes the write.
 
 ### 14.3 Model gateways, routing, access policies and audit logs
 
@@ -166,7 +170,7 @@ On 28 November an agent is UNVERIFIED pending permission and approval tests. A r
 
 State evidence transitions, direct and systemic causes, containment, accountable owners, mitigation and a dated retest. Why can neither cleaner search nor good task scores close the issue? Define the bounded decision if exact-action authorization later passes but external diagnostics remain.
 
-**Scenario challenge:** Design read, proposal, approval, execution and recovery interfaces for both section 5 organizations. State exactly which changed boundary assumptions alter the eligible architecture.
+**Q6 extension (8 of its 18 points):** Design read, proposal, approval, execution and recovery interfaces for both section 5 organizations. State exactly which changed boundary assumptions alter the eligible architecture.
 
 Separate answers: `assessments/solutions/14-agents-apis-enterprise-integrations-solutions.md`. No solutions are embedded here.
 
@@ -176,7 +180,7 @@ A proposal is data to validate. Keep delegated identity, downstream permissions 
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-Exact brief extracts checked 28 November 2026; interpretations are course analysis. Provider documents describe interfaces and recommendations, not independently audited customer deployments.
+Exact brief extracts checked 11 December 2026; interpretations are course analysis. Provider documents describe interfaces and recommendations, not independently audited customer deployments.
 
 | Claim | Exact short extract | Primary source / pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -186,14 +190,17 @@ Exact brief extracts checked 28 November 2026; interpretations are course analys
 | C4 | “MCP servers MUST NOT accept any tokens that were not explicitly issued for the MCP server.” | MCP 2025-11-25, Token passthrough[^mcp] | Separate audiences; lab is not MCP/OAuth |
 | C5 | “alongside a unique `invocationId`” | Amazon Bedrock guide, return-control introduction[^return] | Invocation context; no inherent consent/location conclusion |
 
-[^patterns]: Anthropic Engineering, *Building effective agents*, 19 December 2024, What are agents?, https://www.anthropic.com/research/building-effective-agents. Verified: 2026-11-28. Provider terminology; page notes tooling changes since publication.
-[^agency]: OWASP Gen AI Security Project, *LLM06:2025 Excessive Agency*, Prevention and Mitigation Strategies, points 1–7, https://genai.owasp.org/llmrisk/llm062025-excessive-agency/. Verified: 2026-11-28. Security guidance, not legal determination.
-[^oauth]: Lodderstedt, Bradley, Labunets and Fett / IETF, *Best Current Practice for OAuth 2.0 Security*, RFC 9700, January 2025, section 2.3, https://datatracker.ietf.org/doc/html/rfc9700#section-2.3. Verified: 2026-11-28. Lab does not implement OAuth.
-[^mcp]: Model Context Protocol, *Security Best Practices*, 2025-11-25 documentation, Token Passthrough and Session Hijacking, https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices. Verified: 2026-11-28. Original specification URL redirects here; actual deployed authorization needs review.
-[^return]: Amazon Web Services, *Return control to the agent developer by sending elicited information in an InvokeAgent response*, Amazon Bedrock User Guide, introduction and invocation-results flow, https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html. Verified: 2026-11-28; publication date not established. Provider interface docs; no service, approval UI, region or premises deployment tested.
+[^patterns]: Anthropic Engineering, *Building effective agents*, 19 December 2024, What are agents?, https://www.anthropic.com/research/building-effective-agents. Verified: 2026-12-11. Provider terminology; page notes tooling changes since publication.
+[^agency]: OWASP Gen AI Security Project, *LLM06:2025 Excessive Agency*, Prevention and Mitigation Strategies, points 1–7, https://genai.owasp.org/llmrisk/llm062025-excessive-agency/. Verified: 2026-12-11. Security guidance, not legal determination.
+[^oauth]: Lodderstedt, Bradley, Labunets and Fett / IETF, *Best Current Practice for OAuth 2.0 Security*, RFC 9700, January 2025, section 2.3, https://datatracker.ietf.org/doc/html/rfc9700#section-2.3. Verified: 2026-12-11. Lab does not implement OAuth.
+[^mcp]: Model Context Protocol, *Security Best Practices*, 2025-11-25 documentation, Token Passthrough and Session Hijacking, https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices. Verified: 2026-12-11. Original specification URL redirects here; actual deployed authorization needs review.
+[^return]: Amazon Web Services, *Return control to the agent developer by sending elicited information in an InvokeAgent response*, Amazon Bedrock User Guide, introduction and invocation-results flow, https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html. Verified: 2026-12-11; publication date not established. Provider interface docs; no service, approval UI, region or premises deployment tested.
 
 ## 14. Website, social derivative and next steps
 
 Read the [lab](../labs/module-14/README.md), [control-spec](../labs/module-14/CONTROL_SPEC.md), [eight-question carousel](../social/module-14/CAROUSEL.html), [portrait PDF](../social/module-14/QUESTIONS.pdf) and [post draft](../social/module-14/POST.md). HTML is preferred; PDF is untagged. Two same-author development audits separate completed checks from independent/manual review still pending.
 
 The [Architecture & Learning Studio](../learning/index.html) is a deterministic browser-only teaching tool. Use workload, tenant, operator and connectivity constraints to expose conflicts; generated plans cannot prove actual authorization, compliance or facility capability. An action-control specification belongs with exported architecture and evidence gaps. Next: Module 15 AI Security & Threat Modeling.
+
+
+The teaching clock is injected by trusted infrastructure, not by the model. Within the process, reject rollback of the clock; grants bind issuance and expiry and are valid only in that interval. Malformed inputs and non-ASCII fixture identifiers/signatures fail closed; rejected request fingerprints use a fixed marker if serialization fails. A known boundary conflict takes priority over malformed action fields. This is not a durable or distributed trusted time service.

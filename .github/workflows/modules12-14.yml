@@ -4,6 +4,7 @@ on:
     branches:
       - 'draft/module-12-educational-reconciliation'
       - 'draft/module-13-educational-reconciliation'
+      - 'draft/module-14-educational-reconciliation'
   pull_request:
     paths:
       - 'chapters/12-*'

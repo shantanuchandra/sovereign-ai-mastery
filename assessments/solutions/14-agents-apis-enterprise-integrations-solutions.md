@@ -1,6 +1,6 @@
 # Module 14 solutions and PM rubric
 
-**Instructor/source answer key; excluded from the public reader build.** Educational draft; independent assessment pending. BANK-A and adverse event are fictional. Source review 2026-11-28.
+**Instructor/source answer key; excluded from the public reader build.** Educational acceptance recorded; publication pending; independent assessment pending. BANK-A and adverse event are fictional. Source review 2026-12-11.
 
 ## Q1. Execution architecture
 
@@ -12,11 +12,11 @@ A gateway token targets a model interface and does not establish permission on a
 
 ## Q3. Exact proposal and current context
 
-Bind tenant, user, agent, tool/version, resource/version, parameters, request ID and policy revision. Grant adds eligible reviewer, expiry, identifier and authentication/integrity. Reject changed context, expired grant, revoked reviewer/credential/delegation, spent grant and duplicate request; do not merely re-sign the changed action without a fresh decision. The lab records tool name/policy but has one fixed implementation version; a production tool version also needs binding/review.
+Bind tenant, user, agent, tool/version, resource/version, parameters, request ID and policy revision. Grant adds eligible reviewer, issuance, expiry, identifier and authentication/integrity. Reject changed context, expired grant, revoked reviewer/credential/delegation, spent grant and duplicate request; do not merely re-sign the changed action without a fresh decision. The lab records tool name/policy but has one fixed implementation version; a production tool version also needs binding/review.
 
 ## Q4. Lost response
 
-Use UNKNOWN_OUTCOME after an ambiguous downstream timeout. Preserve the original identity and intent record, inspect authoritative status and reconcile before retrying. A local log, queue acknowledgment or process lock cannot prove an external write did not occur. Durable idempotency, concurrency and reconciliation are separate target-system contracts. Stop additional high-impact actions if status cannot be established.
+Use UNKNOWN_OUTCOME after an ambiguous downstream timeout. Preserve the original identity and intent record, inspect authoritative status and reconcile before retrying. A local log, queue acknowledgment or process lock cannot prove an external write did not occur. Durable idempotency, concurrency and reconciliation are separate target-system contracts. Stop additional high-impact actions if status cannot be established. A trusted fixture can inject a timeout before the effect, a lost response after a write, or audit failure after a write. Once an authorized write is attempted, the gate preserves UNKNOWN_OUTCOME and quarantines further writes to that resource until a same-tenant reviewer reconciles the original action against a matching synthetic downstream receipt. No receipt means unresolved, not proof of no write. The receipt and quarantine are in-memory only; no distributed or crash-safe guarantee follows. Reconciliation never re-invokes the write.
 
 ## Q5. Worked real-interface answer
 
@@ -24,7 +24,7 @@ AWS documents returning proposed invocation details in `invocationInputs` with a
 
 The fictional bank must retain its unchanged site/offline rule. Require actual complete flow/placement evidence, eligible local execution infrastructure, user/agent identity and downstream permission tests, consent binding/replay/expiry tests, and audit/update/support/recovery evidence. An external managed dependency conflicts if it processes protected artifacts outside BANK-A. Only an explicit policy change by accountable authorities could widen eligibility; a good score or returned invocation ID cannot do so.
 
-Primary source: Amazon Web Services, *Return control to the agent developer by sending elicited information in an InvokeAgent response*, introduction and invocation-results flow, https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html. Verified 2026-11-28. Provider interface documentation; no AWS service or actual bank deployment tested.
+Primary source: Amazon Web Services, *Return control to the agent developer by sending elicited information in an InvokeAgent response*, introduction and invocation-results flow, https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html. Verified 2026-12-11. Provider interface documentation; no AWS service or actual bank deployment tested.
 
 ## Q6. Step-by-step root-cause analysis
 
@@ -40,7 +40,7 @@ Primary source: Amazon Web Services, *Return control to the agent developer by s
 
 ## Lab verification
 
-Run `python3 -m unittest discover -s labs/module-14 -p 'test_*.py' -v`: 44 tests. Run `python3 labs/module-14/gated_agent.py`: four attempted cases, outcomes DENIED/COMPLETED/DENIED/DENIED, exactly one tool call. Approval and replay reason codes can reflect the first failed guard (for example stale resource before spent grant); tests also directly cover spent-grant rejection. Grant IDs/ephemeral keys vary, so compare semantic outcomes rather than byte equality.
+Run `python3 -m unittest discover -s labs/module-14 -p 'test_*.py' -v`. Run `python3 labs/module-14/gated_agent.py`: four attempted cases, outcomes DENIED/COMPLETED/DENIED/DENIED, exactly one tool call. Approval and replay reason codes can reflect the first failed guard (for example stale resource before spent grant); tests also directly cover spent-grant rejection. Grant IDs/ephemeral keys vary, so compare semantic outcomes rather than byte equality.
 
 Audit has APPROVED, AUTHORIZED, COMPLETED and DENIED records. AUTHORIZED is intent, not success; a missing result must not be inferred completed. Favorable boundary is DECLARED_ONLY. Each external protected-artifact mutation is BLOCKED; missing fields UNVERIFIED. Standard-library fixture proves neither OAuth correctness nor physical isolation or durable distributed behavior.
 
@@ -52,4 +52,4 @@ Score the PM artifact 0–4 on each of scoped identity, exact authorization, app
 
 ## Assessment scoring
 
-Total 40 points: Q1–Q4 four points each (16), Q5 six, Q6 ten, and scenario challenge eight. Award reasoning, testable evidence and bounded decisions, not product-name recall. The separate PM artifact rubric remains 20 points. Hard conflicts and unresolved high-impact failures prevent a go-live recommendation regardless of aggregate score.
+Total 40 points: Q1–Q4 four points each (16), Q5 six, Q6 eighteen (10 for root-cause analysis and 8 for the scenario extension). Award reasoning, testable evidence and bounded decisions, not product-name recall. The separate PM artifact rubric remains 20 points. Hard conflicts and unresolved high-impact failures prevent a go-live recommendation regardless of aggregate score.

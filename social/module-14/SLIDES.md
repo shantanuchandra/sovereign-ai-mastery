@@ -1,6 +1,6 @@
 # Eight questions before an agent acts
 
-Educational draft. Synthetic ticket tools; no actual enterprise deployment. Sources checked 28 November 2026; full references and short quotes are in the chapter.
+Educational acceptance recorded; publication pending. Synthetic ticket tools; no actual enterprise deployment. Sources checked 11 December 2026; full references and short quotes are in the chapter.
 
 ## 1. Does a proposed tool call carry authority?
 
@@ -16,7 +16,7 @@ The next step may become model-selected. User delegation, tool permissions and o
 
 Decision: Bound steps, retries, time and permitted tools.
 
-Source/scope: Anthropic, Building effective agents, 19 Dec 2024; checked 28 Nov 2026.
+Source/scope: Anthropic, Building effective agents, 19 Dec 2024; checked 11 Dec 2026.
 
 ## 3. Would one administrator token serve every tenant?
 
@@ -24,7 +24,7 @@ A generic credential can erase the user and tenant boundary. Separate user, agen
 
 Decision: Check audience, scope, tenant and resource.
 
-Source/scope: OWASP LLM06:2025; RFC 9700 section 2.3; checked 28 Nov 2026.
+Source/scope: OWASP LLM06:2025; RFC 9700 section 2.3; checked 11 Dec 2026.
 
 ## 4. Does approval for A-1 also approve B-1?
 
@@ -40,7 +40,7 @@ The real Bedrock interface returns proposed invocation context to the applicatio
 
 Decision: An invocation ID is not a deployment approval.
 
-Source/scope: AWS Bedrock return-control guide; checked 28 Nov 2026.
+Source/scope: AWS Bedrock return-control guide; checked 11 Dec 2026.
 
 ## 6. Should a timed-out write be repeated?
 
@@ -64,4 +64,4 @@ Synthetic permission, exact-action approval and replay checks ran against memory
 
 Decision: Carry the test record and unresolved owners into review.
 
-Source/scope: Educational draft; independent and manual accessibility review pending.
+Source/scope: Educational acceptance recorded; independent and manual accessibility review pending.
