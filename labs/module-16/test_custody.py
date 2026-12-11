@@ -98,4 +98,31 @@ class PolicyTests(unittest.TestCase):
         self.g.declaration['diagnostics']='external'; self.assertRaises(Denied,self.g.access,'s-reader','A-doc')
     def test_unverified_access(self):
         del self.g.declaration['backups']; self.assertRaises(Denied,self.g.access,'s-reader','A-doc')
+    def test_site_missing(self):
+        del self.g.declaration['site']; self.assertEqual(boundary_state(self.g.declaration),'UNVERIFIED')
+    def test_wrong_site(self):
+        self.g.declaration['site']='BANK-B'; self.assertEqual(boundary_state(self.g.declaration),'BLOCKED')
+    def test_attempt_veto(self):
+        for artifact in ARTIFACTS:
+            for outcome in ('denied','allowed'):
+                with self.subTest(artifact=artifact,outcome=outcome):
+                    d=local_declaration(); d['route_attempts'][artifact]=outcome; del d['logs']
+                    self.assertEqual(boundary_state(d),'BLOCKED')
+    def test_attempt_missing(self):
+        for artifact in ARTIFACTS:
+            d=local_declaration(); del d['route_attempts'][artifact]; self.assertEqual(boundary_state(d),'UNVERIFIED')
+    def test_attempt_extra(self):
+        d=local_declaration(); d['route_attempts']['unknown']='none'; self.assertEqual(boundary_state(d),'UNVERIFIED')
+    def test_attempt_malformed(self):
+        for value in (None, [], 'unknown'):
+            d=local_declaration(); d['route_attempts']=value; self.assertEqual(boundary_state(d),'UNVERIFIED')
+            d['site']='BANK-B'; self.assertEqual(boundary_state(d),'BLOCKED')
+    def test_attempt_blocks_rotation_without_mutation(self):
+        gs=self.grants(); old=copy.deepcopy(self.g.keys); self.g.declaration['route_attempts']['support']='denied'
+        self.assertRaises(Denied,self.rotate,gs); self.assertEqual(old,self.g.keys); self.assertFalse(self.g.grants[gs[0]]['used'])
+    def test_malformed_grant(self):
+        self.assertRaises(Denied,self.rotate,[{},'unknown'])
+    def test_malformed_identity_and_time(self):
+        for session,now in (([],100),('s-reader',float('nan')),('s-reader',True),('s-reader',-1)):
+            self.assertRaises(Denied,self.g.access,session,'A-doc',now)
 if __name__ == '__main__': unittest.main()

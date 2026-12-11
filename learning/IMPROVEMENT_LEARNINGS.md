@@ -2227,3 +2227,8 @@ Verified exact main 124cccccd8b0d6dd8adaec754c819c41f9be4ef6: Pages 48792741172 
 ## Module 15 navigation reconciliation | 2026-12-11
 
 Acceptance head a216f98b6ac65dae77cb9356d2f158a32f18f0f2 passed both exact-head push workflows 48837450972 and 48837451005. TOC inspection found the chapter link absent, not merely stale wording; restored it with conditional publication label. No new source or independent review claims. Six reviewer issues retained. QA owns final navigation-head checks; coordinator owns expected-head PR merge and deployment verification. Parallel reads, single writer, no delegated agents. Next: verify new head and PR checks before merge.
+
+
+## Module 16 custody boundary repair | 2026-12-12
+
+PR #50 merged at ddcf197f253b53558dd34c75ec3a718b7edb0c05 after all 14 exact-head premerge workflows passed; main deployment not yet verified. Module 16 draft based on merge SHA. RCA: custody declarations lacked explicit site and attempted-route evidence, and malformed grant/clock inputs could escape controlled denial. Added exact route inventory, hard veto for denied/allowed network attempts, explicit site, strict synthetic integer clock and grant shape checks; nine regression methods, aligned chapter/lab and branch CI. Platform/security own boundary contract, identity owner owns clock and grant schema, QA owns retest. No new local execution, source refresh, delegated agents or independent validation. Next: verify Module 15 deployment, Module 16 exact-head CI, assessment/social alignment and primary sources. Six reviewer issues retained.

@@ -15,14 +15,21 @@ def boundary_state(declaration):
     conflicts |= declaration.get('operators') not in (None, 'onsite')
     conflicts |= declaration.get('network') not in (None, 'offline')
     conflicts |= declaration.get('media_reviewed') not in (None, True)
+    attempts = declaration.get('route_attempts')
+    conflicts |= declaration.get('site') not in (None, 'BANK-A')
+    conflicts |= isinstance(attempts, dict) and any(v in ('denied', 'allowed') for v in attempts.values())
     if conflicts:
         return 'BLOCKED'
-    if any(declaration.get(k) is None for k in ARTIFACTS + ('operators','network','media_reviewed')):
+    if any(declaration.get(k) is None for k in ARTIFACTS + ('site','operators','network','media_reviewed')):
+        return 'UNVERIFIED'
+    if not isinstance(attempts, dict) or set(attempts) != set(ARTIFACTS) or any(v != 'none' for v in attempts.values()):
+        return 'UNVERIFIED'
+    if set(declaration) != set(ARTIFACTS + ('site','operators','network','media_reviewed','route_attempts')):
         return 'UNVERIFIED'
     return 'DECLARED_ONLY'
 
 def local_declaration():
-    return dict.fromkeys(ARTIFACTS, 'BANK-A') | {'operators':'onsite','network':'offline','media_reviewed':True}
+    return dict.fromkeys(ARTIFACTS, 'BANK-A') | {'site':'BANK-A','operators':'onsite','network':'offline','media_reviewed':True,'route_attempts':dict.fromkeys(ARTIFACTS,'none')}
 
 class Denied(Exception):
     pass
@@ -50,6 +57,8 @@ class CustodyGate:
         self.lock = threading.RLock()
 
     def _actor(self, session, now):
+        if not isinstance(session, str) or type(now) is not int or now < 0:
+            raise Denied('IDENTITY')
         actor = self.sessions.get(session)
         user = self.users.get(actor)
         if not user or not user['active'] or now >= user['expires']:
@@ -103,7 +112,7 @@ class CustodyGate:
                 raise Denied('ADMIN')
             if key['revision'] != expected_revision:
                 raise Denied('STALE_REVISION')
-            if not isinstance(approvals, (list,tuple)) or len(approvals) != 2 or len(set(approvals)) != 2:
+            if not isinstance(approvals, (list,tuple)) or len(approvals) != 2 or any(not isinstance(g, str) for g in approvals) or len(set(approvals)) != 2:
                 raise Denied('TWO_APPROVALS')
             grants = [self.grants.get(g) for g in approvals]
             if any(not g or g['used'] or now >= g['expires'] or g['key'] != key_id or g['revision'] != expected_revision or g['policy'] != self.policy_revision for g in grants):
