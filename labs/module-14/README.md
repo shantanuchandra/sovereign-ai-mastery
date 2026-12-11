@@ -1,6 +1,6 @@
 # Module 14 lab: an exact-action gate for synthetic tools
 
-**Educational draft.** Build and attack an in-memory ticket gate. This runs real Python authorization/approval logic, with fixed synthetic proposals and narrow mock tools. It does not call an LLM, OAuth server, MCP implementation, network API or enterprise application. Fixture handles named `session-A` and `credential-A` stand in for trusted identity infrastructure; they are public teaching labels, not usable credentials. No private data or paid service is involved.
+**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Build and attack an in-memory ticket gate. This runs real Python authorization/approval logic, with fixed synthetic proposals and narrow mock tools. It does not call an LLM, OAuth server, MCP implementation, network API or enterprise application. Fixture handles named `session-A` and `credential-A` stand in for trusted identity infrastructure; they are public teaching labels, not usable credentials. No private data or paid service is involved.
 
 ## Environment and procedure
 
@@ -19,7 +19,7 @@ The demonstration performs four actual control attempts: close without approval 
 
 `Action` binds request ID, tenant, initiating user, agent, tool, resource/version, exact parameters and policy revision. Trusted fixture registries resolve sessions to users, user delegation to agents, and opaque credential handles to tenant/agent/audience/scope/expiry. Only `ticket.read` and `ticket.close` exist. Read accepts no parameters; close accepts exactly `{"status":"closed"}`. Extra URLs and shell proposals are rejected.
 
-`approve` is a trusted reviewer-service stand-in. It validates the proposal and ordinary permissions before issuing a grant. Reviewer must be a different eligible actor in the same tenant. The grant records a fingerprint of the canonical action, approver, expiry and random ID, authenticated with HMAC using an ephemeral process key. It is retained in a server-owned registry. The actual human consent interface, authentication and key management are outside this exercise.
+`approve` is a trusted reviewer-service stand-in. It validates the proposal and ordinary permissions before issuing a grant. Reviewer must be a different eligible actor in the same tenant. The grant records a fingerprint of the canonical action, approver, issuance, expiry and random ID, authenticated with HMAC using an ephemeral process key. It is retained in a server-owned registry. The actual human consent interface, authentication and key management are outside this exercise.
 
 `invoke` copies the action, checks permissions and current boundary/policy/resource version, verifies the registered grant/signature, checks reviewer revocation/expiry/action binding, and rejects spent grants. A lock serializes validation and execution inside this process. The program records AUTHORIZED intent before the tool call and COMPLETED after the synthetic return. Missing audit availability blocks execution. Grant/request consumption prevents concurrent replay in this single process.
 

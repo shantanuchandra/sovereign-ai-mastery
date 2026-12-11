@@ -24,7 +24,7 @@ Identify initiating user, delegated agent, tenant, gateway client and downstream
 | ticket.close | Own-tenant resource/version; exactly status=closed | Same ordinary checks plus close scope, exact-action single-use grant |
 | Unknown operation | Not registered | Denied, no generic fallback |
 
-Reviewer eligibility: separate approver in same tenant, currently authorized. Consent screen must show actor, resource/version, exact changes, consequences and expiry. Require fresh consent after changes. Approval signs/binds tenant, user, agent, tool, resource/version, parameters, request ID and policy revision; grant has ID, approver and expiry. No model claim, conversation Boolean or detached signature substitutes for identity and permission checks.
+Reviewer eligibility: separate approver in same tenant, currently authorized. Consent screen must show actor, resource/version, exact changes, consequences and expiry. Require fresh consent after changes. Approval signs/binds tenant, user, agent, tool, resource/version, parameters, request ID and policy revision; grant has ID, approver, issuance and expiry. No model claim, conversation Boolean or detached signature substitutes for identity and permission checks.
 
 For each of the fourteen named lifecycle routes, declare network-attempt outcome (`none`, `denied` or `allowed`). Both denied and allowed network attempts violate the fictional offline policy and are BLOCKED even if other evidence is missing. Missing, unknown or unexpected clean-route evidence remains UNVERIFIED. These synthetic declarations do not measure physical isolation.
 

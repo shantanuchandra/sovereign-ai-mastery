@@ -8,4 +8,4 @@ What happens when the reviewer is revoked before execution? Can an expired grant
 
 Read the lesson, evidence ledger and PM control-spec: https://shantanuchandra.github.io/sovereign-ai-mastery/modules/14-agents-apis-enterprise-integrations.html
 
-Primary sources checked 28 November 2026: OWASP LLM06:2025, RFC 9700, MCP 2025-11-25 guidance, Anthropic’s workflow/agent article and AWS Bedrock return-control guide. BANK-A is fictional. Educational draft; independent assessment and manual accessibility review pending.
+Primary sources checked 11 December 2026: OWASP LLM06:2025, RFC 9700, MCP 2025-11-25 guidance, Anthropic’s workflow/agent article and AWS Bedrock return-control guide. BANK-A is fictional. Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.

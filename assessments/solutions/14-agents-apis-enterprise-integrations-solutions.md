@@ -1,6 +1,6 @@
 # Module 14 solutions and PM rubric
 
-**Instructor/source answer key; excluded from the public reader build.** Educational draft; independent assessment pending. BANK-A and adverse event are fictional. Source review 2026-11-28.
+**Instructor/source answer key; excluded from the public reader build.** Educational acceptance recorded; publication pending; independent assessment pending. BANK-A and adverse event are fictional. Source review 2026-12-11.
 
 ## Q1. Execution architecture
 
@@ -12,7 +12,7 @@ A gateway token targets a model interface and does not establish permission on a
 
 ## Q3. Exact proposal and current context
 
-Bind tenant, user, agent, tool/version, resource/version, parameters, request ID and policy revision. Grant adds eligible reviewer, expiry, identifier and authentication/integrity. Reject changed context, expired grant, revoked reviewer/credential/delegation, spent grant and duplicate request; do not merely re-sign the changed action without a fresh decision. The lab records tool name/policy but has one fixed implementation version; a production tool version also needs binding/review.
+Bind tenant, user, agent, tool/version, resource/version, parameters, request ID and policy revision. Grant adds eligible reviewer, issuance, expiry, identifier and authentication/integrity. Reject changed context, expired grant, revoked reviewer/credential/delegation, spent grant and duplicate request; do not merely re-sign the changed action without a fresh decision. The lab records tool name/policy but has one fixed implementation version; a production tool version also needs binding/review.
 
 ## Q4. Lost response
 
@@ -24,7 +24,7 @@ AWS documents returning proposed invocation details in `invocationInputs` with a
 
 The fictional bank must retain its unchanged site/offline rule. Require actual complete flow/placement evidence, eligible local execution infrastructure, user/agent identity and downstream permission tests, consent binding/replay/expiry tests, and audit/update/support/recovery evidence. An external managed dependency conflicts if it processes protected artifacts outside BANK-A. Only an explicit policy change by accountable authorities could widen eligibility; a good score or returned invocation ID cannot do so.
 
-Primary source: Amazon Web Services, *Return control to the agent developer by sending elicited information in an InvokeAgent response*, introduction and invocation-results flow, https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html. Verified 2026-11-28. Provider interface documentation; no AWS service or actual bank deployment tested.
+Primary source: Amazon Web Services, *Return control to the agent developer by sending elicited information in an InvokeAgent response*, introduction and invocation-results flow, https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html. Verified 2026-12-11. Provider interface documentation; no AWS service or actual bank deployment tested.
 
 ## Q6. Step-by-step root-cause analysis
 
@@ -52,4 +52,4 @@ Score the PM artifact 0–4 on each of scoped identity, exact authorization, app
 
 ## Assessment scoring
 
-Total 40 points: Q1–Q4 four points each (16), Q5 six, Q6 ten, and scenario challenge eight. Award reasoning, testable evidence and bounded decisions, not product-name recall. The separate PM artifact rubric remains 20 points. Hard conflicts and unresolved high-impact failures prevent a go-live recommendation regardless of aggregate score.
+Total 40 points: Q1–Q4 four points each (16), Q5 six, Q6 eighteen (10 for root-cause analysis and 8 for the scenario extension). Award reasoning, testable evidence and bounded decisions, not product-name recall. The separate PM artifact rubric remains 20 points. Hard conflicts and unresolved high-impact failures prevent a go-live recommendation regardless of aggregate score.
