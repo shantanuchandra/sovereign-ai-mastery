@@ -281,6 +281,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 16 — Cryptography, Identity & Confidential Computing (Week 16)
 
+[Read Module 16](chapters/16-cryptography-identity-confidential-computing.md). Educational draft; publication and independent validation pending.
+
 16.1 Encryption at rest, in transit, and in use  
 16.2 Customer/enterprise-managed keys and custody  
 16.3 KMS, HSM, rotation, and separation of duties  
