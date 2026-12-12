@@ -8,7 +8,7 @@
 
 By the end, distinguish encryption at rest, in transit and in use; describe custody beyond a customer-managed label; separate administration from data use; design identity and privileged-support restrictions; and specify evidence for attestation-based release. Diagnose rotation that leaves old data readable, then decide whether that behavior is required recovery or an unresolved compromise.
 
-Prerequisites: [Module 03 control planes](03-enterprise-sovereignty-requirements-strategy.md), [Module 14 action authorization](14-agents-apis-enterprise-integrations.md) and Module 15 threat modeling. Carry forward a named subject, protected artifacts, approved operators and recovery boundary. Our **fictional BANK-A** requires every protected artifact and operational dependency to remain at its physical site, with on-site operators and controlled offline media. This is a scenario rule, not a UAE banking requirement.
+Prerequisites: [Module 03 control planes](03-enterprise-sovereignty-requirements-strategy.md), [Module 14 action authorization](14-agents-apis-enterprise-integrations.md) and [Module 15 threat modeling](15-ai-security-threat-modeling.md). Carry forward a named subject, protected artifacts, approved operators and recovery boundary. Our **fictional BANK-A** requires every protected artifact and operational dependency to remain at its physical site, with on-site operators and controlled offline media. This is a scenario rule, not a UAE banking requirement.
 
 ## 2. Taxonomy and ontology contribution
 
@@ -112,7 +112,7 @@ For cryptographic verification, request actual configuration, accepted protocol 
 
 **Illustrative case:** BANK-A considers a local key service with on-site custodians, an external customer-managed service, and an external confidential-computing service. The first is eligible for further investigation, not automatically approved. The other two conflict with the unchanged physical-site and operator requirements. Encryption strength or attestation cannot remove that conflict.
 
-A fictional multinational permits designated managed infrastructure and approved support under its own reviewed policy. Its comparison may include the external candidates after inspecting actual deployment, identity, custody, lifecycle and recovery evidence. This is an explicit change of assumptions; no UAE, Saudi, DIFC, ADGM or other legal permission is inferred. Qualified applicability review stays open alongside Module 04 HOLD.
+A fictional multinational permits designated managed infrastructure and approved support under its own reviewed policy. Its comparison may include the external candidates after inspecting actual deployment, identity, custody, lifecycle and recovery evidence. This is an explicit change of assumptions; no UAE, Saudi, DIFC, ADGM or other legal permission is inferred. Qualified applicability review stays open. Module 04 educational release does not establish legal applicability or independent assurance.
 
 ## 6. Hands-on lab: inspect authority and version lifecycle
 
@@ -199,6 +199,6 @@ Brief exact extracts checked 28 November 2026. Interpretation is course analysis
 
 ## 14. Website, social derivative and next steps
 
-Use the [lab](../labs/module-16/README.md), [custody review](../labs/module-16/CUSTODY_REVIEW.md), [eight-question carousel](../social/module-16/CAROUSEL.html), [portrait PDF](../social/module-16/QUESTIONS.pdf) and [post draft](../social/module-16/POST.md). HTML is preferred; the PDF is untagged. Same-author technical/editorial audits document tested behavior and remaining independent/manual review.
+Use the [lab](../labs/module-16/README.md), [custody review](../labs/module-16/CUSTODY_REVIEW.md), [eight-question carousel](../social/module-16/CAROUSEL.html), [portrait PDF](../social/module-16/QUESTIONS.pdf) and [post draft](../social/module-16/POST.md). HTML is primary; the PDF is untagged and its reading order and assistive-technology usability have not been independently verified. Same-author technical/editorial audits document tested behavior and remaining independent/manual review.
 
 The [Architecture & Learning Studio](../learning/index.html) supplies deterministic teaching guidance. Add custody, identity and attestation evidence gaps to its exported architecture; a generated plan cannot prove actual protection or compliance. Next: Module 17 MLOps, LLMOps & Observability.
