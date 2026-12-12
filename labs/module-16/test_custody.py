@@ -130,6 +130,24 @@ class PolicyTests(unittest.TestCase):
             self.assertRaises(Denied,self.g.access,'s-reader',value)
             self.assertRaises(Denied,self.g.approve_rotation,'s-c1',value,1)
             self.assertRaises(Denied,self.g.rotate,'s-admin',value,1,[])
+    def test_preissuance_rotation_denied(self):
+        gs=[self.g.approve_rotation(s,'A-key',1,105) for s in ('s-c1','s-c2')]
+        old=copy.deepcopy(self.g.keys)
+        self.assertRaises(Denied,self.rotate,gs,104)
+        self.assertEqual(old,self.g.keys)
+        self.assertTrue(all(not self.g.grants[g]['used'] for g in gs))
+    def test_clock_rollback_after_expired_grants_denied(self):
+        gs=self.grants(); old=copy.deepcopy(self.g.keys)
+        self.assertRaises(Denied,self.rotate,gs,110)
+        self.assertRaises(Denied,self.rotate,gs,109)
+        self.assertEqual(old,self.g.keys)
+    def test_clock_rollback_after_expired_session_denied(self):
+        self.assertRaises(Denied,self.g.access,'s-reader','A-doc',200)
+        self.assertRaises(Denied,self.g.access,'s-reader','A-doc',100)
+    def test_media_review_requires_boolean(self):
+        for value in (1,1.0,'true',[],{}):
+            d=local_declaration(); d['media_reviewed']=value
+            self.assertEqual(boundary_state(d),'BLOCKED')
     def test_revision_type(self):
         gs=self.grants(); old=copy.deepcopy(self.g.keys)
         for value in (True,1.0,[],None,0):

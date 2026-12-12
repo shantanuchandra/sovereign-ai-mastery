@@ -14,7 +14,7 @@ def boundary_state(declaration):
     conflicts = any(declaration.get(k) not in (None, 'BANK-A') for k in ARTIFACTS)
     conflicts |= declaration.get('operators') not in (None, 'onsite')
     conflicts |= declaration.get('network') not in (None, 'offline')
-    conflicts |= declaration.get('media_reviewed') not in (None, True)
+    conflicts |= declaration.get('media_reviewed') is not None and declaration.get('media_reviewed') is not True
     attempts = declaration.get('route_attempts')
     conflicts |= declaration.get('site') not in (None, 'BANK-A')
     conflicts |= isinstance(attempts, dict) and any(v in ('denied', 'allowed') for v in attempts.values())
@@ -55,9 +55,14 @@ class CustodyGate:
         self.grants = {}
         self.counter = 0
         self.lock = threading.RLock()
+        self._last_clock = -1
 
     def _actor(self, session, now):
-        if not isinstance(session, str) or type(now) is not int or now < 0:
+        # now is a trusted synthetic clock input, not a request-controlled claim.
+        if type(now) is not int or now < 0 or now < self._last_clock:
+            raise Denied('IDENTITY')
+        self._last_clock = now
+        if not isinstance(session, str):
             raise Denied('IDENTITY')
         actor = self.sessions.get(session)
         user = self.users.get(actor)
@@ -104,7 +109,7 @@ class CustodyGate:
                 raise Denied('STALE_OR_TTL')
             self.counter += 1
             grant_id = 'fixture-grant-' + str(self.counter)
-            self.grants[grant_id] = {'actor':actor,'key':key_id,'revision':expected_revision,'policy':self.policy_revision,'expires':now+ttl,'used':False}
+            self.grants[grant_id] = {'actor':actor,'key':key_id,'revision':expected_revision,'policy':self.policy_revision,'issued':now,'expires':now+ttl,'used':False}
             return grant_id
 
     def rotate(self, session, key_id, expected_revision, approvals, now=100):
@@ -121,7 +126,7 @@ class CustodyGate:
             if not isinstance(approvals, (list,tuple)) or len(approvals) != 2 or any(not isinstance(g, str) for g in approvals) or len(set(approvals)) != 2:
                 raise Denied('TWO_APPROVALS')
             grants = [self.grants.get(g) for g in approvals]
-            if any(not g or g['used'] or now >= g['expires'] or g['key'] != key_id or g['revision'] != expected_revision or g['policy'] != self.policy_revision for g in grants):
+            if any(not g or g['used'] or not g['issued'] <= now < g['expires'] or g['key'] != key_id or g['revision'] != expected_revision or g['policy'] != self.policy_revision for g in grants):
                 raise Denied('GRANT')
             approvers = {g['actor'] for g in grants}
             if len(approvers) != 2 or actor in approvers:
