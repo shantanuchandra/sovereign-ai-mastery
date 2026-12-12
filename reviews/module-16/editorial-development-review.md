@@ -26,3 +26,8 @@ Independent reviewer prompt: read the page at desktop and small mobile widths; i
 ## 12 December 2026 editorial/accessibility/assessment review addendum
 
 Separate same-model author-side review pinned fe97612f3cd090a002ac46187a94f7be882a1ea9. Seven syllabus topics, fourteen sections, six-question 40-point key and distinct 20-point custody artifact; eight substantive question headings; existing semantic HTML and SVG/text-equivalent patterns documented in original audit. TOC link now present; source dates synchronized and stale Module 04 HOLD wording reconciled in PM artifact. Both exact-head workflows 48931208237 / 48931208259 passed. No new visual inspection or manual AT, PDF tagging/order or independent assessment claimed. HTML remains primary. Final acceptance conditional on correction-head CI and verification of the integrated artifact contracts.
+
+
+## 12 December 2026 correction-head disposition
+
+12 December 2026: conditional educational acceptance under v4.2 for source e2ecf7de88063b39ec43bc600a309369e0c68f1a. Exact-head package 48936702983 and parity 48936702990 completed successfully. Prior committed six-source refresh and separate author-side reviews retained; correction-head CI passed. No fresh issuer retrieval, local execution, independent assessment, physical network, real cryptography, manual AT or PDF tagging/order verification in this run. HTML primary. Six reviewer issues remain open. Final acceptance-head CI, PR checks and deployment remain mandatory. QA owns checks; coordinator owns expected-head merge and deployment. Parallel reads, single writer; no delegated agents.
