@@ -215,7 +215,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 12 — Sovereign RAG Systems (Week 12)
 
-[Read Module 12](chapters/12-sovereign-rag-systems.md). Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.
+[Read Module 12](chapters/12-sovereign-rag-systems.md). Educationally released under v4.2; independent assessment and manual accessibility review pending.
 
 12.1 Retrieval-augmented generation architecture  
 12.2 Loading, parsing, chunking, embeddings, and indexing  
@@ -280,6 +280,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 **Assessment:** Five knowledge questions + one decision scenario; solutions in `assessments/solutions/15-...-solutions.md` (use the chapter slug).
 
 ### Module 16 — Cryptography, Identity & Confidential Computing (Week 16)
+
+[Read Module 16](chapters/16-cryptography-identity-confidential-computing.md). Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.
 
 16.1 Encryption at rest, in transit, and in use  
 16.2 Customer/enterprise-managed keys and custody  

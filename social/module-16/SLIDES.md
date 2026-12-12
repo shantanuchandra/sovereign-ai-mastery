@@ -8,7 +8,7 @@ At-rest, transit and in-use protection address different boundaries. An authoriz
 
 Decision: Inspect the identity-to-data path.
 
-Source/scope: RFC 9846 section 1; NIST SP 800-207; checked 28 Nov 2026.
+Source/scope: RFC 9846 section 1; NIST SP 800-207; checked 12 Dec 2026.
 
 ## 2. Who controls a customer-managed key?
 
@@ -32,7 +32,7 @@ A wrapping-key change need not replace data keys or migrate ciphertext. Old vers
 
 Decision: Define exactly which layer changes.
 
-Source/scope: AWS KMS rotation guide; checked 28 Nov 2026.
+Source/scope: AWS KMS rotation guide; checked 12 Dec 2026.
 
 ## 5. What does an attestation result decide?
 
@@ -40,7 +40,7 @@ A verifier appraises evidence under policy. Release should bind trusted, fresh r
 
 Decision: Review the verifier and release policy too.
 
-Source/scope: IETF RFC 9334, introduction and section 8.4; checked 28 Nov 2026.
+Source/scope: IETF RFC 9334, introduction and section 8.4; checked 12 Dec 2026.
 
 ## 6. Can an attested service cross this boundary?
 
