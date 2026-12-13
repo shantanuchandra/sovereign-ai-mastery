@@ -1,6 +1,6 @@
 # Module 17 — MLOps, LLMOps & Observability
 
-> **Educational draft.** Authored and sources checked: 28 November 2026. Synthetic operations lab, not a deployed model service. Independent review, production SLO validation and physical-site assurance remain NOT COMPLETED. Module 04 remains HOLD.
+> **Educational draft.** Authored 28 November 2026; primary sources rechecked 14 December 2026. Synthetic operations lab, not a deployed model service. Independent review, production SLO validation and physical-site assurance remain NOT COMPLETED. Module 04 is educationally released; independent review remains outstanding.
 
 ## 1. Executive brief
 
@@ -104,7 +104,7 @@ Set tenant budgets and capacity decisions after hard eligibility gates. Reducing
 
 **Illustrative, not an actual bank:** BANK-A runs a premises-only internal assistant. Candidate v2 improves an invented task score but exports traces and alert payloads to an external service. That known conflict blocks activation. A local collector is only a candidate remedy: operators, dashboard storage, update delivery, backups and support still require evidence.
 
-A second fictional enterprise permits an approved domestic managed service, with specifically authorized support and telemetry paths. Its eligible architectures differ because the contractual assumptions differ. This is not a determination of UAE, Saudi, DIFC or ADGM legal applicability. Keep Module 04 HOLD, qualified privacy/legal review and real provider terms separate from the architecture exercise.
+A second fictional enterprise permits an approved domestic managed service, with specifically authorized support and telemetry paths. Its eligible architectures differ because the contractual assumptions differ. This is not a determination of UAE, Saudi, DIFC or ADGM legal applicability. Keep outstanding independent Module 04 review, qualified privacy/legal review and real provider terms separate from the architecture exercise.
 
 ## 6. Hands-on lab: release and observe a bounded fixture
 
@@ -175,7 +175,7 @@ Version the complete bundle, preserve current authorization, and keep registrati
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-Brief exact extracts checked 28 November 2026. Interpretations are course analysis; product documentation describes features rather than a customer deployment or independent assurance.
+Brief exact extracts rechecked 14 December 2026. Interpretations are course analysis; product documentation describes features rather than a customer deployment or independent assurance.
 
 | Claim | Exact short extract | Primary source / pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -184,10 +184,10 @@ Brief exact extracts checked 28 November 2026. Interpretations are course analys
 | C3 | “inadvertently capturing sensitive or personal information” | OpenTelemetry, handling-sensitive-data introduction[^telemetry] | Telemetry needs privacy review; no verified local configuration |
 | C4 | “specify a target level for the reliability of your service” | Google SRE workbook, Implementing SLOs introduction[^slo] | Target definition; course 95% example is invented |
 
-[^registry]: MLflow project, *MLflow Model Registry*, latest documentation, introduction and registry workflow, https://mlflow.org/docs/latest/ml/model-registry/. Verified: 2026-11-28; publication date/version not established from page. No MLflow deployment is performed.
-[^deployment]: Kubernetes project, *Deployments*, Rolling Back a Deployment, https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment. Verified: 2026-11-28. Live documentation, no fixed software version tested; lab is not Kubernetes.
-[^telemetry]: OpenTelemetry project, *Handling sensitive data*, introduction and guidance, https://opentelemetry.io/docs/security/handling-sensitive-data/. Verified: 2026-11-28; publication date not established. General guidance, not legal applicability or configuration assurance.
-[^slo]: Steven Thurgood and David Ferguson with Alex Hidalgo and Betsy Beyer, Google, *The Site Reliability Workbook*, Implementing SLOs, 2018, https://sre.google/workbook/implementing-slos/. Verified: 2026-11-28. Operational framework; synthetic target/window are course assumptions.
+[^registry]: MLflow project, *MLflow Model Registry*, latest documentation, introduction and registry workflow, https://mlflow.org/docs/latest/ml/model-registry/. Verified: 2026-12-14; publication date/version not established from page. No MLflow deployment is performed.
+[^deployment]: Kubernetes project, *Deployments*, Rolling Back a Deployment, https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment. Verified: 2026-12-14. Live documentation, no fixed software version tested; lab is not Kubernetes.
+[^telemetry]: OpenTelemetry project, *Handling sensitive data*, introduction and guidance, https://opentelemetry.io/docs/security/handling-sensitive-data/. Verified: 2026-12-14; publication date not established. General guidance, not legal applicability or configuration assurance.
+[^slo]: Steven Thurgood and David Ferguson with Alex Hidalgo and Betsy Beyer, Google, *The Site Reliability Workbook*, Implementing SLOs, 2018, https://sre.google/workbook/implementing-slos/. Verified: 2026-12-14. Operational framework; synthetic target/window are course assumptions.
 
 ## 14. Website, social derivative and next steps
 

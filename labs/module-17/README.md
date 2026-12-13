@@ -11,7 +11,7 @@ python3 labs/module-17/release_ops.py
 python3 -m unittest discover -s labs/module-17 -p 'test_*.py' -v
 ```
 
-The [candidate replay record](observed-operations-run.json) updates release identifiers for the new manifest schema; exact replay verification is pending CI. The [historical observed record](observed-operations-run-2026-11-28.json) is preserved. Run the first command to verify the new record. It records two activated synthetic bundles, ten admitted tenant-a requests, nine good events, 90% observed success versus a fictional 95% target, a rechecked previous release activated and external-trace deployment denied. No actual model quality is measured.
+The [candidate replay record](observed-operations-run.json) updates release identifiers for the new manifest schema; exact replay verification passed in package workflow 49128341485 at source 89065ca48987069eff64d261e5a88c996d90ff46. The [historical observed record](observed-operations-run-2026-11-28.json) is preserved. Run the first command to verify the new record. It records two activated synthetic bundles, ten admitted tenant-a requests, nine good events, 90% observed success versus a fictional 95% target, a rechecked previous release activated and external-trace deployment denied. No actual model quality is measured.
 
 ## Trace the controls
 

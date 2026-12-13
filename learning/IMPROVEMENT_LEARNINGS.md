@@ -2257,3 +2257,8 @@ Exact main 2918320541c56f362562e9ad8ef370dd4e244836 Pages 49057017586 and Studio
 ## Module 17 social boundary alignment | 2026-12-13
 
 Pinned 4b184b9c63afe06e85c22a878cfa50e84e4eb5ae: package 49074808687 and reconciliation 49074808690 completed successfully. Corrected obsolete Module 04 HOLD wording and added the explicit denied-attempt veto to the LinkedIn post. No new primary-source retrieval, independent review or local execution in this run. Six reviewer issues retained. Next: verify issuer extracts, complete separate technical and editorial reviews and retest exact head before acceptance. Parallel reads, single writer, no delegated agents.
+
+
+## Module 17 source refresh and educational review reconciliation | 2026-12-14
+
+Pinned 89065ca48987069eff64d261e5a88c996d90ff46 package 49128341485 and parity 49128340650 SUCCESS. Package job 151125280076 confirms labs/replay, build, assessment separation, reader and social/PDF checks. Four exact issuer extracts rechecked 14 December. Corrected obsolete HOLD and pending replay wording, aligned question slides with denied-attempt veto, improved rubric readability; recorded separate same-model technical and editorial addenda. Recovered base tree via Git commit endpoint, not normalized commit response. No local execution, delegated agents, manual AT/PDF order, legal/security/scoring independence or physical assurance. Six reviewer issues retained. QA owns correction-head CI; coordinator owns acceptance and release. Next: check new exact-head workflows and remaining asset contracts, then conditional educational acceptance and PR.

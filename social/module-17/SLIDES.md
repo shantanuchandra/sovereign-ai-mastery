@@ -12,7 +12,7 @@ Source/scope: MLflow registry documentation; course release design.
 
 ## 2. Can a green gate override an external trace path?
 
-BANK-A is fictional and its physical-premises rule covers protected derivatives. A good task score cannot authorize the prohibited destination.
+Fictional BANK-A requires all protected derivatives on its named site and no network. Allowed or denied network attempts block release, regardless of task score.
 
 Decision: Keep BLOCKED separate from missing evidence.
 
@@ -32,7 +32,7 @@ Inspect producer fields, exceptions, collectors, alerts, support, dashboards and
 
 Decision: Minimize fields and verify destinations and operators.
 
-Source/scope: OpenTelemetry sensitive-data guidance; checked 28 Nov 2026.
+Source/scope: OpenTelemetry sensitive-data guidance; checked 14 Dec 2026.
 
 ## 5. What does nine of ten actually mean?
 
@@ -56,7 +56,7 @@ A previous bundle may be revoked or incompatible. Kubernetes deployment rollback
 
 Decision: Recheck eligibility and test actual recovery separately.
 
-Source/scope: Kubernetes Deployment rollback docs; checked 28 Nov 2026.
+Source/scope: Kubernetes Deployment rollback docs; checked 14 Dec 2026.
 
 ## 8. Who owns the next verified decision?
 
