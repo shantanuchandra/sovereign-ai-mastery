@@ -194,3 +194,8 @@ Brief exact extracts checked 28 November 2026. Interpretations are course analys
 Read the [lab](../labs/module-17/README.md), [operating model](../labs/module-17/OPERATING_MODEL.md), [eight-question carousel](../social/module-17/CAROUSEL.html), [portrait PDF](../social/module-17/QUESTIONS.pdf) and [post draft](../social/module-17/POST.md). HTML is preferred; the PDF is untagged. Same-author audits document development checks and independent/manual gaps.
 
 Use the [Architecture & Learning Studio](../learning/index.html) to carry release identity, observability destinations, tenant objectives and recovery gaps into an exported teaching architecture. Its deterministic recommendations cannot verify an actual service, key custody, compliance or physical boundary. Next: Module 18 Resilience, Audit & Vendor Exit.
+
+
+### Draft clarification: release-bound premises and attempted routes
+
+In the fictional BANK-A exercise, ON_PREMISES means the named BANK-A site, not merely a country or enterprise. The digest binds the site and an explicit attempted-network inventory covering every artifact category. A denied or allowed network attempt is BLOCKED even when sibling evidence is incomplete. No network attempt can count as successful application operation in this physical air-gap scenario. Missing declarations remain UNVERIFIED. These are synthetic metadata assertions, not network inspection. Security owns route evidence, platform owns the immutable release contract, and QA owns the adverse retests.

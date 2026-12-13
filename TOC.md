@@ -281,7 +281,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 16 — Cryptography, Identity & Confidential Computing (Week 16)
 
-[Read Module 16](chapters/16-cryptography-identity-confidential-computing.md). Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending.
+[Read Module 16](chapters/16-cryptography-identity-confidential-computing.md). Educationally released under v4.2; independent assessment and manual accessibility review pending.
 
 16.1 Encryption at rest, in transit, and in use  
 16.2 Customer/enterprise-managed keys and custody  
@@ -296,6 +296,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 **Assessment:** Five knowledge questions + one decision scenario; solutions in `assessments/solutions/16-...-solutions.md` (use the chapter slug).
 
 ### Module 17 — MLOps, LLMOps & Observability (Week 17)
+
+[Read Module 17](chapters/17-mlops-llmops-observability.md). Educational draft; publication and independent validation pending.
 
 17.1 Model versioning and registry governance  
 17.2 CI/CD, release gates, and controlled deployments  

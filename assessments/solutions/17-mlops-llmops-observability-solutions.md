@@ -1,6 +1,6 @@
 # Module 17 facilitator solutions
 
-Educational draft, 28 November 2026. Keep outside the public reader. Same-author rubric; independent assessment review NOT COMPLETED. Module04 HOLD remains. Total 40 points, distinct from the PM operating model's20points. Accept equivalent reasoned answers with explicit assumptions; fluency without evidence does not earn control points.
+Educational draft, 28 November 2026. Keep outside the public reader. Same-author rubric; independent assessment review NOT COMPLETED. Module 04 is educationally released; independent review remains outstanding. Total 40 points, distinct from the PM operating model's20points. Accept equivalent reasoned answers with explicit assumptions; fluency without evidence does not earn control points.
 
 ## Q1. Complete release identity (5 points)
 
@@ -31,3 +31,6 @@ Changing the SLO cannot authorize data export. Revokedv1 is ineligible for rollb
 ## Independent review prompt
 
 Check scoring balance and source fidelity; challenge whether the answers distinguish quality, availability, admissibility, declaration and actual operation. Find any case where missing telemetry becomes100%, a mutable alias bypasses evidence, rollback revives a revoked permission, or a good aggregate score overrides a hard boundary. Save actual reviewer identity/model/date/output; do not label this key independently approved.
+
+
+For Q6, either an allowed or denied prohibited network attempt is a hard conflict in the fictional physical air-gap case. Do not award control credit for blocked egress being characterized as successful operation. Require the named site and complete derivative/attempt inventory; preserve known conflicts despite missing sibling evidence.

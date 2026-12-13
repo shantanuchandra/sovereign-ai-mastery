@@ -1,6 +1,6 @@
 # LLMOps operating model and rollout checklist
 
-Module 17 PM deliverable. Course-authored 20-point rubric, separate from the 40-point knowledge check. Educational draft, 28 November 2026. BANK-A is fictional; no production approval, legal applicability or physical deployment is asserted. Module 04 remains HOLD.
+Module 17 PM deliverable. Course-authored 20-point rubric, separate from the 40-point knowledge check. Educational draft, 28 November 2026. BANK-A is fictional; no production approval, legal applicability or physical deployment is asserted. Module 04 is educationally released; independent review remains outstanding.
 
 ## Decision brief
 
@@ -48,3 +48,6 @@ Specify units collected, token-measurement method, tenant fairness/quotas, CPU/G
 Award 0–4 each for complete immutable bundle and role separation; scoped gates/evidence/status; correct tenant indicators and failure semantics; telemetry/boundary/incident/recovery design; resource model with accountable dated rollout/retest. Total20. Explain each awarded point. Missing qualified independent/production review remains an explicit approval gap regardless of score.
 
 Choose BLOCKED for any known hard conflict, UNVERIFIED for missing required evidence and only a bounded conditional review recommendation when declared/tested requirements pass. The lab result is DECLARED_ONLY. No numerical score overrides the physical boundary or supplies external assurance. Carry the record into Module18 resilience/audit/vendor exit and the capstone.
+
+
+For fictional BANK-A, bind the exact named premises and all artifact categories to the release, plus a complete attempted-network inventory. Both ALLOWED and DENIED attempts violate the physical air-gap rule; incomplete evidence cannot authorize activation. Security owns path evidence; platform owns the release binding and QA owns adverse retests.

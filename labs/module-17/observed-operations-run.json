@@ -18,32 +18,32 @@
   },
   "rollback_succeeded": true,
   "external_trace_deployment_denied": true,
-  "active_release": "c8758b992838a0b0711312d4552ce22b561a20425461ae02e143c1edac16f123",
+  "active_release": "5b4412cf8a86059de5d95bacef06540307967e9f85396fdf1a708c1815fc81d0",
   "events": [
     {
       "kind": "approval",
-      "release": "c8758b992838a0b0711312d4552ce22b561a20425461ae02e143c1edac16f123",
+      "release": "5b4412cf8a86059de5d95bacef06540307967e9f85396fdf1a708c1815fc81d0",
       "decision": "DECLARED_ONLY"
     },
     {
       "kind": "deploy",
-      "release": "c8758b992838a0b0711312d4552ce22b561a20425461ae02e143c1edac16f123",
+      "release": "5b4412cf8a86059de5d95bacef06540307967e9f85396fdf1a708c1815fc81d0",
       "decision": "ACTIVATED"
     },
     {
       "kind": "approval",
-      "release": "b1b2aed17dcb22dd74036b8438b96ea145a1f299f1e2cc0e5e51efaa255015cf",
+      "release": "78e066d3c1d21d906674109c76daf965b5ecdf6f29906a8b779debde659acd29",
       "decision": "DECLARED_ONLY"
     },
     {
       "kind": "deploy",
-      "release": "b1b2aed17dcb22dd74036b8438b96ea145a1f299f1e2cc0e5e51efaa255015cf",
+      "release": "78e066d3c1d21d906674109c76daf965b5ecdf6f29906a8b779debde659acd29",
       "decision": "ACTIVATED"
     },
     {
       "kind": "request",
       "tenant": "tenant-a",
-      "release": "b1b2aed17dcb22dd74036b8438b96ea145a1f299f1e2cc0e5e51efaa255015cf",
+      "release": "78e066d3c1d21d906674109c76daf965b5ecdf6f29906a8b779debde659acd29",
       "ok": true,
       "latency_ms": 100,
       "tokens": 20
@@ -51,7 +51,7 @@
     {
       "kind": "request",
       "tenant": "tenant-a",
-      "release": "b1b2aed17dcb22dd74036b8438b96ea145a1f299f1e2cc0e5e51efaa255015cf",
+      "release": "78e066d3c1d21d906674109c76daf965b5ecdf6f29906a8b779debde659acd29",
       "ok": true,
       "latency_ms": 100,
       "tokens": 20
@@ -59,7 +59,7 @@
     {
       "kind": "request",
       "tenant": "tenant-a",
-      "release": "b1b2aed17dcb22dd74036b8438b96ea145a1f299f1e2cc0e5e51efaa255015cf",
+      "release": "78e066d3c1d21d906674109c76daf965b5ecdf6f29906a8b779debde659acd29",
       "ok": true,
       "latency_ms": 100,
       "tokens": 20
@@ -67,7 +67,7 @@
     {
       "kind": "request",
       "tenant": "tenant-a",
-      "release": "b1b2aed17dcb22dd74036b8438b96ea145a1f299f1e2cc0e5e51efaa255015cf",
+      "release": "78e066d3c1d21d906674109c76daf965b5ecdf6f29906a8b779debde659acd29",
       "ok": true,
       "latency_ms": 100,
       "tokens": 20
@@ -75,7 +75,7 @@
     {
       "kind": "request",
       "tenant": "tenant-a",
-      "release": "b1b2aed17dcb22dd74036b8438b96ea145a1f299f1e2cc0e5e51efaa255015cf",
+      "release": "78e066d3c1d21d906674109c76daf965b5ecdf6f29906a8b779debde659acd29",
       "ok": true,
       "latency_ms": 100,
       "tokens": 20
@@ -83,7 +83,7 @@
     {
       "kind": "request",
       "tenant": "tenant-a",
-      "release": "b1b2aed17dcb22dd74036b8438b96ea145a1f299f1e2cc0e5e51efaa255015cf",
+      "release": "78e066d3c1d21d906674109c76daf965b5ecdf6f29906a8b779debde659acd29",
       "ok": true,
       "latency_ms": 100,
       "tokens": 20
@@ -91,7 +91,7 @@
     {
       "kind": "request",
       "tenant": "tenant-a",
-      "release": "b1b2aed17dcb22dd74036b8438b96ea145a1f299f1e2cc0e5e51efaa255015cf",
+      "release": "78e066d3c1d21d906674109c76daf965b5ecdf6f29906a8b779debde659acd29",
       "ok": true,
       "latency_ms": 100,
       "tokens": 20
@@ -99,7 +99,7 @@
     {
       "kind": "request",
       "tenant": "tenant-a",
-      "release": "b1b2aed17dcb22dd74036b8438b96ea145a1f299f1e2cc0e5e51efaa255015cf",
+      "release": "78e066d3c1d21d906674109c76daf965b5ecdf6f29906a8b779debde659acd29",
       "ok": true,
       "latency_ms": 100,
       "tokens": 20
@@ -107,7 +107,7 @@
     {
       "kind": "request",
       "tenant": "tenant-a",
-      "release": "b1b2aed17dcb22dd74036b8438b96ea145a1f299f1e2cc0e5e51efaa255015cf",
+      "release": "78e066d3c1d21d906674109c76daf965b5ecdf6f29906a8b779debde659acd29",
       "ok": true,
       "latency_ms": 100,
       "tokens": 20
@@ -115,24 +115,24 @@
     {
       "kind": "request",
       "tenant": "tenant-a",
-      "release": "b1b2aed17dcb22dd74036b8438b96ea145a1f299f1e2cc0e5e51efaa255015cf",
+      "release": "78e066d3c1d21d906674109c76daf965b5ecdf6f29906a8b779debde659acd29",
       "ok": false,
       "latency_ms": 100,
       "tokens": 20
     },
     {
       "kind": "rollback",
-      "release": "c8758b992838a0b0711312d4552ce22b561a20425461ae02e143c1edac16f123",
+      "release": "5b4412cf8a86059de5d95bacef06540307967e9f85396fdf1a708c1815fc81d0",
       "decision": "ACTIVATED"
     },
     {
       "kind": "approval",
-      "release": "d22aefddcf91f76203532d12a62fc111955bd05186f9611eca00b0d298e44fff",
+      "release": "9c44494b371b1feb52c9fee1598b4dbbc6795d47f69006df944565a4cf2a7122",
       "decision": "BLOCKED"
     },
     {
       "kind": "deploy",
-      "release": "d22aefddcf91f76203532d12a62fc111955bd05186f9611eca00b0d298e44fff",
+      "release": "9c44494b371b1feb52c9fee1598b4dbbc6795d47f69006df944565a4cf2a7122",
       "decision": "DENIED",
       "boundary": "BLOCKED"
     }
