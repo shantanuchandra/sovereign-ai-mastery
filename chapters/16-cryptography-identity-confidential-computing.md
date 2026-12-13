@@ -1,14 +1,14 @@
 # Module 16 — Cryptography, Identity & Confidential Computing
 
-**Educational draft · Week 16 · Last verified: 28 November 2026.** Decide who can cause protected data to become usable, through which identities, keys and administrative paths. An encrypted dataset can still be accessible to an overprivileged application or support operator. A confidential VM can still run outside the permitted physical site. Product, security and platform owners should approve these dimensions separately, with tested recovery and revocation.
+**Educational draft · Week 16 · Last verified: 12 December 2026.** Decide who can cause protected data to become usable, through which identities, keys and administrative paths. An encrypted dataset can still be accessible to an overprivileged application or support operator. A confidential VM can still run outside the permitted physical site. Product, security and platform owners should approve these dimensions separately, with tested recovery and revocation.
 
-**Outcome:** produce a key-custody and privileged-access review covering the complete AI lifecycle. The local exercise implements real Python policy checks and simulated key-version changes. It performs no encryption, authentication, attestation or hardware isolation. Module 04 remains HOLD; this technical chapter does not resolve legal applicability.
+**Outcome:** produce a key-custody and privileged-access review covering the complete AI lifecycle. The local exercise implements real Python policy checks and simulated key-version changes. It performs no encryption, authentication, attestation or hardware isolation. Independent legal review remains pending; this technical chapter does not resolve legal applicability.
 
 ## 1. Learning outcomes and prerequisite decisions
 
 By the end, distinguish encryption at rest, in transit and in use; describe custody beyond a customer-managed label; separate administration from data use; design identity and privileged-support restrictions; and specify evidence for attestation-based release. Diagnose rotation that leaves old data readable, then decide whether that behavior is required recovery or an unresolved compromise.
 
-Prerequisites: [Module 03 control planes](03-enterprise-sovereignty-requirements-strategy.md), [Module 14 action authorization](14-agents-apis-enterprise-integrations.md) and Module 15 threat modeling. Carry forward a named subject, protected artifacts, approved operators and recovery boundary. Our **fictional BANK-A** requires every protected artifact and operational dependency to remain at its physical site, with on-site operators and controlled offline media. This is a scenario rule, not a UAE banking requirement.
+Prerequisites: [Module 03 control planes](03-enterprise-sovereignty-requirements-strategy.md), [Module 14 action authorization](14-agents-apis-enterprise-integrations.md) and [Module 15 threat modeling](15-ai-security-threat-modeling.md). Carry forward a named subject, protected artifacts, approved operators and recovery boundary. Our **fictional BANK-A** requires every protected artifact and operational dependency to remain at its physical site, with on-site operators and controlled offline media. This is a scenario rule, not a UAE banking requirement.
 
 ## 2. Taxonomy and ontology contribution
 
@@ -104,7 +104,7 @@ For BANK-A, remote support or an external diagnostic upload is a hard conflict. 
 
 Write each claim as a falsifiable proposition with artifact, actor, operation, boundary and time. For example: a current tenant-A reader with clearance two can inspect A-doc metadata; a tenant-B principal, revoked reader or key administrator without reader authority cannot. Retest after policy, role, key-version or support changes. Tests should include successful authorized work as well as denials, so an unusable system does not appear secure merely by refusing everything.
 
-Keep evidence states separate. Missing evidence is UNVERIFIED; a known protected external path is BLOCKED; favorable uninspected declarations are DECLARED_ONLY. For the lab those states concern a fixture inventory, not measured placement. Production approval additionally requires observed technical tests, reviewed operational procedures and accountable independent decisions where specified. A numerical score never changes an unresolved hard conflict.
+Keep evidence states separate. Missing evidence is UNVERIFIED; a known protected external path is BLOCKED; favorable uninspected declarations are DECLARED_ONLY. For the lab those states concern a fixture inventory, not measured placement. The fixture requires the explicit named site and an exact per-category route-attempt inventory. Both denied and allowed network attempts are hard conflicts, even with incomplete placement evidence; unknown or extra clean entries remain UNVERIFIED. These are synthetic declarations, not observed network traffic. Application authorization denial is distinct from attempted network egress. Production approval additionally requires observed technical tests, reviewed operational procedures and accountable independent decisions where specified. A numerical score never changes an unresolved hard conflict.
 
 For cryptographic verification, request actual configuration, accepted protocol versions, key inventory and access logs, recovery drills, attestation appraisal records where applicable, revocation timings and denied-path evidence. Establish source, integrity, freshness and owner for each record. Avoid raw prompt/key exposure in the verification process itself. Redacted metadata can remain sensitive and requires its own access and retention policy.
 
@@ -112,7 +112,7 @@ For cryptographic verification, request actual configuration, accepted protocol 
 
 **Illustrative case:** BANK-A considers a local key service with on-site custodians, an external customer-managed service, and an external confidential-computing service. The first is eligible for further investigation, not automatically approved. The other two conflict with the unchanged physical-site and operator requirements. Encryption strength or attestation cannot remove that conflict.
 
-A fictional multinational permits designated managed infrastructure and approved support under its own reviewed policy. Its comparison may include the external candidates after inspecting actual deployment, identity, custody, lifecycle and recovery evidence. This is an explicit change of assumptions; no UAE, Saudi, DIFC, ADGM or other legal permission is inferred. Qualified applicability review stays open alongside Module 04 HOLD.
+A fictional multinational permits designated managed infrastructure and approved support under its own reviewed policy. Its comparison may include the external candidates after inspecting actual deployment, identity, custody, lifecycle and recovery evidence. This is an explicit change of assumptions; no UAE, Saudi, DIFC, ADGM or other legal permission is inferred. Qualified applicability review stays open. Module 04 educational release does not establish legal applicability or independent assurance.
 
 ## 6. Hands-on lab: inspect authority and version lifecycle
 
@@ -124,6 +124,8 @@ python3 -m unittest discover -s labs/module-16 -p 'test_*.py' -v
 ```
 
 Expected: administrator and cross-tenant reads denied; reader access allowed; a two-custodian version change allowed; the old record still points to version one; replay and support read denied. The [retained actual run](../labs/module-16/observed-custody-run.json) records seven attempts. Acceptance includes adversarial changes to clearance, roles, expiry, approvals, policy/key revision, boundary and audit availability. No encryption or decrypted value is produced. Key rotation is metadata simulation, not cryptographic evidence.
+
+The trusted fixture clock rejects backward movement within the process. Each registered rotation approval binds issuance and expiry and may be used only within that interval. Media review requires literal Boolean true, not numeric or string equivalents. These checks are synthetic policy metadata, not a production time or authentication service.
 
 ## 7. The AI PM decision playbook
 
@@ -179,7 +181,7 @@ Follow the path to usable data and the path that changes access. Keep data use, 
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-Brief exact extracts checked 28 November 2026. Interpretation is course analysis; vendor descriptions are not independent deployment evidence. No legal obligation or product eligibility is claimed.
+Brief exact extracts checked 12 December 2026. Interpretation is course analysis; vendor descriptions are not independent deployment evidence. No legal obligation or product eligibility is claimed.
 
 | Claim | Exact short extract | Primary source / pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -190,15 +192,15 @@ Brief exact extracts checked 28 November 2026. Interpretation is course analysis
 | C5 | “hardware-based trusted execution environment (TEE)” | Google overview, introduction[^tee] | Provider description; configuration and broader boundary need review |
 | C6 | “no implicit trust granted to assets or user accounts” | NIST SP 800-207, abstract[^zero] | Local placement alone is insufficient authority |
 
-[^tls]: Rescorla / IETF, *The Transport Layer Security (TLS) Protocol Version 1.3*, RFC 9846, July 2026, section 1, https://www.rfc-editor.org/info/rfc9846/. Verified: 2026-11-28. Obsoletes RFC 8446; no TLS implementation is tested here.
-[^keys]: Barker / NIST, *Recommendation for Key Management: Part 1 – General*, SP 800-57 Part 1 Rev. 5, May 2020, abstract and publication landing page, https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final. Verified: 2026-11-28. Guidance rather than a local implementation audit.
-[^rotation]: Amazon Web Services, *Rotate AWS KMS keys*, Developer Guide, opening rotation note and How key rotation works, https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html. Verified: 2026-11-28; publication date not established. Provider-specific semantics; no AWS resource was created.
-[^rats]: Birkholz, Thaler, Richardson, Smith and Pan / IETF, *Remote ATtestation procedureS (RATS) Architecture*, RFC 9334, January 2023, introduction and sections 8.4/10, https://www.rfc-editor.org/info/rfc9334/. Verified: 2026-11-28. Informational architecture; no hardware evidence was collected.
-[^tee]: Google Cloud, *Confidential Computing overview*, introduction and Impact of confidential computing on trust boundaries, page updated 10 November 2026, https://docs.cloud.google.com/confidential-computing/docs/confidential-computing-overview. Verified: 2026-11-28. Provider documentation; CPU/GPU/configuration scope and residual trust require separate review.
-[^zero]: Rose, Borchert, Mitchell and Connelly / NIST, *Zero Trust Architecture*, SP 800-207, August 2020, abstract, https://csrc.nist.gov/pubs/sp/800/207/final. Verified: 2026-11-28. Architecture guidance, not proof of the lab's authentication.
+[^tls]: Rescorla / IETF, *The Transport Layer Security (TLS) Protocol Version 1.3*, RFC 9846, July 2026, section 1, https://www.rfc-editor.org/info/rfc9846/. Verified: 2026-12-12. Obsoletes RFC 8446; no TLS implementation is tested here.
+[^keys]: Barker / NIST, *Recommendation for Key Management: Part 1 – General*, SP 800-57 Part 1 Rev. 5, May 2020, abstract and publication landing page, https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final. Verified: 2026-12-12. Guidance rather than a local implementation audit.
+[^rotation]: Amazon Web Services, *Rotate AWS KMS keys*, Developer Guide, opening rotation note and How key rotation works, https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html. Verified: 2026-12-12; publication date not established. Provider-specific semantics; no AWS resource was created.
+[^rats]: Birkholz, Thaler, Richardson, Smith and Pan / IETF, *Remote ATtestation procedureS (RATS) Architecture*, RFC 9334, January 2023, introduction and sections 8.4/10, https://www.rfc-editor.org/info/rfc9334/. Verified: 2026-12-12. Informational architecture; no hardware evidence was collected.
+[^tee]: Google Cloud, *Confidential Computing overview*, introduction and Impact of confidential computing on trust boundaries, page updated 10 December 2026, https://docs.cloud.google.com/confidential-computing/docs/confidential-computing-overview. Verified: 2026-12-12. Provider documentation; CPU/GPU/configuration scope and residual trust require separate review.
+[^zero]: Rose, Borchert, Mitchell and Connelly / NIST, *Zero Trust Architecture*, SP 800-207, August 2020, abstract, https://csrc.nist.gov/pubs/sp/800/207/final. Verified: 2026-12-12. Architecture guidance, not proof of the lab's authentication.
 
 ## 14. Website, social derivative and next steps
 
-Use the [lab](../labs/module-16/README.md), [custody review](../labs/module-16/CUSTODY_REVIEW.md), [eight-question carousel](../social/module-16/CAROUSEL.html), [portrait PDF](../social/module-16/QUESTIONS.pdf) and [post draft](../social/module-16/POST.md). HTML is preferred; the PDF is untagged. Same-author technical/editorial audits document tested behavior and remaining independent/manual review.
+Use the [lab](../labs/module-16/README.md), [custody review](../labs/module-16/CUSTODY_REVIEW.md), [eight-question carousel](../social/module-16/CAROUSEL.html), [portrait PDF](../social/module-16/QUESTIONS.pdf) and [post draft](../social/module-16/POST.md). HTML is primary; the PDF is untagged and its reading order and assistive-technology usability have not been independently verified. Same-author technical/editorial audits document tested behavior and remaining independent/manual review.
 
 The [Architecture & Learning Studio](../learning/index.html) supplies deterministic teaching guidance. Add custody, identity and attestation evidence gaps to its exported architecture; a generated plan cannot prove actual protection or compliance. Next: Module 17 MLOps, LLMOps & Observability.

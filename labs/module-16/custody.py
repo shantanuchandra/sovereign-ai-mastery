@@ -14,15 +14,22 @@ def boundary_state(declaration):
     conflicts = any(declaration.get(k) not in (None, 'BANK-A') for k in ARTIFACTS)
     conflicts |= declaration.get('operators') not in (None, 'onsite')
     conflicts |= declaration.get('network') not in (None, 'offline')
-    conflicts |= declaration.get('media_reviewed') not in (None, True)
+    conflicts |= declaration.get('media_reviewed') is not None and declaration.get('media_reviewed') is not True
+    attempts = declaration.get('route_attempts')
+    conflicts |= declaration.get('site') not in (None, 'BANK-A')
+    conflicts |= isinstance(attempts, dict) and any(v in ('denied', 'allowed') for v in attempts.values())
     if conflicts:
         return 'BLOCKED'
-    if any(declaration.get(k) is None for k in ARTIFACTS + ('operators','network','media_reviewed')):
+    if any(declaration.get(k) is None for k in ARTIFACTS + ('site','operators','network','media_reviewed')):
+        return 'UNVERIFIED'
+    if not isinstance(attempts, dict) or set(attempts) != set(ARTIFACTS) or any(v != 'none' for v in attempts.values()):
+        return 'UNVERIFIED'
+    if set(declaration) != set(ARTIFACTS + ('site','operators','network','media_reviewed','route_attempts')):
         return 'UNVERIFIED'
     return 'DECLARED_ONLY'
 
 def local_declaration():
-    return dict.fromkeys(ARTIFACTS, 'BANK-A') | {'operators':'onsite','network':'offline','media_reviewed':True}
+    return dict.fromkeys(ARTIFACTS, 'BANK-A') | {'site':'BANK-A','operators':'onsite','network':'offline','media_reviewed':True,'route_attempts':dict.fromkeys(ARTIFACTS,'none')}
 
 class Denied(Exception):
     pass
@@ -48,8 +55,15 @@ class CustodyGate:
         self.grants = {}
         self.counter = 0
         self.lock = threading.RLock()
+        self._last_clock = -1
 
     def _actor(self, session, now):
+        # now is a trusted synthetic clock input, not a request-controlled claim.
+        if type(now) is not int or now < 0 or now < self._last_clock:
+            raise Denied('IDENTITY')
+        self._last_clock = now
+        if not isinstance(session, str):
+            raise Denied('IDENTITY')
         actor = self.sessions.get(session)
         user = self.users.get(actor)
         if not user or not user['active'] or now >= user['expires']:
@@ -71,6 +85,8 @@ class CustodyGate:
         with self.lock:
             self._ready()
             actor, user = self._actor(session, now)
+            if not isinstance(resource, str):
+                raise Denied('PERMISSION')
             item = self.resources.get(resource)
             if not item or item['tenant'] != user['tenant'] or 'reader' not in user['roles'] or user['clearance'] < item['classification']:
                 raise Denied('PERMISSION')
@@ -84,6 +100,8 @@ class CustodyGate:
         with self.lock:
             self._ready()
             actor, user = self._actor(session, now)
+            if not isinstance(key_id, str) or type(expected_revision) is not int or expected_revision < 1:
+                raise Denied('KEY_OR_REVISION')
             key = self.keys.get(key_id)
             if not key or key['tenant'] != user['tenant'] or 'custodian' not in user['roles']:
                 raise Denied('APPROVER')
@@ -91,22 +109,24 @@ class CustodyGate:
                 raise Denied('STALE_OR_TTL')
             self.counter += 1
             grant_id = 'fixture-grant-' + str(self.counter)
-            self.grants[grant_id] = {'actor':actor,'key':key_id,'revision':expected_revision,'policy':self.policy_revision,'expires':now+ttl,'used':False}
+            self.grants[grant_id] = {'actor':actor,'key':key_id,'revision':expected_revision,'policy':self.policy_revision,'issued':now,'expires':now+ttl,'used':False}
             return grant_id
 
     def rotate(self, session, key_id, expected_revision, approvals, now=100):
         with self.lock:
             self._ready()
             actor, user = self._actor(session, now)
+            if not isinstance(key_id, str) or type(expected_revision) is not int or expected_revision < 1:
+                raise Denied('KEY_OR_REVISION')
             key = self.keys.get(key_id)
             if not key or key['tenant'] != user['tenant'] or 'key-admin' not in user['roles']:
                 raise Denied('ADMIN')
             if key['revision'] != expected_revision:
                 raise Denied('STALE_REVISION')
-            if not isinstance(approvals, (list,tuple)) or len(approvals) != 2 or len(set(approvals)) != 2:
+            if not isinstance(approvals, (list,tuple)) or len(approvals) != 2 or any(not isinstance(g, str) for g in approvals) or len(set(approvals)) != 2:
                 raise Denied('TWO_APPROVALS')
             grants = [self.grants.get(g) for g in approvals]
-            if any(not g or g['used'] or now >= g['expires'] or g['key'] != key_id or g['revision'] != expected_revision or g['policy'] != self.policy_revision for g in grants):
+            if any(not g or g['used'] or not g['issued'] <= now < g['expires'] or g['key'] != key_id or g['revision'] != expected_revision or g['policy'] != self.policy_revision for g in grants):
                 raise Denied('GRANT')
             approvers = {g['actor'] for g in grants}
             if len(approvers) != 2 or actor in approvers:

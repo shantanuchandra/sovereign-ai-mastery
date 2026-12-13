@@ -2227,3 +2227,23 @@ Verified exact main 124cccccd8b0d6dd8adaec754c819c41f9be4ef6: Pages 48792741172 
 ## Module 15 navigation reconciliation | 2026-12-11
 
 Acceptance head a216f98b6ac65dae77cb9356d2f158a32f18f0f2 passed both exact-head push workflows 48837450972 and 48837451005. TOC inspection found the chapter link absent, not merely stale wording; restored it with conditional publication label. No new source or independent review claims. Six reviewer issues retained. QA owns final navigation-head checks; coordinator owns expected-head PR merge and deployment verification. Parallel reads, single writer, no delegated agents. Next: verify new head and PR checks before merge.
+
+
+## Module 16 custody boundary repair | 2026-12-12
+
+PR #50 merged at ddcf197f253b53558dd34c75ec3a718b7edb0c05 after all 14 exact-head premerge workflows passed; main deployment not yet verified. Module 16 draft based on merge SHA. RCA: custody declarations lacked explicit site and attempted-route evidence, and malformed grant/clock inputs could escape controlled denial. Added exact route inventory, hard veto for denied/allowed network attempts, explicit site, strict synthetic integer clock and grant shape checks; nine regression methods, aligned chapter/lab and branch CI. Platform/security own boundary contract, identity owner owns clock and grant schema, QA owns retest. No new local execution, source refresh, delegated agents or independent validation. Next: verify Module 15 deployment, Module 16 exact-head CI, assessment/social alignment and primary sources. Six reviewer issues retained.
+
+
+## Module 15 publication and Module 16 input contract repair | 2026-12-12
+
+Exact main ddcf197f253b53558dd34c75ec3a718b7edb0c05 Studio 48859108655 and Pages 48859108885 passed. Module 16 head 9c2731097f2a28d424269036d8efb98f0144454a package 48859205624 and parity 48859205272 passed. Inspection found unhashable resource/key identifiers could raise TypeError and Boolean/float revisions could compare equal to integer revisions. Added controlled denial and two regression methods, aligned PM/key with denied-route veto and reconciled obsolete Module 04 HOLD wording. Identity/platform own schema, QA owns exact-head retest. No fresh source retrieval or local execution; independent/manual/physical reviews pending. Six issues retained. Parallel reads, single writer, no delegated agents. Next: new CI, primary sources and separate reviews.
+
+
+## Module 16 source refresh and custody validity repair | 2026-12-12
+
+Pinned fe97612f3cd090a002ac46187a94f7be882a1ea9; package 48931208237 and parity 48931208259 SUCCESS. Verified Module 15 exact main release already recorded. Reopened all six Module 16 issuer HTML sources and matched extracts; Google page update 10 December 2026. TOC link already restored. Added distinct technical and editorial same-model review addenda. RCA: expiry-only grants and backwards clock allowed invalid use; numeric one compared equal to media-review true. Added trusted process clock high-water mark, approval issuance, exact Boolean media check and four adverse test methods. Synchronized chapter/lab/PM/key/social. Platform/IAM own clock/schema, QA owns retest. No new local execution, separate agents, independent or physical/manual/PDF validation. Single writer, six reviewer issues retained. Next: exact-head CI then educational acceptance and PR; merge only when required checks pass.
+
+
+## Module 16 conditional educational acceptance | 2026-12-12
+
+12 December 2026: conditional educational acceptance under v4.2 for source e2ecf7de88063b39ec43bc600a309369e0c68f1a. Exact-head package 48936702983 and parity 48936702990 completed successfully. Prior committed six-source refresh and separate author-side reviews retained; correction-head CI passed. No fresh issuer retrieval, local execution, independent assessment, physical network, real cryptography, manual AT or PDF tagging/order verification in this run. HTML primary. Six reviewer issues remain open. Final acceptance-head CI, PR checks and deployment remain mandatory. QA owns checks; coordinator owns expected-head merge and deployment. Parallel reads, single writer; no delegated agents.

@@ -4,7 +4,7 @@
 
 ## 1. Decision and boundary
 
-Record workload/outcome, subject organization, jurisdictions for qualified review, named site or permitted service boundary, protected artifacts, users/operators, recovery target, decision owner, date and version. Distinguish BANK-A's physical-site rule from the multinational's expressly changed managed-service policy. State BLOCKED conflicts before scoring.
+Record workload/outcome, subject organization, jurisdictions for qualified review, named site or permitted service boundary, protected artifacts, users/operators, recovery target, decision owner, date and version. Distinguish BANK-A's physical-site rule from the multinational's expressly changed managed-service policy. State BLOCKED conflicts before scoring. Record every lifecycle route attempt: denied and allowed network attempts both block the unchanged offline policy; missing evidence is UNVERIFIED. A denied attempt is not a successful application outcome.
 
 | Candidate | Effective data access | Key custody and policy administration | Complete operating boundary | Decision/gap owner |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ Record key unavailability behavior, offboarding, compromised data, retired versi
 
 ## 4. Privileged-access and release contract
 
-For each administrative operation specify exact resource/revision, initiator, two distinct eligible custodians where required, current policy, expiry, revocation, audit and result. State what rights support never receives and how approved access ends. For production attestation-based release specify workload/tenant/purpose binding, measurement/reference values, verifier trust, evidence freshness/nonce, result expiry, failure behavior and disconnected endorsement/update process. Mark implementation NOT COMPLETED if untested.
+For each administrative operation specify exact resource/revision, initiator, two distinct eligible custodians where required, current policy, issuance, expiry, revocation, audit and result. State what rights support never receives and how approved access ends. For production attestation-based release specify workload/tenant/purpose binding, measurement/reference values, verifier trust, evidence freshness/nonce, result expiry, failure behavior and disconnected endorsement/update process. Mark implementation NOT COMPLETED if untested.
 
 ## 5. Evidence and release register
 
@@ -41,7 +41,7 @@ For each administrative operation specify exact resource/revision, initiator, tw
 | Attestation-based release | No hardware/verifier used | None | NOT COMPLETED | Fill |
 | Key recovery and revocation | No actual cryptographic operation | None | NOT COMPLETED | Fill |
 
-Define containment, restricted operation, rejection and retest. No numerical total overrides a known external path, failed permission check or missing required independent sign-off. Keep Module 04 HOLD and qualified legal applicability review open.
+Define containment, restricted operation, rejection and retest. No numerical total overrides a known external path, failed permission check or missing required independent sign-off. Keep Module 04 independent review and qualified legal applicability review open.
 
 ## 6. Educational rubric: 20 points
 
@@ -52,3 +52,6 @@ Define containment, restricted operation, rejection and retest. No numerical tot
 - **Evidence and accountability, 4:** adverse/favorable observations, limits, states, owners and dated retest.
 
 Suggested classroom threshold 16/20 plus all required sections; this is not a legal or production threshold. A polished narrative without evidence earns no evidence points. Return the review to product, security, platform, custody and qualified privacy/legal owners with explicit unresolved decisions.
+
+
+The trusted fixture clock rejects backward movement within the process. Each registered rotation approval binds issuance and expiry and may be used only within that interval. Media review requires literal Boolean true, not numeric or string equivalents. These checks are synthetic policy metadata, not a production time or authentication service.

@@ -10,7 +10,7 @@ Can an external attested workload satisfy BANK-A’s unchanged fictional physica
 
 Read the lesson’s verified primary-source ledger and complete the key-custody and privileged-access review. What evidence would change your deployment decision?
 
-Sources checked 28 November 2026: RFC 9846 (TLS 1.3), RFC 9334 (RATS architecture), NIST SP 800-57 Part 1 Rev. 5 and SP 800-207, AWS KMS rotation guide and Google Confidential Computing overview. Full links and pinpoint sections are in the chapter. Provider documentation is not independent deployment assurance.
+Sources checked 12 December 2026: RFC 9846 (TLS 1.3), RFC 9334 (RATS architecture), NIST SP 800-57 Part 1 Rev. 5 and SP 800-207, AWS KMS rotation guide and Google Confidential Computing overview. Full links and pinpoint sections are in the chapter. Provider documentation is not independent deployment assurance.
 
 Educational draft. Fictional scenario, no private data or paid resource. Independent assessment, manual accessibility and actual cryptographic/hardware/facility assurance remain open.
 
