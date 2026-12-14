@@ -1,6 +1,6 @@
 # Module 18 synthetic restore and exit exercise
 
-Educational draft, 28 November 2026. Standard-library Python 3.11+, local synthetic data only. No production RTO/RPO, real model, physical isolation, compliance or independent audit is demonstrated. Module 04 remains HOLD.
+Educational draft, 28 November 2026. Standard-library Python 3.11+, local synthetic data only. No production RTO/RPO, real model, physical isolation, compliance or independent audit is demonstrated. Module 04 is educationally released; independent review remains outstanding.
 
 ## Run and inspect
 
@@ -11,7 +11,7 @@ python3 labs/module-18/resilience.py
 python3 -m unittest discover -s labs/module-18 -p 'test_*.py' -v
 ```
 
-Allow 60–90 minutes to inspect implementation and adverse tests, plus the distinct PM artifact. No cloud, accounts, GPU, Docker, secrets, downloads or paid resources are required. Running the first command regenerates [observed-resilience-run.json](observed-resilience-run.json). It contains actual deterministic results, not an expected-output mock. Temporary exercise files are removed on completion.
+Allow 60–90 minutes to inspect implementation and adverse tests, plus the distinct PM artifact. No cloud, accounts, GPU, Docker, secrets, downloads or paid resources are required. Running the first command regenerates [observed-resilience-run.json](observed-resilience-run.json). It retains the historical actual deterministic result from 28 November; the corrected candidate is required to reproduce it exactly. New regression outcomes are not recorded as passed until candidate CI runs. Temporary exercise files are removed on completion.
 
 ## What happens
 
@@ -19,11 +19,13 @@ Allow 60–90 minutes to inspect implementation and adverse tests, plus the dist
 
 `migrate()` imports the remaining records using parameterized inserts into a real temporary SQLite file. It compares every field and tenant identifier after reading the destination. There are two eligible records, d1 for tenant a and d3 for tenant b. `substitute()` is a deterministic list filter, returns only d1 for tenant a, and rechecks current retirement/model revocation. It is not an LLM or quality evaluation.
 
+Every operation requires a current complete declaration for fictional BANK-A-SITE, with all 17 artifact placements interpreted relative to that site and a matching attempted-network inventory. Both ALLOWED and DENIED prohibited attempts veto operation; absent entries are UNVERIFIED. Migration and substitution require an eligible prior restore, recheck current declaration and model revocation, and verify the recovered live bytes before reading or writing the destination. A failed recovery invalidates that context; rerun recovery with clean evidence rather than assuming old approval. For example, call `e.migrate(declaration())` and `e.substitute('a', decl=declaration())` after a successful restore. These are declarations, not observed physical isolation.
+
 The fixed exercise directory owns `live.json`, `backup.json`, `restore.stage` and `migration.sqlite`. The demonstration always uses a newly created temporary directory. Do not point `Exercise` at a directory containing files you want to preserve: capture and migration replace those fixed exercise filenames. The implementation is educational code, not a hardened untrusted-input file service.
 
 ## Adverse checks
 
-The 20 tests cover actual restore, current retirement, each protected artifact routed externally, missing paths, conflict dominance, operator/connectivity/media conflicts, unknown declarations, tampered bytes, missing backup, incompatible schema despite matching checksum, duplicate IDs, revoked models despite missing boundary evidence, malformed model references without exceptions, exact integer schema checks, exact migration equality, retirement changes before migration, tenant filtering and retained-observation behavior. Parameterized subtests inspect all 17 artifact categories.
+The original 20 tests and six added regression methods cover actual restore, current retirement, each protected artifact routed externally, missing paths, conflict dominance, operator/connectivity/media conflicts, unknown declarations, tampered bytes, missing backup, incompatible schema despite matching checksum, duplicate IDs, revoked models despite missing boundary evidence, malformed model references without exceptions, exact integer schema checks, exact migration equality, retirement changes before migration, tenant filtering and retained-observation behavior. Parameterized subtests inspect all 17 artifact categories.
 
 Acceptance requires that an integrity failure does not replace the existing live file, a known external path is BLOCKED even with unrelated missing fields, missing declarations are UNVERIFIED, and favorable declarations remain DECLARED_ONLY. These are tested fixture properties. A BLOCKED result does not prove an actual external transfer occurred; it identifies a declared conflict.
 

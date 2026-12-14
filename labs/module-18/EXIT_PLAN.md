@@ -1,10 +1,10 @@
 # Resilience and vendor exit plan
 
-Module 18 distinct PM deliverable. Course-authored 20-point rubric, separate from Q1–Q6's 40 points. Educational draft, 28 November 2026. BANK-A is fictional; Module 04 remains HOLD. Independent/manual and production review remain pending.
+Module 18 distinct PM deliverable. Course-authored 20-point rubric, separate from Q1–Q6's 40 points. Educational draft, 28 November 2026. BANK-A is fictional; Module 04 is educationally released; independent review remains outstanding. Independent/manual and production review remain pending.
 
 ## Decision record
 
-Fill organization/workload, business process, decision date, incident/exit owner and intended outcome. State premises, operator, connectivity, media and protected-artifact rules. Record which are hard eligibility constraints and who can legitimately change others. Describe approved safe degradation when no eligible model service exists.
+Fill organization/workload, business process, decision date, incident/exit owner and intended outcome. State the fixed fictional BANK-A-SITE, operator, connectivity, media, protected-artifact placements and full attempted-network inventory. Either an allowed or denied prohibited attempt blocks the operation. Record which are hard eligibility constraints and who can legitimately change others. Describe approved safe degradation when no eligible model service exists.
 
 | Objective | Scope / clock or recoverable state | Evidence / gap | Owner / retest date |
 |---|---|---|---|
@@ -19,7 +19,7 @@ List model/tokenizer/runtime/license, source/index/embedding configuration, prom
 
 ## Restore, migration and substitute acceptance
 
-Specify backup identity, schema, integrity/provenance trust, encrypted-key recovery, current retirement/revocation overlay and authorization before exposure. Preserve current decisions independently from historical data. Define whether retained archive content may be restored for investigation and how it is excluded from active serving; obtain qualified policy review.
+Require current boundary evidence and a successful eligible restore before migration/substitution. Recheck current revocation and recovered bytes. Specify backup identity, schema, integrity/provenance trust, encrypted-key recovery, current retirement/revocation overlay and authorization before exposure. Preserve current decisions independently from historical data. Define whether retained archive content may be restored for investigation and how it is excluded from active serving; obtain qualified policy review.
 
 Define exported and omitted fields, tenant/permission/lineage equality, schema/runtime compatibility, rights and source trust. PostgreSQL dump restoration can execute source-superuser-selected code; inspect source trust and version/global-object/extension needs before choosing that real mechanism. The fixture uses SQLite parameterized synthetic inserts and supplies no PostgreSQL evidence.
 
@@ -37,4 +37,4 @@ Retain requirement → claim → control → test → actual result → exceptio
 
 Award 0–4 each for business objectives/continuity; complete dependencies/concentration; restore/current authorization and migration/substitution acceptance; incident/exit authority and economics; dated assurance/evidence/limitations. Total 20. Explain awarded points; the score cannot compensate for a hard conflict.
 
-Decision options: BLOCKED for known conflict; UNVERIFIED for missing required evidence; a bounded conditional review recommendation for internally consistent synthetic declarations and passed scoped checks. DECLARED_ONLY is never production approval. Set a concrete owner-specific retest date, for example 30 November 2026, and preserve Module 04 HOLD.
+Decision options: BLOCKED for known conflict; UNVERIFIED for missing required evidence; a bounded conditional review recommendation for internally consistent synthetic declarations and passed scoped checks. DECLARED_ONLY is never production approval. Set a concrete owner-specific retest date, for example 30 November 2026, and preserve outstanding independent Module 04 review.

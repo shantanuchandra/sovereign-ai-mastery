@@ -1,6 +1,6 @@
 # Module 18 carousel text equivalent
 
-Educational draft, 28 November 2026. Eight question-led 4:5 slides. Read alongside CAROUSEL.html; no independent/manual or production assurance is claimed. Module 04 remains HOLD.
+Educational draft, 28 November 2026. Eight question-led 4:5 slides. Read alongside CAROUSEL.html; no independent/manual or production assurance is claimed. Module 04 is educationally released; independent review remains outstanding.
 
 ## 1. What must recovery preserve?
 
@@ -20,7 +20,7 @@ Source/scope: NIST SP 800-34 Rev. 1; checked 28 Nov 2026.
 
 ## 3. Where does emergency failover go?
 
-BANK-A has an unchanged physical-premises rule. External backups, support, activation or failover can conflict even during an outage.
+Fictional BANK-A-SITE requires every protected derivative on site and no network. Allowed or denied prohibited attempts block recovery, migration and substitution.
 
 **Decision:** Keep hard eligibility gates ahead of speed or scores.
 

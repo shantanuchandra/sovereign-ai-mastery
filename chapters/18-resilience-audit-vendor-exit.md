@@ -1,12 +1,12 @@
 # Module 18 — Resilience, Audit & Vendor Exit
 
-> **Educational draft.** Authored and primary sources checked: 28 November 2026. Actual synthetic local-file restore and format migration are demonstrated. Independent review, manual accessibility assessment, production RTO/RPO validation and physical-site assurance remain NOT COMPLETED. Module 04 remains HOLD.
+> **Educational draft.** Authored and primary sources checked: 28 November 2026. Actual synthetic local-file restore and format migration are demonstrated. Independent review, manual accessibility assessment, production RTO/RPO validation and physical-site assurance remain NOT COMPLETED. Module 04 is educationally released; independent review remains outstanding.
 
 ## 1. Executive brief
 
 Choose a recovery path that remains eligible during the incident, then test the complete business outcome. A backup job finishing does not establish that an assistant can recover with current permissions, usable model artifacts, compatible retrieval, protected keys and an authorized operator. Likewise, exporting a file does not establish that another provider can run the workload with equivalent behavior, rights and controls. Product approval needs evidence for the whole dependency chain.
 
-For fictional BANK-A, prompts, responses, OCR and speech outputs, source documents and protected derivatives must remain on its physical premises. Backup, incident support, failover, license activation and migration are part of that rule. An external emergency endpoint is a known conflict even when it offers excellent recovery speed. Physical air-gap assumptions also prohibit live external connectivity; an approved media-handling procedure is a separate controlled path, not permission for an outbound connection.
+For fictional BANK-A, prompts, responses, OCR and speech outputs, source documents and protected derivatives must remain on its physical premises. Backup, incident support, failover, license activation and migration are part of that rule. An external emergency endpoint is a known conflict even when it offers excellent recovery speed. The fictional named site is BANK-A-SITE; both allowed and denied prohibited network attempts veto the operation, irrespective of whether bytes crossed the boundary. Physical air-gap assumptions also prohibit live external connectivity; an approved media-handling procedure is a separate controlled path, not permission for an outbound connection.
 
 The decision is whether to continue, degrade, restore or substitute under explicitly stated constraints. Use the [exit plan](../labs/module-18/EXIT_PLAN.md) to name owners, evidence gaps and retests. The lab restores real synthetic local bytes after deleting a file, migrates eligible records from JSON into SQLite and exercises a deterministic substitute. It measures neither production reliability nor actual model quality. Restored content remains subject to current retirement decisions.
 
@@ -78,7 +78,7 @@ An assurance snapshot should contain exact scope and date, bundle/snapshot hashe
 
 Use repeatable adverse tests as well as the happy path. Corrupt backup bytes, remove required evidence, introduce an external failover, revoke a model, change the schema and attempt cross-tenant substitution. Verify that denial leaves the prior live file unchanged where that property is promised. The included integrity check detects disagreement with a checksum held in memory. It is not a signature, authenticated provenance or tamper-resistant storage; an attacker controlling both file and expected digest can defeat that check.
 
-Do not infer jurisdictional compliance from the presence of a NIST control identifier. These documents provide technical planning and control language; applicable obligations require qualified review of the actual organization and workload. This chapter makes no finding about UAE, Saudi, DIFC or ADGM legal duties. Module 04 HOLD, independent security review and physical-site evidence remain open regardless of the local test result.
+Do not infer jurisdictional compliance from the presence of a NIST control identifier. These documents provide technical planning and control language; applicable obligations require qualified review of the actual organization and workload. This chapter makes no finding about UAE, Saudi, DIFC or ADGM legal duties. Outstanding independent Module 04 review, independent security review and physical-site evidence remain open regardless of the local test result.
 
 ### 18.5 Model/data portability and migration planning
 
@@ -129,6 +129,8 @@ python3 -m unittest discover -s labs/module-18 -p 'test_*.py' -v
 
 The first command creates three synthetic records in temporary local files, captures a backup, records the current retirement of d2, deletes the live file, checks the declared boundary and restores eligible records. It migrates the remaining two records into a real temporary SQLite file and verifies exact field equality. The substitute returns only d1 for tenant a. External failover and revoked-model attempts are denied. Temporary files are removed when the exercise finishes; only the bounded observation is retained.
 
+Each restore, migration and substitution requires current complete placement and attempted-network declarations. Migration and substitution also require an eligible prior restore, current non-revoked model references and unchanged recovered bytes. Failed recovery invalidates the previous context. A denied attempt is not successful operation. The historical observed output is retained as a deterministic replay target; correction-head CI must establish reproduction.
+
 Acceptance requires passing adverse tests and inspecting actual results, not copying an expected-output paragraph. No production RTO/RPO, real model, remote backup, protected key custody, durable retirement service or physical boundary is implemented. The operator controls files and process memory. Use synthetic data only, including in additional failure examples.
 
 ## 7. The AI PM decision playbook
@@ -158,7 +160,7 @@ Reduce complexity only after preserving required recovery properties. A single e
 
 Submit a versioned exit plan with business impact and recovery objectives, full dependency inventory, backup/retirement policy, migration contract, substitute criteria, incident/change authority, concentration map, cost assumptions and a dated assurance register. The [20-point rubric](../labs/module-18/EXIT_PLAN.md) is separate from the 40-point knowledge check. Keep evidence, assumptions, observed results and unverified production claims distinct.
 
-The capstone consumes the eligible recovery path, remaining gaps and responsible owners. Passing the lab demonstrates only bounded local properties. Production approval, qualified legal review, actual physical isolation, independent assessment and manual accessibility review remain pending. Module 04 remains HOLD.
+The capstone consumes the eligible recovery path, remaining gaps and responsible owners. Passing the lab demonstrates only bounded local properties. Production approval, qualified legal review, actual physical isolation, independent assessment and manual accessibility review remain pending. Module 04 is educationally released; independent review remains outstanding.
 
 ## 11. Knowledge check
 
