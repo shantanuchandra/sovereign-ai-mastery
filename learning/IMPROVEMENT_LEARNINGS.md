@@ -2262,3 +2262,8 @@ Pinned 4b184b9c63afe06e85c22a878cfa50e84e4eb5ae: package 49074808687 and reconci
 ## Module 17 source refresh and educational review reconciliation | 2026-12-14
 
 Pinned 89065ca48987069eff64d261e5a88c996d90ff46 package 49128341485 and parity 49128340650 SUCCESS. Package job 151125280076 confirms labs/replay, build, assessment separation, reader and social/PDF checks. Four exact issuer extracts rechecked 14 December. Corrected obsolete HOLD and pending replay wording, aligned question slides with denied-attempt veto, improved rubric readability; recorded separate same-model technical and editorial addenda. Recovered base tree via Git commit endpoint, not normalized commit response. No local execution, delegated agents, manual AT/PDF order, legal/security/scoring independence or physical assurance. Six reviewer issues retained. QA owns correction-head CI; coordinator owns acceptance and release. Next: check new exact-head workflows and remaining asset contracts, then conditional educational acceptance and PR.
+
+
+## Module 17 conditional educational acceptance | 2026-12-14
+
+Under owner-approved v4.2, accept candidate 157b7f5b4d389755f9d21473fa7abd49bf40f704 for educational publication subject to acceptance-head CI, PR checks and verified deployment. Exact-head package 49179940927 and reconciliation 49179940963 both completed successfully. Prior source refresh and separate same-model reviews retained. No independent validation, local execution, physical assurance or manual accessibility/PDF review claimed. Seven open issues preserved, including Module 18 gate #52. Parallel reads, single writer. Next: acceptance-head CI and publication PR; QA owns checks, coordinator owns merge and deployment.
