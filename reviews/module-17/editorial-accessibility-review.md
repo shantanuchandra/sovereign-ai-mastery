@@ -23,3 +23,8 @@ The source contains neither proprietary font binaries nor external slide assets/
 Manual screen-reader,200% zoom, contrast, tagged-PDF reading order and independent/different-model assessment NOT COMPLETED. Qualified Arabic/domain and rights review, real rollout/incident UI and production assurance remain open.
 
 Prompt: read the chapter without assuming the lab implements enterprise IAM, durable release storage, production monitoring or physical isolation. Inspect every question and rubric for answer leakage or unjustified pass claims. Render complete SVG, mobile chapter and all eight slides; test keyboard, screen reader,200% zoom and contrast, record actual environment and findings. Save independent model/version/date/prompt/output if performed; otherwise preserve NOT COMPLETED.
+
+
+## 14 December 2026 editorial/accessibility/assessment same-model review addendum
+
+Pinned source 89065ca48987069eff64d261e5a88c996d90ff46. Inspected chapter structure, separate 40-point key (5+5+5+5+5+15), lab instructions, eight question slides and LinkedIn post. Reconciled stale Module 04 HOLD and replay labels, refreshed source dates, clarified facilitator scoring spacing and synchronized named-site/allowed-or-denied network veto wording across manuscript and HTML. Existing automated reader/assessment separation and carousel/PDF steps passed in package job 151125280076. HTML primary; PDF untagged. No new manual AT, visual/contrast/zoom audit, PDF reading-order or independent scoring claimed. Final rendered correction-head CI required before acceptance.

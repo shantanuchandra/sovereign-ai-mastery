@@ -2247,3 +2247,23 @@ Pinned fe97612f3cd090a002ac46187a94f7be882a1ea9; package 48931208237 and parity 
 ## Module 16 conditional educational acceptance | 2026-12-12
 
 12 December 2026: conditional educational acceptance under v4.2 for source e2ecf7de88063b39ec43bc600a309369e0c68f1a. Exact-head package 48936702983 and parity 48936702990 completed successfully. Prior committed six-source refresh and separate author-side reviews retained; correction-head CI passed. No fresh issuer retrieval, local execution, independent assessment, physical network, real cryptography, manual AT or PDF tagging/order verification in this run. HTML primary. Six reviewer issues remain open. Final acceptance-head CI, PR checks and deployment remain mandatory. QA owns checks; coordinator owns expected-head merge and deployment. Parallel reads, single writer; no delegated agents.
+
+
+## Module 16 publication and Module 17 release boundary repair | 2026-12-13
+
+Exact main 2918320541c56f362562e9ad8ef370dd4e244836 Pages 49057017586 and Studio 49057017597 SUCCESS; Module 16 educationally released. Older Module 17 branches e082ccc and 50026aa have identical five lab blob IDs to main; retain history, use one isolated reconciliation branch from released main. RCA: placement labels lacked named-site and attempted-route inventory. Bind both to immutable manifest, retain known conflicts across malformed sibling evidence, add six regression methods and align learner/PM/key. Historical observation preserved; candidate replay identifiers calculated using canonical Python SHA-256, not a new observed run. QA owns exact-head lab and reader retest; platform/security own boundary and route contract. No local full tests, source refresh, separate agents, independent or physical/manual/PDF validation. Parallel reads, single writer; six issues retained. Next: exact-head CI, four primary sources, separate technical and editorial reviews, social/assessment parity; reconcile prior educational-gate issue evidence without silent closure.
+
+
+## Module 17 social boundary alignment | 2026-12-13
+
+Pinned 4b184b9c63afe06e85c22a878cfa50e84e4eb5ae: package 49074808687 and reconciliation 49074808690 completed successfully. Corrected obsolete Module 04 HOLD wording and added the explicit denied-attempt veto to the LinkedIn post. No new primary-source retrieval, independent review or local execution in this run. Six reviewer issues retained. Next: verify issuer extracts, complete separate technical and editorial reviews and retest exact head before acceptance. Parallel reads, single writer, no delegated agents.
+
+
+## Module 17 source refresh and educational review reconciliation | 2026-12-14
+
+Pinned 89065ca48987069eff64d261e5a88c996d90ff46 package 49128341485 and parity 49128340650 SUCCESS. Package job 151125280076 confirms labs/replay, build, assessment separation, reader and social/PDF checks. Four exact issuer extracts rechecked 14 December. Corrected obsolete HOLD and pending replay wording, aligned question slides with denied-attempt veto, improved rubric readability; recorded separate same-model technical and editorial addenda. Recovered base tree via Git commit endpoint, not normalized commit response. No local execution, delegated agents, manual AT/PDF order, legal/security/scoring independence or physical assurance. Six reviewer issues retained. QA owns correction-head CI; coordinator owns acceptance and release. Next: check new exact-head workflows and remaining asset contracts, then conditional educational acceptance and PR.
+
+
+## Module 17 conditional educational acceptance | 2026-12-14
+
+Under owner-approved v4.2, accept candidate 157b7f5b4d389755f9d21473fa7abd49bf40f704 for educational publication subject to acceptance-head CI, PR checks and verified deployment. Exact-head package 49179940927 and reconciliation 49179940963 both completed successfully. Prior source refresh and separate same-model reviews retained. No independent validation, local execution, physical assurance or manual accessibility/PDF review claimed. Seven open issues preserved, including Module 18 gate #52. Parallel reads, single writer. Next: acceptance-head CI and publication PR; QA owns checks, coordinator owns merge and deployment.

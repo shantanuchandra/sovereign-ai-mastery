@@ -9,18 +9,25 @@ ARTIFACTS = ('prompts', 'responses', 'ocr', 'speech', 'documents', 'embeddings',
 GATES = ('quality', 'security', 'identity', 'recovery')
 
 def manifest(version='v1'):
-    return {'version': version, 'model_sha256': hashlib.sha256(version.encode()).hexdigest(), 'runtime_build':'python-fixture-v1', 'prompt_version':'p1', 'retrieval_version':'r1', 'policy_version':'b1', 'telemetry_schema':'allowlist-v1', 'gates':{g:'PASS' for g in GATES}, 'artifacts':{a:'ON_PREMISES' for a in ARTIFACTS}, 'operator':'ON_SITE', 'connectivity':'OFFLINE', 'media_review':'PASS'}
+    return {'version': version, 'model_sha256': hashlib.sha256(version.encode()).hexdigest(), 'runtime_build':'python-fixture-v1', 'prompt_version':'p1', 'retrieval_version':'r1', 'policy_version':'b1', 'telemetry_schema':'allowlist-v1', 'gates':{g:'PASS' for g in GATES}, 'artifacts':{a:'ON_PREMISES' for a in ARTIFACTS}, 'operator':'ON_SITE', 'connectivity':'OFFLINE', 'media_review':'PASS', 'site':'BANK-A', 'network_attempts':{a:'NONE' for a in ARTIFACTS}}
 
 def fingerprint(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
 def boundary(value):
+    """Assess declarations against the fixed fictional BANK-A physical air gap."""
     if not isinstance(value,dict): return 'UNVERIFIED'
-    assets=value.get('artifacts',{})
-    if value.get('operator') not in ('ON_SITE',None,'UNKNOWN') or value.get('connectivity') not in ('OFFLINE',None,'UNKNOWN') or value.get('media_review') == 'FAIL': return 'BLOCKED'
-    if not isinstance(assets,dict): return 'UNVERIFIED'
-    if any(v not in ('ON_PREMISES',None,'UNKNOWN') for v in assets.values()) or value.get('operator') not in ('ON_SITE',None,'UNKNOWN') or value.get('connectivity') not in ('OFFLINE',None,'UNKNOWN') or value.get('media_review') == 'FAIL': return 'BLOCKED'
-    if set(assets)!=set(ARTIFACTS) or any(v!='ON_PREMISES' for v in assets.values()) or value.get('operator')!='ON_SITE' or value.get('connectivity')!='OFFLINE' or value.get('media_review')!='PASS': return 'UNVERIFIED'
+    assets=value.get('artifacts')
+    attempts=value.get('network_attempts')
+    # Preserve known conflicts even when a sibling inventory is missing or malformed.
+    if value.get('site') not in ('BANK-A',None,'UNKNOWN') or value.get('operator') not in ('ON_SITE',None,'UNKNOWN') or value.get('connectivity') not in ('OFFLINE',None,'UNKNOWN') or value.get('media_review') == 'FAIL':
+        return 'BLOCKED'
+    if isinstance(assets,dict) and any(v not in ('ON_PREMISES',None,'UNKNOWN') for v in assets.values()): return 'BLOCKED'
+    if isinstance(attempts,dict) and any(v in ('ALLOWED','DENIED') for v in attempts.values()): return 'BLOCKED'
+    if not isinstance(assets,dict) or not isinstance(attempts,dict): return 'UNVERIFIED'
+    if set(assets)!=set(ARTIFACTS) or set(attempts)!=set(ARTIFACTS): return 'UNVERIFIED'
+    if any(v!='ON_PREMISES' for v in assets.values()) or any(v!='NONE' for v in attempts.values()): return 'UNVERIFIED'
+    if value.get('site')!='BANK-A' or value.get('operator')!='ON_SITE' or value.get('connectivity')!='OFFLINE' or value.get('media_review')!='PASS': return 'UNVERIFIED'
     return 'DECLARED_ONLY'
 
 class Controller:
@@ -31,7 +38,7 @@ class Controller:
         self.tenants={'tenant-a','tenant-b'} # server-owned synthetic fixture, not authentication
     def register(self,value):
         value=copy.deepcopy(value)
-        required={'version','model_sha256','runtime_build','prompt_version','retrieval_version','policy_version','telemetry_schema','gates','artifacts','operator','connectivity','media_review'}
+        required={'version','model_sha256','runtime_build','prompt_version','retrieval_version','policy_version','telemetry_schema','gates','artifacts','operator','connectivity','media_review','site','network_attempts'}
         if not isinstance(value,dict) or set(value)!=required or any(not isinstance(value[k],str) or not value[k] for k in ('version','runtime_build','prompt_version','retrieval_version','policy_version')): raise ValueError('invalid manifest')
         if not isinstance(value['model_sha256'],str) or len(value['model_sha256'])!=64 or any(c not in '0123456789abcdef' for c in value['model_sha256']): raise ValueError('invalid digest')
         key=fingerprint(value)

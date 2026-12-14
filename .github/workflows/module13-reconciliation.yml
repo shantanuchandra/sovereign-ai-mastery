@@ -6,6 +6,7 @@ on:
       - 'draft/module-14-educational-reconciliation'
       - 'draft/module-15-educational-reconciliation'
       - 'draft/module-16-educational-reconciliation'
+      - 'draft/module-17-educational-reconciliation'
 permissions:
   contents: read
 jobs:

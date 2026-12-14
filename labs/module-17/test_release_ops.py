@@ -13,6 +13,28 @@ class Controls(unittest.TestCase):
             for field,value in [('operator','REMOTE'),('connectivity','INTERNET'),('media_review','FAIL')]:
                 candidate=manifest(); candidate['artifacts']=assets; candidate[field]=value
                 self.assertEqual(boundary(candidate),'BLOCKED')
+    def test_site_required_and_fixed(self):
+        for site,expected in [(None,'UNVERIFIED'),('UNKNOWN','UNVERIFIED'),('BANK-B','BLOCKED')]:
+            v=manifest(); v['site']=site; self.assertEqual(boundary(v),expected)
+    def test_attempts_both_outcomes_every_category(self):
+        for artifact in ARTIFACTS:
+            for outcome in ('ALLOWED','DENIED'):
+                v=manifest(); v['network_attempts'][artifact]=outcome
+                k=self.c.register(v); self.assertEqual(self.c.approve(k),'BLOCKED'); self.assertFalse(self.c.deploy(k))
+    def test_attempt_conflict_over_missing_placement(self):
+        v=manifest(); v['artifacts']=None; v['network_attempts']['support']='DENIED'
+        self.assertEqual(boundary(v),'BLOCKED')
+    def test_placement_conflict_over_missing_attempts(self):
+        v=manifest(); v['network_attempts']=None; v['artifacts']['traces']='EXTERNAL'
+        self.assertEqual(boundary(v),'BLOCKED')
+    def test_incomplete_or_extra_attempt_inventory(self):
+        for a in ARTIFACTS:
+            v=manifest(); del v['network_attempts'][a]; self.assertEqual(boundary(v),'UNVERIFIED')
+        v=manifest(); v['network_attempts']['unexpected']='NONE'; self.assertEqual(boundary(v),'UNVERIFIED')
+        v['network_attempts']['unexpected']='DENIED'; self.assertEqual(boundary(v),'BLOCKED')
+    def test_attempt_mutation_stops_requests(self):
+        self.ready(); self.c.registry[self.key]['network_attempts']['support']='DENIED'
+        self.assertEqual(self.c.request('tenant-a','1'),'NO_ELIGIBLE_RELEASE')
     def test_unapproved_denied(self): self.assertFalse(self.c.deploy(self.key))
     def test_approved_deploys(self): self.ready(); self.assertEqual(self.c.active,self.key)
     def test_register_copies(self): self.value['version']='tamper'; self.assertEqual(self.c.registry[self.key]['version'],'v1')
