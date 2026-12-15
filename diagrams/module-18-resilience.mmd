@@ -1,9 +1,11 @@
 flowchart TD
   A[Current requirements retirement and revocation] --> B[Snapshot identity and integrity]
-  B --> C[Premises operator air gap and media gates]
+  B --> C[Named site placements attempts operator air gap and media]
   C --> D[Restore eligible records to local file]
-  D --> E[Migrate JSON records to SQLite]
-  E --> F[Test substitute and tenant separation]
+  D --> E[Recheck context and migrate JSON to SQLite]
+  E --> F[Recheck context and test tenant substitute]
   F --> G[Dated assurance snapshot and exit decision]
   C --> H[BLOCK conflicts or preserve UNVERIFIED gaps]
+  E --> H
+  F --> H
   G --> A

@@ -20,7 +20,7 @@ Award 2 for requirement/claim/control/test/result/exception/owner/date plus exac
 
 ## Q5. Real documented mechanism (5 points)
 
-Award 2 for PostgreSQL dump source-superuser code-execution warning and trusted inspection; 1 for version/schema/extensions/global objects and roles; 1 for current tenant/permission/retirement and rights; 1 for actual staged restore/application validation instead of claiming the JSON-to-SQLite fixture tested PostgreSQL. Chapter source is pinned PostgreSQL 18 documentation checked 28 November 2026.
+Award 2 for PostgreSQL dump source-superuser code-execution warning and trusted inspection; 1 for version/schema/extensions/global objects and roles; 1 for current tenant/permission/retirement and rights; 1 for actual staged restore/application validation instead of claiming the JSON-to-SQLite fixture tested PostgreSQL. Chapter source is pinned PostgreSQL 18 documentation rechecked 15 December 2026.
 
 ## Q6. Root cause and decision (15 points)
 

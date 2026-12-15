@@ -10,6 +10,6 @@ The result is narrow evidence. It does not measure production RTO/RPO, prove phy
 
 Which dependencies would your exit plan need to recover: data, permissions, model/runtime, keys, activation, support or all of them? Who owns the next dated retest?
 
-Educational draft, not legal advice or production approval. BANK-A is fictional; Module 04 is educationally released; independent review remains outstanding. Independent/manual review pending. Sources checked 28 November 2026: NIST SP 800-34 Rev. 1, NIST SP 800-53 Rev. 5 CP-10 and PostgreSQL 18 pg_dump. Full source ledger and actual bounded observation accompany the lesson. Review public links and export the untagged PDF before posting; HTML is preferred.
+Educational draft, not legal advice or production approval. BANK-A is fictional; Module 04 is educationally released; independent review remains outstanding. Independent/manual review pending. Sources checked 15 December 2026: NIST SP 800-34 Rev. 1, NIST SP 800-53 Rev. 5 CP-10 and PostgreSQL 18 pg_dump. Full source ledger and actual bounded observation accompany the lesson. Review public links and export the untagged PDF before posting; HTML is preferred.
 
 #SovereignAI #AIProductManagement #Resilience #VendorExit

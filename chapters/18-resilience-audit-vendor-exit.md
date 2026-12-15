@@ -1,6 +1,6 @@
 # Module 18 — Resilience, Audit & Vendor Exit
 
-> **Educational draft.** Authored and primary sources checked: 28 November 2026. Actual synthetic local-file restore and format migration are demonstrated. Independent review, manual accessibility assessment, production RTO/RPO validation and physical-site assurance remain NOT COMPLETED. Module 04 is educationally released; independent review remains outstanding.
+> **Educational draft.** Authored 28 November 2026; primary sources rechecked 15 December 2026. Actual synthetic local-file restore and format migration are demonstrated. Independent review, manual accessibility assessment, production RTO/RPO validation and physical-site assurance remain NOT COMPLETED. Module 04 is educationally released; independent review remains outstanding.
 
 ## 1. Executive brief
 
@@ -27,16 +27,18 @@ A restore is admissible only when known hard conflicts are absent and required c
 ```mermaid
 flowchart TD
   A[Current requirements retirement and revocation] --> B[Snapshot identity and integrity]
-  B --> C[Premises operator air gap and media gates]
+  B --> C[Named site placements attempts operator air gap and media]
   C --> D[Restore eligible records to local file]
-  D --> E[Migrate JSON records to SQLite]
-  E --> F[Test substitute and tenant separation]
+  D --> E[Recheck context and migrate JSON to SQLite]
+  E --> F[Recheck context and test tenant substitute]
   F --> G[Dated assurance snapshot and exit decision]
   C --> H[BLOCK conflicts or preserve UNVERIFIED gaps]
+  E --> H
+  F --> H
   G --> A
 ```
 
-**Text equivalent:** current requirements and retirement decisions constrain the snapshot. Integrity and complete declared-boundary checks precede any restore. Eligible records are restored, migrated and checked with a substitute. A dated assurance record feeds the next decision. Known conflicts stop the path; missing evidence stays visible. The [static SVG](../diagrams/module-18-resilience.svg) and [editable Mermaid](../diagrams/module-18-resilience.mmd) express the same flow without requiring network rendering.
+**Text equivalent:** current requirements and retirement decisions constrain the snapshot. Integrity and complete declared-boundary checks precede any restore. Eligible records are restored, then migrated and checked with a substitute only after rechecking current boundary, model revocation and recovered-byte integrity. A dated assurance record feeds the next decision. Known conflicts stop the path; missing evidence stays visible. The [static SVG](../diagrams/module-18-resilience.svg) and [editable Mermaid](../diagrams/module-18-resilience.mmd) express the same flow without requiring network rendering.
 
 ## 4. Technical deep dive
 
@@ -129,7 +131,7 @@ python3 -m unittest discover -s labs/module-18 -p 'test_*.py' -v
 
 The first command creates three synthetic records in temporary local files, captures a backup, records the current retirement of d2, deletes the live file, checks the declared boundary and restores eligible records. It migrates the remaining two records into a real temporary SQLite file and verifies exact field equality. The substitute returns only d1 for tenant a. External failover and revoked-model attempts are denied. Temporary files are removed when the exercise finishes; only the bounded observation is retained.
 
-Each restore, migration and substitution requires current complete placement and attempted-network declarations. Migration and substitution also require an eligible prior restore, current non-revoked model references and unchanged recovered bytes. Failed recovery invalidates the previous context. A denied attempt is not successful operation. The historical observed output is retained as a deterministic replay target; correction-head CI must establish reproduction.
+Each restore, migration and substitution requires current complete placement and attempted-network declarations. Migration and substitution also require an eligible prior restore, current non-revoked model references and unchanged recovered bytes. Failed recovery invalidates the previous context. A denied attempt is not successful operation. The historical observed output is retained as a deterministic replay target; package CI 49334290810 at c5c9bb85f570ce14d3fb9092c18adec1a01314b2 verified reproduction and all 26 test methods.
 
 Acceptance requires passing adverse tests and inspecting actual results, not copying an expected-output paragraph. No production RTO/RPO, real model, remote backup, protected key custody, durable retirement service or physical boundary is implemented. The operator controls files and process memory. Use synthetic data only, including in additional failure examples.
 
@@ -188,17 +190,17 @@ Restore usable, currently authorized state. Test complete dependencies, field/te
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-Brief exact extracts checked **2026-11-28**. Interpretations are course analysis. No protected standard is reproduced, and source publication is not a customer implementation audit.
+Brief exact extracts checked **2026-12-15**. Interpretations are course analysis. No protected standard is reproduced, and source publication is not a customer implementation audit.
 
 | Claim ID | Exact short extract | Primary source / pinpoint | Interpretation and limit | Checked |
 |---|---|---|---|---|
-| C1 | “The point in time to which data must be recovered after an outage.” | NIST SP 800-34 Rev. 1, Appendix G, p. G-2, Recovery Point Objective[^planning] | Defines a recovery point; no production objective measured here | 2026-11-28 |
-| C2 | “recovery and reconstitution of the system to a known state” | NIST SP 800-53 Rev. 5, CP-10 control, p. 128[^controls] | Recovery control language; no certification or legal applicability finding | 2026-11-28 |
-| C3 | “Restoring a dump causes the destination to execute arbitrary code of the source superusers' choice.” | PostgreSQL 18, pg_dump, Warning[^postgres] | Treat source trust as a restore dependency; SQLite fixture does not execute dumps | 2026-11-28 |
+| C1 | “The point in time to which data must be recovered after an outage.” | NIST SP 800-34 Rev. 1, Appendix G, p. G-2, Recovery Point Objective[^planning] | Defines a recovery point; no production objective measured here | 2026-12-15 |
+| C2 | “recovery and reconstitution of the system to a known state” | NIST SP 800-53 Rev. 5, CP-10 control, p. 128[^controls] | Recovery control language; no certification or legal applicability finding | 2026-12-15 |
+| C3 | “Restoring a dump causes the destination to execute arbitrary code of the source superusers' choice.” | PostgreSQL 18, pg_dump, Warning[^postgres] | Treat source trust as a restore dependency; SQLite fixture does not execute dumps | 2026-12-15 |
 
-[^planning]: NIST, *Contingency Planning Guide for Federal Information Systems*, SP 800-34 Rev. 1 (May 2010), Chapter 3 business impact analysis and Appendix G glossary, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf. Verified: 2026-11-28. Technical planning guidance; lab assumptions are course-authored.
-[^controls]: NIST, *Security and Privacy Controls for Information Systems and Organizations*, SP 800-53 Rev. 5 (September 2020), CP-10 and discussion, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf. Verified: 2026-11-28. Quoted fixed revision, not a claim to latest catalog status or jurisdictional obligation.
-[^postgres]: PostgreSQL Global Development Group, *PostgreSQL 18 Documentation: pg_dump*, Description and Warning, https://www.postgresql.org/docs/18/app-pgdump.html. Verified: 2026-11-28. Pinned documentation version; page publication date not established. No PostgreSQL deployment or database restore is performed by this lab.
+[^planning]: NIST, *Contingency Planning Guide for Federal Information Systems*, SP 800-34 Rev. 1 (May 2010), Chapter 3 business impact analysis and Appendix G glossary, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf. Verified: 2026-12-15. Technical planning guidance; lab assumptions are course-authored.
+[^controls]: NIST, *Security and Privacy Controls for Information Systems and Organizations*, SP 800-53 Rev. 5 (September 2020), CP-10 and discussion (includes updates through 10 December 2020), https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf. Verified: 2026-12-15. Quoted fixed revision, not a claim to latest catalog status or jurisdictional obligation.
+[^postgres]: PostgreSQL Global Development Group, *PostgreSQL 18 Documentation: pg_dump*, Description and Warning, https://www.postgresql.org/docs/18/app-pgdump.html. Verified: 2026-12-15. Pinned documentation version; page publication date not established. No PostgreSQL deployment or database restore is performed by this lab.
 
 ## 14. Website, social derivative and next steps
 

@@ -16,7 +16,7 @@ RTO targets a recovery interval. RPO identifies a recoverable point in time. A t
 
 **Decision:** Declare the business scope and clock boundaries.
 
-Source/scope: NIST SP 800-34 Rev. 1; checked 28 Nov 2026.
+Source/scope: NIST SP 800-34 Rev. 1; checked 15 Dec 2026.
 
 ## 3. Where does emergency failover go?
 
@@ -48,7 +48,7 @@ PostgreSQL 18 warns that restoring a dump can execute code chosen by source supe
 
 **Decision:** A checksum supplies equality, not trusted provenance.
 
-Source/scope: PostgreSQL 18 pg_dump warning; checked 28 Nov 2026.
+Source/scope: PostgreSQL 18 pg_dump warning; checked 15 Dec 2026.
 
 ## 7. Are two vendors independent recovery paths?
 
