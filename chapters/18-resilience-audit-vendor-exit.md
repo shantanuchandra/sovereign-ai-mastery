@@ -1,6 +1,6 @@
 # Module 18 — Resilience, Audit & Vendor Exit
 
-> **Educational draft.** Authored 28 November 2026; primary sources rechecked 15 December 2026. Actual synthetic local-file restore and format migration are demonstrated. Independent review, manual accessibility assessment, production RTO/RPO validation and physical-site assurance remain NOT COMPLETED. Module 04 is educationally released; independent review remains outstanding.
+> **Educational release candidate.** Authored 28 November 2026; primary sources rechecked 15 December 2026. Actual synthetic local-file restore and format migration are demonstrated. Independent review, manual accessibility assessment, production RTO/RPO validation and physical-site assurance remain NOT COMPLETED. Module 04 is educationally released; independent review remains outstanding.
 
 ## 1. Executive brief
 

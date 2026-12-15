@@ -313,7 +313,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 18 — Resilience, Audit & Vendor Exit (Week 18)
 
-[Read Module 18](chapters/18-resilience-audit-vendor-exit.md). Educational draft; correction-head tests, source refresh and reviews pending.
+[Read Module 18](chapters/18-resilience-audit-vendor-exit.md). Educational release candidate; independent validation pending.
 
 18.1 Availability, resilience, and recovery objectives  
 18.2 Backups, restoration, and business continuity  
