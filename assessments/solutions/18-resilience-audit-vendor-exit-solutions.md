@@ -1,6 +1,6 @@
 # Module 18 facilitator solutions
 
-Educational draft, 28 November 2026. Same-author key; independent assessment review NOT COMPLETED. Keep outside public reader. Module 04 remains HOLD. Q1–Q6 Total 40 points, separate from the exit plan's 20-point rubric. Accept reasoned equivalents with explicit assumptions; unsupported confidence earns no control points.
+Educational draft, 28 November 2026. Same-author key; independent assessment review NOT COMPLETED. Keep outside public reader. Module 04 is educationally released; independent review remains outstanding. Q1–Q6 Total 40 points, separate from the exit plan's 20-point rubric. Accept reasoned equivalents with explicit assumptions; unsupported confidence earns no control points.
 
 ## Q1. Objectives and measurement (5 points)
 
@@ -20,11 +20,13 @@ Award 2 for requirement/claim/control/test/result/exception/owner/date plus exac
 
 ## Q5. Real documented mechanism (5 points)
 
-Award 2 for PostgreSQL dump source-superuser code-execution warning and trusted inspection; 1 for version/schema/extensions/global objects and roles; 1 for current tenant/permission/retirement and rights; 1 for actual staged restore/application validation instead of claiming the JSON-to-SQLite fixture tested PostgreSQL. Chapter source is pinned PostgreSQL 18 documentation checked 28 November 2026.
+Award 2 for PostgreSQL dump source-superuser code-execution warning and trusted inspection; 1 for version/schema/extensions/global objects and roles; 1 for current tenant/permission/retirement and rights; 1 for actual staged restore/application validation instead of claiming the JSON-to-SQLite fixture tested PostgreSQL. Chapter source is pinned PostgreSQL 18 documentation rechecked 15 December 2026.
 
 ## Q6. Root cause and decision (15 points)
 
 Award 3 for BLOCKED declared external recovery, revoked model and retired-content exposure distinct from UNVERIFIED operator/activation/production evidence; 3 for causes including obsolete permission restoration, count-only migration acceptance and score overriding hard constraints; 3 for containment and safe continuity (stop prohibited route/exposure, preserve minimized facts, use eligible manual/read-only procedure and reconcile pending actions); 3 for named operations/security/data/product/procurement/legal roles with a concrete date such as 30 November 2026; 3 for retesting actual trusted backups/current decisions, field/tenant/permission equality, eligible substitute behavior, complete paths and production/physical evidence.
+
+For Q6 require a named site and complete attempted-network inventory; both allowed and denied prohibited attempts block operation. Migration or substitution after failed recovery cannot earn control credit; require fresh eligible restoration and current checks.
 
 Matching checksums establish only equality to the chosen expected value. Passing the local lab strengthens narrow file restoration, current in-memory retirement, migration equality and declared-gate evidence. It cannot close production RTO/RPO, actual facility, rights, model quality or independent assurance gaps. The external path stays BLOCKED until removed or requirements legitimately changed; under this question the premises rule is unchanged. A high count-derived portability score cannot authorize it.
 

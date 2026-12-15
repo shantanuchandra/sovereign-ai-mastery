@@ -15,7 +15,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(self.e.live.read_bytes(),expected)
     def test_retirement_survives_old_backup(self):
         self.e.retired.add('d2'); self.e.recover(declaration())
-        self.assertEqual(self.e.substitute('a')['ids'],['d1'])
+        self.assertEqual(self.e.substitute('a',decl=declaration())['ids'],['d1'])
         self.assertNotIn('d2',self.e.live.read_text())
     def test_all_external_paths_blocked(self):
         for artifact in ARTIFACTS:
@@ -46,7 +46,7 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.e.capture(f)
     def test_revoked_model(self):
         self.e.revoked_models.add('old'); self.assertEqual(self.e.recover(declaration(),'old')['decision'],'BLOCKED')
-        self.assertEqual(self.e.substitute('a','old')['decision'],'BLOCKED')
+        self.assertEqual(self.e.substitute('a','old',decl=declaration())['decision'],'BLOCKED')
     def test_revocation_dominates_missing_boundary(self):
         self.e.revoked_models.add('old')
         before=self.e.live.read_bytes()
@@ -57,7 +57,7 @@ class RecoveryTests(unittest.TestCase):
         for model in ([],{},None,True,1,''):
             with self.subTest(model=model):
                 self.assertEqual(self.e.recover(declaration(),model)['decision'],'UNVERIFIED')
-                self.assertEqual(self.e.substitute('a',model)['decision'],'UNVERIFIED')
+                self.assertEqual(self.e.substitute('a',model,decl=declaration())['decision'],'UNVERIFIED')
         self.assertEqual(self.e.live.read_bytes(),before)
     def test_boundary_conflict_dominates_malformed_model(self):
         d=declaration(); d['artifacts']['failover']='EXTERNAL'
@@ -72,15 +72,67 @@ class RecoveryTests(unittest.TestCase):
                 self.assertEqual(self.e.recover(declaration())['reason'],'SCHEMA')
                 self.assertEqual(self.e.live.read_bytes(),before)
     def test_migration_exact_equality(self):
-        self.e.retired.add('d2'); self.e.recover(declaration()); result=self.e.migrate()
+        self.e.retired.add('d2'); self.e.recover(declaration()); result=self.e.migrate(declaration())
         self.assertEqual(result,{'decision':'MIGRATED_SYNTHETIC','rows':2,'equal_records':True})
     def test_retirement_rechecked_at_migration(self):
         self.e.recover(declaration()); self.e.retired.add('d2')
-        self.assertEqual(self.e.migrate()['rows'],2)
+        self.assertEqual(self.e.migrate(declaration())['rows'],2)
     def test_cross_tenant_substitute(self):
-        self.assertEqual(self.e.substitute('b')['ids'],['d3']); self.assertEqual(self.e.substitute('unknown')['ids'],[])
+        self.e.recover(declaration())
+        self.assertEqual(self.e.substitute('b',decl=declaration())['ids'],['d3']); self.assertEqual(self.e.substitute('unknown',decl=declaration())['ids'],[])
+    def test_named_site_and_missing_attempts(self):
+        d=declaration(); d['site']='OTHER-SITE'
+        self.assertEqual(boundary(d),'BLOCKED')
+        del d['site']; self.assertEqual(boundary(d),'UNVERIFIED')
+        d=declaration(); del d['attempts']['support']
+        self.assertEqual(boundary(d),'UNVERIFIED')
+    def test_all_attempts_veto_every_operation(self):
+        self.e.recover(declaration())
+        before=self.e.live.read_bytes()
+        destination=self.e.root/'migration.sqlite'
+        for artifact in ARTIFACTS:
+            for outcome in ('ALLOWED','DENIED'):
+                with self.subTest(artifact=artifact,outcome=outcome):
+                    d=declaration(); d['attempts'][artifact]=outcome
+                    self.assertEqual(self.e.migrate(d)['decision'],'BLOCKED')
+                    self.assertEqual(self.e.substitute('a',decl=d)['ids'],[])
+                    self.assertEqual(self.e.recover(d)['decision'],'BLOCKED')
+                    self.assertEqual(self.e.live.read_bytes(),before)
+                    self.assertFalse(destination.exists())
+                    self.e.recover(declaration())
+    def test_conflict_dominates_malformed_sibling(self):
+        d=declaration(); d['artifacts']=None; d['attempts']['updates']='DENIED'
+        self.assertEqual(boundary(d),'BLOCKED')
+        d=declaration(); d['attempts']=None; d['artifacts']['ocr']='EXTERNAL'
+        self.assertEqual(boundary(d),'BLOCKED')
+    def test_requires_eligible_restore_and_current_declaration(self):
+        self.assertEqual(self.e.migrate(declaration())['reason'],'NO_ELIGIBLE_RESTORE')
+        self.assertEqual(self.e.substitute('a',decl=declaration())['ids'],[])
+        self.e.recover(declaration())
+        self.assertEqual(self.e.migrate()['decision'],'UNVERIFIED')
+        self.assertEqual(self.e.substitute('a')['decision'],'UNVERIFIED')
+        bad=declaration(); bad['site']='OTHER-SITE'
+        self.e.recover(bad)
+        self.assertEqual(self.e.migrate(declaration())['reason'],'NO_ELIGIBLE_RESTORE')
+        self.assertEqual(self.e.substitute('a',decl=declaration())['ids'],[])
+    def test_current_model_and_live_integrity_rechecked(self):
+        self.e.recover(declaration(),'old')
+        self.e.revoked_models.add('old')
+        self.assertEqual(self.e.migrate(declaration())['reason'],'MODEL_REVOKED')
+        self.assertEqual(self.e.substitute('a',decl=declaration())['ids'],[])
+        self.e.recover(declaration())
+        self.e.live.write_bytes(b'changed')
+        self.assertEqual(self.e.migrate(declaration())['reason'],'LIVE_INTEGRITY_MISMATCH')
+        self.assertEqual(self.e.substitute('a',decl=declaration())['ids'],[])
+    def test_blocked_migration_preserves_destination(self):
+        self.e.recover(declaration()); self.e.migrate(declaration())
+        destination=self.e.root/'migration.sqlite'; before=destination.read_bytes()
+        d=declaration(); d['attempts']['backups']='DENIED'
+        self.assertEqual(self.e.migrate(d)['decision'],'BLOCKED')
+        self.assertEqual(destination.read_bytes(),before)
     def test_observation(self):
         o=demo(); self.assertEqual(o['substitution']['ids'],['d1']); self.assertEqual(o['external_failover']['decision'],'BLOCKED')
         self.assertTrue(o['live_file_deleted_before_restore']); self.assertTrue(o['migration']['equal_records'])
+        self.assertEqual(o,json.loads(Path(__file__).with_name('observed-resilience-run.json').read_text()))
 
 if __name__=='__main__': unittest.main()

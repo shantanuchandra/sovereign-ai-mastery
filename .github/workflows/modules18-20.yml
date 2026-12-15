@@ -1,5 +1,8 @@
 name: Verify Modules 18–20 resilience, discovery and strategy
 on:
+  push:
+    branches:
+      - 'draft/module-18-educational-reconciliation'
   pull_request:
     paths:
       - 'chapters/18-*'

@@ -297,7 +297,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 17 — MLOps, LLMOps & Observability (Week 17)
 
-[Read Module 17](chapters/17-mlops-llmops-observability.md). Educational draft; publication and independent validation pending.
+[Read Module 17](chapters/17-mlops-llmops-observability.md). Educationally released; independent validation pending.
 
 17.1 Model versioning and registry governance  
 17.2 CI/CD, release gates, and controlled deployments  
@@ -312,6 +312,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 **Assessment:** Five knowledge questions + one decision scenario; solutions in `assessments/solutions/17-...-solutions.md` (use the chapter slug).
 
 ### Module 18 — Resilience, Audit & Vendor Exit (Week 18)
+
+[Read Module 18](chapters/18-resilience-audit-vendor-exit.md). Educational release candidate; independent validation pending.
 
 18.1 Availability, resilience, and recovery objectives  
 18.2 Backups, restoration, and business continuity  
