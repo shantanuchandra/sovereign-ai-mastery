@@ -1,6 +1,6 @@
 # Module 19 — Enterprise Market & Use Case Discovery
 
-> **Educational draft.** Authored and primary sources checked: 28 November 2026. All five buyer interviews and opportunity scores are synthetic teaching fixtures. No market sizing, paid research, real customer data or production validation is claimed. Independent and manual review remain NOT COMPLETED. See the progress manifest for release states.
+> **Educational draft.** Authored 28 November 2026; primary sources rechecked 16 December 2026. All five buyer interviews and opportunity scores are synthetic teaching fixtures. No market sizing, paid research, real customer data or production validation is claimed. Independent and manual review remain NOT COMPLETED. See the progress manifest for release states.
 
 ## 1. Executive brief
 
@@ -22,7 +22,7 @@ This is a **course-derived framework, not a regulation or standard**. The [cours
 
 The taxonomy groups opportunities by sector and by operating boundary. The ontology states relationships: BuyerEvidence **supports or contradicts** OpportunityHypothesis; OpportunityHypothesis **requires** ControlRequirement and **targets** Workload; DiscoveryDecision **evaluates** OpportunityHypothesis and **depends on** BuyerEvidence. Required controls constrain ranking. A missing baseline cannot silently become zero value, and a strong commercial case cannot cancel a prohibited data path. The Python fixture implements only a small subset, using dictionaries rather than a validated enterprise evidence store.
 
-The [editable Mermaid source](../diagrams/module-19-discovery.mmd) shows the same mechanism. First preserve the source and uncertainty. Then inspect known conflicts, including all declared protected artifact locations, operators and connectivity. Resolve missing evidence before computing a comparable score. Finally assign a segment and a bounded next action. The static image and this walkthrough remain usable without JavaScript.
+The [editable Mermaid source](../diagrams/module-19-discovery.mmd) shows the same mechanism. First preserve the source and uncertainty. Then inspect known conflicts, including all declared protected artifact locations, named operator site, attempted routes and connectivity. Resolve missing evidence before computing a comparable score. Finally assign a segment and a bounded next action. The static image and this walkthrough remain usable without JavaScript.
 
 ```mermaid
 flowchart TD
@@ -72,7 +72,7 @@ Separate business value, risk reduction and control value. Reduced handling time
 
 Define a stop condition before testing. If the current search service answers the same approved questions at comparable quality and less operating burden, the new product may have no incremental case. If the proposed assistant cannot cite the current policy, a short response time is insufficient. If every deployment alternative conflicts with the physical-site requirement, stop architecture selection and investigate feasibility rather than escalating the desirability score.
 
-Use one outcome metric, one quality guardrail and one control guardrail in the initial pilot. For example, measure time to verified policy reference, rejection of superseded documents and denied external logging. The numerical thresholds must be agreed for the specific experiment; this lesson supplies no universal threshold. Record who decides whether a result is acceptable and how ambiguous outcomes will be handled.
+Use one outcome metric, one quality guardrail and one control guardrail in the initial pilot. For example, measure time to verified policy reference, rejection of superseded documents and absence of attempted external logging. A deliberately injected blocked attempt demonstrates a defensive control, not application success. The numerical thresholds must be agreed for the specific experiment; this lesson supplies no universal threshold. Record who decides whether a result is acceptable and how ambiguous outcomes will be handled.
 
 ### 19.4 Discovery interviews, jobs-to-be-done and constraints
 
@@ -131,7 +131,7 @@ python3 labs/module-19/discovery.py
 python3 -m unittest discover -s labs/module-19 -p 'test_*.py' -v
 ```
 
-Acceptance: FIN and TEL are eligible at 3.15, HEALTH is UNKNOWN, GOV and IND are BLOCKED, and the ranked backlog contains only FIN and TEL. Adverse tests cover every protected artifact, extra diagnostics routes, malformed inventories, external operators, air-gap connectivity, failed media/update review, missing evidence and invalid score numbers. No score is produced for blocked or unknown cases.
+Acceptance: FIN and TEL are eligible at 3.15, HEALTH is UNKNOWN, GOV and IND are BLOCKED, and the ranked backlog contains only FIN and TEL. Adverse tests cover every protected artifact, extra diagnostics routes, malformed inventories, external operators, named-site mismatch, missing attempt evidence, blocked external attempts, any air-gap network attempts, failed media/update review, missing evidence and invalid score numbers. No score is produced for blocked or unknown cases.
 
 Allow 60–90 minutes for tracing, mutations and explanation. Cost is zero external service spend for the local fixture, excluding existing equipment and learner time. There is no network call or persistent research database. The output is reproducible synthetic reasoning; it does not inspect sites, authenticate interviewees, validate uploaded documents, measure market demand or verify legal compliance.
 
@@ -187,7 +187,7 @@ Desirability and necessity answer different questions. Evidence states are part 
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-All excerpts below were checked in the live official originals on **2026-11-28**. Course interviews, weights, labels, segments and financial examples are authored teaching constructs. Sources provide methodological or documented product context; they do not validate the fixture, estimate a market or establish legal obligations.
+All excerpts below were rechecked in the live official originals on **2026-12-16**. Course interviews, weights, labels, segments and financial examples are authored teaching constructs. Sources provide methodological or documented product context; they do not validate the fixture, estimate a market or establish legal obligations.
 
 | Claim | Exact short source quotation | Primary pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -196,12 +196,12 @@ All excerpts below were checked in the live official originals on **2026-11-28**
 | D3 | “aren't used to train foundation LLMs” | Microsoft, proprietary organizational data[^copilot] | Provider data-use statement; not isolation proof |
 | D4 | “The stored data includes the user's prompt and Copilot's response” | Microsoft, Data stored about user interactions[^copilot] | Storage is a separate question from training |
 
-[^map]: NIST, *AI RMF Playbook*, MAP 1 and MAP 1.1, https://airc.nist.gov/airmf-resources/playbook/map/. Verified: 2026-11-28. Live guidance; page notes AI RMF revision in progress. Publication date not established. Non-AI alternatives discussed in MAP 1.1; no course scores attributed to NIST.
-[^interviews]: GOV.UK User research community, *Using in-depth interviews*, Design the interview and During the interview, published 21 February 2017, https://www.gov.uk/service-manual/user-research/using-in-depth-interviews. Verified: 2026-11-28. UK service research guidance, not GCC market evidence.
-[^copilot]: Microsoft, *Data, Privacy, and Security for Microsoft Copilot*, How does Microsoft Copilot use your proprietary organizational data? and Data stored about user interactions, https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy. Verified: 2026-11-28. Live provider documentation, not independent configuration assurance; publication/update date not established in retrieved text. Product terms, models and enabled agents require specific review.
+[^map]: NIST, *AI RMF Playbook*, MAP 1 and MAP 1.1, https://airc.nist.gov/airmf-resources/playbook/map/. Verified: 2026-12-16. Live guidance; page notes AI RMF revision in progress. Publication date not established. Non-AI alternatives discussed in MAP 1.1; no course scores attributed to NIST.
+[^interviews]: GOV.UK User research community, *Using in-depth interviews*, Design the interview and During the interview, published 21 February 2017, https://www.gov.uk/service-manual/user-research/using-in-depth-interviews. Verified: 2026-12-16. UK service research guidance, not GCC market evidence.
+[^copilot]: Microsoft, *Data, Privacy, and Security for Microsoft Copilot*, How does Microsoft Copilot use your proprietary organizational data? and Data stored about user interactions, https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy. Verified: 2026-12-16. Live provider documentation, not independent configuration assurance; page last updated 9 December 2026. Product terms, models and enabled agents require specific review.
 
 ## 14. Website, social derivative and next steps
 
 The [eight-question HTML carousel](../social/module-19/CAROUSEL.html) and [post](../social/module-19/POST.md) are public learning derivatives. HTML is canonical; an optional PDF export is untagged and requires its own review. Same-author technical/source/security and editorial/accessibility audits record actual checks and unresolved independent/manual work.
 
-Carry BuyerEvidence, OpportunityHypothesis and DiscoveryDecision into the [Architecture & Learning Studio](../learning/index.html). Its deterministic feedback remains provisional: toggling a boundary should change eligible architecture and evidence requests, while toggling commercial preference cannot override a hard conflict. Export only synthetic assumptions; review any real research before storing or syncing it. The package and shared Studio integration are published; dated verification evidence is recorded in [module progress](https://github.com/shantanuchandra/sovereign-ai-mastery/blob/main/learning/MODULE_PROGRESS.md). Module 20 converts a defensible opportunity into platform strategy and a reviewable PRD; Module 04 HOLD remains unchanged.
+Carry BuyerEvidence, OpportunityHypothesis and DiscoveryDecision into the [Architecture & Learning Studio](../learning/index.html). Its deterministic feedback remains provisional: toggling a boundary should change eligible architecture and evidence requests, while toggling commercial preference cannot override a hard conflict. Export only synthetic assumptions; review any real research before storing or syncing it. The package is an educational draft pending final acceptance and deployment. Dated verification evidence is recorded in the [progress manifest](../learning/PROGRESS_MANIFEST.md). Module 20 converts a defensible opportunity into platform strategy and a reviewable PRD; Independent validation is separate from educational release under v4.2.

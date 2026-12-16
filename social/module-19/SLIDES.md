@@ -1,6 +1,6 @@
 # Module 19 slide manuscript
 
-Canonical layout: CAROUSEL.html. All examples synthetic. Sources checked 2026-11-28.
+Canonical layout: CAROUSEL.html. All examples synthetic. Sources checked 2026-12-16.
 
 ## 1. Who can buy the outcome you promise?
 
@@ -24,11 +24,11 @@ Source: Synthetic course portfolio; no market statistics
 
 Decision: Separate a verbatim note from your interpretation.
 
-Source: GOV.UK in-depth interview guide; checked 28 Nov 2026
+Source: GOV.UK in-depth interview guide; checked 16 Dec 2026
 
 ## 4. Can high value authorize an external trace?
 
- Fictional GOV requires protected artifacts to remain at its physical site. Its proposed telemetry leaves. Missing baseline evidence also remains visible.   Conflict: BLOCKED  Missing: UNKNOWN  Score: null  
+ Fictional GOV requires every protected artifact at its named site. External telemetry attempts block ranking, even if denied. Missing evidence stays unknown.   Conflict: BLOCKED  Missing: UNKNOWN  Score: null  
 
 Decision: Resolve the route before ranking the opportunity.
 
@@ -48,7 +48,7 @@ Source: Course scoring heuristic, not a standard
 
 Decision: Test incremental value against a credible alternative.
 
-Source: NIST MAP 1.1 alternatives; checked 28 Nov 2026
+Source: NIST MAP 1.1 alternatives; checked 16 Dec 2026
 
 ## 7. Does non-training establish physical isolation?
 
@@ -56,7 +56,7 @@ Source: NIST MAP 1.1 alternatives; checked 28 Nov 2026
 
 Decision: Review configuration, operators, telemetry and recovery.
 
-Source: Microsoft Copilot privacy; checked 28 Nov 2026
+Source: Microsoft Copilot privacy; checked 16 Dec 2026
 
 ## 8. Which experiment could reverse your decision?
 

@@ -48,3 +48,5 @@ The stable eligible backlog is FIN, TEL, tied score ordered by identifier. Secto
 7. Complete the separate `OPPORTUNITY_ASSESSMENT.md` without treating fixture scores as market evidence.
 
 Tests exercise artifact loops, contradiction loops, malformed inputs, numeric adverse cases, input immutability and equality to the retained actual observation. No customer data, consent recordings, contact details or confidential notes should be added. Production research requires authorized handling, restricted access, retention, real baseline/evaluation and qualified review. No identity enforcement, network isolation, legal compliance, real research authentication, expiry validation, durable workflow or market sizing is implemented. Manual and independent review NOT COMPLETED; see the progress manifest for release states.
+
+For an adverse control test, explicitly declare a blocked external attempt in `proposal.attempts`. The expected application decision is BLOCKED with no score, even if defensive egress prevention succeeded. For airgap, repeat with an onsite-network attempt: it also blocks. A declaration is not a measured network trace.

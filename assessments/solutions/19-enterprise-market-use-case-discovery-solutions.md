@@ -1,6 +1,6 @@
 # Module 19 facilitator solutions
 
-Keep outside the public reader build. Educational, course-derived key, 2026-11-28. Synthetic cases are not researched customers. Independent review NOT COMPLETED; See the progress manifest for release states.
+Keep outside the public reader build. Educational, course-derived key, 2026-11-28. Synthetic cases are not researched customers. Independent review NOT COMPLETED. See the progress manifest for release states.
 
 ## Knowledge and decision assessment
 
@@ -26,7 +26,7 @@ Examples: “Walk me through the last time you searched for a procedure”; “H
 
 ## Q5. real documented product, hypothetical buyer, 5 points
 
-Microsoft's live *Data, Privacy, and Security for Microsoft Copilot*, verified 2026-11-28, states “aren't used to train foundation LLMs” and separately “The stored data includes the user's prompt and Copilot's response” (short extracts also shown in chapter ledger). https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy, organizational data and interaction storage sections. The documented web-search path generates a query sent to Bing. These are provider statements about actual documented behavior; the premises-only customer is invented, not an actual deployment or incident.
+Microsoft's live *Data, Privacy, and Security for Microsoft Copilot*, verified 2026-12-16 (page updated 2026-12-09), states “aren't used to train foundation LLMs” and separately “The stored data includes the user's prompt and Copilot's response” (short extracts also shown in chapter ledger). https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy, organizational data and interaction storage sections. The documented web-search path generates a query sent to Bing. These are provider statements about actual documented behavior; the premises-only customer is invented, not an actual deployment or incident.
 
 Award: distinguish non-training from no processing/storage (1); identify interaction storage and enabled web/agent data paths as separate review questions (1); decline to infer physical-site isolation, operator control or universal legal compliance (1); request exact edition/configuration, contract, all artifact destinations including logs/support/backups/recovery, observed egress and authorized operator evidence (1); preserve hypothetical scope and conditional eligibility pending control-owner review (1). Disabling web search alone cannot establish that every other protected artifact is on-site. A different documented architecture could change eligibility only if it meets the unchanged requirement with relevant evidence.
 
