@@ -2297,3 +2297,8 @@ Pinned 4cb82c4d6b7d95cfb921ac8c3ed50d17b971d44b, package 49687601037 SUCCESS (la
 ## Module 19 reader route repair | 2026-12-16
 
 Pinned 5bb4d304bddacdd87423868bf372d12479988f6d; exact-head package 49693476762 failed: 79 of 80 reader tests passed, missing ../learning/PROGRESS_MANIFEST.html. Labs/replay and bounded demos passed; browser and carousel checks skipped. RCA: repository-only manifest was linked as a local Markdown page and rewritten to an unpublished HTML route. Link now targets the canonical repository manifest on main; no QA weakening. QA owns exact-head retest; editor owns link contract. Module 18 exact-main Pages 49488282118 and Studio 49488282182 passed. No new local execution, source retrieval, delegated agents or independent validation. Seven issues retained. Next: verify correction-head CI, then acceptance and PR if green.
+
+
+## Module 19 conditional educational acceptance | 2026-12-16
+
+Under owner-approved v4.2, accept source 0665e29216d22326b0d7c0edccef8850ee9f460d for educational publication conditional on acceptance-head CI, PR checks and deployment. Exact-head package 49719083189 succeeded, including lab replay, fresh bounded synthetic demonstrations, public routes/key separation, tutor/mobile reader and carousel/PDF smoke. Prior three-issuer source refresh and separate same-model reviews retained. The manifest route repair passed without weakening QA. HTML primary; PDF tagging/order untested. No fresh local execution, issuer retrieval, independent or physical/manual validation. Seven reviewer issues retained. Parallel reads, single writer; no delegated agents. QA owns final checks; coordinator owns PR and deployment. Next: verify acceptance-head CI and publish only if green.

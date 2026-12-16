@@ -331,7 +331,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 19 — Enterprise Market & Use Case Discovery (Week 19)
 
-[Read Module 19](chapters/19-enterprise-market-use-case-discovery.md). Educational draft; final acceptance and deployment pending. Independent assessment and manual accessibility review pending.
+[Read Module 19](chapters/19-enterprise-market-use-case-discovery.md). Educational acceptance recorded; final checks and deployment pending. Independent assessment and manual accessibility review pending.
 
 19.1 Enterprise customer profiles and buying centers  
 19.2 Finance, healthcare, telecom, government, and industry cases  
