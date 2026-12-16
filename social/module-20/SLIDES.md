@@ -32,7 +32,7 @@ OpenAPI describes an interface. OWASP API1 asks developers to check authorizatio
 
 Decision: Test the actual tenant and resource boundary.
 
-Source/scope: OpenAPI 3.1.1 and OWASP API1:2023; checked 28 Nov 2026.
+Source/scope: OpenAPI 3.1.1 and OWASP API1:2023; checked 16 Dec 2026.
 
 ## 5. What happens when a client retries?
 

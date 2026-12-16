@@ -12,7 +12,7 @@ Requester: application developer. Outcome owner: business workload owner. Accoun
 
 Initial scope: request, configure, validate and activate one synthetic tenant journey. Later scope: actual identity integration, one supported local inference gateway, workload evaluation, recoverable state and controlled pilot. Excluded initially: autonomous high-impact actions, unrestricted model uploads and public customer access. Revisit each exclusion with a concrete demand and control review.
 
-BANK-A's protected artifacts, support and recovery remain on the physical site. Air gap additionally requires disconnected operation plus reviewed offline updates/media. All protected derivatives and operators must match the named site. External destinations and blocked or allowed external attempts are BLOCKED. Any network attempt vetoes an air gap. Missing evidence is UNVERIFIED. Complete declarations are DECLARED_ONLY. No score converts one state into another. The actual lab reaches ACTIVE_FIXTURE, which cannot authorize a real service.
+BANK-A's protected artifacts, support and recovery remain on the physical site. Air gap additionally requires disconnected operation plus reviewed offline updates/media. All protected derivatives and operators must match the named site; extra derivative categories need matching placement and attempted-route records. External destinations and blocked or allowed external attempts are BLOCKED. Any network attempt vetoes an air gap. Missing evidence is UNVERIFIED. Complete declarations are DECLARED_ONLY. No score converts one state into another. The actual lab reaches ACTIVE_FIXTURE, which cannot authorize a real service.
 
 ## Requirements and acceptance traceability
 

@@ -146,6 +146,16 @@ class FlowTests(unittest.TestCase):
         for principal, tenant, operation, reason in (([], "tenant-a", "read", "DENIED_SCOPE"), ("fixture-a", [], "read", "DENIED_SCOPE"), ("fixture-a", "tenant-a", [], "UNKNOWN_OPERATION")):
             with self.assertRaisesRegex(FlowError, reason):
                 self.p.call(principal, tenant, operation)
+    def test_extra_inventory_parity(self):
+        from platform_flow import SITE
+        plan = local_plan(); plan["paths"]["extra"] = SITE
+        self.assertEqual(boundary(plan)["status"], "UNVERIFIED")
+        plan["attempts"]["extra"] = "none"
+        self.assertEqual(boundary(plan)["status"], "DECLARED_ONLY")
+        del plan["paths"]["extra"]
+        self.assertEqual(boundary(plan)["status"], "UNVERIFIED")
+        plan["attempts"]["extra"] = "blocked-external"
+        self.assertEqual(boundary(plan)["status"], "BLOCKED")
     def test_demo(self): self.assertEqual(demo()['event_count'],4)
     def test_retained_record(self): self.assertEqual(json.loads(Path(__file__).with_name('observed-platform-run.json').read_text()),demo())
     def test_traceability(self):

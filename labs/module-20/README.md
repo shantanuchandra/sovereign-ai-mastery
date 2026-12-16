@@ -1,6 +1,6 @@
 # Module 20: tenant-onboarding API-flow prototype
 
-Educational synthetic exercise, checked 28 November 2026. Python 3.11+ standard library; no HTTP server, credentials, paid resources, model or customer data. `fixture-a`, `fixture-b` and `fixture-reader` are trusted test-harness principals, not authentication tokens. The process owner can alter all policy and state.
+Educational synthetic exercise, originally checked 28 November 2026; corrected 16 December 2026. Python 3.11+ standard library; no HTTP server, credentials, paid resources, model or customer data. `fixture-a`, `fixture-b` and `fixture-reader` are trusted test-harness principals, not authentication tokens. The process owner can alter all policy and state.
 
 From the course root:
 
@@ -28,7 +28,7 @@ Use only the declared operations. Try scope and reader-role denials, reuse a key
 
 ## Boundaries of the demonstration
 
-The fixture binds all 22 protected artifact categories and the operator to the fixed fictional BANK-A site. Generic on-site labels are incomplete. The attempted-route inventory includes every artifact: blocked and allowed external attempts both veto; any network attempt vetoes an air gap. Missing attempt evidence is UNVERIFIED. Air gaps also require reviewed offline updates and media. The configured plan is bound by canonical JSON within the same process; changed declarations deny validation, activation and successful replays. It gives known conflicts priority over missing evidence. DECLARED_ONLY is internal consistency, not an observed physical site or verified air gap. Acceptance flags are declarations; supplying true does not run an external test or establish an approver's authority. Actual unit tests run separately.
+The fixture binds all 22 protected artifact categories and the operator to the fixed fictional BANK-A site. Generic on-site labels are incomplete. The attempted-route inventory includes every artifact: blocked and allowed external attempts both veto; any network attempt vetoes an air gap. Missing attempt evidence is UNVERIFIED. Any extra artifact category in either inventory must also appear in the other, so a newly declared derivative cannot bypass the attempted-route gate. Air gaps also require reviewed offline updates and media. The configured plan is bound by canonical JSON within the same process; changed declarations deny validation, activation and successful replays. It gives known conflicts priority over missing evidence. DECLARED_ONLY is internal consistency, not an observed physical site or verified air gap. Acceptance flags are declarations; supplying true does not run an external test or establish an approver's authority. Actual unit tests run separately.
 
 There is no real authentication, HTTP semantics implementation, model catalog, gateway, tokenizer, distributed concurrency, transaction durability, key expiry, durable replay, evidence signing or production launch. Restart resets all records and replay keys. Direct process-memory tampering is outside any real security boundary; activation detects selected changed declarations, not arbitrary malicious code. No production availability, task quality, isolation across processes, physical location, legal applicability, costs or adoption is measured. See the canonical repository progress manifest for release states.
 

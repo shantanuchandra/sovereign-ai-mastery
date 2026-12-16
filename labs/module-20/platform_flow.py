@@ -8,8 +8,6 @@ PRINCIPALS = {"fixture-a": {"tenant": "tenant-a", "role": "owner"},
               "fixture-reader": {"tenant": "tenant-a", "role": "reader"}}
 SITE = "synthetic-bank-site-A"
 ARTIFACTS = ("prompts", "responses", "documents", "ocr", "speech", "embeddings", "weights", "logs", "traces", "metrics", "telemetry", "backups", "support", "updates", "activation", "recovery", "media", "diagnostics", "registry", "keys", "failover", "admin")
-NONLOCAL = {"external", "remote", "cloud", "off-site", "offsite", "domestic-cloud", "public-cloud", "vendor", "managed-cloud"}
-CONNECTED = {"connected", "internet", "online", "internet-enabled", "remote", "external"}
 TRACE = {"R1": "test_cross_tenant", "R2": "test_idempotent_retry", "R3": "test_stage_skip", "R4": "test_boundary_conflict", "R5": "test_airgap", "R6": "test_missing_evidence"}
 
 def boundary(plan):
@@ -55,8 +53,9 @@ def boundary(plan):
             conflicts.append("attempt:" + str(name))
         elif attempt not in ("none", "onsite-network"):
             missing.append("attempt:" + str(name))
-    for name in ARTIFACTS:
-        if name not in attempts: missing.append("attempt:" + name)
+    for name in set(ARTIFACTS) | set(paths) | set(attempts):
+        if name not in attempts: missing.append("attempt:" + str(name))
+        if name not in paths: missing.append(str(name))
     if plan.get("airgap") is True:
         network = plan.get("network")
         if isinstance(network, str) and network not in ("", "unknown", "disconnected"):

@@ -21,3 +21,8 @@ Full-site routes, responsive reader, diagram presentation, final dist export and
 ## Remaining work and independent review prompt
 
 Manual screen reader, 200% zoom, contrast inspection, tagged-PDF reading order and independent/different-model critique NOT COMPLETED. Prompt: inspect the complete chapter, PRD, answer key, SVG and all carousel slides; challenge denominator exclusions, launch evidence and roadmap dependencies. Render mobile/desktop/print; test keyboard, zoom and screen reader; ensure the rubric measures decisions rather than feature counts. Save actual model/version/date/prompt/output and separate verified fixes from open limitations.
+
+
+## 2026-12-16 editorial/accessibility/assessment reconciliation (same-model author-side)
+
+Pinned d3f7768f4a6db353bbdc640fa37fd3b9f7ed7d05; exact-head package 49809395775 passed routes/key separation, browser reader/tutor and carousel/PDF smoke. Reviewed chapter, TOC, lab/PRD, diagram title/description and non-color labels, eight question-led slides, post and separate key. Q1–Q5 each 5, Q6 15 = 40; PM rubric separately 20. Q3 now asks changed-boundary behavior and Q6 includes a blocked attempted trace; answer distinguishes defensive denial from application success, containment, root causes, owners, retest and bounded closure. Diagram and learner contract updated for named-site inventory and exact plan. Source dates refreshed without changing fictional scenario date; illustrative targets/roadmap remain conditional. Social text contains no em dash. HTML primary; PDF untagged, no manual AT, contrast or PDF reading-order/tagging claim. New candidate CI still required. Existing reviewer issues retained; no independent reviewer or separate delegated worker launched.
