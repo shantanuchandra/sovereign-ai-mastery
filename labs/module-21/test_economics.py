@@ -111,6 +111,48 @@ class EconomicsTests(unittest.TestCase):
     def test_sensitivity_conflict_dominates_malformed_inputs(self):
         rows=sensitivity(self.policy,plan(True),None,[None,1])
         self.assertTrue(all(r['result']['decision']=='BLOCKED' for r in rows))
+    def test_named_site_and_unknown_generic_placement(self):
+        for artifact in ARTIFACTS:
+            p=plan(); p['paths'][artifact]='synthetic-bank-site-B'
+            self.assertEqual(evaluate(self.policy,p,self.q)['decision'],'BLOCKED')
+        p=plan(); p['paths']['embeddings']='ON_PREMISES'
+        self.assertEqual(boundary(self.policy,p),'UNVERIFIED')
+        p=plan(); p['operator_site']='synthetic-bank-site-B'
+        self.assertEqual(boundary(self.policy,p),'BLOCKED')
+        p=plan(); policy=requirements(); policy['required_site']='synthetic-bank-site-B'
+        self.assertEqual(boundary(policy,p),'BLOCKED')
+    def test_blocked_attempt_precedes_unknown_cost(self):
+        for artifact in ARTIFACTS:
+            for attempt in ('BLOCKED_EXTERNAL','ALLOWED_EXTERNAL'):
+                p=plan(); p['paths']={}; p['attempts'][artifact]=attempt
+                self.assertEqual(evaluate(self.policy,p,None)['decision'],'BLOCKED')
+        p=plan(); p['attempts']['extra']='BLOCKED_EXTERNAL'
+        self.assertEqual(sensitivity(self.policy,p,None,[None])[0]['result']['decision'],'BLOCKED')
+        self.assertIsNone(compare(self.policy,self.local,p,self.q,quote('api'))['break_even_annual_requests'])
+    def test_airgap_all_network_attempts_and_offline_review(self):
+        for attempt in ('ON_SITE_NETWORK','BLOCKED_NETWORK','ALLOWED_NETWORK'):
+            p=plan(); p['attempts']['updates']=attempt
+            self.assertEqual(boundary(requirements(False,True),p),'BLOCKED')
+        p=plan(); p['offline_update_review']=False
+        self.assertEqual(boundary(self.policy,p),'BLOCKED')
+    def test_complete_paired_inventory(self):
+        from economics import SITE
+        p=plan(); p['paths']['extra']=SITE
+        self.assertEqual(boundary(self.policy,p),'UNVERIFIED')
+        p['attempts']['extra']='NONE'
+        self.assertEqual(boundary(self.policy,p),'DECLARED_ONLY')
+        del p['paths']['extra']
+        self.assertEqual(boundary(self.policy,p),'UNVERIFIED')
+        p['attempts']['extra']='BLOCKED_EXTERNAL'
+        self.assertEqual(boundary(self.policy,p),'BLOCKED')
+        p=plan(); p['attempts']=None
+        self.assertEqual(boundary(self.policy,p),'UNVERIFIED')
+    def test_explicit_permissive_external_attempt_approval(self):
+        p=plan(True); self.assertEqual(boundary(requirements(False,False),p),'DECLARED_ONLY')
+        p['external_approval']=None
+        self.assertEqual(boundary(requirements(False,False),p),'UNVERIFIED')
+        p['external_approval']=True; p['attempts']['prompts']='BLOCKED_EXTERNAL'
+        self.assertEqual(boundary(requirements(False,False),p),'BLOCKED')
     def test_retained_observation_matches(self):
         self.assertEqual(json.loads(Path(__file__).with_name('observed-economics-run.json').read_text()),demo())
 

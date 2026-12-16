@@ -2,9 +2,9 @@
 import copy
 import json
 import math
-from pathlib import Path
 
-ARTIFACTS=('prompts','responses','ocr','speech','documents','embeddings','model_weights','registry','logs','traces','metrics','backups','support','activation','updates','failover','removable_media')
+SITE='synthetic-bank-site-A'
+ARTIFACTS=('prompts','responses','ocr','speech','documents','embeddings','model_weights','registry','logs','traces','metrics','backups','support','activation','updates','failover','removable_media','telemetry','diagnostics','keys','admin','recovery')
 COMMON=('capex','annual_fixed','exit','annual_requests','input_tokens','output_tokens','good_fraction','target_margin','proposed_price','customer_value')
 BASE_UNITS={'capex':'AED_once','annual_fixed':'AED_per_year','exit':'AED_once','annual_requests':'requests_per_year','input_tokens':'tokens_per_request','output_tokens':'tokens_per_request','good_fraction':'fraction','target_margin':'fraction','proposed_price':'AED_per_good_request','customer_value':'AED_per_good_request'}
 PRIVATE=('variable_rate','gpus','tokens_per_gpu_hour','max_utilization')
@@ -14,25 +14,68 @@ API_UNITS={'input_rate':'AED_per_million_input_tokens','output_rate':'AED_per_mi
 
 
 def requirements(premises_only=True,airgap=True):
-    return {'premises_only':premises_only,'airgap':airgap}
+    return {'premises_only':premises_only,'airgap':airgap,'required_site':SITE}
 
 
 def plan(external=False):
-    return {'paths':dict.fromkeys(ARTIFACTS,'EXTERNAL' if external else 'ON_PREMISES'),'operator':'REMOTE' if external else 'ON_SITE','connectivity':'CONNECTED' if external else 'OFFLINE','media_review':True,'external_approval':True if external else None}
+    return {'paths':dict.fromkeys(ARTIFACTS,'EXTERNAL' if external else SITE),
+            'attempts':dict.fromkeys(ARTIFACTS,'ALLOWED_EXTERNAL' if external else 'NONE'),
+            'operator':'REMOTE' if external else 'ON_SITE','operator_site':'EXTERNAL' if external else SITE,
+            'connectivity':'CONNECTED' if external else 'OFFLINE','media_review':True,
+            'offline_update_review':True,'external_approval':True if external else None}
 
 
 def boundary(policy,placement):
-    """Declarations only. Known hard conflicts take precedence over missing fields."""
+    """Named-site declarations only. Hard conflicts dominate missing evidence."""
     if not isinstance(policy,dict) or not isinstance(placement,dict): return 'UNVERIFIED'
-    paths=placement.get('paths'); values=list(paths.values()) if isinstance(paths,dict) else []
-    if (policy.get('premises_only') is True or policy.get('airgap') is True) and ('EXTERNAL' in values or placement.get('operator')=='REMOTE'): return 'BLOCKED'
-    if policy.get('airgap') is True and (placement.get('connectivity')=='CONNECTED' or placement.get('media_review') is False or placement.get('operator')=='REMOTE'): return 'BLOCKED'
-    if set(policy)!={'premises_only','airgap'} or any(type(v) is not bool for v in policy.values()): return 'UNVERIFIED'
-    if not isinstance(paths,dict) or set(paths)!=set(ARTIFACTS) or any(v not in ('ON_PREMISES','EXTERNAL') for v in values): return 'UNVERIFIED'
-    if placement.get('operator') not in ('ON_SITE','REMOTE') or placement.get('connectivity') not in ('OFFLINE','CONNECTED'): return 'UNVERIFIED'
-    if policy['airgap'] and placement.get('media_review') is not True: return 'UNVERIFIED'
-    if ('EXTERNAL' in values or placement.get('operator')=='REMOTE') and placement.get('external_approval') is not True: return 'UNVERIFIED'
-    return 'DECLARED_ONLY'
+    restricted=policy.get('premises_only') is True or policy.get('airgap') is True
+    airgap=policy.get('airgap') is True
+    conflict=False; missing=False; external=False
+    paths=placement.get('paths'); attempts=placement.get('attempts')
+    if not isinstance(paths,dict): paths={}; missing=True
+    if not isinstance(attempts,dict): attempts={}; missing=True
+    declared_site=policy.get('required_site')
+    if restricted and isinstance(declared_site,str) and declared_site not in ('','UNKNOWN','ON_PREMISES',SITE): conflict=True
+    elif declared_site!=SITE: missing=True
+    for value in list(paths.values())+[placement.get('operator_site')]:
+        if value==SITE: continue
+        if value=='EXTERNAL':
+            external=True
+            if restricted: conflict=True
+        elif isinstance(value,str) and value not in ('','UNKNOWN','ON_PREMISES','ON_SITE'):
+            if restricted: conflict=True
+            else: missing=True
+        else: missing=True
+    for value in attempts.values():
+        if value=='BLOCKED_EXTERNAL': conflict=True
+        elif value=='ALLOWED_EXTERNAL':
+            external=True
+            if restricted: conflict=True
+        elif value in ('ON_SITE_NETWORK','BLOCKED_NETWORK','ALLOWED_NETWORK'):
+            if airgap: conflict=True
+            elif value!='ON_SITE_NETWORK': missing=True
+        elif value!='NONE': missing=True
+    for name in set(ARTIFACTS)|set(paths)|set(attempts):
+        if name not in paths or name not in attempts: missing=True
+    operator=placement.get('operator')
+    if operator=='REMOTE':
+        external=True
+        if restricted: conflict=True
+        if placement.get('operator_site')!='EXTERNAL': missing=True
+    elif operator=='ON_SITE':
+        if placement.get('operator_site')!=SITE: missing=True
+    elif isinstance(operator,str) and operator not in ('','UNKNOWN') and restricted: conflict=True
+    else: missing=True
+    connectivity=placement.get('connectivity')
+    if airgap:
+        if isinstance(connectivity,str) and connectivity not in ('','UNKNOWN','OFFLINE'): conflict=True
+        if placement.get('media_review') is False or placement.get('offline_update_review') is False: conflict=True
+        if connectivity!='OFFLINE' or placement.get('media_review') is not True or placement.get('offline_update_review') is not True: missing=True
+    elif connectivity not in ('OFFLINE','CONNECTED'): missing=True
+    if set(policy)!={'premises_only','airgap','required_site'} or any(type(policy.get(k)) is not bool for k in ('premises_only','airgap')): missing=True
+    if external and placement.get('external_approval') is not True: missing=True
+    if conflict: return 'BLOCKED'
+    return 'UNVERIFIED' if missing else 'DECLARED_ONLY'
 
 
 def number(value,field,positive=False,fraction=False,less_than_one=False):
@@ -136,4 +179,4 @@ def demo():
     return {'schema':'module21-observation-v1','date':'2026-11-28','all_prices_invented':True,'bank_a_private':evaluate(requirements(),local,p),'bank_a_external':evaluate(requirements(),external,a),'bank_a_comparison':compare(requirements(),local,external,p,a),'enterprise_b_comparison':compare(requirements(False,False),local,external,p,a),'private_sensitivity':sensitivity(requirements(),local,p),'limits':['Educational cash planning, no production investment recommendation','Module04 HOLD; independent, physical, contractual and manual review pending']}
 
 if __name__=='__main__':
-    result=demo(); Path(__file__).with_name('observed-economics-run.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n'); print(json.dumps(result,indent=2,allow_nan=False))
+    print(json.dumps(demo(),indent=2,allow_nan=False))

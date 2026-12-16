@@ -1,6 +1,6 @@
 # Module 21 three-year TCO and pricing calculator
 
-Educational draft, 28 November 2026. Every rate, price, workload, throughput, benefit and scenario is invented. No current supplier prices, measured tokens, actual customer savings, investment recommendation or production assurance. Module 04 remains HOLD; independent/manual review pending.
+Educational draft, 28 November 2026. Every rate, price, workload, throughput, benefit and scenario is invented. No current supplier prices, measured tokens, actual customer savings, investment recommendation or production assurance. Independent/manual review pending; see the canonical repository progress manifest for release states.
 
 ## Run
 
@@ -11,11 +11,11 @@ python3 labs/module-21/economics.py
 python3 -m unittest discover -s labs/module-21 -p 'test_*.py' -v
 ```
 
-No GPU, Docker, cloud account, paid resource, secret, network API or customer data is required. Allow 60–90 minutes for implementation inspection and adverse cases, then complete [BUSINESS_CASE.md](BUSINESS_CASE.md). Running the first command regenerates the actual deterministic [retained observation](observed-economics-run.json); a test compares it with the current calculation.
+No GPU, Docker, cloud account, paid resource, secret, network API or customer data is required. Allow 60–90 minutes for implementation inspection and adverse cases, then complete [BUSINESS_CASE.md](BUSINESS_CASE.md). Running the first command prints a fresh deterministic replay without overwriting the historical [retained observation](observed-economics-run.json); a test compares it with the current calculation. Its original HOLD wording is historical, not current release status.
 
 ## Inspect inputs before outputs
 
-`requirements()` declares hard premises and air-gap constraints. `plan()` declares 17 protected artifact paths, operator, connectivity, media review and an approval flag for externally handled scope. Known external paths/operator conflicts under either premises-only or air-gap requirements and known connected/remote/media conflicts under an air gap return BLOCKED before inspecting prices. Missing placement evidence returns UNVERIFIED. An approved external declaration is only internally consistent, not real supplier/facility approval. Actual identity and trusted policy custody are absent.
+`requirements()` declares hard premises and air-gap constraints. `plan()` declares 22 protected artifact categories with paired placement and attempt inventories, named-site operator binding, connectivity, offline update/media review and an approval flag for externally handled scope. A generic premises label is incomplete. Wrong-site placement and blocked/allowed external attempts veto restricted scope; a blocked external attempt never yields successful application economics. Any network attempt vetoes an air gap. Extra supplied derivative categories require paired evidence. Known external paths/operator conflicts under either premises-only or air-gap requirements and known connected/remote/media conflicts under an air gap return BLOCKED before inspecting prices. Missing placement evidence returns UNVERIFIED. An approved external declaration is only internally consistent, not real supplier/facility approval. Actual identity and trusted policy custody are absent.
 
 `quote()` supplies explicit exact units, AED currency, exact integer three-year horizon and invented-scenario flag. It has one-time acquisition/exit, annual fixed cost, requests per year, input/output tokens per request, a declared good fraction, target full-cost margin, proposed per-good-request price and value proxy. Private inputs add integer GPU count, declared tokens per GPU-hour, maximum utilization and an AED-per-million-total-token rate. API inputs distinguish AED per million input and output tokens. Explicit cost zero is allowed; None, missing fields, nonfinite values, negative values, boolean numeric coercion, incompatible currency and wrong units are not.
 
@@ -43,7 +43,7 @@ BANK-A's external API is BLOCKED; no usable comparison is produced. For Enterpri
 
 Demand factors 0.25, 1 and 2 calculate; factor 10 exceeds declared capacity and is BLOCKED. Rate, quality and other assumptions remain fixed. These are sensitivity cases, not forecasts or probabilities. Inputs are copied, so repeat evaluation does not mutate source scenarios. The factor container must be a tuple or list; malformed containers such as None return an UNVERIFIED row instead of throwing. A known placement conflict still takes precedence and returns BLOCKED.
 
-The 30 tests cover cash arithmetic/no double-counted depreciation, denominator/pricing perspectives, unknown versus zero, finite/range checks, exact units/currency/horizon/GPU count, missing/extra fields, every external protected artifact, conflict precedence over unknown costs, air-gap/operator/media constraints even when premises-only is false, extra external paths despite missing policy/cost fields, malformed factor containers, external approval, eligible matched comparison, infeasible crossover, no private crossover, capacity sensitivity, invalid factors, overflow, zero-ratio handling, purity and the actual retained observation. Read the assertions, not only the count.
+The historical suite had 30 test methods; five new methods cover named-site binding, route attempts, offline review, inventory pairing and explicitly permissive external approval. Tests cover cash arithmetic/no double-counted depreciation, denominator/pricing perspectives, unknown versus zero, finite/range checks, exact units/currency/horizon/GPU count, missing/extra fields, every external protected artifact, conflict precedence over unknown costs, air-gap/operator/media constraints even when premises-only is false, extra external paths despite missing policy/cost fields, malformed factor containers, external approval, eligible matched comparison, infeasible crossover, no private crossover, capacity sensitivity, invalid factors, overflow, zero-ratio handling, purity and the actual retained observation. Read the assertions, not only the count.
 
 ## Limits and next evidence
 
