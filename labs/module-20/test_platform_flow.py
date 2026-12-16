@@ -95,6 +95,67 @@ class FlowTests(unittest.TestCase):
         with self.assertRaisesRegex(FlowError,'UNVERIFIED_ACCEPTANCE'): self.p.call('fixture-a','tenant-a','activate',{},'a')
     def test_defensive_copies(self):
         self.configured(); record=self.p.call('fixture-a','tenant-a','read'); record['plan']['operator']='remote'; self.assertEqual(self.p.records['tenant-a']['plan']['operator'],'on-site')
+    def test_named_site_and_all_derivatives(self):
+        from platform_flow import SITE
+        for artifact in ARTIFACTS:
+            plan = local_plan(); plan["paths"][artifact] = "synthetic-bank-site-B"
+            self.assertEqual(boundary(plan)["status"], "BLOCKED")
+        for field, value in (("required_site", "synthetic-bank-site-B"), ("operator_site", "synthetic-bank-site-B")):
+            plan = local_plan(); plan[field] = value; self.assertEqual(boundary(plan)["status"], "BLOCKED")
+        for field in ("required_site", "operator_site"):
+            plan = local_plan(); plan[field] = "on-site"; self.assertEqual(boundary(plan)["status"], "UNVERIFIED")
+        plan = local_plan(); plan["paths"]["embeddings"] = "on-site"; self.assertEqual(boundary(plan)["status"], "UNVERIFIED")
+    def test_external_attempt_even_when_blocked(self):
+        for airgap in (True, False):
+            for artifact in (*ARTIFACTS, "extra"):
+                for attempt in ("blocked-external", "allowed-external"):
+                    plan = local_plan(); plan["airgap"] = airgap; plan["paths"] = []
+                    plan["attempts"][artifact] = attempt
+                    self.assertEqual(boundary(plan)["status"], "BLOCKED")
+    def test_airgap_attempts_and_updates(self):
+        for attempt in ("onsite-network", "blocked-network", "allowed-network"):
+            plan = local_plan(); plan["attempts"]["activation"] = attempt
+            self.assertEqual(boundary(plan)["status"], "BLOCKED")
+        plan = local_plan(); plan["offline_update_review"] = False
+        self.assertEqual(boundary(plan)["status"], "BLOCKED")
+    def test_attempt_inventory_completeness(self):
+        for value in (None, [], {}, {"prompts": []}):
+            plan = local_plan(); plan["attempts"] = value
+            self.assertEqual(boundary(plan)["status"], "UNVERIFIED")
+        plan = local_plan(); plan["attempts"].update(extra=[], telemetry="blocked-external")
+        self.assertEqual(boundary(plan)["status"], "BLOCKED")
+    def test_replay_rechecks_boundary_and_acceptance(self):
+        self.validated(); self.p.call("fixture-a", "tenant-a", "activate", {}, "a")
+        self.p.records["tenant-a"]["plan"]["attempts"]["traces"] = "blocked-external"
+        for operation, payload, key in (("activate", {}, "a"), ("create", {"name":"Synthetic"}, "create")):
+            with self.assertRaisesRegex(FlowError, "BOUNDARY_CHANGED"):
+                self.p.call("fixture-a", "tenant-a", operation, payload, key)
+        self.p.records["tenant-a"]["plan"] = local_plan()
+        self.p.records["tenant-a"]["acceptance"] = []
+        with self.assertRaisesRegex(FlowError, "UNVERIFIED_ACCEPTANCE"):
+            self.p.call("fixture-a", "tenant-a", "activate", {}, "a")
+        self.assertEqual(len(self.p.events), 4)
+    def test_changed_but_eligible_plan_requires_reconfiguration(self):
+        self.validated()
+        self.p.records["tenant-a"]["plan"]["airgap"] = False
+        self.assertEqual(boundary(self.p.records["tenant-a"]["plan"])["status"], "DECLARED_ONLY")
+        with self.assertRaisesRegex(FlowError, "BOUNDARY_CHANGED"):
+            self.p.call("fixture-a", "tenant-a", "activate", {}, "a")
+        self.assertEqual(self.p.records["tenant-a"]["stage"], "VALIDATED")
+    def test_malformed_dispatch_inputs(self):
+        for principal, tenant, operation, reason in (([], "tenant-a", "read", "DENIED_SCOPE"), ("fixture-a", [], "read", "DENIED_SCOPE"), ("fixture-a", "tenant-a", [], "UNKNOWN_OPERATION")):
+            with self.assertRaisesRegex(FlowError, reason):
+                self.p.call(principal, tenant, operation)
+    def test_extra_inventory_parity(self):
+        from platform_flow import SITE
+        plan = local_plan(); plan["paths"]["extra"] = SITE
+        self.assertEqual(boundary(plan)["status"], "UNVERIFIED")
+        plan["attempts"]["extra"] = "none"
+        self.assertEqual(boundary(plan)["status"], "DECLARED_ONLY")
+        del plan["paths"]["extra"]
+        self.assertEqual(boundary(plan)["status"], "UNVERIFIED")
+        plan["attempts"]["extra"] = "blocked-external"
+        self.assertEqual(boundary(plan)["status"], "BLOCKED")
     def test_demo(self): self.assertEqual(demo()['event_count'],4)
     def test_retained_record(self): self.assertEqual(json.loads(Path(__file__).with_name('observed-platform-run.json').read_text()),demo())
     def test_traceability(self):

@@ -347,6 +347,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 20 — Platform Product Strategy & PRDs (Week 20)
 
+[Read Module 20](chapters/20-platform-product-strategy-prds.md). Educational acceptance recorded; final checks and deployment pending. Independent assessment and manual accessibility review pending.
+
 20.1 Platform vision, strategy, and stakeholder outcomes  
 20.2 Personas: IT, AI engineer, security, developer, business owner  
 20.3 Requirements, nonfunctional constraints, and traceability  
