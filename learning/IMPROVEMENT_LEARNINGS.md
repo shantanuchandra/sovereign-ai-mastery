@@ -2282,3 +2282,23 @@ Pinned c5c9bb85f570ce14d3fb9092c18adec1a01314b2 package 49334290810 and parity 4
 ## Module 18 conditional educational acceptance | 2026-12-15
 
 Under owner-approved v4.2, accept source 29e38481267bd218231412b111e829a7b1db7351 for educational publication conditional on acceptance-head CI, PR checks and deployment. Exact-head package 49426016519 and reconciliation 49426016556 completed successfully. Issue #52 checklist reconciled by the named-site and 17-category placement/attempt gates, current recovery context and revocation/integrity checks, adverse tests and deterministic replay, aligned learner/PM/key/social assets and separate author reviews. Prior source refresh retained. HTML primary; PDF tagging and reading order untested. No independent legal/security/scoring/manual AT or physical assurance claimed. Seven issues retained. QA owns acceptance-head checks; coordinator owns PR and deployment. Parallel reads, single writer; no delegated agents. Next: verify acceptance-head CI and publish only if green.
+
+
+## Module 19 discovery boundary correction | 2026-12-16
+
+Pinned source 0e6049b8df69c43d10ffa2affcad92096e8527f2; Module 18 deployment evidence retained in manifest. RCA: generic onsite strings did not bind artifacts or operators to a named facility; attempted egress was absent from the input contract. Added exact named-site binding, complete declared attempt inventory, denied-attempt and airgap-network vetoes, five regression methods and learner/PM/key alignment. Baseline historical output intentionally retained, not a new observed run. Platform/security own policy evidence, research lead owns provenance, QA owns replay and exact-head CI. Package workflow now includes existing Module 19 draft. No local execution, fresh issuer retrieval, full editorial/social review, separate delegated agents, independent or physical/manual/PDF validation claimed. Seven issues retained. Next: inspect correction-head CI, fix actual failures, refresh three issuer sources and finish separate author reviews before acceptance.
+
+
+## Module 19 primary-source refresh and author reviews | 2026-12-16
+
+Pinned 4cb82c4d6b7d95cfb921ac8c3ed50d17b971d44b, package 49687601037 SUCCESS (lab replay, fresh bounded demonstrations, route/key separation, mobile reader/tutor and carousel/PDF smoke). Reopened NIST MAP 1/1.1, GOV.UK Using in-depth interviews (21 February 2017) and Microsoft Copilot privacy (updated 9 December 2026); four brief ledger extracts matched. Separate same-model technical/source/security and editorial/accessibility/assessment review addenda. RCA: stale publication/HOLD language and ambiguous denial guardrail could teach application success after external attempt. Corrected claims, refreshed dates and aligned social/diagram/PM/assessment teaching contract. No new local execution, delegated agents, independent or physical/manual/PDF validation. Seven issues retained. QA owns new-head rerun, platform/security own physical proof, coordinator owns acceptance/PR/deployment. Next: verify review-head CI; accept only if green.
+
+
+## Module 19 reader route repair | 2026-12-16
+
+Pinned 5bb4d304bddacdd87423868bf372d12479988f6d; exact-head package 49693476762 failed: 79 of 80 reader tests passed, missing ../learning/PROGRESS_MANIFEST.html. Labs/replay and bounded demos passed; browser and carousel checks skipped. RCA: repository-only manifest was linked as a local Markdown page and rewritten to an unpublished HTML route. Link now targets the canonical repository manifest on main; no QA weakening. QA owns exact-head retest; editor owns link contract. Module 18 exact-main Pages 49488282118 and Studio 49488282182 passed. No new local execution, source retrieval, delegated agents or independent validation. Seven issues retained. Next: verify correction-head CI, then acceptance and PR if green.
+
+
+## Module 19 conditional educational acceptance | 2026-12-16
+
+Under owner-approved v4.2, accept source 0665e29216d22326b0d7c0edccef8850ee9f460d for educational publication conditional on acceptance-head CI, PR checks and deployment. Exact-head package 49719083189 succeeded, including lab replay, fresh bounded synthetic demonstrations, public routes/key separation, tutor/mobile reader and carousel/PDF smoke. Prior three-issuer source refresh and separate same-model reviews retained. The manifest route repair passed without weakening QA. HTML primary; PDF tagging/order untested. No fresh local execution, issuer retrieval, independent or physical/manual validation. Seven reviewer issues retained. Parallel reads, single writer; no delegated agents. QA owns final checks; coordinator owns PR and deployment. Next: verify acceptance-head CI and publish only if green.

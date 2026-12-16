@@ -38,7 +38,7 @@ This is a distinct PM deliverable, scored out of 20 separately from the 40-point
 |---|---:|---|
 | Buyer/job and decision rights | 4 | Concrete workflow, alternative, economic buyer/operator/control approver and disagreements |
 | Evidence integrity | 4 | Traceable sources, dates, owners, synthetic labeling; unknown and contradiction retained |
-| Eligibility and segmentation | 4 | Premises/airgap conflicts block before score; operating segments change packaging and alternative |
+| Eligibility and segmentation | 4 | Named-site mismatch and blocked or allowed external attempts veto premises/airgap; any network attempt vetoes airgap; operating segments change packaging and alternative |
 | Economics and prioritization | 4 | Reproducible assumptions/weights, separate necessity, numeric and boundary sensitivity |
 | Next experiment and handoff | 4 | Falsification, guardrails, owner/date, stop/retest, bounded capstone decision |
 

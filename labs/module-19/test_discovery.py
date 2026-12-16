@@ -117,6 +117,42 @@ class DiscoveryTests(unittest.TestCase):
                 self.assertEqual(result['state'], 'UNKNOWN')
                 self.assertIn('case:invalid', result['unknowns'])
                 self.assertIsNone(result['desirability'])
+    def test_named_site_required_and_generic_label_is_unknown(self):
+        for site in (None, "", "onsite", [], "unknown"):
+            c = copy.deepcopy(self.c); c["required_site"] = site
+            self.assertEqual(evaluate(c)["state"], "UNKNOWN")
+        self.c["proposal"]["paths"]["embeddings"] = "onsite"
+        self.assertEqual(evaluate(self.c)["state"], "UNKNOWN")
+    def test_wrong_site_derivatives_and_operator_veto(self):
+        for artifact in ARTIFACTS:
+            c = copy.deepcopy(self.c); c["proposal"]["paths"][artifact] = "synthetic-site-B"; c["evidence"] = {}
+            self.assertEqual(evaluate(c)["state"], "BLOCKED")
+            self.assertIsNone(evaluate(c)["desirability"])
+        self.c["proposal"]["operator_site"] = "synthetic-site-B"
+        self.assertEqual(evaluate(self.c)["state"], "BLOCKED")
+    def test_attempted_external_egress_even_if_blocked(self):
+        for boundary in ("premises", "airgap"):
+            for attempt in ("blocked-external", "allowed-external"):
+                for artifact in (*ARTIFACTS, "extra"):
+                    c = copy.deepcopy(self.c); c["boundary"] = boundary
+                    c["proposal"].update(network="disconnected", offline_update_review=True, media_review=True, paths=[])
+                    c["proposal"]["attempts"][artifact] = attempt
+                    result = evaluate(c)
+                    self.assertEqual(result["state"], "BLOCKED")
+                    self.assertIn(f"attempt:external:{artifact}", result["conflicts"])
+                    self.assertIsNone(result["desirability"])
+    def test_airgap_all_network_attempts_veto(self):
+        for attempt in ("onsite-network", "blocked-network", "allowed-network"):
+            c = copy.deepcopy(self.c); c["boundary"] = "airgap"
+            c["proposal"].update(network="disconnected", offline_update_review=True, media_review=True)
+            c["proposal"]["attempts"]["activation"] = attempt
+            self.assertEqual(evaluate(c)["state"], "BLOCKED")
+    def test_attempt_inventory_missing_or_malformed(self):
+        for attempts in (None, {}, [], {"prompts": []}):
+            c = copy.deepcopy(self.c); c["proposal"]["attempts"] = attempts
+            self.assertEqual(evaluate(c)["state"], "UNKNOWN")
+        self.c["proposal"]["attempts"].update(extra=[], telemetry="blocked-external")
+        self.assertEqual(evaluate(self.c)["state"], "BLOCKED")
     def test_retained_actual_run(self):
         self.assertEqual(run(),json.loads(Path(__file__).with_name('observed-discovery-run.json').read_text()))
 

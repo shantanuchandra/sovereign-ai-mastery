@@ -1,6 +1,6 @@
 # Module 19 facilitator solutions
 
-Keep outside the public reader build. Educational, course-derived key, 2026-11-28. Synthetic cases are not researched customers. Independent review NOT COMPLETED; Module 04 HOLD unchanged.
+Keep outside the public reader build. Educational, course-derived key, 2026-11-28. Synthetic cases are not researched customers. Independent review NOT COMPLETED. See the progress manifest for release states.
 
 ## Knowledge and decision assessment
 
@@ -26,7 +26,7 @@ Examples: “Walk me through the last time you searched for a procedure”; “H
 
 ## Q5. real documented product, hypothetical buyer, 5 points
 
-Microsoft's live *Data, Privacy, and Security for Microsoft Copilot*, verified 2026-11-28, states “aren't used to train foundation LLMs” and separately “The stored data includes the user's prompt and Copilot's response” (short extracts also shown in chapter ledger). https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy, organizational data and interaction storage sections. The documented web-search path generates a query sent to Bing. These are provider statements about actual documented behavior; the premises-only customer is invented, not an actual deployment or incident.
+Microsoft's live *Data, Privacy, and Security for Microsoft Copilot*, verified 2026-12-16 (page updated 2026-12-09), states “aren't used to train foundation LLMs” and separately “The stored data includes the user's prompt and Copilot's response” (short extracts also shown in chapter ledger). https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy, organizational data and interaction storage sections. The documented web-search path generates a query sent to Bing. These are provider statements about actual documented behavior; the premises-only customer is invented, not an actual deployment or incident.
 
 Award: distinguish non-training from no processing/storage (1); identify interaction storage and enabled web/agent data paths as separate review questions (1); decline to infer physical-site isolation, operator control or universal legal compliance (1); request exact edition/configuration, contract, all artifact destinations including logs/support/backups/recovery, observed egress and authorized operator evidence (1); preserve hypothetical scope and conditional eligibility pending control-owner review (1). Disabling web search alone cannot establish that every other protected artifact is on-site. A different documented architecture could change eligibility only if it meets the unchanged requirement with relevant evidence.
 
@@ -35,7 +35,7 @@ Award: distinguish non-training from no processing/storage (1); identify interac
 1. **Pre-test state (1):** eligible on complete synthetic declarations only; no actual facility assurance existed.
 2. **Observation (2):** inspection reveals an external telemetry destination and missing baseline. Record the inspected configuration, boundary, timestamp and owner with minimized synthetic evidence. These are separate findings.
 3. **State transition (2):** the telemetry declaration becomes contradicted; decision becomes BLOCKED. Baseline becomes UNKNOWN. Conflict dominates and desirability becomes null, including if value is raised to five.
-4. **Direct cause (2):** an exporter routes a protected artifact outside the defined site. A score change does not alter this route. Do not claim a real leak occurred without observed payload/egress evidence.
+4. **Direct cause (2):** an exporter routes a protected artifact outside the defined site. A score change does not alter this route. Even a blocked external attempt is a conflict; verify all derivatives and operator location against the named site, and require no network attempts for a physical air gap. Do not claim a real leak occurred without observed payload/egress evidence.
 5. **Systemic cause (2):** discovery accepted declarations without path inspection and lacked a baseline provenance gate; the handoff treated a numerical rank as design approval. Distinguish these contributing process gaps from the direct route.
 6. **Containment and owner (2):** architecture/operations owner disables or isolates the prohibited route in the teaching design, preserves minimized evidence and blocks further advancement. Product/research owner repairs the baseline investigation; control approver reviews changed design.
 7. **Corrective action and retest (2):** redesign collection, dashboards, support, backups and recovery on-site under the unchanged rule. On an explicitly proposed date, e.g. 2026-12-01, inspect configuration and observe all protected egress paths, with negative external-export tests. Collect a relevant baseline with provenance and population. This future retest date is a plan, not a completed result.
