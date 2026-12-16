@@ -1,6 +1,6 @@
 # Module 21 carousel text equivalent
 
-Eight question-led 4:5 portrait slides. Educational draft, 28 November 2026. Every price, capacity, demand and commercial example is invented. No investment advice, actual vendor price, customer savings or production assurance. Module 04 remains HOLD.
+Eight question-led 4:5 portrait slides. Educational draft, 28 November 2026. Every price, capacity, demand and commercial example is invented. No investment advice, actual vendor price, customer savings or production assurance. 
 
 ## 1. Which costs did the business case omit?
 
@@ -16,11 +16,11 @@ Cost per token measures resource efficiency. Cost per useful task needs a define
 
 **Decision:** Publish both the unit and its evidence limits.
 
-Source/scope: FinOps Unit Economics guidance; checked 28 Nov 2026.
+Source/scope: FinOps Unit Economics guidance; checked 16 Dec 2026.
 
 ## 3. Can a cheap offer violate the premise?
 
-Fictional BANK-A requires physical-premises handling. External activation or remote support remains a conflict despite discounts or high ROI.
+Fictional BANK-A requires a named site. Even a blocked external attempt vetoes eligibility; no discount or ROI overrides it.
 
 **Decision:** Apply hard eligibility gates before financial scores.
 
@@ -40,7 +40,7 @@ Buying or partnering does not remove integration, identity, evaluation and incid
 
 **Decision:** Ask for supplier evidence and dated change triggers.
 
-Source/scope: NIST SP 800-161 Rev. 1 update 1; checked 28 Nov 2026.
+Source/scope: NIST SP 800-161 Rev. 1 update 1; checked 16 Dec 2026.
 
 ## 6. What does the SLA promise after a miss?
 
@@ -48,7 +48,7 @@ A target and an agreement differ. Review service boundaries, measurement windows
 
 **Decision:** Link the commercial promise to tested operating evidence.
 
-Source/scope: Google SRE Service Level Objectives; checked 28 Nov 2026.
+Source/scope: Google SRE Service Level Objectives; checked 16 Dec 2026.
 
 ## 7. Will the proposed price cover the modeled cost?
 

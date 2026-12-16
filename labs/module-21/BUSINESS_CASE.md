@@ -70,3 +70,6 @@ Award 0–4 in each dimension, explaining the evidence for points:
 | Executive decision and assurance | 4 | Reversible next test, roles, dated retests, retained observations and honest physical/production/review limits |
 
 Total 20 points. No score authorizes a known forbidden path or supplies production assurance. Keep this rubric separate from the knowledge-check key.
+
+
+Record a denied external attempt as a defense observation, never as a successful useful unit. Require observed task quality, permitted execution and a complete denominator before treating an outcome as realized commercial value. The calculator's scenario arithmetic cannot validate these measurements.
