@@ -2,7 +2,7 @@
 
 What repeated customer job justifies your AI platform?
 
-Which onboarding stage requires actual evidence, and which only records a declaration? Can a preference score override a forbidden trace or support path? What happens when a developer retries a mutation?
+Which onboarding stage requires actual evidence, and which only records a declaration? Can a preference score override a wrong-site artifact or a blocked external transmission attempt? What happens when a developer retries a mutation after the boundary changes?
 
 Module 20 connects those decisions to a platform PRD, scoped acceptance tests, launch indicators and a conditional twelve-month roadmap. Its synthetic fixture uses trusted test principals, not real authentication. A successful demo does not establish a production launch or physical isolation.
 

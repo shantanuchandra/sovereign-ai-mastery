@@ -1,6 +1,6 @@
 # Module 20 facilitator solutions
 
-28 November 2026. Educational key, separate from reader-facing chapter. Total 40 points. Knowledge/scenario assessment; the PM artifact has its own distinct twenty-point rubric in `labs/module-20/PLATFORM_PRD.md`. No score authorizes launch. Independent assessment NOT COMPLETED; Module 04 HOLD.
+28 November 2026. Educational key, separate from reader-facing chapter. Total 40 points. Knowledge/scenario assessment; the PM artifact has its own distinct twenty-point rubric in `labs/module-20/PLATFORM_PRD.md`. No score authorizes launch. Independent assessment NOT COMPLETED; See the canonical repository progress manifest for release states.
 
 ## Q1. strategy, feature and outcome (5 points)
 
@@ -12,7 +12,7 @@ Given the trusted fixture principal mapped to tenant-b and an existing tenant-a 
 
 ## Q3. replay contract (5 points)
 
-The key is scoped to tenant and binds operation plus canonical payload. An identical successful retry returns the retained result without an additional event; changed reuse denies conflict. Different tenants can reuse a textual key independently. Restart erases records and the replay dictionary, so the fixture has no durable duplicate suppression. Historical replay is not fresh current-state attestation. A production design needs atomic durable operations, concurrent request handling, key lifecycle, revocation policy and ambiguous-outcome reconciliation. Award two for scope and identical result, one for changed-content behavior, one for restart and one for rejecting an exactly-once claim.
+The key is scoped to tenant and binds operation plus canonical payload. An identical successful retry returns the retained result without an additional event only after checking the current boundary, unchanged configured declaration and applicable acceptance flags; changed reuse denies conflict. Different tenants can reuse a textual key independently. Restart erases records and the replay dictionary, so the fixture has no durable duplicate suppression. Historical replay is not fresh current-state attestation. A production design needs atomic durable operations, concurrent request handling, key lifecycle, revocation policy and ambiguous-outcome reconciliation. Award two for scope and identical result, one for changed-content behavior, one for restart and one for rejecting an exactly-once claim.
 
 ## Q4. launch measure (5 points)
 
@@ -29,7 +29,7 @@ Sources checked 2026-11-28: OpenAPI Initiative, *OpenAPI Specification* 3.1.1, i
 ## Q6. decision and root-cause analysis (15 points)
 
 1. **Preserve the observation (2):** missing identity/media evidence begins UNVERIFIED. A denied tenant-b call establishes that specific fixture scope check passed. ACTIVE_FIXTURE means declarations drove a simulated stage transition; it does not establish a launch or execute an external evidence system. Retain inputs, test outputs and exact plan version.
-2. **State transition (2):** external traces and a connected updater under an air gap are known conflicts, so the design is BLOCKED despite other missing evidence. A 92/100 preference score and true acceptance field cannot change this. Keep identity and physical/media evidence separately unresolved.
+2. **State transition (2):** external traces and a connected updater under an air gap are known conflicts (including a denied attempted external trace or any network attempt), so the design is BLOCKED despite other missing evidence. A 92/100 preference score and true acceptance field cannot change this. Keep identity and physical/media evidence separately unresolved.
 3. **Direct cause (2):** prohibited paths violate the stated premise. The apparent launch inference is caused by conflating fixture stages/declarations with real control acceptance. If the actual controller was given that conflicting plan, configure/activation should deny; investigate whether the inspection refers to another plan, unprotected mutation, stale evidence or a bypass rather than claiming the tests validated it.
 4. **Systemic cause (2):** absent evidence binding, unclear approval authority and score-first prioritization permit a favorable demo to masquerade as approval. Renaming a stage fixes no control. Removing paused tenants changes the measured population and conceals product friction.
 5. **Contain and assign (2):** engineering prevents progression and preserves artifacts; operations disables the prohibited exporter/updater in a real affected service under an approved incident procedure; security assesses scope and identity controls; product halts expansion and corrects the KPI contract. Data/qualified privacy/legal owners assess actual handling and obligations if applicable. A simulation itself exported no customer data.

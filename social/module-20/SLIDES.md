@@ -20,7 +20,7 @@ Source/scope: Course stakeholder design; no enterprise approvals.
 
 ## 3. Can a score override a forbidden path?
 
-For fictional BANK-A, external traces or remote support conflict with its physical-premises rule. Air gap also requires disconnected operation.
+Fictional BANK-A requires a named site. Even blocked external attempts veto eligibility; an air gap rejects every network attempt.
 
 Decision: Apply hard eligibility gates before preference weights.
 
@@ -36,7 +36,7 @@ Source/scope: OpenAPI 3.1.1 and OWASP API1:2023; checked 28 Nov 2026.
 
 ## 5. What happens when a client retries?
 
-The synthetic fixture scopes replay keys to a tenant and binds operation plus content. Identical retry adds no event; changed reuse fails.
+The synthetic fixture scopes replay keys to a tenant and binds operation plus content. Identical retry adds no event only after current boundary and acceptance checks; changed reuse fails.
 
 Decision: Define durability, concurrency and expiry before production.
 

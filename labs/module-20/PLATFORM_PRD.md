@@ -1,6 +1,6 @@
 # Platform PRD: a controlled first workload
 
-Version 0.1 teaching template. 28 November 2026. BANK-A, dates, targets, budgets and staffing below are illustrative; replace them with reviewed evidence before a real commitment. Draft product artifact, not launch approval. Module 04 remains HOLD.
+Version 0.1 teaching template. 28 November 2026. BANK-A, dates, targets, budgets and staffing below are illustrative; replace them with reviewed evidence before a real commitment. Draft product artifact, not launch approval. See the canonical repository progress manifest for release states.
 
 ## Decision and strategy hypothesis
 
@@ -12,17 +12,17 @@ Requester: application developer. Outcome owner: business workload owner. Accoun
 
 Initial scope: request, configure, validate and activate one synthetic tenant journey. Later scope: actual identity integration, one supported local inference gateway, workload evaluation, recoverable state and controlled pilot. Excluded initially: autonomous high-impact actions, unrestricted model uploads and public customer access. Revisit each exclusion with a concrete demand and control review.
 
-BANK-A's protected artifacts, support and recovery remain on the physical site. Air gap additionally requires disconnected operation plus reviewed offline updates/media. External paths are BLOCKED. Missing evidence is UNVERIFIED. Complete declarations are DECLARED_ONLY. No score converts one state into another. The actual lab reaches ACTIVE_FIXTURE, which cannot authorize a real service.
+BANK-A's protected artifacts, support and recovery remain on the physical site. Air gap additionally requires disconnected operation plus reviewed offline updates/media. All protected derivatives and operators must match the named site. External destinations and blocked or allowed external attempts are BLOCKED. Any network attempt vetoes an air gap. Missing evidence is UNVERIFIED. Complete declarations are DECLARED_ONLY. No score converts one state into another. The actual lab reaches ACTIVE_FIXTURE, which cannot authorize a real service.
 
 ## Requirements and acceptance traceability
 
 | ID / owner | Requirement and criterion | Evidence now | Production acceptance gap |
 |---|---|---|---|
 | R1 / Security | Reject cross-tenant read/mutation before record lookup | test_cross_tenant; fixture scope mapping | Trusted identity; real gateway/storage authorization |
-| R2 / Engineering | Identical tenant/key/operation/content replay adds no event; changed reuse denied | test_idempotent_retry and test_idempotency_conflict | Durable atomic replay, concurrency, expiry and restart tests |
+| R2 / Engineering | Identical tenant/key/operation/content replay adds no event only after current plan/acceptance recheck; changed reuse denied | test_idempotent_retry and test_idempotency_conflict | Durable atomic replay, concurrency, expiry and restart tests |
 | R3 / Engineering | Reject skipped stage without advancing record | test_stage_skip | Durable transitions and administrative change controls |
-| R4 / Operations | External declared artifact blocks premises eligibility | test_boundary_conflict | Actual paths, facilities, support, backup and restore evidence |
-| R5 / Security/Operations | Connected network/remote operator conflicts with air gap | test_airgap | Observed connectivity; reviewed offline transfer/update procedure |
+| R4 / Operations | Wrong-site artifact or blocked/allowed external attempt vetoes premises eligibility | test_boundary_conflict | Actual paths, facilities, support, backup and restore evidence |
+| R5 / Security/Operations | Any network attempt, connected network or remote operator conflicts with air gap | test_airgap | Observed connectivity; reviewed offline transfer/update procedure |
 | R6 / Product/Control owners | Complete strictly boolean fixture criteria needed before validation | test_missing_evidence; test_strict_acceptance | Evidence binding, review authority, expiry and independent results |
 
 Add each real requirement's outcome, version, risk, criterion, implementation reference, test observation, decision and owner. Do not use acceptance true values as test reports. Add model rights, quality slices, support, retention/deletion, accessibility and recovery criteria before moving from synthetic exercise to pilot proposal.
@@ -43,7 +43,7 @@ All following numbers are teaching targets, not measured performance or contract
 | Support dependence / Developer experience | At most one specialist intervention per completed journey; count all interventions | Observe repeated confusion and repair workflow/docs |
 | Task value / Business owner | At least 80% of twenty distinct approved synthetic tasks meet a prespecified rubric; report language/domain slices | Revisit workload/model; no quality claim from HTTP success |
 | Authorization guardrail / Security | Zero confirmed cross-tenant disclosure in defined positive/adverse tests and pilot observations | Contain, suspend affected route, assess scope, retest before expansion |
-| Boundary / Operations | No confirmed forbidden path; unknown path evidence remains open | BLOCKED for conflict; UNVERIFIED for absent evidence |
+| Boundary / Operations | No prohibited attempted or completed route; unknown path evidence remains open | BLOCKED for conflict; UNVERIFIED for absent evidence |
 | Operational readiness / Operations | Successful approved restore and suspension drills against declared recovery targets | Delay pilot; retain failed observations |
 
 Specify timestamps, missing data handling and independent task counts. The lab measures none of these KPIs. Do not exclude paused tenants to improve the completion percentage; publish both the full cohort view and explicit reason categories. Instrument with minimized operational metadata and reviewed access/retention.
