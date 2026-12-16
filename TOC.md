@@ -331,7 +331,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 19 — Enterprise Market & Use Case Discovery (Week 19)
 
-[Read Module 19](chapters/19-enterprise-market-use-case-discovery.md). Educational acceptance recorded; final checks and deployment pending. Independent assessment and manual accessibility review pending.
+[Read Module 19](chapters/19-enterprise-market-use-case-discovery.md). Educationally released; independent assessment and manual accessibility review pending.
 
 19.1 Enterprise customer profiles and buying centers  
 19.2 Finance, healthcare, telecom, government, and industry cases  
@@ -347,6 +347,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 20 — Platform Product Strategy & PRDs (Week 20)
 
+[Read Module 20](chapters/20-platform-product-strategy-prds.md). Educationally released; independent assessment and manual accessibility review pending.
+
 20.1 Platform vision, strategy, and stakeholder outcomes  
 20.2 Personas: IT, AI engineer, security, developer, business owner  
 20.3 Requirements, nonfunctional constraints, and traceability  
@@ -360,6 +362,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 **Assessment:** Five knowledge questions + one decision scenario; solutions in `assessments/solutions/20-...-solutions.md` (use the chapter slug).
 
 ### Module 21 — Economics, Procurement & Go-to-Market (Week 21)
+
+[Read Module 21](chapters/21-economics-procurement-go-to-market.md). Educational acceptance recorded; final checks and deployment pending. Independent assessment and manual accessibility review pending.
 
 21.1 Total cost of ownership and CAPEX/OPEX  
 21.2 GPU economics, inference unit costs, and utilization  

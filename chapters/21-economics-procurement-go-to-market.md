@@ -1,6 +1,6 @@
 # Module 21 — Economics, Procurement & Go-to-Market
 
-> **Educational draft.** Original draft authored 28 November 2026; primary sources rechecked 16 December 2026. Every price, tariff, capacity, demand, benefit and commercial scenario in this lesson is invented. No current vendor price, investment recommendation or actual customer outcome is asserted. Independent assessment, manual accessibility review and production assurance remain NOT COMPLETED. See the canonical repository progress manifest for release states.
+> **Educational acceptance recorded; final checks and deployment pending.** Original draft authored 28 November 2026; primary sources rechecked 16 December 2026. Every price, tariff, capacity, demand, benefit and commercial scenario in this lesson is invented. No current vendor price, investment recommendation or actual customer outcome is asserted. Independent assessment, manual accessibility review and production assurance remain NOT COMPLETED. See the canonical repository progress manifest for release states.
 
 ## 1. Executive brief
 
@@ -209,6 +209,6 @@ Brief exact extracts checked **2026-12-16**. Source-backed definitions/guidance 
 
 ## 14. Website, social derivative and next steps
 
-Read the [lab](../labs/module-21/README.md), [business case](../labs/module-21/BUSINESS_CASE.md), [eight-question HTML carousel](../social/module-21/CAROUSEL.html) and [post draft](../social/module-21/POST.md). HTML is preferred; any exported portrait PDF is untagged. Same-author development reviews record actual checks and independent/manual gaps. This reconciliation remains a draft until exact-head educational checks and deployment pass. Release evidence is recorded in the [repository progress manifest](https://github.com/shantanuchandra/sovereign-ai-mastery/blob/main/learning/PROGRESS_MANIFEST.md).
+Read the [lab](../labs/module-21/README.md), [business case](../labs/module-21/BUSINESS_CASE.md), [eight-question HTML carousel](../social/module-21/CAROUSEL.html) and [post draft](../social/module-21/POST.md). HTML is preferred; any exported portrait PDF is untagged. Same-author development reviews record actual checks and independent/manual gaps. Educational acceptance is conditional on integrated exact-head CI, PR verification and deployment. Independent validation remains outstanding. Release evidence is recorded in the [repository progress manifest](https://github.com/shantanuchandra/sovereign-ai-mastery/blob/main/learning/PROGRESS_MANIFEST.md).
 
 Carry the economic assumptions and supplier/package questions into the [Architecture & Learning Studio](../learning/index.html) and the capstone blueprint. Deterministic teaching rules cannot verify a quotation, negotiate a contract, validate customer demand or approve investment. Module 22 integrates the workload, architecture, controls, operations and business case into a product blueprint.

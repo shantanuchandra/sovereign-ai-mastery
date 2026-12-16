@@ -2,14 +2,12 @@
 """Single-process synthetic API-flow prototype. No HTTP or authentication."""
 import copy
 import json
-from pathlib import Path
 
 PRINCIPALS = {"fixture-a": {"tenant": "tenant-a", "role": "owner"},
               "fixture-b": {"tenant": "tenant-b", "role": "owner"},
               "fixture-reader": {"tenant": "tenant-a", "role": "reader"}}
-ARTIFACTS = ("prompts", "responses", "ocr", "speech", "embeddings", "weights", "logs", "traces", "metrics", "backups", "support", "updates", "activation", "recovery", "media")
-NONLOCAL = {"external", "remote", "cloud", "off-site", "offsite", "domestic-cloud", "public-cloud", "vendor", "managed-cloud"}
-CONNECTED = {"connected", "internet", "online", "internet-enabled", "remote", "external"}
+SITE = "synthetic-bank-site-A"
+ARTIFACTS = ("prompts", "responses", "documents", "ocr", "speech", "embeddings", "weights", "logs", "traces", "metrics", "telemetry", "backups", "support", "updates", "activation", "recovery", "media", "diagnostics", "registry", "keys", "failover", "admin")
 TRACE = {"R1": "test_cross_tenant", "R2": "test_idempotent_retry", "R3": "test_stage_skip", "R4": "test_boundary_conflict", "R5": "test_airgap", "R6": "test_missing_evidence"}
 
 def boundary(plan):
@@ -17,28 +15,73 @@ def boundary(plan):
     conflicts, missing = [], []
     if not isinstance(plan, dict):
         return {"status": "UNVERIFIED", "reasons": ["plan"]}
-    paths = plan.get("paths", {})
+    # This fixture's BANK-A requirement is fixed by the course, not chosen by the caller.
+    site = plan.get("required_site")
+    if isinstance(site, str) and site not in ("", "unknown", "on-site", "onsite", SITE):
+        conflicts.append("required_site")
+    elif site != SITE:
+        missing.append("required_site")
+    paths = plan.get("paths")
     if not isinstance(paths, dict):
         paths = {}
         missing.append("paths")
-    # Inspect extra supplied routes too; an incomplete inventory cannot hide a conflict.
     for name, value in paths.items():
-        if isinstance(value, str) and value in NONLOCAL: conflicts.append(str(name))
-        elif value != "on-site": missing.append(str(name))
+        if isinstance(value, str) and value not in ("", "unknown", "on-site", "onsite", SITE):
+            conflicts.append(str(name))
+        elif value != SITE:
+            missing.append(str(name))
     for name in ARTIFACTS:
         if name not in paths: missing.append(name)
-    if isinstance(plan.get("operator"), str) and plan["operator"] in NONLOCAL: conflicts.append("operator")
-    elif plan.get("operator") != "on-site": missing.append("operator")
+    operator = plan.get("operator")
+    if isinstance(operator, str) and operator not in ("", "unknown", "on-site"):
+        conflicts.append("operator")
+    elif operator != "on-site":
+        missing.append("operator")
+    operator_site = plan.get("operator_site")
+    if isinstance(operator_site, str) and operator_site not in ("", "unknown", "on-site", "onsite", SITE):
+        conflicts.append("operator_site")
+    elif operator_site != SITE:
+        missing.append("operator_site")
+    attempts = plan.get("attempts")
+    if not isinstance(attempts, dict):
+        attempts = {}
+        missing.append("attempts")
+    for name, attempt in attempts.items():
+        if attempt in ("blocked-external", "allowed-external"):
+            conflicts.append("attempt:" + str(name))
+        elif plan.get("airgap") is True and attempt in ("onsite-network", "blocked-network", "allowed-network"):
+            conflicts.append("attempt:" + str(name))
+        elif attempt not in ("none", "onsite-network"):
+            missing.append("attempt:" + str(name))
+    for name in set(ARTIFACTS) | set(paths) | set(attempts):
+        if name not in attempts: missing.append("attempt:" + str(name))
+        if name not in paths: missing.append(str(name))
     if plan.get("airgap") is True:
-        if isinstance(plan.get("network"), str) and plan["network"] in CONNECTED: conflicts.append("network")
-        elif plan.get("network") != "disconnected": missing.append("network")
+        network = plan.get("network")
+        if isinstance(network, str) and network not in ("", "unknown", "disconnected"):
+            conflicts.append("network")
+        elif network != "disconnected":
+            missing.append("network")
         if plan.get("media_review") is False: conflicts.append("media_review")
         elif plan.get("media_review") is not True: missing.append("media_review")
+        if plan.get("offline_update_review") is False: conflicts.append("offline_update_review")
+        elif plan.get("offline_update_review") is not True: missing.append("offline_update_review")
     elif plan.get("airgap") is not False: missing.append("airgap")
     return {"status": "BLOCKED" if conflicts else "UNVERIFIED" if missing else "DECLARED_ONLY", "reasons": sorted(set(conflicts or missing))}
 
 def local_plan():
-    return {"paths": dict.fromkeys(ARTIFACTS, "on-site"), "operator": "on-site", "airgap": True, "network": "disconnected", "media_review": True}
+    return {"required_site": SITE, "paths": dict.fromkeys(ARTIFACTS, SITE),
+            "operator": "on-site", "operator_site": SITE, "attempts": dict.fromkeys(ARTIFACTS, "none"),
+            "airgap": True, "network": "disconnected", "media_review": True, "offline_update_review": True}
+
+def canonical_json(value):
+    try:
+        return json.dumps(value, sort_keys=True, allow_nan=False)
+    except (TypeError, ValueError):
+        raise FlowError("INVALID_JSON") from None
+
+def complete_acceptance(value):
+    return isinstance(value, dict) and set(value) == set(TRACE) and all(v is True for v in value.values())
 
 class FlowError(ValueError):
     pass
@@ -46,13 +89,24 @@ class FlowError(ValueError):
 class Platform:
     def __init__(self):
         self.records, self.replays, self.events = {}, {}, []
+        self.configurations = {}
+
+    def check_current(self, tenant, record):
+        # Bind subsequent checks to the exact configured declaration, not just a fresh eligible-looking plan.
+        plan = record.get("plan")
+        if boundary(plan)["status"] != "DECLARED_ONLY" or canonical_json(plan) != self.configurations.get(tenant):
+            raise FlowError("BOUNDARY_CHANGED")
+        if record.get("stage") in ("VALIDATED", "ACTIVE_FIXTURE") and not complete_acceptance(record.get("acceptance")):
+            raise FlowError("UNVERIFIED_ACCEPTANCE")
 
     def call(self, principal, tenant, operation, payload=None, key=None):
         # A trusted test harness supplies a fixture handle. It is not a credential.
+        if not isinstance(principal, str) or not isinstance(tenant, str):
+            raise FlowError("DENIED_SCOPE")
         who = PRINCIPALS.get(principal)
         if who is None or who["tenant"] != tenant:
             raise FlowError("DENIED_SCOPE")
-        if operation not in {"create", "configure", "validate", "activate", "read"}:
+        if not isinstance(operation, str) or operation not in {"create", "configure", "validate", "activate", "read"}:
             raise FlowError("UNKNOWN_OPERATION")
         if operation == "read":
             if tenant not in self.records: raise FlowError("NOT_FOUND")
@@ -63,13 +117,15 @@ class Platform:
         # Reject unrecognized properties rather than accepting a supplied tenant/approval.
         allowed = {"create": {"name"}, "configure": {"plan"}, "validate": {"acceptance"}, "activate": set()}[operation]
         if set(payload) != allowed: raise FlowError("INVALID_PROPERTIES")
-        try: canonical = json.dumps(payload, sort_keys=True, allow_nan=False)
-        except (TypeError, ValueError): raise FlowError("INVALID_JSON") from None
+        canonical = canonical_json(payload)
         replay_id = (tenant, key)
         fingerprint = (operation, canonical)
         if replay_id in self.replays:
             old, result = self.replays[replay_id]
             if old != fingerprint: raise FlowError("IDEMPOTENCY_CONFLICT")
+            current = self.records.get(tenant)
+            if not isinstance(current, dict): raise FlowError("NOT_FOUND")
+            if current.get("stage") != "REQUESTED": self.check_current(tenant, current)
             return copy.deepcopy(result)
         if operation == "create":
             if tenant in self.records: raise FlowError("ALREADY_EXISTS")
@@ -84,16 +140,16 @@ class Platform:
                 decision = boundary(payload["plan"])
                 if decision["status"] != "DECLARED_ONLY": raise FlowError(decision["status"] + ":" + ",".join(decision["reasons"]))
                 record.update(stage="CONFIGURED", plan=copy.deepcopy(payload["plan"]))
+                self.configurations[tenant] = canonical_json(payload["plan"])
             elif operation == "validate":
                 # A known changed boundary takes precedence over incomplete acceptance declarations.
-                if boundary(record["plan"])["status"] != "DECLARED_ONLY": raise FlowError("BOUNDARY_CHANGED")
+                self.check_current(tenant, record)
                 evidence = payload["acceptance"]
-                if not isinstance(evidence, dict) or set(evidence) != set(TRACE) or any(v is not True for v in evidence.values()):
+                if not complete_acceptance(evidence):
                     raise FlowError("UNVERIFIED_ACCEPTANCE")
                 record.update(stage="VALIDATED", acceptance=copy.deepcopy(evidence))
             else:
-                if boundary(record["plan"])["status"] != "DECLARED_ONLY": raise FlowError("BOUNDARY_CHANGED")
-                if set(record.get("acceptance", {})) != set(TRACE) or any(v is not True for v in record["acceptance"].values()): raise FlowError("UNVERIFIED_ACCEPTANCE")
+                self.check_current(tenant, record)
                 record["stage"] = "ACTIVE_FIXTURE"
         self.records[tenant] = record
         result = {"tenant": tenant, "stage": record["stage"], "assurance": "SYNTHETIC_ONLY"}
@@ -111,7 +167,4 @@ def demo():
     return {"steps": steps, "retry": retry, "event_count": len(platform.events), "external_trace": boundary(bad), "traceability": TRACE, "limitations": "In-memory trusted fixture; no HTTP, real authentication, facility assurance, actual acceptance evidence or production launch."}
 
 if __name__ == "__main__":
-    result = demo()
-    path = Path(__file__).with_name("observed-platform-run.json")
-    path.write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps(result, indent=2))
+    print(json.dumps(demo(), indent=2, allow_nan=False))

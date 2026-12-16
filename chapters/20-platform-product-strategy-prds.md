@@ -1,6 +1,6 @@
 # Module 20 — Platform Product Strategy & PRDs
 
-> **Educational draft.** Authored and primary sources checked: 28 November 2026. All organizations, performance targets, costs and roadmap dates below are illustrative. The lab is a trusted synthetic fixture, not an authenticated service. Independent assessment, manual accessibility review and production assurance remain NOT COMPLETED. Module 04 remains HOLD.
+> **Educational acceptance recorded; final checks and deployment pending.** Primary sources rechecked 16 December 2026; original draft authored 28 November 2026. All organizations, performance targets, costs and roadmap dates below are illustrative. The lab is a trusted synthetic fixture, not an authenticated service. Independent assessment, manual accessibility review and production assurance remain NOT COMPLETED. See the canonical repository progress manifest for release states.
 
 ## 1. Executive brief
 
@@ -29,8 +29,8 @@ flowchart TD
   A[Stakeholder outcome and workload boundary] --> B[Versioned product requirements]
   B --> C[Acceptance criteria and named owners]
   C --> D[Requested tenant]
-  D --> E[Configured declared local paths]
-  E --> F[Validated synthetic checks]
+  D --> E[Configured named-site and attempt inventory]
+  E --> F[Validated exact plan and flags]
   F --> G[Active fixture only]
   C --> H[BLOCKED conflict or UNVERIFIED evidence]
   E --> H
@@ -86,9 +86,9 @@ The prototype binds each fixture principal to a tenant before handling any opera
 
 An API contract makes supported inputs, outputs and error behavior reviewable. OpenAPI 3.1.1 describes a programming language-agnostic interface for HTTP APIs.[^openapi] That pinned specification is a source for interface description, not a claim that this lab runs HTTP or implements an OpenAPI validator. A schema can document authorization requirements; it cannot prove runtime authorization enforcement.
 
-Onboarding is a state machine: a set of explicit stages and permitted transitions. The fixture permits REQUESTED to CONFIGURED to VALIDATED to ACTIVE_FIXTURE. Configuration requires a complete internally consistent local-path declaration. Validation requires all declared acceptance fields to be strictly true. Activation rechecks stored boundary and acceptance declarations. Skipping stages or presenting a false criterion fails without advancing the record.
+Onboarding is a state machine: a set of explicit stages and permitted transitions. The fixture permits REQUESTED to CONFIGURED to VALIDATED to ACTIVE_FIXTURE. Configuration requires each protected artifact and the operator to match the fixed fictional named premises, plus a complete attempted-route inventory. Blocked and allowed external attempts both veto; any network attempt vetoes a physical air gap. A blocked attempted transfer demonstrates a defensive control, not successful application behavior. Validation requires all declared acceptance fields to be strictly true. Validation and activation recheck the boundary against the exact canonical configured declaration; activation also rechecks acceptance. Identical mutation retries check current stored boundary and acceptance before returning historical results, without advancing the state. Skipping stages or presenting a false criterion fails without advancing the record.
 
-Retries require a product contract. RFC 9110 defines idempotent methods through their intended repeated effect.[^http] The fixture uses an application replay key for its simulated mutations: the same tenant, key, operation and payload returns the previous result without another event. Reusing the key with different content fails. This is not a claim that arbitrary POST requests are inherently idempotent, or that an in-memory dictionary provides distributed exactly-once execution.
+Retries require a product contract. RFC 9110 defines idempotent methods through their intended repeated effect.[^http] The fixture uses an application replay key for its simulated mutations: the same tenant, key, operation and payload returns the previous result without another event only if current boundary and acceptance checks still permit the replay. Reusing the key with different content fails. This is not a claim that arbitrary POST requests are inherently idempotent, or that an in-memory dictionary provides distributed exactly-once execution.
 
 Document happy paths and failure recovery together. Provide a minimal synthetic example, scope rules, required fields, stage errors, replay behavior and what to do after an ambiguous timeout. The fixture has no network timeouts, concurrency, key expiration or durable replay ledger. A production contract must decide how long keys are retained, how concurrent retries serialize, how results survive restarts and how revoked authorization affects replay. Do not claim success from a cached response without defining what it represents.
 
@@ -116,9 +116,9 @@ An acceptance criterion needs a concrete observation. Given a tenant-a owner and
 
 ## 5. UAE/GCC case study and global comparison
 
-**Illustrative BANK-A:** a UAE institution wants reusable internal assistants, but its stated contractual premise is physical-site-only handling of prompts, OCR/speech outputs, embeddings, model weights, telemetry, backups and recovery copies. Operators are on site. If the workload is air-gapped, there is no connected network path and updates/media require separate review. An external model activation service or remote support dependency conflicts with this premise even if content is encrypted.
+**Illustrative BANK-A:** a UAE institution wants reusable internal assistants, but its stated contractual premise is physical-site-only handling of prompts, OCR/speech outputs, embeddings, model weights, telemetry, backups and recovery copies. Operators are on site. If the workload is physically air-gapped, no network attempt is permitted, including blocked attempts or internal-network attempts; updates/media require separate review. Named-site placement and attempted-route declarations must cover all supplied artifacts, including extra categories. This is a fictional contractual premise, not legal advice. An external model activation service or remote support dependency conflicts with this premise even if content is encrypted.
 
-**Illustrative Enterprise-B:** a different organization permits an approved domestic managed service, with explicitly reviewed operator, support, telemetry and transfer paths. It may prefer a managed gateway because its actual requirements differ. This comparison does not establish UAE, Saudi, DIFC, ADGM or other legal applicability. Qualified reviewers must determine actual obligations and contracts. Keep Module 04 HOLD and legal evidence open rather than inferring a regional rule from either fictional customer.
+**Illustrative Enterprise-B:** a different organization permits an approved domestic managed service, with explicitly reviewed operator, support, telemetry and transfer paths. It may prefer a managed gateway because its actual requirements differ. This comparison does not establish UAE, Saudi, DIFC, ADGM or other legal applicability. Qualified reviewers must determine actual obligations and contracts. Keep legal evidence open rather than inferring a regional rule from either fictional customer.
 
 ## 6. Hands-on lab: prototype a bounded onboarding journey
 
@@ -167,7 +167,7 @@ The capstone consumes these requirements to connect architecture, evidence and l
 
 **Q2.** Write a tenant-scope acceptance criterion with preconditions, action, observation and failure decision. What does it leave unproven about identity?
 
-**Q3.** Explain the fixture's replay key scope and behavior for identical retries, changed payloads and a restart. Why is exactly-once execution an unsupported claim?
+**Q3.** Explain the fixture's replay key scope and behavior for identical retries, changed payloads, a changed boundary and a restart. Why is exactly-once execution an unsupported claim?
 
 **Q4.** Define a pilot onboarding completion metric, its denominator, exclusions, owner and stop rule. How would you prevent a favorable percentage hiding abandonment?
 
@@ -175,7 +175,7 @@ The capstone consumes these requirements to connect architecture, evidence and l
 
 ### Q6. Decision and root-cause scenario
 
-On 28 November 2026, BANK-A onboarding is UNVERIFIED because identity integration and media-review evidence are missing. A team gives a remote-support design a 92/100 preference score and adds a true acceptance flag. The prototype reaches ACTIVE_FIXTURE. A simulated tenant-b attempt to access tenant-a is denied, but inspection finds a declared external trace path and a connected updater in an air-gap design. The team proposes renaming the stage LAUNCHED and excluding paused tenants from its completion dashboard.
+In a fictional review on 28 November 2026, BANK-A onboarding is UNVERIFIED because identity integration and media-review evidence are missing. A team gives a remote-support design a 92/100 preference score and adds a true acceptance flag. The prototype reaches ACTIVE_FIXTURE. A simulated tenant-b attempt to access tenant-a is denied, but inspection finds a blocked external trace attempt and a connected updater in an air-gap design. The team proposes renaming the stage LAUNCHED and excluding paused tenants from its completion dashboard.
 
 Describe evidence-state transitions, direct and systemic causes, immediate containment, accountable owners, a concrete remediation and a dated retest. What do the denial and the successful stage transition each demonstrate? Which real and bounded claims remain unresolved? Explain how the roadmap and KPI contract should change before any launch decision.
 
@@ -187,22 +187,22 @@ Define the repeated customer job and falsifiable platform thesis first. Translat
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-Brief exact extracts checked 28 November 2026. Source documents describe interfaces, security guidance and measurement concepts. The course's product framework, fixture, targets and organizations are authored examples. Quotes are deliberately brief and total fewer than twenty-five words per original source.
+Brief exact extracts checked 16 December 2026. Source documents describe interfaces, security guidance and measurement concepts. The course's product framework, fixture, targets and organizations are authored examples. Quotes are deliberately brief and total fewer than twenty-five words per original source.
 
 | Claim | Exact short extract | Primary source and pinpoint | Interpretation and limit | Checked |
 |---|---|---|---|---|
-| C1 | “programming language-agnostic interface description for HTTP APIs” | OpenAPI 3.1.1, What is the OpenAPI Specification?[^openapi] | Describes interface capabilities; no runtime authorization assurance | 2026-11-28 |
-| C2 | “the same as the effect for a single such request” | RFC 9110 §9.2.2[^http] | Intended repeated effect; no general exactly-once promise | 2026-11-28 |
-| C3 | “in every function that uses an input from the client” | OWASP API1:2023, How To Prevent[^owasp] | Record authorization must cover relevant operations; fixture identity remains trusted | 2026-11-28 |
-| C4 | “specify a target level for the reliability of your service” | Google SRE, Implementing SLOs introduction[^slo] | Reliability target differs from adoption or legal approval | 2026-11-28 |
+| C1 | “programming language-agnostic interface description for HTTP APIs” | OpenAPI 3.1.1, What is the OpenAPI Specification?[^openapi] | Describes interface capabilities; no runtime authorization assurance | 2026-12-16 |
+| C2 | “the same as the effect for a single such request” | RFC 9110 §9.2.2[^http] | Intended repeated effect; no general exactly-once promise | 2026-12-16 |
+| C3 | “in every function that uses an input from the client” | OWASP API1:2023, How To Prevent[^owasp] | Record authorization must cover relevant operations; fixture identity remains trusted | 2026-12-16 |
+| C4 | “specify a target level for the reliability of your service” | Google SRE, Implementing SLOs introduction[^slo] | Reliability target differs from adoption or legal approval | 2026-12-16 |
 
-[^openapi]: OpenAPI Initiative / Linux Foundation, *OpenAPI Specification*, version 3.1.1, 24 October 2024, introduction, https://spec.openapis.org/oas/v3.1.1.html. Verified: 2026-11-28. Deliberately pinned reference, not asserted latest; no OpenAPI runtime is tested.
-[^http]: R. Fielding, M. Nottingham and J. Reschke, IETF, *RFC 9110: HTTP Semantics*, June 2022, §9.2.2 Idempotent Methods, https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2. Verified: 2026-11-28. The lab simulates application replay behavior without HTTP.
-[^owasp]: OWASP API Security Project, *API1:2023 Broken Object Level Authorization*, 2023 edition, How To Prevent, https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/. Verified: 2026-11-28. Security guidance, not evidence that a particular deployment enforces it.
-[^slo]: Steven Thurgood and David Ferguson with Alex Hidalgo and Betsy Beyer, Google, *The Site Reliability Workbook*, Implementing SLOs, 2018, https://sre.google/workbook/implementing-slos/. Verified: 2026-11-28. Course launch targets and dates remain illustrative.
+[^openapi]: OpenAPI Initiative / Linux Foundation, *OpenAPI Specification*, version 3.1.1, 24 October 2024, introduction, https://spec.openapis.org/oas/v3.1.1.html. Verified: 2026-12-16. Deliberately pinned reference, not asserted latest; no OpenAPI runtime is tested.
+[^http]: R. Fielding, M. Nottingham and J. Reschke, IETF, *RFC 9110: HTTP Semantics*, June 2022, §9.2.2 Idempotent Methods, https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2. Verified: 2026-12-16. The lab simulates application replay behavior without HTTP.
+[^owasp]: OWASP API Security Project, *API1:2023 Broken Object Level Authorization*, 2023 edition, How To Prevent, https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/. Verified: 2026-12-16. Security guidance, not evidence that a particular deployment enforces it.
+[^slo]: Steven Thurgood and David Ferguson with Alex Hidalgo and Betsy Beyer, Google, *The Site Reliability Workbook*, Implementing SLOs, 2018, https://sre.google/workbook/implementing-slos/. Verified: 2026-12-16. Course launch targets and dates remain illustrative.
 
 ## 14. Website, social derivative and next steps
 
-Read the [lab](../labs/module-20/README.md), [platform PRD](../labs/module-20/PLATFORM_PRD.md), [eight-question HTML carousel](../social/module-20/CAROUSEL.html), [portrait PDF](../social/module-20/QUESTIONS.pdf) and [post draft](../social/module-20/POST.md). HTML is preferred; exported PDF is untagged. Same-author reviews record test coverage and gaps honestly; full-site integration, independent review and manual assistive-technology checks remain separate release work.
+Read the [lab](../labs/module-20/README.md), [platform PRD](../labs/module-20/PLATFORM_PRD.md), [eight-question HTML carousel](../social/module-20/CAROUSEL.html), [portrait PDF](../social/module-20/QUESTIONS.pdf) and [post draft](../social/module-20/POST.md). HTML is preferred; exported PDF is untagged. Same-model author reviews record test coverage and gaps. Exact candidate package 49818628987 passed; acceptance-head and publication checks remain required. Independent review, manual assistive-technology checks and PDF tagging/reading order remain unverified.
 
 Use the [Architecture & Learning Studio](../learning/index.html) to carry workload boundary, operator/connectivity rules, tenant scope, acceptance evidence and roadmap dependencies into the exported teaching decision. Compare the counterfactual in which managed domestic hosting is actually permitted. The deterministic recommendation cannot verify a facility or grant legal approval. Continue to Module 21 for economics, procurement and go-to-market while preserving the product's evidence limits.
