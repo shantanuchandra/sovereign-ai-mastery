@@ -1,12 +1,12 @@
 # Business case, procurement scorecard and GTM narrative
 
-Module 21 distinct PM deliverable. Course-authored 20-point rubric, separate from the 40-point Q1–Q6 key. Educational draft dated 28 November 2026. All numbers and organizations are illustrative; Module 04 remains HOLD. Independent/manual, actual supplier/finance/legal and production review remain pending.
+Module 21 distinct PM deliverable. Course-authored 20-point rubric, separate from the 40-point Q1–Q6 key. Educational draft dated 28 November 2026. All numbers and organizations are illustrative; See the canonical repository progress manifest for release states. Independent/manual, actual supplier/finance/legal and production review remain pending.
 
 ## Decision and evidence boundary
 
 Fill workload, buyer, business problem, decision owner, date and the smallest eligible next step. Name the user, budget owner, technical evaluator, security/data approver, procurement/legal reviewer and operator. Separate observed customer evidence from assumptions and fictional course inputs. State which result would falsify the investment or price hypothesis.
 
-For BANK-A, every protected data/derivative/support/recovery path remains on physical premises; operators are on site. Air gap additionally requires disconnected operation and reviewed offline media/updates. Exclude known conflicts before scoring. Keep missing critical evidence UNVERIFIED. DECLARED_ONLY is not physical assurance. A lower price or large ROI cannot change these requirements.
+For BANK-A, every protected data/derivative/support/recovery path and the operator must match the named premises. Require paired location and attempted-route inventories, including extra derivatives. Blocked or allowed external attempts veto restricted scope; blocked transmission is not application success. Air gap additionally requires disconnected operation, no network attempts (even denied or internal), and reviewed offline media/updates. Exclude known conflicts before scoring. Keep missing critical evidence UNVERIFIED. DECLARED_ONLY is not physical assurance. A lower price or large ROI cannot change these requirements.
 
 ## Three-year economics contract
 
@@ -57,7 +57,7 @@ Define GTM stages from eligible problem validation through scoped demonstration,
 
 ## Conditional decision and distinct 20-point rubric
 
-Give proceed-to-next-test, revise, defer or stop with an owner-specific date, for example 5 December 2026. Retain known conflicts and open evidence rather than forcing an investment recommendation. Preserve Module 04 HOLD and independent/manual gaps.
+Give proceed-to-next-test, revise, defer or stop with an owner-specific date, for example 5 December 2026. Retain known conflicts and open evidence rather than forcing an investment recommendation. Preserve independent/manual gaps.
 
 Award 0–4 in each dimension, explaining the evidence for points:
 
@@ -70,3 +70,6 @@ Award 0–4 in each dimension, explaining the evidence for points:
 | Executive decision and assurance | 4 | Reversible next test, roles, dated retests, retained observations and honest physical/production/review limits |
 
 Total 20 points. No score authorizes a known forbidden path or supplies production assurance. Keep this rubric separate from the knowledge-check key.
+
+
+Record a denied external attempt as a defense observation, never as a successful useful unit. Require observed task quality, permitted execution and a complete denominator before treating an outcome as realized commercial value. The calculator's scenario arithmetic cannot validate these measurements.

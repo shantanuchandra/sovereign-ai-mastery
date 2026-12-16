@@ -1,12 +1,12 @@
 # Module 21 — Economics, Procurement & Go-to-Market
 
-> **Educational draft.** Authored and primary sources checked: 28 November 2026. Every price, tariff, capacity, demand, benefit and commercial scenario in this lesson is invented. No current vendor price, investment recommendation or actual customer outcome is asserted. Independent assessment, manual accessibility review and production assurance remain NOT COMPLETED. Module 04 remains HOLD.
+> **Educational acceptance recorded; final checks and deployment pending.** Original draft authored 28 November 2026; primary sources rechecked 16 December 2026. Every price, tariff, capacity, demand, benefit and commercial scenario in this lesson is invented. No current vendor price, investment recommendation or actual customer outcome is asserted. Independent assessment, manual accessibility review and production assurance remain NOT COMPLETED. See the canonical repository progress manifest for release states.
 
 ## 1. Executive brief
 
 Fund the smallest eligible design that can deliver a supported customer outcome, then test whether its economics survive uncertain demand. A private deployment can look cheap per token when a spreadsheet assumes its GPUs run continuously. An external API can look cheap when integration, retries, support, evaluation and exit are omitted. Neither comparison is useful if one design violates a hard workload constraint or if the services differ in quality and permissions.
 
-For fictional BANK-A, prompts, responses, OCR and speech outputs, source documents, embeddings, model artifacts, logs and protected derivatives remain on its physical premises. The rule covers backup, failover, activation, updates and support. Air-gapped operation additionally requires disconnected connectivity and reviewed offline media handling. A high return on investment, or ROI, cannot authorize an external provider under that unchanged premise. Unknown prices and missing control evidence stay unknown; they are not zeros or assumed approvals.
+For fictional BANK-A, prompts, responses, OCR and speech outputs, source documents, embeddings, model artifacts, logs and protected derivatives remain on its physical premises. The rule covers backup, failover, activation, updates and support. All protected derivative locations and the operator must match the named fictional premises; generic local labels are incomplete. Pair each placement with an attempted-route declaration, including extra derivative categories. A blocked external attempt is a defense observation, not a successful application or economic comparison. Physically air-gapped operation additionally requires disconnected connectivity, no network attempts (including denied and internal), and reviewed offline updates/media handling. A high return on investment, or ROI, cannot authorize an external provider under that unchanged premise. Unknown prices and missing control evidence stay unknown; they are not zeros or assumed approvals.
 
 **Outcome:** build a reproducible three-year total cost of ownership, or TCO, calculator, inspect its adverse tests and produce a [business case](../labs/module-21/BUSINESS_CASE.md) with procurement and go-to-market decisions. The lab uses invented constant rates and synthetic demand. It calculates planning arithmetic, not actual GPU performance, cash savings, lawful applicability or enterprise readiness. Commercial promises must retain the limitations accepted in Modules 18–20.
 
@@ -167,7 +167,7 @@ Keep commercial commitments inside operational acceptance. A sales promise of ra
 
 Deliver the [business case, supplier scorecard and GTM narrative](../labs/module-21/BUSINESS_CASE.md). Include three-year cash scope, units, assumptions, eligible alternatives, capacity/quality sensitivity, RFP evidence, SLA review, package economics, buyer/channel responsibilities and a dated next decision. The distinct 20-point PM rubric is separate from the 40-point knowledge/scenario key.
 
-The capstone consumes this economic and commercial contract alongside architecture and control evidence. Educational completion is an inspected calculator and reviewable draft business case. Actual investment, procurement, legal applicability, production performance, independent review and manual accessibility approval remain pending. Keep Module 04 HOLD and prior failed quality observations visible.
+The capstone consumes this economic and commercial contract alongside architecture and control evidence. Educational completion is an inspected calculator and reviewable draft business case. Actual investment, procurement, legal applicability, production performance, independent review and manual accessibility approval remain pending. Keep prior failed quality observations and outstanding reviewer evidence visible.
 
 ## 11. Knowledge check
 
@@ -183,9 +183,9 @@ The capstone consumes this economic and commercial contract alongside architectu
 
 ### Q6. Decision and root-cause scenario
 
-On 28 November 2026, fictional BANK-A receives an API offer with an invented 92/100 score, unknown support cost, USD rates and a missing currency-conversion method. The supplier declares external activation, remote support and a connected updater. The team replaces unknown cost with zero, reports a high ROI from assumed perfect task quality, ignores a capacity limit in the private alternative and asks to sign an SLA and publish a guaranteed-savings claim.
+On 28 November 2026, fictional BANK-A receives an API offer with an invented 92/100 score, unknown support cost, USD rates and a missing currency-conversion method. The supplier declares external activation, remote support and a connected updater; a blocked external trace attempt is also reported. The team replaces unknown cost with zero, reports a high ROI from assumed perfect task quality, ignores a capacity limit in the private alternative and asks to sign an SLA and publish a guaranteed-savings claim.
 
-Explain evidence-state transitions, direct and systemic causes, containment, named accountable roles and a concrete retest date. Separate the hard conflicts from unknown financial/control evidence. Propose an eligible next step, show how the financial and GTM claims must change, and explain what passing the synthetic calculator can and cannot establish.
+Explain evidence-state transitions, direct and systemic causes, containment, named accountable roles and a concrete retest date. Separate the hard conflicts from unknown financial/control evidence. Explain why the blocked trace attempt is not successful application behavior. Propose an eligible next step, show how the financial and GTM claims must change, and explain what passing the synthetic calculator can and cannot establish.
 
 **Scenario challenge:** compare BANK-A and Enterprise-B while preserving each stated premise. Separate answers: `assessments/solutions/21-economics-procurement-go-to-market-solutions.md`.
 
@@ -195,20 +195,20 @@ Compare eligible equivalent services using explicit currency, units, horizon and
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-Brief exact extracts checked **2026-11-28**. Source-backed definitions/guidance are distinct from course financial formulas and invented commercial assumptions. No current supplier price is quoted.
+Brief exact extracts checked **2026-12-16**. Source-backed definitions/guidance are distinct from course financial formulas and invented commercial assumptions. No current supplier price is quoted.
 
 | Claim | Exact short extract | Primary source / pinpoint | Interpretation and limit | Checked |
 |---|---|---|---|---|
-| C1 | “Distinguish resource efficiency unit metrics from business unit metrics, and clarify how they relate” | FinOps Foundation, Unit Economics, Define Unit Metrics[^finops] | Separates cost-resource and outcome views; no measured local units or prices | 2026-11-28 |
-| C2 | “identifying, assessing, and mitigating cybersecurity risks throughout the supply chain” | NIST SP 800-161 Rev. 1 update 1, publication abstract[^supply] | Technical diligence guidance; not a GCC procurement obligation or supplier assurance | 2026-11-28 |
-| C3 | “includes consequences of meeting (or missing) the SLOs they contain” | Google SRE, Service Level Objectives, Agreements[^sla] | Distinguishes agreement from target; no accepted contract or tested service | 2026-11-28 |
+| C1 | “Distinguish resource efficiency unit metrics from business unit metrics, and clarify how they relate” | FinOps Foundation, Unit Economics, Define Unit Metrics[^finops] | Separates cost-resource and outcome views; no measured local units or prices | 2026-12-16 |
+| C2 | “identifying, assessing, and mitigating cybersecurity risks throughout the supply chain” | NIST SP 800-161 Rev. 1 update 1, publication abstract[^supply] | Technical diligence guidance; not a GCC procurement obligation or supplier assurance | 2026-12-16 |
+| C3 | “includes consequences of meeting (or missing) the SLOs they contain” | Google SRE, Service Level Objectives, Agreements[^sla] | Distinguishes agreement from target; no accepted contract or tested service | 2026-12-16 |
 
-[^finops]: FinOps Foundation, *Unit Economics*, Framework capability, Define Unit Metrics which support Organizational Goals and Definition, https://www.finops.org/framework/capabilities/unit-economics/. Verified: 2026-11-28. Live guidance; publication/update date not established. General unit-metric principles, not quoted vendor rates.
-[^supply]: Jon Boyens et al., NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 update 1, May 2022 with updates through 1 November 2024, abstract, https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final. Verified: 2026-11-28. Technical supply-chain guidance; no claim of compliance or review of a specific supplier.
-[^sla]: Chris Jones, John Wilkes and Niall Murphy with Cody Smith, Google, *Site Reliability Engineering*, Chapter 4, Service Level Objectives, Agreements, 2016, https://sre.google/sre-book/service-level-objectives/. Verified: 2026-11-28. Operational terminology, not legal advice or a provider contract.
+[^finops]: FinOps Foundation, *Unit Economics*, Framework capability, Define Unit Metrics which support Organizational Goals and Definition, https://www.finops.org/framework/capabilities/unit-economics/. Verified: 2026-12-16. Live guidance; publication/update date not established. General unit-metric principles, not quoted vendor rates.
+[^supply]: Jon Boyens et al., NIST, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, SP 800-161 Rev. 1 update 1, May 2022 with updates through 1 November 2024, abstract, https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final. Verified: 2026-12-16. Technical supply-chain guidance; no claim of compliance or review of a specific supplier.
+[^sla]: Chris Jones, John Wilkes and Niall Murphy with Cody Smith, Google, *Site Reliability Engineering*, Chapter 4, Service Level Objectives, Agreements, 2016, https://sre.google/sre-book/service-level-objectives/. Verified: 2026-12-16. Operational terminology, not legal advice or a provider contract.
 
 ## 14. Website, social derivative and next steps
 
-Read the [lab](../labs/module-21/README.md), [business case](../labs/module-21/BUSINESS_CASE.md), [eight-question HTML carousel](../social/module-21/CAROUSEL.html) and [post draft](../social/module-21/POST.md). HTML is preferred; any exported portrait PDF is untagged. Same-author development reviews record actual checks and independent/manual gaps. The package is published; dated integration and verification evidence is recorded in [module progress](https://github.com/shantanuchandra/sovereign-ai-mastery/blob/main/learning/MODULE_PROGRESS.md).
+Read the [lab](../labs/module-21/README.md), [business case](../labs/module-21/BUSINESS_CASE.md), [eight-question HTML carousel](../social/module-21/CAROUSEL.html) and [post draft](../social/module-21/POST.md). HTML is preferred; any exported portrait PDF is untagged. Same-author development reviews record actual checks and independent/manual gaps. Educational acceptance is conditional on integrated exact-head CI, PR verification and deployment. Independent validation remains outstanding. Release evidence is recorded in the [repository progress manifest](https://github.com/shantanuchandra/sovereign-ai-mastery/blob/main/learning/PROGRESS_MANIFEST.md).
 
 Carry the economic assumptions and supplier/package questions into the [Architecture & Learning Studio](../learning/index.html) and the capstone blueprint. Deterministic teaching rules cannot verify a quotation, negotiate a contract, validate customer demand or approve investment. Module 22 integrates the workload, architecture, controls, operations and business case into a product blueprint.

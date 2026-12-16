@@ -1,5 +1,8 @@
 name: Verify Modules 21–24 economics and capstone
 on:
+  push:
+    branches:
+      - 'draft/module-21-educational-reconciliation'
   pull_request:
     paths:
       - 'chapters/21-*'
