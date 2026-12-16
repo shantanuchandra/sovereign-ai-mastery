@@ -1,6 +1,6 @@
 # Module 19 facilitator solutions
 
-Keep outside the public reader build. Educational, course-derived key, 2026-11-28. Synthetic cases are not researched customers. Independent review NOT COMPLETED; Module 04 HOLD unchanged.
+Keep outside the public reader build. Educational, course-derived key, 2026-11-28. Synthetic cases are not researched customers. Independent review NOT COMPLETED; See the progress manifest for release states.
 
 ## Knowledge and decision assessment
 
@@ -35,7 +35,7 @@ Award: distinguish non-training from no processing/storage (1); identify interac
 1. **Pre-test state (1):** eligible on complete synthetic declarations only; no actual facility assurance existed.
 2. **Observation (2):** inspection reveals an external telemetry destination and missing baseline. Record the inspected configuration, boundary, timestamp and owner with minimized synthetic evidence. These are separate findings.
 3. **State transition (2):** the telemetry declaration becomes contradicted; decision becomes BLOCKED. Baseline becomes UNKNOWN. Conflict dominates and desirability becomes null, including if value is raised to five.
-4. **Direct cause (2):** an exporter routes a protected artifact outside the defined site. A score change does not alter this route. Do not claim a real leak occurred without observed payload/egress evidence.
+4. **Direct cause (2):** an exporter routes a protected artifact outside the defined site. A score change does not alter this route. Even a blocked external attempt is a conflict; verify all derivatives and operator location against the named site, and require no network attempts for a physical air gap. Do not claim a real leak occurred without observed payload/egress evidence.
 5. **Systemic cause (2):** discovery accepted declarations without path inspection and lacked a baseline provenance gate; the handoff treated a numerical rank as design approval. Distinguish these contributing process gaps from the direct route.
 6. **Containment and owner (2):** architecture/operations owner disables or isolates the prohibited route in the teaching design, preserves minimized evidence and blocks further advancement. Product/research owner repairs the baseline investigation; control approver reviews changed design.
 7. **Corrective action and retest (2):** redesign collection, dashboards, support, backups and recovery on-site under the unchanged rule. On an explicitly proposed date, e.g. 2026-12-01, inspect configuration and observe all protected egress paths, with negative external-export tests. Collect a relevant baseline with provenance and population. This future retest date is a plan, not a completed result.

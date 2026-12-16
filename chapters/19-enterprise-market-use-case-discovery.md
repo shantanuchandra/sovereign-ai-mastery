@@ -1,6 +1,6 @@
 # Module 19 — Enterprise Market & Use Case Discovery
 
-> **Educational draft.** Authored and primary sources checked: 28 November 2026. All five buyer interviews and opportunity scores are synthetic teaching fixtures. No market sizing, paid research, real customer data or production validation is claimed. Independent and manual review remain NOT COMPLETED. Module 04 remains HOLD.
+> **Educational draft.** Authored and primary sources checked: 28 November 2026. All five buyer interviews and opportunity scores are synthetic teaching fixtures. No market sizing, paid research, real customer data or production validation is claimed. Independent and manual review remain NOT COMPLETED. See the progress manifest for release states.
 
 ## 1. Executive brief
 
@@ -80,7 +80,7 @@ A job-to-be-done describes the progress a person seeks in a concrete situation. 
 
 A useful discussion guide starts with the existing job, then probes consequences, alternatives, constraints and buying process. Ask “What happened the last time you could not find the approved instruction?” before showing a prototype. Ask “Who would need to review this data path?” rather than “Would a sovereign platform solve your compliance problem?” The latter embeds both a solution and an unsupported legal premise.
 
-Capture verbatim notes separately from interpretation. A speaker saying “nothing leaves our premises” requires clarification: does that cover prompts, OCR, speech, embeddings, weights, logs, diagnostics, backups, support, update tooling and recovery copies? Does premises mean a named building, campus, country or approved region? Who operates the service and under which authority? The fixture uses a physical-site definition for its premises cases, not a country boundary.
+Capture verbatim notes separately from interpretation. A speaker saying “nothing leaves our premises” requires clarification: does that cover prompts, OCR, speech, embeddings, weights, logs, diagnostics, backups, support, update tooling and recovery copies? Does premises mean a named building, campus, country or approved region? Who operates the service and under which authority? The fixture uses a named physical site (`synthetic-site-A`) for its premises cases, not a country boundary. Each artifact and operator site must match that identifier. A separate inventory records route attempts, including those denied by a control. A blocked external attempt is still a conflict; an air-gapped design also vetoes every declared network attempt. Incomplete attempt evidence remains unknown. These are synthetic policy checks, not network observations.
 
 Keep contradictions visible. If the CISO requires a disconnected system while the operations owner requires live vendor support, record both statements, their authority and a decision owner. Do not resolve them by choosing the more commercially convenient interview. Consent, secure handling and minimal collection belong in the research plan; the lab uses invented lines to avoid collecting real personal or confidential information.
 

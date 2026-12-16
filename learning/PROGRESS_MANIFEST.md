@@ -1,6 +1,6 @@
 # Curriculum progress manifest
 
-Updated 2026-12-15. States follow STYLE_GUIDE v4.2. Existing public learner pages are not equivalent to an accepted educational release. A source head is an evidence reference, not necessarily the latest documentation-only commit.
+Updated 2026-12-16. States follow STYLE_GUIDE v4.2. Existing public learner pages are not equivalent to an accepted educational release. A source head is an evidence reference, not necessarily the latest documentation-only commit.
 
 | Modules | Branch / evidence head | Required assets / evidence | Educational status | Independent assurance | Next action |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ Updated 2026-12-15. States follow STYLE_GUIDE v4.2. Existing public learner page
 | 16 | main 2918320541c56f362562e9ad8ef370dd4e244836 | PR #51 merged; exact-main Pages 49057017586 and Studio 49057017597 passed | Educationally released | Independent legal/security/scoring, physical, manual AT/PDF tags/order pending | Independent review separately |
 | 17 | main 9fffe28fc9e3c8b6a97c00ab0355005a50741627 | PR #53 merged; acceptance-head 49244342673/49244342672 and exact-main Pages 49323581606/Studio 49323581402 passed | Educationally released | Independent legal/security/scoring, physical, manual AT/PDF tags/order pending | Independent review separately |
 | 18 | main 99967c703ada0c6ee33ada3114fd14d8190f7376 | PR #54 merged; exact-main Pages 49488282118 and Studio 49488282182 passed | Educationally released | Issue #52 retained; independent legal/security/scoring, physical, manual AT/PDF tags/order pending | Independent review separately |
-| 19 | draft/module-19-educational-reconciliation; base 99967c703ada0c6ee33ada3114fd14d8190f7376 | Existing chapter located; lab, negative tests, source refresh, assessment/social parity and author reviews require audit | Draft | Not established | Compare historical assets and inspect named-site/attempt veto contract before release |
+| 19 | draft/module-19-educational-reconciliation; pinned source 0e6049b8df69c43d10ffa2affcad92096e8527f2 | Named-site and attempted-route correction with five regression methods; branch package CI pending; primary-source refresh, social/assessment parity and separate reviews outstanding | Draft | Not established | Verify correction-head CI, review replay and refresh three issuer sources; do not publish |
 | 20–24 | main | Existing assets not audited under v4.2 | Draft | Not established | Inventory before editing |
 
 No independent assurance, production compliance or accessibility certification is inferred from automated checks. Do not overwrite existing modules based on this partial inventory.

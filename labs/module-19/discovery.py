@@ -7,6 +7,8 @@ from pathlib import Path
 
 CRITERIA = {"value": .35, "feasibility": .25, "adoption": .20, "economics": .20}
 ARTIFACTS = ("prompts", "documents", "ocr", "speech", "responses", "embeddings", "weights", "logs", "telemetry", "backups", "support", "updates", "recovery", "media", "diagnostics", "metrics", "registry", "keys", "activation", "failover", "admin")
+SITE = "synthetic-site-A"
+ATTEMPTS = ("none", "onsite-network", "blocked-external", "allowed-external", "blocked-network", "allowed-network")
 REQUIRED = ("pain", "buyer", "baseline", "alternatives", "sovereignty")
 
 
@@ -40,19 +42,45 @@ def evaluate(case):
         paths = {}
         unknown.append("paths")
     if boundary in ("premises", "airgap"):
-        # Scan every provided route, including extra routes, before completeness checks.
+        # Bind each declaration to one named premises, not a generic onsite label.
+        site = case.get("required_site")
+        site_known = isinstance(site, str) and bool(site.strip()) and site == site.strip() and site not in ("onsite", "unknown", "external")
+        if not site_known:
+            unknown.append("required_site")
         for artifact, location in paths.items():
-            if isinstance(location, str) and location not in ("onsite", "unknown", ""):
-                conflicts.append(f"external:{artifact}")
-            elif not isinstance(location, str) or location in ("unknown", ""):
+            if not isinstance(location, str) or location in ("unknown", "", "onsite"):
                 unknown.append(f"path:{artifact}:invalid-or-unknown")
+            elif location == "external" or (site_known and location != site):
+                conflicts.append(f"external:{artifact}")
+            elif not site_known:
+                unknown.append(f"path:{artifact}:site-unbound")
         for artifact in ARTIFACTS:
-            if paths.get(artifact) != "onsite":
+            if not site_known or paths.get(artifact) != site:
                 unknown.append(f"path:{artifact}")
         if proposal.get("operator") not in (None, "unknown", "onsite"):
             conflicts.append("external:operator")
         elif proposal.get("operator") != "onsite":
             unknown.append("operator")
+        operator_site = proposal.get("operator_site")
+        if operator_site == "external" or (site_known and isinstance(operator_site, str) and operator_site not in ("", "unknown", "onsite", site)):
+            conflicts.append("external:operator_site")
+        elif not site_known or operator_site != site:
+            unknown.append("operator_site")
+        # Denied attempts are adverse evidence too; inspect extra categories before completeness.
+        attempts = proposal.get("attempts")
+        if not isinstance(attempts, dict):
+            attempts = {}
+            unknown.append("attempts")
+        for artifact, attempt in attempts.items():
+            if attempt in ("blocked-external", "allowed-external"):
+                conflicts.append(f"attempt:external:{artifact}")
+            elif boundary == "airgap" and attempt in ("onsite-network", "blocked-network", "allowed-network"):
+                conflicts.append(f"attempt:airgap:{artifact}")
+            elif attempt not in ("none", "onsite-network"):
+                unknown.append(f"attempt:{artifact}:invalid-or-unknown")
+        for artifact in ARTIFACTS:
+            if artifact not in attempts:
+                unknown.append(f"attempt:{artifact}:missing")
     if boundary == "airgap":
         if proposal.get("network") not in (None, "unknown", "disconnected"):
             conflicts.append("airgap:network")
@@ -102,9 +130,9 @@ def evaluate(case):
 
 
 def fixtures():
-    base = {"synthetic": True, "boundary": "premises", "necessity": "required",
+    base = {"synthetic": True, "boundary": "premises", "necessity": "required", "required_site": SITE,
             "evidence": {k: {"state": "observed", "source": f"synthetic-interview:{k}", "owner": "fictional buyer", "checked": "2026-11-28"} for k in REQUIRED},
-            "proposal": {"paths": {k: "onsite" for k in ARTIFACTS}, "operator": "onsite", "network": "restricted"},
+            "proposal": {"paths": {k: SITE for k in ARTIFACTS}, "operator": "onsite", "operator_site": SITE, "attempts": {k: "none" for k in ARTIFACTS}, "network": "restricted"},
             "scores": {"value": {"value": 4, "evidence": "pain"}, "feasibility": {"value": 3, "evidence": "baseline"}, "adoption": {"value": 3, "evidence": "buyer"}, "economics": {"value": 2, "evidence": "alternatives"}}}
     result = []
     for ident, sector, job in (("FIN", "finance", "policy lookup"), ("HEALTH", "healthcare", "staff procedure retrieval"), ("TEL", "telecom", "ticket summarization"), ("GOV", "government", "case file retrieval"), ("IND", "industry", "maintenance instructions")):
