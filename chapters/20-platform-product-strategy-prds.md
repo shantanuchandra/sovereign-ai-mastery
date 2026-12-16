@@ -1,6 +1,6 @@
 # Module 20 — Platform Product Strategy & PRDs
 
-> **Educational draft.** Primary sources rechecked 16 December 2026; original draft authored 28 November 2026. All organizations, performance targets, costs and roadmap dates below are illustrative. The lab is a trusted synthetic fixture, not an authenticated service. Independent assessment, manual accessibility review and production assurance remain NOT COMPLETED. See the canonical repository progress manifest for release states.
+> **Educational acceptance recorded; final checks and deployment pending.** Primary sources rechecked 16 December 2026; original draft authored 28 November 2026. All organizations, performance targets, costs and roadmap dates below are illustrative. The lab is a trusted synthetic fixture, not an authenticated service. Independent assessment, manual accessibility review and production assurance remain NOT COMPLETED. See the canonical repository progress manifest for release states.
 
 ## 1. Executive brief
 
@@ -203,6 +203,6 @@ Brief exact extracts checked 16 December 2026. Source documents describe interfa
 
 ## 14. Website, social derivative and next steps
 
-Read the [lab](../labs/module-20/README.md), [platform PRD](../labs/module-20/PLATFORM_PRD.md), [eight-question HTML carousel](../social/module-20/CAROUSEL.html), [portrait PDF](../social/module-20/QUESTIONS.pdf) and [post draft](../social/module-20/POST.md). HTML is preferred; exported PDF is untagged. Same-model author reviews record test coverage and gaps. Correction-head package CI passed; the updated candidate requires its own package and publication checks. Independent review, manual assistive-technology checks and PDF tagging/reading order remain unverified.
+Read the [lab](../labs/module-20/README.md), [platform PRD](../labs/module-20/PLATFORM_PRD.md), [eight-question HTML carousel](../social/module-20/CAROUSEL.html), [portrait PDF](../social/module-20/QUESTIONS.pdf) and [post draft](../social/module-20/POST.md). HTML is preferred; exported PDF is untagged. Same-model author reviews record test coverage and gaps. Exact candidate package 49818628987 passed; acceptance-head and publication checks remain required. Independent review, manual assistive-technology checks and PDF tagging/reading order remain unverified.
 
 Use the [Architecture & Learning Studio](../learning/index.html) to carry workload boundary, operator/connectivity rules, tenant scope, acceptance evidence and roadmap dependencies into the exported teaching decision. Compare the counterfactual in which managed domestic hosting is actually permitted. The deterministic recommendation cannot verify a facility or grant legal approval. Continue to Module 21 for economics, procurement and go-to-market while preserving the product's evidence limits.
