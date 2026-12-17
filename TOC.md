@@ -382,7 +382,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 22 — Product & Architecture Blueprint (Week 22)
 
-[Read Module 22](chapters/22-product-architecture-blueprint.md). Educational draft; boundary correction and verification pending.
+[Read Module 22](chapters/22-product-architecture-blueprint.md). Educational acceptance recorded; final candidate CI and publication pending. Independent assessment and manual accessibility review pending.
 
 22.1 Select customer segment and workload  
 22.2 Establish sovereignty objectives and capability tiers  
