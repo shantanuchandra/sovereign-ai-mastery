@@ -397,6 +397,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 23 — Build & Validate the Platform MVP (Week 23)
 
+[Read Module 23](chapters/23-build-validate-platform-mvp.md). Educational draft; named-site correction and exact-head real model CI pending.
+
 23.1 Private model service  
 23.2 Secure RAG application  
 23.3 Identity, tenancy, and access controls  

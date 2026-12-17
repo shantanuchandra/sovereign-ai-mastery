@@ -26,6 +26,7 @@ Updated 2026-12-17. States follow STYLE_GUIDE v4.2. Existing public learner page
 | 20 | main 8e6450ba785843ba742d4647c94db6cfcf0f6b4e | PR #56 merged; all 12 PR workflows passed; exact-main Pages 49833076202 and Studio 49833075506 passed | Educationally released | Independent legal/security/scoring, physical, manual AT/PDF tags/order pending | Independent review separately |
 | 21 | main 916b0669a2b9602f608f2728d2d9e19480ba825b | PR #57 merged; exact-main Pages 49846667488 and Studio 49846667465 passed | Educationally released | Independent legal/security/scoring, physical, manual AT/PDF tags/order pending | Independent review separately |
 | 22 | draft/module-22-educational-reconciliation; reviewed source b7e3b34bb16bee0fd05889cbd65b4875426052c5 | Package 50031907346 passed all mandatory jobs; acceptance-head CI, PR and publication pending | Educational acceptance recorded, conditional on final checks | Independent/manual/physical/PDF review outstanding | Verify acceptance-head CI then PR and deployment |
-| 23–24 | main | Existing assets not audited under v4.2 | Draft | Not established | Inventory before editing |
+| 23 | draft/module-23-educational-reconciliation, based on Module 22 acceptance head pending PR #59 | 66 local unit/loopback tests passed; corrective candidate, exact-head actual model CI pending | Draft | Independent/manual/physical/PDF review outstanding | Verify fresh CI, reconcile predecessor, refresh sources and finish reviews |
+| 24 | main | Existing assets not audited under v4.2 | Draft | Not established | Inventory before editing |
 
 No independent assurance, production compliance or accessibility certification is inferred from automated checks. Do not overwrite existing modules based on this partial inventory.

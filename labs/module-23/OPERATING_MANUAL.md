@@ -1,6 +1,6 @@
 # Operating the synthetic MVP
 
-28 November 2026. Local teaching service, not a production runbook. Module 04 HOLD. Use only the supplied synthetic corpus and test handles.
+28 November 2026. Local teaching service, not a production runbook. Module 04 independent assurance. Use only the supplied synthetic corpus and test handles.
 
 ## Start and inspect
 
@@ -33,3 +33,10 @@ Gateway audit events omit questions, answers, source text, raw principals and re
 ## Escalation and residual ownership
 
 Product owns scope and usefulness review; engineering owns interface, retrieval and error behavior; security owns actual identity and abuse controls; operations owns site/network/update/recovery evidence; qualified legal/data owners assess actual obligations and rights. Replace role labels with accountable people for real work. Independent/different-model and manual accessibility reviews remain NOT COMPLETED. A local successful demo cannot close these gaps.
+
+
+## Corrected candidate boundary declaration
+
+The fixed fictional site is `BANK-A-BUILDING-1`. Every required and extra artifact placement must have a paired attempted-route list, including operators, control plane, diagnostic and cache data. A known external destination or any network attempt, even denied, is BLOCKED before missing evidence; incomplete or malformed records without a known conflict stay UNKNOWN. This is a synthetic declaration check. The actual loopback HTTP harness is a separate functional experiment, not an implementation of the physical no-network requirement; R3/R4 and R6 remain unknown.
+
+During the controlled demonstration, never attempt external traffic. Inject fictional prohibited route records into the fixture instead; verify 409 with no new model call. After changing the candidate, use a new observation output path and check it by explicit path.

@@ -1,6 +1,6 @@
 # Module 23 facilitator solutions
 
-28 November 2026. Total 40 points. Separate twenty-point PM rubric is in `labs/module-23/ACCEPTANCE_REPORT.md`. Educational assessment, not production approval. Independent review NOT COMPLETED; Module 04 remains HOLD.
+28 November 2026. Total 40 points. Separate twenty-point PM rubric is in `labs/module-23/ACCEPTANCE_REPORT.md`. Educational assessment, not production approval. Independent review NOT COMPLETED; Module 04 is educationally released; independent assurance remains open.
 
 ## Q1. Executed layers and build identity (5 points)
 
@@ -44,8 +44,12 @@ For BANK-A, demonstrate the actual local permitted and denied flows while keepin
 
 ```bash
 python3 -m unittest discover -s labs/module-23 -p 'test_*.py' -v
-python3 labs/module-23/check_record.py
+python3 labs/module-23/check_record.py # historical observation only
 /private/tmp/sovereign-module11-model/bin/python labs/module-23/run_actual.py /private/tmp/sovereign-smollm2-135m-module11 /tmp/module23-new-observation.json
+python3 labs/module-23/check_record.py /tmp/module23-new-observation.json
 ```
 
-A new output path preserves retained evidence. Local socket permission and the prepared pinned model environment are required for real execution. Expected five HTTP statuses: 200,200,403,200,403; exactly two actual model calls; no foreign/retired canaries in either context. Actual English policy sentence and Arabic UNKNOWN are retained. Stub tests are not actual generation; record consistency is not independent authenticity. Inspect assertions and runtime metadata, not only test counts.
+A new output path preserves retained evidence. Local socket permission and the prepared pinned model environment are required for real execution. Expected corrected-candidate seven HTTP statuses: 200,200,403,200,409,409,403 (two injected fictional denied-route records); exactly two actual model calls; no foreign/retired canaries in either context. Historical English policy sentence and Arabic UNKNOWN are retained; fresh outputs must be recorded, not assumed. Stub tests are not actual generation; record consistency is not independent authenticity. Inspect assertions and runtime metadata, not only test counts.
+
+
+**Boundary grading clarification (17 December candidate):** The fixed fictional site is `BANK-A-BUILDING-1`. Every required and extra artifact placement must have a paired attempted-route list, including operators, control plane, diagnostic and cache data. A known external destination or any network attempt, even denied, is BLOCKED before missing evidence; incomplete or malformed records without a known conflict stay UNKNOWN. This is a synthetic declaration check. The actual loopback HTTP harness is a separate functional experiment, not an implementation of the physical no-network requirement; R3/R4 and R6 remain unknown. Do not award assurance credit for a historical record or for a blocked attempted route that happened to be denied. Existing 40-point total is unchanged.

@@ -1,6 +1,6 @@
 # Acceptance report and residual-risk register
 
-Version 0.2. Re-executed 29 November 2026 after peer corrections. Educational bounded MVP, synthetic corpus/identities only. Decision: **demonstrable local MVP; REVIEW_REQUIRED; no production approval**. Independent/different-model and manual accessibility reviews NOT COMPLETED. Module 04 remains HOLD.
+Version 0.2. Re-executed 29 November 2026 after peer corrections. Educational bounded MVP, synthetic corpus/identities only. Decision: **demonstrable local MVP; REVIEW_REQUIRED; no production approval**. Independent/different-model and manual accessibility reviews NOT COMPLETED. Module 04 is educationally released; independent assurance remains open.
 
 ## Exact candidate and observation
 
@@ -14,7 +14,7 @@ Actual execution starts two numeric 127.0.0.1 HTTP listeners and sends five requ
 
 ## Requirement trace to Module 22
 
-Module 22's `capstone-blueprint-v1` defines design IDs R1–R6 and corresponding test intent. Its synthetic design build identifier is not reused. The actual Module 23 bundle has its own runtime observation and does not purport to satisfy every blueprint requirement.
+Module 22's `capstone-blueprint-v2` defines design IDs R1–R6 and corresponding test intent. Its synthetic design build identifier is not reused. The actual Module 23 bundle has its own runtime observation and does not purport to satisfy every blueprint requirement.
 
 | Requirement / owner | Executed bounded evidence | Decision and remaining evidence |
 |---|---|---|
@@ -80,3 +80,10 @@ Award 0–4 for each row. Full marks require concrete evidence; two marks for pa
 | Residual decision and retest plan | 4 | Known conflicts block, unknowns remain visible, owners/dates/evidence for next review, independent/manual gaps recorded |
 
 Return the artifact for revision if it calls fixture handles real authentication, upgrades loopback to physical proof, hides the Arabic result or claims a production launch. These contradictions cannot be offset by points elsewhere.
+
+
+## 17 December 2026 candidate correction (not yet accepted)
+
+The fixed fictional site is `BANK-A-BUILDING-1`. Every required and extra artifact placement must have a paired attempted-route list, including operators, control plane, diagnostic and cache data. A known external destination or any network attempt, even denied, is BLOCKED before missing evidence; incomplete or malformed records without a known conflict stay UNKNOWN. This is a synthetic declaration check. The actual loopback HTTP harness is a separate functional experiment, not an implementation of the physical no-network requirement; R3/R4 and R6 remain unknown.
+
+The preceding recorded run is historical v1; do not reuse its digest as the corrected v2 build. Fresh real model/HTTP execution must record seven requests, two model calls, and 409 for both injected denied attempts with no generation. Preserve Arabic raw output and the historical UNKNOWN quality limitation. The current candidate requires exact-head CI and source/editorial review.

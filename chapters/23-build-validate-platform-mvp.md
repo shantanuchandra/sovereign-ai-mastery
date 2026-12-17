@@ -1,6 +1,6 @@
 # Module 23 — Build & Validate the Platform MVP
 
-> **Educational draft.** Authored and primary sources checked: 28 November 2026; implementation revised and actual demo re-executed: 29 November 2026. The lab runs two actual local HTTP services and a pinned local model using synthetic documents and fixture identities. This is a demonstrable bounded MVP, not enterprise authentication, proven physical isolation or production approval. Independent/manual review NOT COMPLETED. Module 04 remains HOLD.
+> **Educational draft.** Authored and primary sources checked: 28 November 2026; implementation revised and actual demo re-executed: 29 November 2026. The lab runs two actual local HTTP services and a pinned local model using synthetic documents and fixture identities. This is a demonstrable bounded MVP, not enterprise authentication, proven physical isolation or production approval. Independent/manual review NOT COMPLETED. Module 04 is educationally released; independent assurance remains open.
 
 ## 1. Executive brief
 
@@ -8,7 +8,7 @@ Demonstrate one complete, inspectable journey before expanding the platform. An 
 
 The distinction between implementation and assurance matters here. The service is real HTTP and inference is real SmolLM2 generation. Caller identity remains a trusted test declaration, the corpus and authorization state are in memory, and the boundary policy consists of declarations. A local socket is not evidence about physical premises, administrator access, native networking, backups or operating-system controls. Do not rename these remaining gaps to make the demo appear complete.
 
-**Outcome:** reproduce the [actual retained run](../labs/module-23/observed-actual-http-run.json), inspect adverse tests, operate the service interactively and write an [acceptance report](../labs/module-23/ACCEPTANCE_REPORT.md) separating passed bounded behavior from open production requirements. The English sample returned the supplied seven-day policy; the Arabic sample returned UNKNOWN despite authorized Arabic evidence. Preserve that observed quality limitation rather than counting HTTP 200 as task success.
+**Outcome:** compare the corrected candidate's fresh run with the [historical actual retained run](../labs/module-23/observed-actual-http-run.json), inspect adverse tests, operate the service interactively and write an [acceptance report](../labs/module-23/ACCEPTANCE_REPORT.md) separating passed bounded behavior from open production requirements. The English sample returned the supplied seven-day policy; the Arabic sample returned UNKNOWN despite authorized Arabic evidence. Preserve that observed quality limitation rather than counting HTTP 200 as task success.
 
 ## 2. Learning objectives and prerequisites
 
@@ -84,7 +84,7 @@ Restart is an explicit residual risk. The service reloads original fixture ident
 
 A gateway centralizes input contract, admission decisions, retrieval dispatch, bounded error handling and response metadata. This implementation accepts only tenant, question and en/ar language fields, limits question/body/token/output sizes and returns defined outcomes for invalid input, forbidden scope, incomplete/blocked gate, missing model service and no context. Arabic requests are encoded as UTF-8 end to end. An initial execution exposed a transport encoding error; it was fixed and a real HTTP Arabic regression was added before the retained successful observation.
 
-The governance gate scans all supplied artifact paths, including extra diagnostic routes. A known external location or remote operator blocks the declared premises design even when other evidence is missing. BANK-A's air-gap requirement is fixed scenario intent: changing a supplied flag to false cannot relax it. Disconnected networking and reviewed offline update/media procedures remain required. Complete internally consistent declarations return DECLARED_ONLY. Missing declarations remain UNKNOWN. This gate never inspects a building, process operator, network interface, mounted backup or actual license acceptance.
+The governance gate scans all supplied artifact paths, including extra diagnostic routes. The fixed fictional site is `BANK-A-BUILDING-1`. Every required and extra artifact placement must have a paired attempted-route list, including operators, control plane, diagnostic and cache data. A known external destination or any network attempt, even denied, is BLOCKED before missing evidence; incomplete or malformed records without a known conflict stay UNKNOWN. This is a synthetic declaration check. The actual loopback HTTP harness is a separate functional experiment, not an implementation of the physical no-network requirement; R3/R4 and R6 remain unknown. A known external location or remote operator blocks the declared premises design even when other evidence is missing. BANK-A's air-gap requirement is fixed scenario intent: changing a supplied flag to false cannot relax it. Disconnected networking and reviewed offline update/media procedures remain required. Complete internally consistent declarations return DECLARED_ONLY. Missing declarations remain UNKNOWN. This gate never inspects a building, process operator, network interface, mounted backup or actual license acceptance.
 
 Audit events use an explicit field allowlist: synthetic tenant, operation, outcome, reason and context count. Gateway events omit the question, candidate, source text, raw principal, request ID and raw model exception. A failure returns a bounded reason rather than echoing an exception containing sensitive detail. The retained observation includes raw synthetic model output for educational review; that separate evidence artifact is intentionally different from minimized service audit.
 
@@ -106,7 +106,7 @@ Safety also needs task judgment. The Arabic UNKNOWN is a usefulness failure for 
 
 ### 23.6 Operating manual, caveats and demo
 
-A reproducible demo includes preparation, start, one permitted request, one adverse request, expected observations, stop and recovery limits. The [operating manual](../labs/module-23/OPERATING_MANUAL.md) explains exact commands, fixture identity scope, local ports, no-context behavior, failure containment and restart consequences. The actual runner opens ephemeral ports, runs its five requests, shuts down both services and refuses to overwrite prior evidence. The interactive server remains available for the learner to inspect until Ctrl-C.
+A reproducible demo includes preparation, start, one permitted request, one adverse request, expected observations, stop and recovery limits. The [operating manual](../labs/module-23/OPERATING_MANUAL.md) explains exact commands, fixture identity scope, local ports, no-context behavior, failure containment and restart consequences. The actual runner opens ephemeral ports, runs seven requests on the corrected candidate (five historical cases plus two synthetic denied-route injections), shuts down both services and refuses to overwrite prior evidence. The interactive server remains available for the learner to inspect until Ctrl-C.
 
 Use the demo to invite falsification. Change a path to external, retire the selected policy, disable the caller or stop the internal model listener and predict the result before executing. Confirm that no additional model call occurred for denied or empty-context requests. Do not repair an unfavorable observation by editing the retained JSON. Fix implementation, preserve the failed evidence, and record a new run under its actual build identity and date.
 
@@ -116,7 +116,7 @@ Operating readiness requires people and evidence the code cannot provide. Produc
 
 **Fictional BANK-A** requires protected data and derivatives to remain within its physical premises. Its disconnected deployment assumption excludes a connected updater and remote vendor support. Local HTTP and consistent path declarations are necessary components of this lesson's design, but they do not prove that the learner's laptop or operating system satisfies BANK-A's actual site requirement. No real bank, regulator or customer supplied this scenario.
 
-A second fictional enterprise permits an approved domestic managed service with specifically reviewed support, telemetry, administrators and recovery paths. It may adopt a different model-service pattern because its requirements differ. That counterfactual does not relax BANK-A's premise. Neither example establishes UAE, Saudi, DIFC, ADGM or another jurisdiction's legal applicability. Qualified legal review and Module 04 HOLD remain separate from demonstrating Python behavior.
+A second fictional enterprise permits an approved domestic managed service with specifically reviewed support, telemetry, administrators and recovery paths. It may adopt a different model-service pattern because its requirements differ. That counterfactual does not relax BANK-A's premise. Neither example establishes UAE, Saudi, DIFC, ADGM or another jurisdiction's legal applicability. Qualified legal review and Module 04 independent assurance remain separate from demonstrating Python behavior.
 
 ## 6. Hands-on lab: run the actual MVP
 
@@ -124,11 +124,12 @@ Follow the [lab README](../labs/module-23/README.md), then compare [actual obser
 
 ```bash
 python3 -m unittest discover -s labs/module-23 -p 'test_*.py' -v
-python3 labs/module-23/check_record.py
+python3 labs/module-23/check_record.py # historical observation only
 /private/tmp/sovereign-module11-model/bin/python labs/module-23/run_actual.py /private/tmp/sovereign-smollm2-135m-module11 /tmp/module23-new-observation.json
+python3 labs/module-23/check_record.py /tmp/module23-new-observation.json
 ```
 
-Temporary environment paths are specific to the prepared learning machine; use the equivalent verified Module 11 environment elsewhere. Local socket permissions are required. Expected actual HTTP statuses are 200, 200, 403, 200 and 403. Exactly two requests invoke the real model; cross-tenant, retired-canary and revoked cases add none. Source citations identify a-travel and a-arabic. The actual Arabic output remains UNKNOWN and release remains REVIEW_REQUIRED.
+Temporary environment paths are specific to the prepared learning machine; use the equivalent verified Module 11 environment elsewhere. Local socket permissions are required. Expected corrected-candidate HTTP statuses are 200, 200, 403, 200, 409, 409 and 403; the two 409s represent injected fictional denied-route records, not real external network attempts. Exactly two requests invoke the real model; cross-tenant, retired-canary and revoked cases add none. Source citations identify a-travel and a-arabic. The historical actual Arabic output was UNKNOWN; the fresh candidate must retain its actual output without assuming the same result and release remains REVIEW_REQUIRED.
 
 ## 7. The AI PM decision playbook
 

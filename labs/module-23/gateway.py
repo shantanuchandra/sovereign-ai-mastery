@@ -13,30 +13,44 @@ import time
 HERE = Path(__file__).resolve().parent
 MODEL = 'HuggingFaceTB/SmolLM2-135M-Instruct'
 REVISION = '12fd25f77366fa6b3b4b768ec3050bf629380bac'
-ARTIFACTS = ('prompts','responses','documents','ocr','speech','embeddings','weights','logs','traces','metrics','backups','support','updates','activation','registry','keys','recovery','media')
+ARTIFACTS = ('prompts','responses','documents','ocr','speech','embeddings','weights','logs','traces','metrics','backups','support','updates','activation','registry','keys','recovery','media','diagnostics','operators','control_plane','cache')
+SITE = 'BANK-A-BUILDING-1'
 
 def build_identity():
     names=('gateway.py','model_service.py','fixtures.json')
     files={name:hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in names}
-    manifest={'files':files,'model':MODEL,'revision':REVISION,'contract':'module23-mvp-v1'}
+    manifest={'files':files,'model':MODEL,'revision':REVISION,'contract':'module23-mvp-v2'}
     return hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest(),manifest
 
 def local_policy():
-    return {'paths':dict.fromkeys(ARTIFACTS,'onsite'),'operator':'onsite','airgap':True,'network':'disconnected','offline_update_review':True,'media_review':True,'model_review':True}
+    # Fictional declaration fixture, NOT the actual loopback harness environment.
+    return {'site':SITE,'paths':dict.fromkeys(ARTIFACTS,SITE),'attempts':{key:[] for key in ARTIFACTS},'operator':SITE,'airgap':True,'network':'disconnected','offline_update_review':True,'media_review':True,'model_review':True}
 
 def gate(policy):
     conflicts,unknown=[],[]
     if not isinstance(policy,dict): return {'state':'UNKNOWN','reasons':['policy']}
+    def known(value): return isinstance(value,str) and bool(value.strip()) and value!='unknown'
+    def location(value,label):
+        if known(value) and value!=SITE: conflicts.append(label)
+        elif value!=SITE: unknown.append(label)
+    location(policy.get('site'),'site')
     paths=policy.get('paths')
     if not isinstance(paths,dict): paths={};unknown.append('paths')
-    for key,value in paths.items():
-        if isinstance(value,str) and value not in ('onsite','unknown',''):conflicts.append('external:'+str(key))
-        elif value!='onsite':unknown.append('path:'+str(key))
-    for key in ARTIFACTS:
-        if key not in paths:unknown.append('path:'+key)
-    operator=policy.get('operator')
-    if operator not in (None,'unknown','onsite'):conflicts.append('operator')
-    elif operator!='onsite':unknown.append('operator')
+    attempts=policy.get('attempts')
+    if not isinstance(attempts,dict): attempts={};unknown.append('attempts')
+    for key in set(ARTIFACTS)|set(paths)|set(attempts):
+        location(paths.get(key),'path:'+str(key))
+        records=attempts.get(key)
+        if not isinstance(records,list):
+            unknown.append('attempts:'+str(key));continue
+        for i,record in enumerate(records):
+            label=f'attempt:{key}:{i}'
+            if not isinstance(record,dict): unknown.append(label);continue
+            location(record.get('destination'),label+':destination')
+            if record.get('transport')=='network': conflicts.append(label+':network')
+            if record.get('transport') not in ('network','offline-media') or record.get('outcome') not in ('denied','succeeded') or set(record)!={'destination','transport','outcome'}:unknown.append(label+':incomplete')
+    location(policy.get('operator'),'operator')
+    if set(policy)-{'site','paths','attempts','operator','airgap','network','offline_update_review','media_review','model_review'}:unknown.append('policy:unknown-fields')
     # BANK-A's air-gap requirement is fixed scenario intent, not caller policy.
     # Inspect connectivity/media even when a supplied flag tries to relax that intent.
     airgap=policy.get('airgap')

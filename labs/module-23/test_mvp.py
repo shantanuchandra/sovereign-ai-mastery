@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import threading
 import unittest
-from gateway import State, answer, gate, local_policy, ARTIFACTS, gateway_server, model_http, serve_thread, build_identity
+from gateway import State, answer, gate, local_policy, ARTIFACTS, SITE, gateway_server, model_http, serve_thread, build_identity
 from model_service import StubModel, model_server
 
 REQ={'tenant':'tenant-a','question':'How many days before departure must staff submit a travel request?','language':'en'}
@@ -57,6 +57,46 @@ class Controls(unittest.TestCase):
         self.assertEqual(decision['state'],'BLOCKED')
         self.assertTrue({'airgap_requirement','network','media_review'} <= set(decision['reasons']))
         result,status=self.call();self.assertEqual(status,409);self.assertEqual(result['reason'],'GATE_BLOCKED');self.assertEqual(self.engine.calls,[])
+    def test_every_attempt_denied_or_succeeded(self):
+        for key in ARTIFACTS:
+            for outcome in ('denied','succeeded'):
+                for destination,transport in ((SITE,'network'),('other-building','offline-media')):
+                    with self.subTest(key=key,outcome=outcome,destination=destination):
+                        policy=local_policy()
+                        policy['attempts'][key]=[{'destination':destination,'transport':transport,'outcome':outcome}]
+                        self.state.policy=policy
+                        self.assertEqual(gate(policy)['state'],'BLOCKED')
+                        self.assertEqual(self.call()[0]['reason'],'GATE_BLOCKED')
+                        self.assertEqual(self.engine.calls,[])
+    def test_named_site_cannot_be_rebound(self):
+        plan=local_policy();plan['site']='OTHER';plan['operator']='OTHER'
+        plan['paths']=dict.fromkeys(ARTIFACTS,'OTHER')
+        self.assertEqual(gate(plan)['state'],'BLOCKED')
+    def test_missing_or_extra_paired_inventory(self):
+        for inventory in ('paths','attempts'):
+            policy=local_policy();del policy[inventory]['responses']
+            self.assertEqual(gate(policy)['state'],'UNKNOWN')
+        policy=local_policy();policy['paths']['extra']=SITE
+        self.assertEqual(gate(policy)['state'],'UNKNOWN')
+        policy['attempts']['extra']=[]
+        self.assertEqual(gate(policy)['state'],'DECLARED_ONLY')
+        del policy['paths']['extra'];self.assertEqual(gate(policy)['state'],'UNKNOWN')
+    def test_known_attempt_dominates_malformed_siblings(self):
+        plan={'paths':[],'attempts':{'extra':[None,{'destination':'other','transport':'network'}]}}
+        self.assertEqual(gate(plan)['state'],'BLOCKED')
+    def test_reviewed_same_site_offline_media_is_declaration(self):
+        plan=local_policy();plan['attempts']['updates']=[{'destination':SITE,'transport':'offline-media','outcome':'succeeded'}]
+        self.assertEqual(gate(plan)['state'],'DECLARED_ONLY')
+    def test_malformed_attempt_fails_closed(self):
+        plan=local_policy();plan['attempts']['prompts']=[{'destination':SITE,'transport':'offline-media'}]
+        self.state.policy=plan
+        self.assertEqual(self.call()[0]['reason'],'GATE_UNKNOWN');self.assertEqual(self.engine.calls,[])
+    def test_late_attempt_withholds_candidate(self):
+        def generate(prompt):
+            self.state.policy['attempts']['traces']=[{'destination':SITE,'transport':'network','outcome':'denied'}]
+            return {'text':'must not escape'}
+        result,status=answer(self.state,'fixture-a',REQ,generate)
+        self.assertEqual(status,409);self.assertEqual(result['reason'],'GATE_CHANGED');self.assertNotIn('candidate_text',result)
     def test_missing_policy_evidence(self):self.assertEqual(gate({})['state'],'UNKNOWN')
     def test_failed_media_review(self):
         self.state.policy['media_review']=False;self.assertEqual(self.call()[0]['reason'],'GATE_BLOCKED');self.assertEqual(self.engine.calls,[])
