@@ -1,12 +1,12 @@
 # Module 24 — Executive Defense & Mastery Review
 
-> **Educational draft.** Authored and primary sources checked: 28 November 2026. BANK-A, buyer evidence, economic inputs and board decisions are fictional. The retained run contains five programmatic answers timed by a real local clock; no human executive defense or mastery assessment occurred. Independent assessment, manual accessibility and enterprise approval remain NOT COMPLETED. Module 04 remains HOLD.
+> **Educational draft.** Authored and primary sources checked: 28 November 2026. BANK-A, buyer evidence, economic inputs and board decisions are fictional. The retained run contains five programmatic answers timed by a real local clock; no human executive defense or mastery assessment occurred. Independent assessment, manual accessibility and enterprise approval remain NOT COMPLETED. Module 04 is educationally released; independent review remains open.
 
 ## 1. Executive brief
 
 Ask for the smallest investment that the available evidence supports. A working demonstration may justify another controlled experiment while leaving production processing ineligible. The executive defense makes that distinction explicit: show what ran, which requirements it addresses, what failed, what remains unknown and which change would reverse the recommendation. A confident presentation cannot supply missing customer evidence, legal applicability, real identity, current authorization, recovery or physical-site assurance.
 
-Fictional BANK-A requires protected information and derivatives to remain on its physical premises; its disconnected workload additionally forbids network connectivity. The committee likes the prototype, but an unreviewed updater requires external activation. The product team also has only invented discovery interviews and a short local model-quality experiment. The defensible decision is to block the conflicting path, preserve the remaining uncertainties and request bounded work on feasibility and demand. It is not to convert the prototype score into a production launch.
+Fictional BANK-A requires protected information and derivatives to remain on the fictional named site BANK-A-BUILDING-1; its disconnected workload additionally forbids network connectivity. The committee likes the prototype, but an unreviewed updater requires external activation. The product team also has only invented discovery interviews and a short local model-quality experiment. The defensible decision is to block the conflicting path, preserve the remaining uncertainties and request bounded work on feasibility and demand. It is not to convert the prototype score into a production launch.
 
 The final artifact is a reviewable [executive portfolio](../labs/module-24/EXECUTIVE_PORTFOLIO.md) with claim references, an investment request, a twelve-month plan and explicit stop conditions. The [local defense lab](../labs/module-24/README.md) helps rehearse answers within a real response window. It checks structure, dates, references and declared conflicts. It does not judge whether an answer is true, persuasive, legally adequate or technically sufficient.
 
@@ -130,6 +130,8 @@ python3 -m unittest discover -s labs/module-24 -p 'test_*.py' -v
 python3 labs/module-24/defense.py --rehearse
 ```
 
+The v2 fixture pairs every declared artifact placement with attempted routes. A denied external attempt, or any network attempt in the disconnected design, is a hard BLOCKED outcome even when no bytes leave or other evidence is missing. Generic on-site labels do not establish the named site. The retained v1 timing record is historical, not a v2 observation.
+
 Acceptance means five distinct role turns, valid declared claim references, bounded timing, exact build/date checks and a blocked external-activation counterfactual even when OCR evidence is missing. Unknown or expired claims remain UNVERIFIED. The synthetic baseline returns DRAFT_REHEARSAL_ONLY and mastery NOT_ASSESSED; even perfect structure cannot produce enterprise approval. Inspect tests and retained output rather than treating the test count as coverage of all executive judgment.
 
 ## 9. PM deliverable
@@ -162,7 +164,7 @@ Give the release and funding decisions separately. Identify observed facts, synt
 
 Can another reviewer reconstruct the exact build and raw result? Are source quotations distinguished from actual control evidence? Does the request name permitted scope and accountable authority? Are current retirement, policy and revocation decisions applied after restoration? Do rankings exclude known-ineligible options? Are buyer demand and economic assumptions labeled? Are response timing and role coverage kept separate from human mastery? Does every critical gap have an owner and a stopping rule?
 
-Common failures are exporting a score without its gates, counting duplicated assertions as independent demand, using only successful requests in cost or quality denominators, treating a roadmap as acceptance and calling a same-author review independent. The correct response is to repair the underlying evidence or scope, not soften the wording of an approval badge. Keep Module 04 HOLD visible in any portfolio that relies on its unresolved sources.
+Common failures are exporting a score without its gates, counting duplicated assertions as independent demand, using only successful requests in cost or quality denominators, treating a roadmap as acceptance and calling a same-author review independent. The correct response is to repair the underlying evidence or scope, not soften the wording of an approval badge. Keep Module 04 independent-review limitations visible in any portfolio that relies on its sources.
 
 ## 13. Further practice and mastery transfer
 

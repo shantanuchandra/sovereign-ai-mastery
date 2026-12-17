@@ -1,6 +1,6 @@
 # Module 24 facilitator solutions
 
-28 November 2026. Same-author educational key, independent assessment NOT COMPLETED. Total 40 points, separate from the twenty-point executive portfolio rubric. Keep outside public reader; Module 04 remains HOLD. Accept reasoned equivalent answers with explicit assumptions. Do not grant assurance points for confidence or a numeric score alone.
+28 November 2026. Same-author educational key, independent assessment NOT COMPLETED. Total 40 points, separate from the twenty-point executive portfolio rubric. Keep outside public reader; Module 04 is educationally released; independent review remains open. Accept reasoned equivalent answers with explicit assumptions. Do not grant assurance points for confidence or a numeric score alone.
 
 ## Q1. Scope of demonstration (5 points)
 
@@ -26,7 +26,7 @@ Source checked 28 November 2026: Google, Site Reliability Workbook, Postmortem C
 
 ## Q6. Committee decision and RCA (15 points)
 
-- 3: BLOCK known external activation and revived retired-context serving; current authorization report is stale. Preserve missing buyer evidence, physical assurance and production recovery as unresolved. A 94/100 score cannot clear conflicts.
+- 3: BLOCK known external activation (including denied attempts; no network exception for disconnected operation; require BANK-A-BUILDING-1 and paired placement/attempt inventory) and revived retired-context serving; current authorization report is stale. Preserve missing buyer evidence, physical assurance and production recovery as unresolved. A 94/100 score cannot clear conflicts.
 - 2: Separate a prohibited production launch from a potentially eligible bounded synthetic engineering/discovery request, with explicit authority, cost ceiling, time and data scope. Stop if no useful eligible option exists.
 - 2: Direct cause is prohibited external dependency/obsolete serving eligibility. Systemic causes include omitted cold start and licensing paths, missing current-retirement replay, stale build-policy acceptance and incentives that reward demos over evidence.
 - 2: Contain affected serving and prohibited paths in a real incident under approved authority, preserve minimized records, and use an eligible manual/read-only procedure. This teaching fixture did not process real customer data.

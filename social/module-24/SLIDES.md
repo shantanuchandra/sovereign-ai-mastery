@@ -22,7 +22,7 @@ Source/scope: Synthetic discovery; no market-demand estimate.
 
 A premises-only local model can still depend on an external updater or support path. A physical air gap has no network exception for licensing.
 
-Trace administration and recovery as carefully as inference.
+Trace administration and recovery as carefully as inference. Bind derivatives to BANK-A-BUILDING-1 and record attempted routes. A denied network attempt is still a block.
 
 Source/scope: Course physical-boundary scenario; no legal conclusion.
 
