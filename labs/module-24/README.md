@@ -1,6 +1,6 @@
 # Module 24: a bounded executive-defense rehearsal
 
-Educational draft, 28 November 2026. This is a local Python exercise with fictional BANK-A evidence. No real executive, customer, identity provider or enterprise approval is represented. Module 04 remains HOLD.
+Educational draft, 28 November 2026. This is a local Python exercise with fictional BANK-A evidence. No real executive, customer, identity provider or enterprise approval is represented. Independent review remains outstanding.
 
 ## Run
 
@@ -18,9 +18,9 @@ Interactive mode starts a real twenty-minute window and asks for one-line answer
 
 ## Inspect the result
 
-The valid fixture is `DRAFT_REHEARSAL_ONLY`; mastery is always `NOT_ASSESSED`. Unknown/malformed/expired/build-mismatched claim data is UNVERIFIED. A declared external activation path is BLOCKED even when another artifact is missing. The gate covers all declared information routes, including extra named routes, operator, offline-update/media review and disconnected-network declarations. BANK-A disconnection cannot be relaxed by a caller flag. `observed` is caller-supplied and never authenticated by this script.
+The v2 fixture fixes BANK-A-BUILDING-1 and pairs every placement with an attempted-route list. A denied external or network attempt is BLOCKED even with missing evidence. The retained v1 observation is historical only; run the current fixture afresh. The valid fixture is `DRAFT_REHEARSAL_ONLY`; mastery is always `NOT_ASSESSED`. Unknown/malformed/expired/build-mismatched claim data is UNVERIFIED. A declared external activation path is BLOCKED even when another artifact is missing. The gate covers all declared information routes, including extra named routes, operator, offline-update/media review and disconnected-network declarations. BANK-A disconnection cannot be relaxed by a caller flag. `observed` is caller-supplied and never authenticated by this script.
 
-Nineteen tests cover role uniqueness, time-window failures without recording an answer, declared references, defensive copies, malformed dates/builds, all required external routes, unknowns and conflict precedence. Tests include a controlled clock for deterministic boundary checks; the retained demo uses the actual clock. They do not grade semantics. There is no automatic production-approval state, monetary investment approval or certification.
+Twenty-two tests cover role uniqueness, time-window failures without recording an answer, declared references, defensive copies, malformed dates/builds, all required external routes, unknowns and conflict precedence. Tests include a controlled clock for deterministic boundary checks; the retained demo uses the actual clock. They do not grade semantics. There is no automatic production-approval state, monetary investment approval or certification.
 
 ## Work product and cleanup
 
