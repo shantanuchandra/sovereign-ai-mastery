@@ -18,6 +18,8 @@ Distinct PM exercise, 20 points, separate from the 40-point knowledge assessment
 
 **Buyer boundary:** [BANK-A unchanged physical-site disconnected operation; REGION-B separate managed-region alternative]
 
+**Named site and attempted-route inventory:** [fixed fictional site for every protected derivative, operator and control plane; paired declared attempts including denied routes, destination, transport and outcome; no network attempts for BANK-A; known conflict overrides missing evidence]
+
 **Complete graph:** [owned nodes, directed data/control/management flows, key/support/updates/activation/backup/recovery/media paths, trust boundaries and safe degradation]
 
 | Requirement | Owner and acceptance criterion | Test and adverse operation | Evidence/build binding and state |

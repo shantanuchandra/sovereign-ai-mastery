@@ -1,6 +1,6 @@
 # Module 22 — Product & Architecture Blueprint
 
-> **Educational draft.** Authored and primary sources verified: 28 November 2026. BANK-A and REGION-B are fictional buyers. Blueprint evidence records are synthetic declarations, not tests of an enterprise deployment. Independent review, manual accessibility assessment, physical-site assurance and qualified legal review remain NOT COMPLETED. Module 04 remains HOLD.
+> **Educational draft.** Authored 28 November 2026; primary sources reverified 17 December 2026. BANK-A and REGION-B are fictional buyers. Blueprint evidence records are synthetic declarations, not tests of an enterprise deployment. Independent review, manual accessibility assessment, physical-site assurance and qualified legal review remain NOT COMPLETED. Module 04 is educationally released under v4.2; independent reviewer issues remain open.
 
 ## 1. Executive brief
 
@@ -25,16 +25,16 @@ The taxonomy classifies boundaries and capability tiers. The ontology supplies r
 ```mermaid
 flowchart TD
   A[Buyer job and unchanged operating constraints] --> B[Versioned product blueprint]
-  B --> C[Graph nodes flows artifact paths and API contracts]
-  C --> D[Physical and offline conflict gates]
+  B --> C[Graph paths paired attempts and API contracts]
+  C --> D[Named site and no-network conflict gates]
   D --> E[Requirement owner test and exact build binding]
   E --> F[Missing evidence stays UNKNOWN]
   E --> G[Consistent declarations ready for MVP review]
-  D --> H[Known conflicts BLOCKED before any readiness claim]
+  D --> H[Prohibited attempts BLOCKED even if denied]
   G --> I[Implement then measure actual MVP in Module 23]
 ```
 
-**Text equivalent:** a named buyer job and its constraints determine the design. Graphs, artifact paths and interfaces become reviewable declarations. Known prohibited routes stop advancement. Each remaining requirement needs the mapped test and exact blueprint/build identity; missing or mismatched evidence remains unknown. Consistent declarations permit a bounded review, followed by actual implementation and measurements. The [static SVG](../diagrams/module-22-blueprint.svg) and [editable Mermaid](../diagrams/module-22-blueprint.mmd) provide equivalent inspectable assets without external rendering services.
+**Text equivalent:** a named buyer job and its constraints determine the design. Graphs, artifact paths and interfaces become reviewable declarations. Known prohibited routes stop advancement even if denied; any BANK-A network attempt blocks. Missing attempt records are unknown. Each remaining requirement needs the mapped test and exact blueprint/build identity; missing or mismatched evidence remains unknown. Consistent declarations permit a bounded review, followed by actual implementation and measurements. The [static SVG](../diagrams/module-22-blueprint.svg) and [editable Mermaid](../diagrams/module-22-blueprint.mmd) provide equivalent inspectable assets without external rendering services.
 
 ## 4. Technical deep dive
 
@@ -66,7 +66,7 @@ Each requirement needs an owner, acceptance procedure, adverse case and evidence
 
 Maintain the data inventory across prompts, text chunks, OCR/speech derivatives, embeddings, documents, responses, model weights and operational artifacts. Record retention, deletion/retirement, owner, placement and permitted purpose. The matrix includes a physical path for each category even if the MVP does not implement that category; an unimplemented artifact needs a bounded exclusion or evidence request, not an invented PASS. The fixture's complete paths are authored assumptions so the validator can be exercised.
 
-Regulatory needs belong in an applicability register with reviewer, source and open question. This chapter does not assert that a particular UAE, Saudi, DIFC or ADGM rule applies to either fictional buyer. Preserve Module 04 HOLD and earlier legal questions. The useful product action is to prevent an architecture promise from silently depending on an unresolved legal or contractual premise. A control test can demonstrate its narrow behavior while that review remains pending.
+Regulatory needs belong in an applicability register with reviewer, source and open question. This chapter does not assert that a particular UAE, Saudi, DIFC or ADGM rule applies to either fictional buyer. Preserve earlier unresolved legal questions and independent reviewer issues. The useful product action is to prevent an architecture promise from silently depending on an unresolved legal or contractual premise. A control test can demonstrate its narrow behavior while that review remains pending.
 
 Finalize operations at the same time as data access. Who can install a model, change an index, recover a key, review an audit record and stop serving? What happens if the policy source, model process or disk is unavailable? Identify safe degradation and denied operations. A helpful answer is not acceptable if it bypasses current identity or exposes stale content during an outage. The PRD should state that those situations return a bounded failure rather than an unsupported success.
 
@@ -77,6 +77,8 @@ Draw components as administered systems, not marketing labels. The fixture uses 
 Separate the user request boundary from the privileged management boundary. A caller must not supply an authoritative tenant identifier or choose arbitrary document IDs for the model. The gateway needs a trusted principal mapping and current policy decision before retrieval. Administration and corpus updates require different authority and audit. The forthcoming MVP may simulate identity through trusted fixture credentials; that is not enterprise authentication and must remain disclosed.
 
 BANK-A's location constraint applies to graph nodes, declared flows and the complete artifact inventory. If an extra diagnostics path is declared outside the building, the validator blocks even when another path or evidence record is missing. Remote operators, connected networking and failed media/update review also block under the authored disconnected assumption. A favorable method-level test cannot erase the contradiction. Missing locations or graph elements remain unknown rather than being inferred from nearby local components.
+
+The fixed fictional site is BANK-A-BUILDING-1 (REGION-B-APPROVED-REGION for the alternative). Pair every protected artifact, operator and control-plane placement with an attempted-route list. Record destination, transport and denied/succeeded outcome; an external attempt blocks even if denied, and any BANK-A network attempt blocks even to the same site. An empty declaration is not observed physical evidence. Logical graph edges do not establish physical network transport.
 
 A graph can be structurally valid yet unsafe. Node names do not enforce network policy; an edge labeled “authorized context” does not authenticate its caller; a local URL does not prove physical isolation of the host. The validator checks required nodes, exact declared source/destination/artifact triples, endpoint references and duplicate IDs. A renamed health-only flow cannot stand in for a prompt flow even after rebinding. These declared types still do not inspect actual payload contents. It cannot inspect host processes, firewalls, removable media, key custody or data copies. Production review must compare the graph with actual configuration and observed runtime paths.
 
@@ -125,7 +127,7 @@ python3 -m unittest discover -s labs/module-22 -p 'test_*.py' -v
 
 Allow 60–90 minutes to trace the graph, edit copies and explain adverse results. No network, model, GPU, Docker or paid account is used. External service spend is zero; existing equipment and learner time are excluded. The complete BANK-A declaration is ready for MVP review; missing evidence is UNKNOWN; external diagnostics plus missing evidence is BLOCKED; a changed contract is UNKNOWN; REGION-B is eligible only as a separate internally consistent declaration.
 
-Acceptance includes exact retained-run equality and adverse tests for every required artifact, extra diagnostics, external nodes/flows, connected networking, failed reviews, duplicates, dangling edges, changed blueprint/build identities, dates and malformed inputs. The 2026-11-28 evidence date is a fixed exercise snapshot, not a live freshness service. The actual test run verifies validator behavior. It establishes no customer deployment result.
+Acceptance includes exact v2 expected-run equality (the retained v1 observation is historical) and adverse tests for every required artifact, extra diagnostics, external nodes/flows, connected networking, failed reviews, duplicates, dangling edges, changed blueprint/build identities, dates and malformed inputs. The 2026-11-28 evidence date is a fixed exercise snapshot, not a live freshness service. The actual test run verifies validator behavior. It establishes no customer deployment result.
 
 ## 7. The AI PM decision playbook
 
@@ -169,7 +171,7 @@ Definition of done: the same workload appears in PRD, graph and tests; every req
 
 ### Q6. Decision and root-cause scenario
 
-On 28 November 2026, a fictional BANK-A blueprint was consistent and ready for MVP review. A later revision changes the query contract and exports diagnostics outside the building. The team copies old PASS records, leaves recovery evidence missing and proposes a 95% readiness score as approval. Identify evidence transitions, probable direct and systemic causes, containment, accountable owners, corrected bindings, a concrete future retest date and bounded closure. Explain which conditions remain blocked or unknown even if functional tests pass.
+On 28 November 2026, a fictional BANK-A blueprint was consistent and ready for MVP review. A later revision changes the query contract and attempts to export diagnostics outside the building, even though the gateway denies the attempt. The team copies old PASS records, leaves recovery evidence missing and proposes a 95% readiness score as approval. Identify evidence transitions, probable direct and systemic causes, containment, accountable owners, corrected bindings, a concrete future retest date and bounded closure. Explain which conditions remain blocked or unknown even if functional tests pass.
 
 Separate solutions: `assessments/solutions/22-product-architecture-blueprint-solutions.md`. Q1–Q5 and Q6 total 40 points. Do not substitute the separate PM rubric for this assessment.
 
@@ -179,7 +181,7 @@ A blueprint binds product promise, administered architecture and verification sc
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-All excerpts checked **2026-11-28** against the official originals. Pinned source versions provide technical guidance; they are not claims to the newest edition, applicable local law or a tested enterprise configuration. Course tiers, schema, IDs and readiness labels are authored teaching constructs.
+All excerpts rechecked **2026-12-17** against the official originals. Pinned source versions provide technical guidance; they are not claims to the newest edition, applicable local law or a tested enterprise configuration. Course tiers, schema, IDs and readiness labels are authored teaching constructs.
 
 | Claim | Exact brief quotation | Primary pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -188,12 +190,12 @@ All excerpts checked **2026-11-28** against the official originals. Pinned sourc
 | B3 | “the intended effect on the server of multiple identical requests” | RFC 9110, §9.2.2[^http] | Idempotency concerns intended effects, not a universal exactly-once guarantee |
 | B4 | “address the root causes of vulnerabilities to prevent future recurrences” | NIST SSDF 1.1, abstract[^ssdf] | Development practice guidance; not a claim that this fixture implements all SSDF practices |
 
-[^openapi]: OpenAPI Initiative, *OpenAPI Specification*, version 3.1.0, 15 February 2021, §4.8.30 Security Requirement Object, https://spec.openapis.org/oas/v3.1.0.html#security-requirement-object. Verified: 2026-11-28. Pinned specification, not asserted latest; lab uses a smaller custom contract structure and no OpenAPI runtime validator.
-[^http]: Roy Fielding, Mark Nottingham and Julian Reschke, IETF, *HTTP Semantics*, RFC 9110, June 2022, §9.2.2 Idempotent Methods, https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2. Verified: 2026-11-28. Protocol semantics; blueprint lab performs no HTTP operations.
-[^ssdf]: Murugiah Souppaya, Karen Scarfone and Donna Dodson, NIST, *Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities*, SP 800-218, February 2022, abstract, https://csrc.nist.gov/pubs/sp/800/218/final. Verified: 2026-11-28. Pinned publication; no certification or exhaustive implementation is claimed.
+[^openapi]: OpenAPI Initiative, *OpenAPI Specification*, version 3.1.0, 15 February 2021, §4.8.30 Security Requirement Object, https://spec.openapis.org/oas/v3.1.0.html#security-requirement-object. Verified: 2026-12-17. Pinned specification, not asserted latest; lab uses a smaller custom contract structure and no OpenAPI runtime validator.
+[^http]: Roy Fielding, Mark Nottingham and Julian Reschke, IETF, *HTTP Semantics*, RFC 9110, June 2022, §9.2.2 Idempotent Methods, https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2. Verified: 2026-12-17. Protocol semantics; blueprint lab performs no HTTP operations.
+[^ssdf]: Murugiah Souppaya, Karen Scarfone and Donna Dodson, NIST, *Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities*, SP 800-218, February 2022, abstract, https://csrc.nist.gov/pubs/sp/800/218/final. Verified: 2026-12-17. Pinned publication; no certification or exhaustive implementation is claimed.
 
 ## 14. Website, social derivative and next steps
 
-Read the [question-led HTML carousel](../social/module-22/CAROUSEL.html), [post draft](../social/module-22/POST.md), lab and capstone PRD. HTML is canonical; the optional portrait PDF is an untagged derivative exported after review. Separate same-author technical and editorial reviews record actual checks and open manual/independent work. The package is published; dated site integration and verification evidence is recorded in [module progress](https://github.com/shantanuchandra/sovereign-ai-mastery/blob/main/learning/MODULE_PROGRESS.md).
+Read the [question-led HTML carousel](../social/module-22/CAROUSEL.html), [post draft](../social/module-22/POST.md), lab and capstone PRD. HTML is canonical; the optional portrait PDF is an untagged derivative exported after review. Separate same-author technical and editorial reviews record actual checks and open manual/independent work. This candidate remains a draft until v4.2 gates pass; historical site integration evidence is recorded in [module progress](https://github.com/shantanuchandra/sovereign-ai-mastery/blob/main/learning/MODULE_PROGRESS.md).
 
-Use the [Architecture & Learning Studio](../learning/index.html) to carry workload, boundary, controls and evidence requests into a portable teaching record. Its deterministic outputs cannot inspect a building, authenticate artifacts or issue legal approval. Next, Module 23 implements and validates a bounded MVP against the agreed R1–R6 requirements; actual findings can remain failed or unknown. Module 24 turns those observations into an executive defense, with Module 04 HOLD and independent/manual assurance gaps preserved.
+Use the [Architecture & Learning Studio](../learning/index.html) to carry workload, boundary, controls and evidence requests into a portable teaching record. Its deterministic outputs cannot inspect a building, authenticate artifacts or issue legal approval. Next, Module 23 implements and validates a bounded MVP against the agreed R1–R6 requirements; actual findings can remain failed or unknown. Module 24 turns those observations into an executive defense, with independent/manual assurance gaps preserved.

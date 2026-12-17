@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - 'draft/module-21-educational-reconciliation'
+      - 'draft/module-22-educational-reconciliation'
   pull_request:
     paths:
       - 'chapters/21-*'

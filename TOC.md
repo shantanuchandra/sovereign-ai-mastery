@@ -363,7 +363,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 21 — Economics, Procurement & Go-to-Market (Week 21)
 
-[Read Module 21](chapters/21-economics-procurement-go-to-market.md). Educational acceptance recorded; final checks and deployment pending. Independent assessment and manual accessibility review pending.
+[Read Module 21](chapters/21-economics-procurement-go-to-market.md). Educationally released; independent assessment and manual accessibility review pending.
 
 21.1 Total cost of ownership and CAPEX/OPEX  
 21.2 GPU economics, inference unit costs, and utilization  
@@ -381,6 +381,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 ## Part VII — Integrated Enterprise Platform Capstone (Weeks 22–24)
 
 ### Module 22 — Product & Architecture Blueprint (Week 22)
+
+[Read Module 22](chapters/22-product-architecture-blueprint.md). Educational acceptance recorded; final candidate CI and publication pending. Independent assessment and manual accessibility review pending.
 
 22.1 Select customer segment and workload  
 22.2 Establish sovereignty objectives and capability tiers  

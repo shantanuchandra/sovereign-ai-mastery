@@ -7,7 +7,8 @@ from pathlib import Path
 
 REQS = {'R1':'T-TENANT','R2':'T-GROUNDING','R3':'T-PREMISES','R4':'T-OFFLINE','R5':'T-CURRENT','R6':'T-RESTORE'}
 NODES = ('user','gateway','identity','retriever','corpus','model','audit','backup','operator','updates')
-ARTIFACTS = ('prompts','responses','documents','ocr','speech','embeddings','weights','logs','traces','metrics','backups','support','updates','activation','recovery','media','keys','registry','diagnostics')
+ARTIFACTS = ('prompts','responses','documents','ocr','speech','embeddings','weights','logs','traces','metrics','backups','support','updates','activation','recovery','media','keys','registry','diagnostics','operators','control_plane','cache')
+SITES = {'BANK-A':'BANK-A-BUILDING-1','REGION-B':'REGION-B-APPROVED-REGION'}
 CONTRACTS = {'query':('POST','/query'),'health':('GET','/health')}
 CONTRACT_FIELDS = {'id','method','path','auth','unknown_fields','response_fields'}
 FLOW_CONTRACTS = (
@@ -29,7 +30,7 @@ def canonical(value):
 
 def plan_id(plan):
     """Digest the design, excluding submitted observations and implementation identity."""
-    fields=('schema','buyer','graph','paths','requirements','contracts','offline')
+    fields=('schema','buyer','graph','paths','requirements','contracts','offline','attempts')
     return hashlib.sha256(canonical({k:plan.get(k) for k in fields})).hexdigest()
 
 
@@ -41,11 +42,17 @@ def validate(plan):
     if not isinstance(plan,dict): plan={}; unknown.append('plan:invalid')
     buyer=plan.get('buyer')
     if not isinstance(buyer,dict): buyer={}; unknown.append('buyer')
-    if set(plan)-{'schema','buyer','graph','paths','offline','requirements','contracts','build_id','blueprint_id','evidence'}: unknown.append('plan:unknown-fields')
+    if set(plan)-{'schema','buyer','graph','paths','offline','requirements','contracts','build_id','blueprint_id','evidence','attempts'}: unknown.append('plan:unknown-fields')
     mode=buyer.get('mode')
     if buyer.get('id')=='BANK-A' and mode!='premises-offline': conflicts.append('buyer:BANK-A-boundary')
     if not text(buyer.get('id')): unknown.append('buyer:id')
     if mode not in ('premises-offline','approved-region'): unknown.append('buyer:mode')
+    buyer_id=buyer.get('id')
+    site=SITES.get(buyer_id) if isinstance(buyer_id,str) else None
+    if site is None: unknown.append('buyer:unrecognized')
+    elif not text(buyer.get('site')): unknown.append('buyer:site')
+    elif buyer['site']!=site: conflicts.append('buyer:site')
+    if buyer_id=='REGION-B' and mode!='approved-region': conflicts.append('buyer:REGION-B-boundary')
     paths=plan.get('paths')
     if not isinstance(paths,dict): paths={}; unknown.append('paths')
     graph=plan.get('graph')
@@ -59,9 +66,29 @@ def validate(plan):
     locations += [(f'node:{n.get("id","unknown")}',n.get('location')) for n in nodes if isinstance(n,dict)]
     locations += [(f'flow:{i}',f.get('location')) for i,f in enumerate(flows) if isinstance(f,dict)]
     for label,location in locations:
-        if mode in ('premises-offline','approved-region') and text(location) and location not in (('onsite','unknown') if mode=='premises-offline' else ('approved-region','unknown')):
+        if mode in ('premises-offline','approved-region') and text(location) and location not in (site,'unknown'):
             conflicts.append(f'external:{label}')
         elif not text(location) or location=='unknown': unknown.append(f'location:{label}')
+    # Every supplied placement and attempted-route category must have a counterpart.
+    attempts=plan.get('attempts')
+    if not isinstance(attempts,dict): attempts={}; unknown.append('attempts')
+    for key in set(ARTIFACTS)|set(paths)|set(attempts):
+        if key not in paths: unknown.append(f'path:{key}')
+        if key not in attempts: unknown.append(f'attempts:{key}')
+        records=attempts.get(key)
+        if not isinstance(records,list):
+            unknown.append(f'attempts:{key}:invalid'); continue
+        for i,record in enumerate(records):
+            label=f'attempt:{key}:{i}'
+            if not isinstance(record,dict): unknown.append(label+':invalid'); continue
+            dest=record.get('destination'); transport=record.get('transport')
+            # Scan known conflicts even if outcome or sibling fields are malformed.
+            if text(dest) and dest!='unknown' and dest!=site: conflicts.append(label+':external')
+            if (mode=='premises-offline' or buyer_id=='BANK-A') and transport=='network':
+                conflicts.append(label+':network')
+            if not text(dest) or dest=='unknown' or transport not in ('network','offline-media') or record.get('outcome') not in ('denied','succeeded'):
+                unknown.append(label+':incomplete')
+            if set(record)-{'destination','transport','outcome'}: unknown.append(label+':unknown-fields')
     offline=plan.get('offline')
     if not isinstance(offline,dict): offline={}; unknown.append('offline')
     if mode=='premises-offline':
@@ -71,13 +98,13 @@ def validate(plan):
             if offline.get(key) is False: conflicts.append(f'offline:{key}')
             elif offline.get(key) is not True: unknown.append(f'offline:{key}')
         for key in ARTIFACTS:
-            if paths.get(key)!='onsite': unknown.append(f'path:{key}')
+            if paths.get(key)!=site: unknown.append(f'path:{key}')
     elif mode=='approved-region':
         if buyer.get('placement_review') is False: conflicts.append('region:rejected')
         elif buyer.get('placement_review') is not True: unknown.append('region:placement-review')
         for key in ARTIFACTS:
-            if paths.get(key)!='approved-region': unknown.append(f'path:{key}')
-    if plan.get('schema')!='capstone-blueprint-v1': unknown.append('schema')
+            if paths.get(key)!=site: unknown.append(f'path:{key}')
+    if plan.get('schema')!='capstone-blueprint-v2': unknown.append('schema')
     node_ids=[]
     for n in nodes:
         if not isinstance(n,dict) or not text(n.get('id')) or not text(n.get('owner')):
@@ -149,11 +176,11 @@ def validate(plan):
 
 
 def fixture(mode='premises-offline'):
-    location='onsite' if mode=='premises-offline' else 'approved-region'
-    p={'schema':'capstone-blueprint-v1','buyer':{'id':'BANK-A' if mode=='premises-offline' else 'REGION-B','mode':mode,'placement_review':True},
+    location=SITES['BANK-A' if mode=='premises-offline' else 'REGION-B']
+    p={'schema':'capstone-blueprint-v2','buyer':{'id':'BANK-A' if mode=='premises-offline' else 'REGION-B','mode':mode,'placement_review':True,'site':location},
        'graph':{'nodes':[{'id':n,'owner':'fictional-'+n,'location':location} for n in NODES],
                 'flows':[{'from':a,'to':b,'artifact':c,'location':location} for a,b,c in FLOW_CONTRACTS]},
-       'paths':dict.fromkeys(ARTIFACTS,location),'offline':{'network':'disconnected','media_review':True,'update_review':True,'operator_review':True},
+       'paths':dict.fromkeys(ARTIFACTS,location),'attempts':{a:[] for a in ARTIFACTS},'offline':{'network':'disconnected','media_review':True,'update_review':True,'operator_review':True},
        'requirements':[{'id':r,'owner':'fictional-control-owner','test_id':t} for r,t in REQS.items()],
        'contracts':[{'id':i,'method':m,'path':path,'auth':'current-fixture-principal','unknown_fields':'reject','response_fields':['answer','citations','decision'] if i=='query' else ['decision']} for i,(m,path) in CONTRACTS.items()],
        'build_id':hashlib.sha256(b'synthetic-module22-build-manifest').hexdigest()}
