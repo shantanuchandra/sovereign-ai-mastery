@@ -1,6 +1,6 @@
 # Module 22 facilitator solutions
 
-Separate from public reader build. Educational synthetic cases, 2026-11-28. Same-author key; independent assessment NOT COMPLETED. Module 04 remains HOLD.
+Separate from public reader build. Educational synthetic cases, 2026-11-28. Same-author key; independent assessment NOT COMPLETED. Module 04 is educationally released; independent reviewer issues remain open.
 
 Total 40 points: Q1–Q5 carry 5 each (25), Q6 carries 15. The distinct CAPSTONE_PRD.md exercise has a separate 20-point rubric.
 
@@ -29,8 +29,8 @@ Multiple schemes inside one requirement object express the conjunction (1); sepa
 ## Q6. Decision and root cause, 15 points
 
 1. **Pre-test/evidence state (2):** prior READY_FOR_MVP_REVIEW concerned consistent declarations only. A changed query contract changes the blueprint digest, so copied old PASS records do not support the new design; missing recovery evidence remains UNKNOWN.
-2. **Known conflict (2):** external diagnostics contradicts unchanged physical premises. Decision is BLOCKED before any readiness score; a 95% number cannot authorize the route.
-3. **Direct causes (2):** a declared/proposed exporter sends a protected artifact outside the building; stale record binding refers to the previous design/build. Do not infer that actual protected payloads already transferred without observed runtime evidence.
+2. **Known conflict (2):** attempted external diagnostics, even if denied, contradicts unchanged physical premises. Decision is BLOCKED before any readiness score; a 95% number cannot authorize the route.
+3. **Direct causes (2):** a declared/proposed exporter attempts to send a protected artifact outside the building; stale record binding refers to the previous design/build. Do not infer that actual protected payloads already transferred without observed runtime evidence.
 4. **Systemic causes (2):** change control omitted management/derivative paths and failed to bind test artifacts to the reviewed design and implementation. A milestone confused design consistency with implementation/production approval.
 5. **Containment and accountable owners (2):** stop advancement and disable/isolate the proposed export; architect/operations owns routing; security/control approver owns boundary review; engineering/test owner fixes binding; product preserves backlog/gaps and qualified review. Retain minimized evidence without making another prohibited copy.
 6. **Remediation and retest (3):** restore eligible diagnostics/support/backup paths; version corrected contract and blueprint; identify actual tested implementation; run contract, authorization and boundary adverse tests, plus recovery or retain it unknown. Propose a concrete date, e.g. 2026-12-02, with named role and observed artifact per test. The future date is a plan, not a completed observation.
@@ -40,8 +40,8 @@ Partial credit requires correctly distinguishing unknown from blocked and direct
 
 ## Lab verification and PM rubric
 
-`python3 labs/module-22/blueprint.py` produces deterministic actual validator observations retained in observed-blueprint-run.json. Complete and separate approved-region declarations: READY_FOR_MVP_REVIEW; missing evidence: UNKNOWN; external diagnostics plus missing evidence: BLOCKED; changed contract: UNKNOWN. Every output carries SYNTHETIC_DECLARATIONS_ONLY and production_approval false. Build digest is synthetic; evidence strings are invented declarations.
+`python3 labs/module-22/blueprint.py` produces deterministic validator output; observed-blueprint-run.json retains the historical v1 run. Exact candidate v2 expectations are in expected-blueprint-v2.json; CI must verify them. Complete and separate approved-region declarations: READY_FOR_MVP_REVIEW; missing evidence: UNKNOWN; external diagnostics plus missing evidence: BLOCKED; changed contract: UNKNOWN. Every output carries SYNTHETIC_DECLARATIONS_ONLY and production_approval false. Build digest is synthetic; evidence strings are invented declarations.
 
-Run `python3 -m unittest discover -s labs/module-22 -p 'test_*.py' -v`. The 2026-11-29 corrective run passes 39 test methods. Tests cover protected/extra external routes, missing routes, graph nodes/typed artifact flows/duplicates, offline conflicts, requirement/evidence coverage and duplicate mappings, unattributed FAIL dominance, unknown contract-key rejection even after rebinding, exact blueprint/build binding, date/provenance, malformed inputs and retained-run equality. The original 2026-11-28 source/evidence snapshot remains unchanged. They execute validator code only; T-TENANT/T-RESTORE labels are not platform test execution.
+Run `python3 -m unittest discover -s labs/module-22 -p 'test_*.py' -v`. The 2026-11-29 corrective run passes 39 test methods. Tests cover protected/extra external routes, missing routes, graph nodes/typed artifact flows/duplicates, offline conflicts, requirement/evidence coverage and duplicate mappings, unattributed FAIL dominance, unknown contract-key rejection even after rebinding, exact blueprint/build binding, date/provenance, malformed inputs and historical v1 retained-run equality; candidate v2 adds exact oracle equality and adverse attempted-route checks. The original 2026-11-28 source/evidence snapshot remains unchanged. They execute validator code only; T-TENANT/T-RESTORE labels are not platform test execution.
 
 The PM rubric awards 4 each for workload/value boundary, architecture/sovereignty, requirements/evidence, API/operations, backlog/tests. Require correction for fabricated implementation evidence or scoring past conflicts irrespective of points. Physical-site control, real auth, durable recovery, legal review, domain quality and independent assessment remain separate gates.

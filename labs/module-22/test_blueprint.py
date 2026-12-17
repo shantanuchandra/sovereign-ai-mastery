@@ -143,6 +143,42 @@ class BlueprintTests(unittest.TestCase):
     def test_duplicate_typed_flow_rejected(self):
         self.p['graph']['flows'].append(copy.deepcopy(self.p['graph']['flows'][0]))
         self.assertIn('graph:duplicate-flow',validate(self.p)['conflicts'])
-    def test_retained_run(self):
-        self.assertEqual(demo(),json.loads(Path(__file__).with_name('observed-blueprint-run.json').read_text()))
+    def test_named_site_cannot_be_rebound(self):
+        self.p['buyer']['site']='OTHER-BUILDING'
+        self.rebind_design(self.p)
+        self.assertEqual(validate(self.p)['decision'],'BLOCKED')
+    def test_every_denied_external_attempt(self):
+        for key in ARTIFACTS:
+            p=copy.deepcopy(self.p);p['attempts'][key]=[{'destination':'outside-building','transport':'offline-media','outcome':'denied'}]
+            p['evidence']=[]
+            self.assertEqual(validate(p)['decision'],'BLOCKED')
+    def test_airgap_network_even_to_same_site(self):
+        for outcome in ('denied','succeeded',None):
+            p=copy.deepcopy(self.p);p['attempts']['activation']=[{'destination':p['buyer']['site'],'transport':'network','outcome':outcome}]
+            self.rebind_design(p)
+            self.assertEqual(validate(p)['decision'],'BLOCKED')
+    def test_missing_and_extra_attempt_inventory(self):
+        del self.p['attempts']['logs']
+        self.p['paths']['extra']=self.p['buyer']['site']
+        self.rebind_design(self.p)
+        self.assertEqual(validate(self.p)['decision'],'UNKNOWN')
+        self.assertIn('attempts:extra',validate(self.p)['unknowns'])
+        self.p['attempts']['unpaired']=[]
+        self.rebind_design(self.p)
+        self.assertIn('path:unpaired',validate(self.p)['unknowns'])
+    def test_conflict_survives_malformed_sibling(self):
+        self.p['paths']=None
+        self.p['attempts']['support']=[None,{'destination':'outside','transport':'network','outcome':None}]
+        self.assertEqual(validate(self.p)['decision'],'BLOCKED')
+    def test_region_attempt_is_not_external_permission(self):
+        p=fixture('approved-region')
+        p['attempts']['support']=[{'destination':'outside','transport':'network','outcome':'denied'}]
+        self.rebind_design(p)
+        self.assertEqual(validate(p)['decision'],'BLOCKED')
+    def test_attempt_inventory_changes_identity(self):
+        self.p['attempts']['media']=[{'destination':self.p['buyer']['site'],'transport':'offline-media','outcome':'succeeded'}]
+        self.assertNotEqual(plan_id(self.p),self.p['blueprint_id'])
+        self.assertEqual(validate(self.p)['decision'],'UNKNOWN')
+    def test_expected_v2_run(self):
+        self.assertEqual(demo(),json.loads(Path(__file__).with_name('expected-blueprint-v2.json').read_text()))
 if __name__=='__main__':unittest.main()

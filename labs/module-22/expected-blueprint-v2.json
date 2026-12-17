@@ -1,0 +1,70 @@
+{
+  "scope": "blueprint consistency only; evidence records are invented",
+  "complete": {
+    "decision": "READY_FOR_MVP_REVIEW",
+    "blueprint_id": "1d776382b69d308cc604dacd2d6509c9c459cd45d113e39ed01fd87fe83c0809",
+    "build_id": "3fc27dad691fb6637463e4ae27442445fdc9cf3eaaba33617bfe9c00391bca95",
+    "conflicts": [],
+    "unknowns": [],
+    "assurance": "SYNTHETIC_DECLARATIONS_ONLY",
+    "production_approval": false
+  },
+  "missing": {
+    "decision": "UNKNOWN",
+    "blueprint_id": "1d776382b69d308cc604dacd2d6509c9c459cd45d113e39ed01fd87fe83c0809",
+    "build_id": "3fc27dad691fb6637463e4ae27442445fdc9cf3eaaba33617bfe9c00391bca95",
+    "conflicts": [],
+    "unknowns": [
+      "evidence:coverage"
+    ],
+    "assurance": "SYNTHETIC_DECLARATIONS_ONLY",
+    "production_approval": false
+  },
+  "external_and_missing": {
+    "decision": "BLOCKED",
+    "blueprint_id": "c952fa5fe45e4f67d71a5b9ffc55baf774a810a297e67e00e20a55b0ee945ebd",
+    "build_id": "3fc27dad691fb6637463e4ae27442445fdc9cf3eaaba33617bfe9c00391bca95",
+    "conflicts": [
+      "external:diagnostics"
+    ],
+    "unknowns": [
+      "blueprint:identity",
+      "evidence:R1:binding",
+      "evidence:R2:binding",
+      "evidence:R3:binding",
+      "evidence:R4:binding",
+      "evidence:R5:binding",
+      "evidence:coverage",
+      "path:diagnostics"
+    ],
+    "assurance": "SYNTHETIC_DECLARATIONS_ONLY",
+    "production_approval": false
+  },
+  "changed_contract": {
+    "decision": "UNKNOWN",
+    "blueprint_id": "72529418621058303f3f360bd8f616fbe0e6c11f120a57f48f8598b8ef4accfc",
+    "build_id": "3fc27dad691fb6637463e4ae27442445fdc9cf3eaaba33617bfe9c00391bca95",
+    "conflicts": [],
+    "unknowns": [
+      "blueprint:identity",
+      "contract:query:route",
+      "evidence:R1:binding",
+      "evidence:R2:binding",
+      "evidence:R3:binding",
+      "evidence:R4:binding",
+      "evidence:R5:binding",
+      "evidence:R6:binding"
+    ],
+    "assurance": "SYNTHETIC_DECLARATIONS_ONLY",
+    "production_approval": false
+  },
+  "approved_region": {
+    "decision": "READY_FOR_MVP_REVIEW",
+    "blueprint_id": "7ddba1413929ed3f028370120bae7f882b24d47d9d75f32d59b4bb02e9601c7d",
+    "build_id": "3fc27dad691fb6637463e4ae27442445fdc9cf3eaaba33617bfe9c00391bca95",
+    "conflicts": [],
+    "unknowns": [],
+    "assurance": "SYNTHETIC_DECLARATIONS_ONLY",
+    "production_approval": false
+  }
+}
