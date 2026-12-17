@@ -78,7 +78,7 @@ Explain the three-year cost model in one currency and stated time basis. Separat
 
 Present a base case and adverse cases before a point estimate of return on investment. Vary eligible request volume, useful completion rate, utilization, staffing and support costs, and time to permitted use. Do not claim measured savings from synthetic demand. A private/API break-even calculation is meaningful only if both alternatives satisfy the same workload and boundary, and the fixed and variable costs use compatible units. An ineligible external alternative can inform an opportunity-cost discussion but cannot become the recommended design under the unchanged premise.
 
-HM Treasury's optimism-bias guidance calls for “explicit, empirically based adjustments” to costs, benefits and duration.[^treasury] Use that as a challenge to optimistic assumptions, not as a mandatory percentage for every enterprise. The source is UK appraisal guidance; it does not establish BANK-A's applicable financial policy or an appropriate discount rate. Explain the assumptions needing finance review and which sensitivity reverses the investment recommendation.
+HM Treasury's Green Book (2026), chapter 2, calls for evidence-informed appraisal and lists “Apply appropriate adjustments for optimism bias” in its appraisal framework.[^treasury] Use that as a challenge to optimistic assumptions, not as a mandatory percentage for every enterprise. The source is UK appraisal guidance; it does not establish BANK-A's applicable financial policy or an appropriate discount rate. Explain the assumptions needing finance review and which sensitivity reverses the investment recommendation.
 
 ### 24.6 Simulated CTO, CISO, legal and procurement Q&A
 
@@ -98,12 +98,12 @@ Keep residual risks visible after the presentation. A committee's conditional fu
 
 ## 5. Evidence ledger and primary-source interpretation
 
-Sources were opened or retrieved on 28 November 2026. Quotations are short and exact; recommendations elsewhere in the chapter are course-authored applications. No source establishes a verified capstone deployment.
+Original sources were retrieved on 28 November 2026; the HM Treasury reference was replaced with the current edition verified on 18 December 2026. Quotations are short and exact; recommendations elsewhere in the chapter are course-authored applications. No source establishes a verified capstone deployment.
 
 | Source and pinpoint | Exact excerpt | Scoped interpretation |
 |---|---|---|
 | NIST, AI RMF Core, GOVERN 1.5[^nist] | “Ongoing monitoring and periodic review” | Plan review and responsibilities; do not treat a past pass as perpetual. |
-| HM Treasury, optimism-bias supplementary guidance, §1.1, PDF page 1[^treasury] | “explicit, empirically based adjustments” | Challenge weak cost/benefit/duration estimates; no universal enterprise uplift is inferred. |
+| HM Treasury, Green Book (2026), chapter 2, Box 2[^treasury] | “Apply appropriate adjustments for optimism bias” | Challenge weak cost/benefit/duration estimates; no universal enterprise uplift is inferred. |
 | Google SRE Workbook, Postmortem Culture, “Key action item characteristics missing”[^sre] | “a postmortem without subsequent action” | Require owned corrective work; a report by itself is not operational remediation. |
 
 The source authority and the implementation evidence answer different questions. NIST describes risk-management guidance; HM Treasury discusses appraisal bias; Google describes its operating practice. None authenticated a fixture, reviewed BANK-A or approved a product. Retain version and retrieval date when a source changes, and recheck a material claim before reusing it in a procurement decision.
@@ -177,5 +177,5 @@ Repeat the defense after changing one major assumption: permitted location, actu
 Use the [question deck](../social/module-24/CAROUSEL.html), [teaching post](../social/module-24/POST.md), [lab](../labs/module-24/README.md) and [portfolio](../labs/module-24/EXECUTIVE_PORTFOLIO.md). Facilitator solutions remain separate from the public reader. Module completion records authored learning material and bounded verification; it is not an accredited qualification or enterprise certification.
 
 [^nist]: NIST AIRC, *AI RMF Core*, GOVERN 1.5, https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ ; retrieved 28 November 2026. Short excerpt checked against the primary page.
-[^treasury]: HM Treasury, *Green Book supplementary guidance: optimism bias*, linked guidance §1.1, PDF page 1, https://www.gov.uk/government/publications/green-book-supplementary-guidance-optimism-bias ; retrieved 28 November 2026. UK guidance, not a BANK-A financial-policy determination.
+[^treasury]: HM Treasury, *The Green Book (2026)*, updated 28 October 2026, chapter 2, Box 2, https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026 ; verified 18 December 2026. UK guidance, not a BANK-A financial-policy determination.
 [^sre]: Google, *The Site Reliability Workbook*, “Postmortem Culture: Learning from Failure,” “Key action item characteristics missing,” Note, https://sre.google/workbook/postmortem-culture/ ; retrieved 28 November 2026. Operational practice, not independent assessment of the capstone.
