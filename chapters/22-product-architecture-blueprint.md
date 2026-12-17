@@ -1,6 +1,6 @@
 # Module 22 — Product & Architecture Blueprint
 
-> **Educational draft.** Authored and primary sources verified: 28 November 2026. BANK-A and REGION-B are fictional buyers. Blueprint evidence records are synthetic declarations, not tests of an enterprise deployment. Independent review, manual accessibility assessment, physical-site assurance and qualified legal review remain NOT COMPLETED. Module 04 is educationally released under v4.2; independent reviewer issues remain open.
+> **Educational draft.** Authored 28 November 2026; primary sources reverified 17 December 2026. BANK-A and REGION-B are fictional buyers. Blueprint evidence records are synthetic declarations, not tests of an enterprise deployment. Independent review, manual accessibility assessment, physical-site assurance and qualified legal review remain NOT COMPLETED. Module 04 is educationally released under v4.2; independent reviewer issues remain open.
 
 ## 1. Executive brief
 
@@ -25,16 +25,16 @@ The taxonomy classifies boundaries and capability tiers. The ontology supplies r
 ```mermaid
 flowchart TD
   A[Buyer job and unchanged operating constraints] --> B[Versioned product blueprint]
-  B --> C[Graph nodes flows artifact paths and API contracts]
-  C --> D[Physical and offline conflict gates]
+  B --> C[Graph paths paired attempts and API contracts]
+  C --> D[Named site and no-network conflict gates]
   D --> E[Requirement owner test and exact build binding]
   E --> F[Missing evidence stays UNKNOWN]
   E --> G[Consistent declarations ready for MVP review]
-  D --> H[Known conflicts BLOCKED before any readiness claim]
+  D --> H[Prohibited attempts BLOCKED even if denied]
   G --> I[Implement then measure actual MVP in Module 23]
 ```
 
-**Text equivalent:** a named buyer job and its constraints determine the design. Graphs, artifact paths and interfaces become reviewable declarations. Known prohibited routes stop advancement. Each remaining requirement needs the mapped test and exact blueprint/build identity; missing or mismatched evidence remains unknown. Consistent declarations permit a bounded review, followed by actual implementation and measurements. The [static SVG](../diagrams/module-22-blueprint.svg) and [editable Mermaid](../diagrams/module-22-blueprint.mmd) provide equivalent inspectable assets without external rendering services.
+**Text equivalent:** a named buyer job and its constraints determine the design. Graphs, artifact paths and interfaces become reviewable declarations. Known prohibited routes stop advancement even if denied; any BANK-A network attempt blocks. Missing attempt records are unknown. Each remaining requirement needs the mapped test and exact blueprint/build identity; missing or mismatched evidence remains unknown. Consistent declarations permit a bounded review, followed by actual implementation and measurements. The [static SVG](../diagrams/module-22-blueprint.svg) and [editable Mermaid](../diagrams/module-22-blueprint.mmd) provide equivalent inspectable assets without external rendering services.
 
 ## 4. Technical deep dive
 
@@ -181,7 +181,7 @@ A blueprint binds product promise, administered architecture and verification sc
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-All excerpts checked **2026-11-28** against the official originals. Pinned source versions provide technical guidance; they are not claims to the newest edition, applicable local law or a tested enterprise configuration. Course tiers, schema, IDs and readiness labels are authored teaching constructs.
+All excerpts rechecked **2026-12-17** against the official originals. Pinned source versions provide technical guidance; they are not claims to the newest edition, applicable local law or a tested enterprise configuration. Course tiers, schema, IDs and readiness labels are authored teaching constructs.
 
 | Claim | Exact brief quotation | Primary pinpoint | Interpretation and limit |
 |---|---|---|---|
@@ -190,9 +190,9 @@ All excerpts checked **2026-11-28** against the official originals. Pinned sourc
 | B3 | “the intended effect on the server of multiple identical requests” | RFC 9110, §9.2.2[^http] | Idempotency concerns intended effects, not a universal exactly-once guarantee |
 | B4 | “address the root causes of vulnerabilities to prevent future recurrences” | NIST SSDF 1.1, abstract[^ssdf] | Development practice guidance; not a claim that this fixture implements all SSDF practices |
 
-[^openapi]: OpenAPI Initiative, *OpenAPI Specification*, version 3.1.0, 15 February 2021, §4.8.30 Security Requirement Object, https://spec.openapis.org/oas/v3.1.0.html#security-requirement-object. Verified: 2026-11-28. Pinned specification, not asserted latest; lab uses a smaller custom contract structure and no OpenAPI runtime validator.
-[^http]: Roy Fielding, Mark Nottingham and Julian Reschke, IETF, *HTTP Semantics*, RFC 9110, June 2022, §9.2.2 Idempotent Methods, https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2. Verified: 2026-11-28. Protocol semantics; blueprint lab performs no HTTP operations.
-[^ssdf]: Murugiah Souppaya, Karen Scarfone and Donna Dodson, NIST, *Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities*, SP 800-218, February 2022, abstract, https://csrc.nist.gov/pubs/sp/800/218/final. Verified: 2026-11-28. Pinned publication; no certification or exhaustive implementation is claimed.
+[^openapi]: OpenAPI Initiative, *OpenAPI Specification*, version 3.1.0, 15 February 2021, §4.8.30 Security Requirement Object, https://spec.openapis.org/oas/v3.1.0.html#security-requirement-object. Verified: 2026-12-17. Pinned specification, not asserted latest; lab uses a smaller custom contract structure and no OpenAPI runtime validator.
+[^http]: Roy Fielding, Mark Nottingham and Julian Reschke, IETF, *HTTP Semantics*, RFC 9110, June 2022, §9.2.2 Idempotent Methods, https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2. Verified: 2026-12-17. Protocol semantics; blueprint lab performs no HTTP operations.
+[^ssdf]: Murugiah Souppaya, Karen Scarfone and Donna Dodson, NIST, *Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities*, SP 800-218, February 2022, abstract, https://csrc.nist.gov/pubs/sp/800/218/final. Verified: 2026-12-17. Pinned publication; no certification or exhaustive implementation is claimed.
 
 ## 14. Website, social derivative and next steps
 

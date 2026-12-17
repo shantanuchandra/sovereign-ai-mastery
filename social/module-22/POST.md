@@ -10,4 +10,4 @@ Module 22 uses fictional buyers and a local blueprint validator. Known physical 
 
 Read the lesson: ../../modules/22-product-architecture-blueprint.html
 
-Primary references checked 28 November 2026: OpenAPI 3.1.0 §4.8.30, RFC 9110 §9.2.2 and NIST SSDF 1.1. Full links and brief exact extracts are in the chapter. Educational draft; independent and manual review pending. No deployment or legal approval is claimed.
+Primary references checked 17 December 2026: OpenAPI 3.1.0 §4.8.30, RFC 9110 §9.2.2 and NIST SSDF 1.1. Full links and brief exact extracts are in the chapter. Educational draft; independent and manual review pending. No deployment or legal approval is claimed.

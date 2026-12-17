@@ -22,7 +22,7 @@ Missing model-update edge is UNKNOWN (1); missing R6 evidence is UNKNOWN (1). Re
 
 ## Q5. Real specification, hypothetical gateway, 5 points
 
-OpenAPI Initiative, OpenAPI Specification 3.1.0 (15 February 2021), §4.8.30 Security Requirement Object, https://spec.openapis.org/oas/v3.1.0.html#security-requirement-object, verified 2026-11-28. This is a pinned real specification; the customer gateway is hypothetical. The chapter's brief exact extracts are “all schemes MUST be satisfied” and “only one of the Security Requirement Objects in the list needs to be satisfied.”
+OpenAPI Initiative, OpenAPI Specification 3.1.0 (15 February 2021), §4.8.30 Security Requirement Object, https://spec.openapis.org/oas/v3.1.0.html#security-requirement-object, verified 2026-12-17. This is a pinned real specification; the customer gateway is hypothetical. The chapter's brief exact extracts are “all schemes MUST be satisfied” and “only one of the Security Requirement Objects in the list needs to be satisfied.”
 
 Multiple schemes inside one requirement object express the conjunction (1); separate requirement objects in a list are alternatives (1). Putting the intended pair into separate alternatives can weaken the design (1). Runtime tests must show missing/invalid either mechanism is denied, valid required combination reaches only permitted content, per-operation overrides do not bypass requirements and current resource authorization still applies (1). The document alone establishes no enforcement, enterprise identity or physical-site result; scope and exact tested implementation must be recorded (1). Avoid asserting that this lab runs an OpenAPI validator or API service.
 

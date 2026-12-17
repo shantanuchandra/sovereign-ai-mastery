@@ -29,3 +29,7 @@ Independent prompt: explain any paragraph that confuses synthetic declaration, a
 ## Corrective wording pass, 29 November 2026
 
 Chapter, lab and key now distinguish unknown evidence from a known FAIL whose requirement ID is missing. They explicitly describe strict contract keys and declared source/destination/artifact flow validation, while retaining the limitation that a type label does not inspect actual payload contents. Rebound evidence cannot make an unsupported contract flag or mistyped flow eligible. The corrective run passes 39 methods. This text-only correction makes no new manual rendering, accessibility, independent-review or deployment claim; the original source/evidence snapshot remains dated 28 November 2026.
+
+## Editorial/accessibility/assessment same-model review, 17 December 2026
+
+Aligned chapter Mermaid and text equivalent, static SVG title/description and labels, eight-question HTML and manuscript, and source dates. Explicit denied-attempt veto and named-site inventory now appear in the teaching assets. Retained six-question key (40 points) and separate PM rubric (20 points); no answers added to learner content. SVG meaning uses text rather than color alone; HTML remains canonical, PDF untagged and manual reading order untested. Fresh rendering and exact-head publication checks pending. No separate agent, independent assessment, manual AT or physical validation claimed.

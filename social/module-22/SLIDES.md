@@ -1,6 +1,6 @@
 # Module 22 slide manuscript
 
-HTML is canonical. Fictional buyers and evidence records only. Sources checked 2026-11-28.
+HTML is canonical. Fictional buyers and evidence records only. Sources checked 2026-12-17.
 
 ## 1. Which promise does your architecture actually implement?
 
@@ -12,7 +12,7 @@ Source: Course blueprint framework; synthetic buyer
 
 ## 2. Where did the support and diagnostics paths go?
 
- A local model box can omit external support, updates, activation, logs and recovery. BANK-A requires these protected paths inside its physical site.  Same country ≠ same permitted building 
+ A local model box can omit external support, updates, activation, logs and recovery. BANK-A requires every derivative and management path at BANK-A-BUILDING-1.  Same country ≠ same permitted building 
 
 Decision: Inventory derivatives and management paths.
 
@@ -20,7 +20,7 @@ Source: Fictional premises constraint; no legal assurance
 
 ## 3. Can an air gap depend on a live activation call?
 
- A disconnected design needs an eligible acquisition, update and media process. A connected runtime proposal is a known conflict even when evidence is incomplete.   Network  Operator  Media  
+ A disconnected design needs an eligible acquisition, update and media process. Any BANK-A network attempt blocks, even if denied or aimed at the same site.   Network  Operator  Media  
 
 Decision: Block contradictions before readiness.
 
@@ -28,7 +28,7 @@ Source: Course offline scenario; actual isolation unverified
 
 ## 4. Which build did the PASS record test?
 
- Bind requirement, test, owner, date and artifact to both the design and the implementation. Changing a contract or runtime changes the review context.    Identity  Scope    Blueprint  Graph, paths, contracts    Build  Actual tested implementation   
+ Bind requirement, test, owner, date and artifact to both the design and the implementation. Changing a contract or runtime changes the review context.    Identity  Scope    Blueprint  Graph, paths, attempts, contracts    Build  Actual tested implementation   
 
 Decision: A matching label does not authenticate evidence.
 
@@ -40,11 +40,11 @@ Source: Course traceability schema; fixture records invented
 
 Decision: Test denial when either required mechanism is absent.
 
-Source: OpenAPI 3.1.0 §4.8.30; checked 28 Nov 2026
+Source: OpenAPI 3.1.0 §4.8.30; checked 17 Dec 2026
 
 ## 6. Can missing recovery evidence become a small risk score?
 
- Missing R6 evidence stays UNKNOWN. Known external diagnostics stays BLOCKED. Neither is repaired by a 95% readiness number.   UNKNOWN  BLOCKED  No override  
+ Missing R6 evidence stays UNKNOWN. External diagnostics attempts stay BLOCKED even if denied. Neither is repaired by a 95% readiness number.   UNKNOWN  BLOCKED  No override  
 
 Decision: Record separate states and accountable owners.
 
@@ -52,7 +52,7 @@ Source: Synthetic validator; no production approval
 
 ## 7. Would a second buyer change the whole control set?
 
- REGION-B is a separate fictional buyer allowing an approved region. Placement changes. Tenant isolation, grounding and current authorization still matter.    Boundary  Evidence needed    Physical site  Every protected path onsite    Approved region  Reviewed placement and operators   
+ REGION-B is a separate fictional buyer allowing an approved region. Placement changes. Tenant isolation, grounding and current authorization still matter.    Boundary  Evidence needed    Physical site  Named site; paired attempt inventory    Approved region  Reviewed placement and operators   
 
 Decision: Do not relabel BANK-A to bypass its constraint.
 
