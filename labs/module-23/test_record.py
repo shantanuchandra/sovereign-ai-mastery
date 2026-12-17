@@ -42,6 +42,9 @@ class CurrentRecordValidatorTests(unittest.TestCase):
         event=copy.deepcopy(self.record['audit_events'][-1]);event['reason']='GATE_BLOCKED'
         self.record['audit_events'][4:4]=[copy.deepcopy(event),copy.deepcopy(event)]
     def test_current_schema_contract(self):self.assertTrue(check(self.record))
+    def test_retained_v2_actual_ci_observation(self):
+        actual=json.loads(Path(__file__).with_name('observed-actual-http-run-v2.json').read_text())
+        self.assertTrue(check(actual))
     def test_historical_not_current(self):
         old=json.loads(Path(__file__).with_name('observed-actual-http-run.json').read_text())
         with self.assertRaisesRegex(ValueError,'build'):check(old)

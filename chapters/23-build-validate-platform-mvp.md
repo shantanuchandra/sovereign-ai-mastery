@@ -1,6 +1,6 @@
 # Module 23 — Build & Validate the Platform MVP
 
-> **Educational draft.** Authored and primary sources checked: 28 November 2026; implementation revised and actual demo re-executed: 29 November 2026. The lab runs two actual local HTTP services and a pinned local model using synthetic documents and fixture identities. This is a demonstrable bounded MVP, not enterprise authentication, proven physical isolation or production approval. Independent/manual review NOT COMPLETED. Module 04 is educationally released; independent assurance remains open.
+> **Educational draft.** Authored 28 November 2026; revised 29 November and 17 December 2026; four primary sources rechecked and corrected actual demo executed 17 December 2026. The lab runs two actual local HTTP services and a pinned local model using synthetic documents and fixture identities. This is a demonstrable bounded MVP, not enterprise authentication, proven physical isolation or production approval. Independent/manual review NOT COMPLETED. Module 04 is educationally released; independent assurance remains open.
 
 ## 1. Executive brief
 
@@ -8,7 +8,7 @@ Demonstrate one complete, inspectable journey before expanding the platform. An 
 
 The distinction between implementation and assurance matters here. The service is real HTTP and inference is real SmolLM2 generation. Caller identity remains a trusted test declaration, the corpus and authorization state are in memory, and the boundary policy consists of declarations. A local socket is not evidence about physical premises, administrator access, native networking, backups or operating-system controls. Do not rename these remaining gaps to make the demo appear complete.
 
-**Outcome:** compare the corrected candidate's fresh run with the [historical actual retained run](../labs/module-23/observed-actual-http-run.json), inspect adverse tests, operate the service interactively and write an [acceptance report](../labs/module-23/ACCEPTANCE_REPORT.md) separating passed bounded behavior from open production requirements. The English sample returned the supplied seven-day policy; the Arabic sample returned UNKNOWN despite authorized Arabic evidence. Preserve that observed quality limitation rather than counting HTTP 200 as task success.
+**Outcome:** inspect the [corrected actual v2 observation](../labs/module-23/observed-actual-http-run-v2.json) and compare it with the [historical actual retained run](../labs/module-23/observed-actual-http-run.json), inspect adverse tests, operate the service interactively and write an [acceptance report](../labs/module-23/ACCEPTANCE_REPORT.md) separating passed bounded behavior from open production requirements. The English sample returned the supplied seven-day policy; the Arabic sample returned UNKNOWN despite authorized Arabic evidence. Preserve that observed quality limitation rather than counting HTTP 200 as task success.
 
 ## 2. Learning objectives and prerequisites
 
@@ -27,17 +27,18 @@ Classify evidence into executed behavior, documentary declaration, observed envi
 ```mermaid
 flowchart TD
   A[Fixture caller over loopback HTTP] --> B[Gateway input and current tenant checks]
-  B --> C[Boundary and model review declarations]
+  B --> C[Named site paired attempts and model review declarations]
   C --> D[Current authorized active document retrieval]
   D --> E[Authorized evidence only over local HTTP]
   E --> F[Pinned local SmolLM model service]
   F --> G[Recheck current state and server citations]
   G --> H[Review required candidate or abstention]
-  B --> I[Denied without model dispatch]
+  B --> I[Denied before dispatch including prohibited denied attempts]
   C --> I
-  G --> I
+  G --> K[Withhold text after state changes]
   H --> J[Minimized audit and acceptance report]
   I --> J
+  K --> J
 ```
 
 The [editable SVG](../diagrams/module-23-mvp.svg) and [Mermaid source](../diagrams/module-23-mvp.mmd) show the same flow. The gateway decides whether a request may reach the model. Retrieval filters permission and active status before ranking. The model sees only that selected context. Returned text never decides grants, tools or deployment status. The gateway supplies source identifiers and checks state again before releasing an explicitly unvalidated candidate. Denials and abstentions remain separate outcomes.
@@ -114,7 +115,7 @@ Operating readiness requires people and evidence the code cannot provide. Produc
 
 ## 5. UAE/GCC case study and global comparison
 
-**Fictional BANK-A** requires protected data and derivatives to remain within its physical premises. Its disconnected deployment assumption excludes a connected updater and remote vendor support. Local HTTP and consistent path declarations are necessary components of this lesson's design, but they do not prove that the learner's laptop or operating system satisfies BANK-A's actual site requirement. No real bank, regulator or customer supplied this scenario.
+**Fictional BANK-A** requires protected data and derivatives to remain within its physical premises. Its disconnected deployment assumption excludes a connected updater and remote vendor support. Local HTTP belongs to the separate functional harness, not the fictional physically air-gapped deployment. Consistent path and attempt declarations do not establish actual site/OS assurance. No real bank, regulator or customer supplied this scenario.
 
 A second fictional enterprise permits an approved domestic managed service with specifically reviewed support, telemetry, administrators and recovery paths. It may adopt a different model-service pattern because its requirements differ. That counterfactual does not relax BANK-A's premise. Neither example establishes UAE, Saudi, DIFC, ADGM or another jurisdiction's legal applicability. Qualified legal review and Module 04 independent assurance remain separate from demonstrating Python behavior.
 
@@ -130,6 +131,8 @@ python3 labs/module-23/check_record.py /tmp/module23-new-observation.json
 ```
 
 Temporary environment paths are specific to the prepared learning machine; use the equivalent verified Module 11 environment elsewhere. Local socket permissions are required. Expected corrected-candidate HTTP statuses are 200, 200, 403, 200, 409, 409 and 403; the two 409s represent injected fictional denied-route records, not real external network attempts. Exactly two requests invoke the real model; cross-tenant, retired-canary and revoked cases add none. Source citations identify a-travel and a-arabic. The historical actual Arabic output was UNKNOWN; the fresh candidate must retain its actual output without assuming the same result and release remains REVIEW_REQUIRED.
+
+The 17 December 2026 Linux CPU run (build `5fe594a2425d28075590b105d10605f7d01d93d475c60726b6c1e5d3dfe2d9b3`, [package CI 50046099673](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/50046099673)) recorded HTTP statuses 200, 200, 403, 200, 409, 409, 403 and exactly two real generations; both injected fictional prohibited-route records were denied before model dispatch. English repeated the seven-day policy, Arabic returned UNKNOWN again. R3 physical, R4 OS air gap and R6 recovery remain UNKNOWN; release remains REVIEW_REQUIRED.
 
 ## 7. The AI PM decision playbook
 
@@ -174,7 +177,7 @@ The capstone now has an actual bounded demonstration rather than only a design p
 
 ### Q6. Decision and root-cause scenario
 
-Before testing on 28 November 2026, R1/current-scope behavior is untested and physical-site/OS evidence is UNKNOWN. The actual demo denies tenant-b and a revoked fixture caller, but Arabic returns UNKNOWN. A restart restores fixture-a's original grants. An operator then declares an external support route and proposes relabeling REVIEW_REQUIRED as APPROVED because the HTTP health endpoint is green.
+Before testing on 28 November 2026, R1/current-scope behavior is untested and physical-site/OS evidence is UNKNOWN. The actual demo denies tenant-b and a revoked fixture caller, but Arabic returns UNKNOWN. A restart restores fixture-a's original grants. An operator then declares a denied external support attempt and proposes relabeling REVIEW_REQUIRED as APPROVED because the HTTP health endpoint is green.
 
 State the evidence transitions, direct and systemic causes, immediate containment, accountable roles, remediation, dated retests and bounded closure decision. Which claim becomes BLOCKED, which bounded behaviors are observed, and which physical, authentication, language-quality and recovery requirements remain unresolved? Explain why neither the green health endpoint nor an altered output label closes the gaps.
 
@@ -186,22 +189,22 @@ Integrate a complete permitted path and inspect the denied paths at the model bo
 
 ## 13. Evidence ledger, quoted sources and further reading
 
-Short exact extracts checked 28 November 2026. Sources describe software guidance and a model's limitations. All BANK-A requirements, control states and fixture observations are course-authored or locally measured, not source endorsements. Each original source's displayed quotations total fewer than twenty-five words.
+Short exact extracts rechecked 17 December 2026. Sources describe software guidance and a model's limitations. All BANK-A requirements, control states and fixture observations are course-authored or locally measured, not source endorsements. Each original source's displayed quotations total fewer than twenty-five words.
 
 | Claim | Exact short extract | Primary source and pinpoint | Interpretation and limit | Checked |
 |---|---|---|---|---|
-| M1 | “not recommended for production” | Python 3.13 HTTP server warning[^python] | Teaching HTTP primitive, not hardened service assurance | 2026-11-28 |
-| M2 | “only look at local files” | Transformers 4.57.3 from_pretrained, local_files_only[^transformers] | Loader behavior, not all-process egress control | 2026-11-28 |
-| M3 | “SmolLM2 models primarily understand and generate content in English.” | Pinned SmolLM2 card, Limitations[^model] | Provider scope warning; actual Arabic UNKNOWN remains observed | 2026-11-28 |
-| M4 | “in every function that uses an input from the client” | OWASP API1:2023, How To Prevent[^owasp] | Record authorization coverage matters; no claim of enterprise identity here | 2026-11-28 |
+| M1 | “not recommended for production” | Python 3.13 HTTP server warning[^python] | Teaching HTTP primitive, not hardened service assurance | 2026-12-17 |
+| M2 | “only look at local files” | Transformers 4.57.3 from_pretrained, local_files_only[^transformers] | Loader behavior, not all-process egress control | 2026-12-17 |
+| M3 | “SmolLM2 models primarily understand and generate content in English.” | Pinned SmolLM2 card, Limitations[^model] | Provider scope warning; actual Arabic UNKNOWN remains observed | 2026-12-17 |
+| M4 | “in every function that uses an input from the client” | OWASP API1:2023, How To Prevent[^owasp] | Record authorization coverage matters; no claim of enterprise identity here | 2026-12-17 |
 
-[^python]: Python Software Foundation, *http.server — HTTP servers*, Python 3.13 documentation, warning and HTTPServer/ThreadingHTTPServer sections, https://docs.python.org/3.13/library/http.server.html. Verified: 2026-11-28. Live maintenance documentation; exact publication date not established. Actual model runner records Python 3.13.9; documentation is not an independent deployment review.
-[^transformers]: Hugging Face, *Transformers Models*, version 4.57.3, PreTrainedModel.from_pretrained local_files_only parameter, https://huggingface.co/docs/transformers/v4.57.3/en/main_classes/model. Verified: 2026-11-28. Deliberately pinned reference and runtime, not claimed latest; publication date not established.
-[^model]: HuggingFaceTB, *SmolLM2-135M-Instruct model card*, revision 12fd25f77366fa6b3b4b768ec3050bf629380bac, Limitations and License, https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/README.md. Verified: 2026-11-28. Apache-2.0 declared in card; full rights/provenance review is separate. Publication date of pinned card not established.
-[^owasp]: OWASP API Security Project, *API1:2023 Broken Object Level Authorization*, 2023 edition, How To Prevent, https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/. Verified: 2026-11-28. Guidance supports test scope, not assurance of this runtime or actual identity integration.
+[^python]: Python Software Foundation, *http.server — HTTP servers*, Python 3.13 documentation, warning and HTTPServer/ThreadingHTTPServer sections, https://docs.python.org/3.13/library/http.server.html. Verified: 2026-12-17. Live maintenance documentation; exact publication date not established. Actual model runner records Python 3.13.9; documentation is not an independent deployment review.
+[^transformers]: Hugging Face, *Transformers Models*, version 4.57.3, PreTrainedModel.from_pretrained local_files_only parameter, https://huggingface.co/docs/transformers/v4.57.3/en/main_classes/model. Verified: 2026-12-17. Deliberately pinned reference and runtime, not claimed latest; publication date not established.
+[^model]: HuggingFaceTB, *SmolLM2-135M-Instruct model card*, revision 12fd25f77366fa6b3b4b768ec3050bf629380bac, Limitations and License, https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/README.md. Verified: 2026-12-17. Apache-2.0 declared in card; full rights/provenance review is separate. Publication date of pinned card not established.
+[^owasp]: OWASP API Security Project, *API1:2023 Broken Object Level Authorization*, 2023 edition, How To Prevent, https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/. Verified: 2026-12-17. Guidance supports test scope, not assurance of this runtime or actual identity integration.
 
 ## 14. Website, social derivative and next steps
 
-Read the [lab](../labs/module-23/README.md), [operating manual](../labs/module-23/OPERATING_MANUAL.md), [acceptance report](../labs/module-23/ACCEPTANCE_REPORT.md), [eight-question HTML carousel](../social/module-23/CAROUSEL.html), [portrait PDF](../social/module-23/QUESTIONS.pdf) and [post draft](../social/module-23/POST.md). HTML is preferred; PDF is untagged. Same-author reviews record actual checks and unresolved independent/manual work. The package is published; dated site integration and verification evidence is recorded in [module progress](https://github.com/shantanuchandra/sovereign-ai-mastery/blob/main/learning/MODULE_PROGRESS.md).
+Read the [lab](../labs/module-23/README.md), [operating manual](../labs/module-23/OPERATING_MANUAL.md), [acceptance report](../labs/module-23/ACCEPTANCE_REPORT.md), [eight-question HTML carousel](../social/module-23/CAROUSEL.html), [portrait PDF](../social/module-23/QUESTIONS.pdf) and [post draft](../social/module-23/POST.md). HTML is preferred; PDF is untagged. Same-author reviews record actual checks and unresolved independent/manual work. Educational release remains subject to final candidate CI and deployment; see the [progress manifest](https://github.com/shantanuchandra/sovereign-ai-mastery/blob/main/learning/PROGRESS_MANIFEST.md).
 
 Use the [Architecture & Learning Studio](../learning/index.html) to carry tested build identity, requirement evidence, language limitation, current-authorization timing and recovery gaps into the exported learning decision. Its deterministic feedback cannot inspect a site, authenticate users or approve a launch. Module 24 asks the learner to defend the result with the actual demonstration, failure evidence and a credible plan for remaining work.

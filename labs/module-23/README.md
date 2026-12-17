@@ -1,6 +1,6 @@
 # Module 23: a bounded actual HTTP MVP
 
-Authored 28 November 2026; corrected and actual demo re-executed 29 November 2026. Synthetic fixture only. Two real loopback HTTP services integrate local model inference, current tenant/group retrieval, supplied-evidence citations, gate decisions and minimized audit events. A fixture header is not enterprise authentication. No paid resources, real customer data or new model download is needed.
+Authored 28 November 2026; corrected and actual demo re-executed 29 November and 17 December 2026. Synthetic fixture only. Two real loopback HTTP services integrate local model inference, current tenant/group retrieval, supplied-evidence citations, gate decisions and minimized audit events. A fixture header is not enterprise authentication. No paid resources, real customer data or new model download is needed.
 
 ## Reproduce the actual retained observation
 
@@ -56,8 +56,12 @@ A lock holds policy and authorization consistent through model dispatch/generati
 Read [OPERATING_MANUAL.md](OPERATING_MANUAL.md), then complete the separate twenty-point [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md). Independent/manual review NOT COMPLETED; Module 04 is educationally released; independent assurance remains open.
 
 
-## 17 December 2026 correction candidate
+## 17 December 2026 corrected actual observation
 
 The fixed fictional site is `BANK-A-BUILDING-1`. Every required and extra artifact placement must have a paired attempted-route list, including operators, control plane, diagnostic and cache data. A known external destination or any network attempt, even denied, is BLOCKED before missing evidence; incomplete or malformed records without a known conflict stay UNKNOWN. This is a synthetic declaration check. The actual loopback HTTP harness is a separate functional experiment, not an implementation of the physical no-network requirement; R3/R4 and R6 remain unknown.
 
-The corrected runner expects `[200, 200, 403, 200, 409, 409, 403]`; two model invocations, and no new generation on either injected denial. The original actual v1 bytes and build identity remain unchanged. New real inference is required in exact-head CI; local StubModel tests do not constitute fresh actual model evidence.
+The corrected runner expects `[200, 200, 403, 200, 409, 409, 403]`; two model invocations, and no new generation on either injected denial. The original actual v1 bytes and build identity remain unchanged. Fresh real inference completed separately in exact-head CI; local StubModel tests do not constitute actual model evidence.
+
+The 17 December 2026 Linux CPU run (build `5fe594a2425d28075590b105d10605f7d01d93d475c60726b6c1e5d3dfe2d9b3`, [package CI 50046099673](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/50046099673)) recorded HTTP statuses 200, 200, 403, 200, 409, 409, 403 and exactly two real generations; both injected fictional prohibited-route records were denied before model dispatch. English repeated the seven-day policy, Arabic returned UNKNOWN again. R3 physical, R4 OS air gap and R6 recovery remain UNKNOWN; release remains REVIEW_REQUIRED.
+
+[Retained v2 observation](observed-actual-http-run-v2.json): validate with `python3 labs/module-23/check_record.py labs/module-23/observed-actual-http-run-v2.json`. Historical v1 remains unchanged.
