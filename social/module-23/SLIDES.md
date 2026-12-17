@@ -8,7 +8,7 @@ Two real loopback HTTP services connect a RAG gateway to pinned local SmolLM inf
 
 Decision: Separate actual transport, generation and declarations.
 
-Source/scope: Actual synthetic run, 29 Nov 2026; no production approval.
+Source/scope: Actual synthetic run, 17 Dec 2026; no production approval.
 
 ## 2. Which caller identity did you prove?
 
@@ -52,7 +52,7 @@ Source/scope: Course timing contract; restart loses fixture revocations.
 
 ## 7. Can local HTTP prove an air gap?
 
-Python loopback restrictions and consistent path declarations cannot inspect native networking, other processes, physical premises or support access.
+Named-site and paired route declarations veto prohibited attempts, even denied. Two injected denials yielded 409 without inference. Loopback is a separate harness, not an air gap.
 
 Decision: Keep actual physical and operating-system evidence unknown.
 
@@ -64,4 +64,4 @@ Link tested build, actual outputs, adverse observations, operating manual and re
 
 Decision: Demonstrate the bounded result and defend the remaining gates.
 
-Source/scope: Educational report; Module 04 HOLD preserved.
+Source/scope: Educational report; independent review pending.

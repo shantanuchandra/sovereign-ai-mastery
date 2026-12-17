@@ -5,28 +5,61 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 import unittest
 from check_record import check
+from gateway import build_identity
 
 class RecordTests(unittest.TestCase):
     def setUp(self):self.record=json.loads(Path(__file__).with_name('observed-actual-http-run.json').read_text())
-    def test_actual_record(self):self.assertTrue(check(self.record))
+    def test_actual_record(self):self.assertTrue(check(self.record,historical=True))
     def test_stale_build(self):
         self.record['build_id']='x'*64
-        with self.assertRaisesRegex(ValueError,'build'):check(self.record)
+        with self.assertRaisesRegex(ValueError,'build'):check(self.record,historical=True)
     def test_fabricated_release(self):
         self.record['release']='APPROVED'
-        with self.assertRaisesRegex(ValueError,'approval'):check(self.record)
+        with self.assertRaisesRegex(ValueError,'approval'):check(self.record,historical=True)
     def test_contaminated_context(self):
         self.record['model_calls'][0]['cross_tenant_canary_in_context']=True
-        with self.assertRaisesRegex(ValueError,'contamination'):check(self.record)
+        with self.assertRaisesRegex(ValueError,'contamination'):check(self.record,historical=True)
     def test_stub_not_raw_evidence(self):
         self.record['model_calls'][0]['raw_output']='STUB_ONLY'
-        with self.assertRaisesRegex(ValueError,'mismatch'):check(self.record)
+        with self.assertRaisesRegex(ValueError,'mismatch'):check(self.record,historical=True)
     def test_recovery_unknown(self):
         self.record['evidence_states']['R6']='PASS'
-        with self.assertRaisesRegex(ValueError,'recovery'):check(self.record)
+        with self.assertRaisesRegex(ValueError,'recovery'):check(self.record,historical=True)
     def test_excess_tokens(self):
         self.record['model_calls'][0]['generated_tokens']=25
-        with self.assertRaisesRegex(ValueError,'tokens'):check(self.record)
+        with self.assertRaisesRegex(ValueError,'tokens'):check(self.record,historical=True)
+
+class CurrentRecordValidatorTests(unittest.TestCase):
+    def setUp(self):
+        # Synthetic schema mutation for validator tests only; never written as actual evidence.
+        self.record=json.loads(Path(__file__).with_name('observed-actual-http-run.json').read_text())
+        self.record['schema']='module23-actual-http-v2'
+        self.record['build_id'],self.record['build_manifest']=build_identity()
+        self.record['boundary_context']='Loopback functional harness; BANK-A policy declarations are synthetic; no physical air-gap claim'
+        import copy
+        denied=copy.deepcopy(self.record['requests'][-1]);denied['http_status']=409;denied['response']={'status':'DENIED','reason':'GATE_BLOCKED'}
+        self.record['requests'][4:4]=[copy.deepcopy(denied),copy.deepcopy(denied)]
+        event=copy.deepcopy(self.record['audit_events'][-1]);event['reason']='GATE_BLOCKED'
+        self.record['audit_events'][4:4]=[copy.deepcopy(event),copy.deepcopy(event)]
+    def test_current_schema_contract(self):self.assertTrue(check(self.record))
+    def test_retained_v2_actual_ci_observation(self):
+        actual=json.loads(Path(__file__).with_name('observed-actual-http-run-v2.json').read_text())
+        self.assertTrue(check(actual))
+    def test_historical_not_current(self):
+        old=json.loads(Path(__file__).with_name('observed-actual-http-run.json').read_text())
+        with self.assertRaisesRegex(ValueError,'build'):check(old)
+    def test_physical_claim_rejected(self):
+        self.record['evidence_states']['R4']='PASS'
+        with self.assertRaisesRegex(ValueError,'physical'):check(self.record)
+    def test_artifact_substitution_rejected(self):
+        self.record['model_runtime']['artifact_hashes']['model.safetensors']='0'*64
+        with self.assertRaisesRegex(ValueError,'artifact'):check(self.record)
+    def test_citation_substitution_rejected(self):
+        self.record['requests'][0]['response']['source_citations'][0]['id']='b-travel'
+        with self.assertRaisesRegex(ValueError,'citation'):check(self.record)
+    def test_denied_attempt_cannot_return_output(self):
+        self.record['requests'][4]['response']['candidate_text']='must not escape'
+        with self.assertRaisesRegex(ValueError,'attempt denial'):check(self.record)
 
 class RecordCLITests(unittest.TestCase):
     def setUp(self):
@@ -43,7 +76,7 @@ class RecordCLITests(unittest.TestCase):
         self.assertIn(str(self.retained),result.stdout)
     def test_cli_valid_named_record(self):
         selected=self.directory/'fresh observation.json';selected.write_text(self.retained.read_text())
-        result=self.run_cli(selected)
+        result=self.run_cli('--historical',selected)
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertIn(str(selected),result.stdout)
         self.assertNotIn(str(self.retained),result.stdout)

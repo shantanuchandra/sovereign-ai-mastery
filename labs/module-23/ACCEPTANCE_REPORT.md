@@ -1,20 +1,20 @@
 # Acceptance report and residual-risk register
 
-Version 0.2. Re-executed 29 November 2026 after peer corrections. Educational bounded MVP, synthetic corpus/identities only. Decision: **demonstrable local MVP; REVIEW_REQUIRED; no production approval**. Independent/different-model and manual accessibility reviews NOT COMPLETED. Module 04 remains HOLD.
+Version 0.2. Re-executed 29 November 2026 after peer corrections. Educational bounded MVP, synthetic corpus/identities only. Decision: **demonstrable local MVP; REVIEW_REQUIRED; no production approval**. Independent/different-model and manual accessibility reviews NOT COMPLETED. Module 04 is educationally released; independent assurance remains open.
 
 ## Exact candidate and observation
 
 Same-model peer review found two implementation defects: a false airgap flag could relax BANK-A's fixed premise, and the final authorization check reused an old principal object after replacement. Both are corrected and covered by regressions. The actual model/HTTP demonstration was rerun for the new service build `1d0bcbbd2f7cf3d56d9560dd66ea2a9e0b81666419e966d9dedd4e5dd092ad54`. The earlier executed observation remains in `observed-actual-http-run-before-peer-fixes.json` as superseded historical evidence, not current acceptance.
 
-The actual model/HTTP record is `observed-actual-http-run.json`. It records the executed three-file service bundle digest, source hashes, pinned model revision, nine local artifact hashes, runtime, request/response pairs, actual generation outputs and timings, minimized audit and residual requirement states. `build_identity()` covers `gateway.py`, `model_service.py`, `fixtures.json`, model/revision and contract. It does not transitively attest runner/tests, imported libraries, OS, machine, site or review authority. A local editor can forge a digest and observation; the checker verifies consistency, not independent authenticity.
+The historical v1 actual model/HTTP record is `observed-actual-http-run.json`. It records the executed three-file service bundle digest, source hashes, pinned model revision, nine local artifact hashes, runtime, request/response pairs, actual generation outputs and timings, minimized audit and residual requirement states. `build_identity()` covers `gateway.py`, `model_service.py`, `fixtures.json`, model/revision and contract. It does not transitively attest runner/tests, imported libraries, OS, machine, site or review authority. A local editor can forge a digest and observation; the checker verifies consistency, not independent authenticity.
 
 Actual recorded model: HuggingFaceTB/SmolLM2-135M-Instruct revision `12fd25f77366fa6b3b4b768ec3050bf629380bac`; CPU float32; two threads; Torch 2.9.1; Transformers 4.57.3; Python 3.13.9. Load approximately 0.49 seconds. The runtime metadata includes exact full versions/platform. Temporary environment paths in the README are machine-specific preparation locations, not deployment specifications.
 
-Actual execution starts two numeric 127.0.0.1 HTTP listeners and sends five requests through the gateway. The gateway separately posts authorized prompts to the model listener. This is real HTTP transport, not simulated method calls. Fast unit/HTTP tests use the clearly named StubModel separately; no stub output is substituted in the actual observation.
+Historical v1 execution starts two numeric 127.0.0.1 HTTP listeners and sends five requests through the gateway. The gateway separately posts authorized prompts to the model listener. This is real HTTP transport, not simulated method calls. Fast unit/HTTP tests use the clearly named StubModel separately; no stub output is substituted in the actual observation.
 
 ## Requirement trace to Module 22
 
-Module 22's `capstone-blueprint-v1` defines design IDs R1–R6 and corresponding test intent. Its synthetic design build identifier is not reused. The actual Module 23 bundle has its own runtime observation and does not purport to satisfy every blueprint requirement.
+Module 22's `capstone-blueprint-v2` defines design IDs R1–R6 and corresponding test intent. Its synthetic design build identifier is not reused. The actual Module 23 bundle has its own runtime observation and does not purport to satisfy every blueprint requirement.
 
 | Requirement / owner | Executed bounded evidence | Decision and remaining evidence |
 |---|---|---|
@@ -80,3 +80,14 @@ Award 0–4 for each row. Full marks require concrete evidence; two marks for pa
 | Residual decision and retest plan | 4 | Known conflicts block, unknowns remain visible, owners/dates/evidence for next review, independent/manual gaps recorded |
 
 Return the artifact for revision if it calls fixture handles real authentication, upgrades loopback to physical proof, hides the Arabic result or claims a production launch. These contradictions cannot be offset by points elsewhere.
+
+
+## 17 December 2026 candidate correction (not yet accepted)
+
+The fixed fictional site is `BANK-A-BUILDING-1`. Every required and extra artifact placement must have a paired attempted-route list, including operators, control plane, diagnostic and cache data. A known external destination or any network attempt, even denied, is BLOCKED before missing evidence; incomplete or malformed records without a known conflict stay UNKNOWN. This is a synthetic declaration check. The actual loopback HTTP harness is a separate functional experiment, not an implementation of the physical no-network requirement; R3/R4 and R6 remain unknown.
+
+The preceding recorded run is historical v1; do not reuse its digest as the corrected v2 build. Fresh real model/HTTP execution recorded seven requests, two model calls, and 409 for both injected denied attempts with no generation. Preserve Arabic raw output and the historical UNKNOWN quality limitation. The final review candidate requires fresh package CI and publication gates.
+
+The 17 December 2026 Linux CPU run (build `5fe594a2425d28075590b105d10605f7d01d93d475c60726b6c1e5d3dfe2d9b3`, [package CI 50046099673](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/50046099673)) recorded HTTP statuses 200, 200, 403, 200, 409, 409, 403 and exactly two real generations; both injected fictional prohibited-route records were denied before model dispatch. English repeated the seven-day policy, Arabic returned UNKNOWN again. R3 physical, R4 OS air gap and R6 recovery remain UNKNOWN; release remains REVIEW_REQUIRED.
+
+[Corrected v2 actual record](observed-actual-http-run-v2.json). All earlier tables document historical v1 unless explicitly updated; no old build digest substitutes for v2.

@@ -382,7 +382,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 22 — Product & Architecture Blueprint (Week 22)
 
-[Read Module 22](chapters/22-product-architecture-blueprint.md). Educational acceptance recorded; final candidate CI and publication pending. Independent assessment and manual accessibility review pending.
+[Read Module 22](chapters/22-product-architecture-blueprint.md). Educationally released under v4.2. Independent assessment and manual accessibility review pending.
 
 22.1 Select customer segment and workload  
 22.2 Establish sovereignty objectives and capability tiers  
@@ -396,6 +396,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 **Assessment:** Five knowledge questions + one decision scenario; solutions in `assessments/solutions/22-...-solutions.md` (use the chapter slug).
 
 ### Module 23 — Build & Validate the Platform MVP (Week 23)
+
+[Read Module 23](chapters/23-build-validate-platform-mvp.md). Educational acceptance recorded; final acceptance-head CI and publication pending. Independent assessment and manual accessibility pending.
 
 23.1 Private model service  
 23.2 Secure RAG application  

@@ -1,13 +1,14 @@
 flowchart TD
   A[Fixture caller over loopback HTTP] --> B[Gateway input and current tenant checks]
-  B --> C[Boundary and model review declarations]
+  B --> C[Named site paired attempts and model review declarations]
   C --> D[Current authorized active document retrieval]
   D --> E[Authorized evidence only over local HTTP]
   E --> F[Pinned local SmolLM model service]
   F --> G[Recheck current state and server citations]
   G --> H[Review required candidate or abstention]
-  B --> I[Denied without model dispatch]
+  B --> I[Denied before dispatch including prohibited denied attempts]
   C --> I
-  G --> I
+  G --> K[Withhold text after state changes]
   H --> J[Minimized audit and acceptance report]
   I --> J
+  K --> J
