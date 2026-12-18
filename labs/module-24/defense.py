@@ -20,6 +20,8 @@ def fingerprint(value):
 
 SITE = 'BANK-A-BUILDING-1'
 EXTRA_PATHS = ('operator', 'control_plane', 'cache')
+# Retain previous category names and include every Module 23 protected category.
+CURRENT_PATHS = tuple(dict.fromkeys(PATHS + EXTRA_PATHS + ('logs', 'traces', 'metrics', 'operators', 'recovery')))
 
 def historical_fixture():
     return {'build': 'course-fixture-24-v1', 'review_date': '2026-11-28',
@@ -27,12 +29,20 @@ def historical_fixture():
             'claims': [{'id': 'C1', 'state': 'synthetic', 'build': 'course-fixture-24-v1', 'owner': 'course author', 'checked': '2026-11-28', 'expires': '2026-12-05', 'artifact': 'observed-defense-run.json', 'scope': 'structural fixture rehearsal only'}],
             'open_items': ['Physical boundary', 'Real identity', 'Qualified applicability', 'Actual buyer demand', 'Production quality and recovery']}
 
-def fixture():
+def previous_fixture():
     bundle = historical_fixture()
     bundle['build'] = 'course-fixture-24-v2'
     bundle['claims'][0].update(build=bundle['build'], artifact='fresh rehearsal output', scope='structural fixture only')
     boundary = bundle['boundary']
     boundary.update(site=SITE, operator=SITE, paths=dict.fromkeys(PATHS + EXTRA_PATHS, SITE), attempts={name: [] for name in PATHS + EXTRA_PATHS})
+    return bundle
+
+def fixture():
+    bundle = previous_fixture()
+    bundle['build'] = 'course-fixture-24-v3'
+    bundle['claims'][0]['build'] = bundle['build']
+    bundle['boundary']['paths'] = dict.fromkeys(CURRENT_PATHS, SITE)
+    bundle['boundary']['attempts'] = {name: [] for name in CURRENT_PATHS}
     return bundle
 
 def assess(bundle, historical=False):
@@ -54,7 +64,7 @@ def assess(bundle, historical=False):
         elif site != SITE: gaps.append('site')
         attempts = boundary.get('attempts')
         if not isinstance(attempts, dict): attempts = {}; gaps.append('attempts')
-        for name in set(PATHS + EXTRA_PATHS) | set(paths) | set(attempts):
+        for name in set(CURRENT_PATHS) | set(paths) | set(attempts):
             if paths.get(name) != SITE: gaps.append('placement:' + str(name))
             entries = attempts.get(name)
             if not isinstance(entries, list): gaps.append('attempts:' + str(name)); continue
@@ -63,8 +73,14 @@ def assess(bundle, historical=False):
                 destination = entry.get('destination')
                 if isinstance(destination, str) and destination not in (SITE, '', 'unknown'): conflicts.append('attempt_destination:' + str(name))
                 elif destination != SITE: gaps.append('attempt_destination:' + str(name))
-                if entry.get('network') is True: conflicts.append('attempt_network:' + str(name))
-                elif entry.get('network') is not False: gaps.append('attempt_network:' + str(name))
+                # Canonical Module 22/23 contract; a legacy true network marker
+                # remains a known hard conflict even if the record is malformed.
+                if entry.get('transport') == 'network' or entry.get('network') is True:
+                    conflicts.append('attempt_network:' + str(name))
+                if (entry.get('transport') not in ('network', 'offline-media')
+                    or entry.get('outcome') not in ('denied', 'succeeded')
+                    or set(entry) != {'destination', 'transport', 'outcome'}):
+                    gaps.append('attempt_incomplete:' + str(name))
     for name, value in paths.items():
         if isinstance(value, str) and value not in (expected, 'unknown', ''): conflicts.append('external:' + str(name))
         elif value != expected: gaps.append('path:' + str(name))
@@ -138,6 +154,7 @@ def demo():
         r.answer(role, 'Synthetic rehearsal: C1 supports only a local structural fixture. The corresponding real evidence remains open; retain a named owner and next test.', ['C1'])
     report = r.report(); report['synthetic_answers'] = True
     bad = fixture(); bad['boundary']['paths']['activation'] = 'external'; del bad['boundary']['paths']['ocr']
+    bad['boundary']['attempts']['diagnostics'] = [{'destination': SITE, 'transport': 'network', 'outcome': 'denied'}]
     report['conflicting_counterfactual'] = assess(bad)
     report['limitations'] = ['No human executive defense occurred', 'Timing measures five programmatic answers, not learner fluency', 'Claim references and dates are declarations, not authenticated artifact provenance', 'No production, market, legal or physical assurance']
     return report

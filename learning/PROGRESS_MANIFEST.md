@@ -1,6 +1,6 @@
 # Curriculum progress manifest
 
-Updated 2026-12-17. States follow STYLE_GUIDE v4.2. Existing public learner pages are not equivalent to an accepted educational release. A source head is an evidence reference, not necessarily the latest documentation-only commit.
+Updated 2026-12-18. States follow STYLE_GUIDE v4.2. Existing public learner pages are not equivalent to an accepted educational release. A source head is an evidence reference, not necessarily the latest documentation-only commit.
 
 | Modules | Branch / evidence head | Required assets / evidence | Educational status | Independent assurance | Next action |
 |---|---|---|---|---|---|
@@ -27,6 +27,6 @@ Updated 2026-12-17. States follow STYLE_GUIDE v4.2. Existing public learner page
 | 21 | main 916b0669a2b9602f608f2728d2d9e19480ba825b | PR #57 merged; exact-main Pages 49846667488 and Studio 49846667465 passed | Educationally released | Independent legal/security/scoring, physical, manual AT/PDF tags/order pending | Independent review separately |
 | 22 | main 0abd2bd91f28858ac9a2fe9cdb0c29c9bb2af93a | PR #59 merged after 12 passing PR checks; Studio 50050665849 passed; Pages 50050665753 passed | Educationally released | Independent/manual/physical/PDF review outstanding | Independent review separately |
 | 23 | main 8b8e9221474de3b5b7911f713635451d3456a3c5 | PR #60 merged; exact-main Pages 50088568576 and Studio 50088568628 passed | Educationally released | Independent/manual/physical/PDF review outstanding | Independent review separately |
-| 24 | draft/module-24-educational-reconciliation; tested source c82bc2f3912cc08cded7b7b861134d1106bbc77a | Exact-source package CI 50174375208 passed; 22 test methods; fresh synthetic rehearsal and rendered QA covered by workflow; artifact not separately inspected | Draft | Independent legal/security/scoring, physical, manual AT/PDF tags/order outstanding | Reconcile source dates in social assets, inspect simulator and fresh artifact, complete separate author reviews and acceptance |
+| 24 | draft/module-24-educational-reconciliation; reviewed source e8ed99b4bc3c8ff4a76b6bb0b1b3261ef4aa30cf | Package 50183127848 passed; v2 CI artifact verified; corrective v3 contract, 28 local tests and retained v3 observation; three issuer extracts and two author reviews refreshed | Draft; exact new review-head CI pending | Independent legal/security/scoring, physical, manual AT/PDF tags/order outstanding | Verify new CI, then conditional educational acceptance, PR and deployment |
 
 No independent assurance, production compliance or accessibility certification is inferred from automated checks. Do not overwrite existing modules based on this partial inventory.

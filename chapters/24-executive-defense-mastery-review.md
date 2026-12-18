@@ -1,6 +1,6 @@
 # Module 24 — Executive Defense & Mastery Review
 
-> **Educational draft.** Authored and primary sources checked: 28 November 2026. BANK-A, buyer evidence, economic inputs and board decisions are fictional. The retained run contains five programmatic answers timed by a real local clock; no human executive defense or mastery assessment occurred. Independent assessment, manual accessibility and enterprise approval remain NOT COMPLETED. Module 04 is educationally released; independent review remains open.
+> **Educational draft.** Authored 28 November 2026; three primary sources rechecked 18 December 2026. BANK-A, buyer evidence, economic inputs and board decisions are fictional. The retained run contains five programmatic answers timed by a real local clock; no human executive defense or mastery assessment occurred. Independent assessment, manual accessibility and enterprise approval remain NOT COMPLETED. Module 04 is educationally released; independent review remains open.
 
 ## 1. Executive brief
 
@@ -32,7 +32,7 @@ flowchart TD
   D --> E[Conditional investment and permitted scope]
   E --> F[Owned milestones and retest triggers]
   F --> B
-  C --> G[BLOCK conflict or UNVERIFIED gap]
+  C --> G[BLOCK prohibited attempt or UNVERIFIED evidence gap]
   G --> D
 ```
 
@@ -98,7 +98,7 @@ Keep residual risks visible after the presentation. A committee's conditional fu
 
 ## 5. Evidence ledger and primary-source interpretation
 
-Original sources were retrieved on 28 November 2026; the HM Treasury reference was replaced with the current edition verified on 18 December 2026. Quotations are short and exact; recommendations elsewhere in the chapter are course-authored applications. No source establishes a verified capstone deployment.
+All three primary issuer extracts rechecked 18 December 2026; the HM Treasury reference uses the 2026 edition. Quotations are short and exact; recommendations elsewhere in the chapter are course-authored applications. No source establishes a verified capstone deployment.
 
 | Source and pinpoint | Exact excerpt | Scoped interpretation |
 |---|---|---|
@@ -120,6 +120,8 @@ The claim register is the bridge between the demo and the decision. Bind each cl
 
 Consider a backup that restores an obsolete claim register along with an old permission index. Current retirement and revocation decisions still apply. A successful restore cannot authorize revived documents or reinstate expired acceptance. Likewise, a cached successful onboarding response is historical, not fresh proof that a changed collector destination remains eligible. Trace current decision state outside stale artifacts before renewing the executive recommendation.
 
+The 18 December 2026 local v3 rehearsal ([retained observation](../labs/module-24/observed-defense-run-v3.json)) used five programmatic answers; all five roles were covered inside the time window, the valid bundle returned DRAFT_REHEARSAL_ONLY, and the counterfactual returned BLOCKED for external activation and a denied same-site network diagnostics attempt despite a missing OCR placement. Mastery remained NOT_ASSESSED. The timing is real program execution, not learner fluency. The v1 and v2 observations remain historical evidence, not current-build results.
+
 ## 8. Runnable lab and measurable acceptance
 
 Run the [defense lab](../labs/module-24/README.md) with Python 3.11+ standard library. The default demonstration uses five explicitly synthetic answers and measures actual program elapsed time. The retained JSON records that run; elapsed values vary naturally. The `--rehearse` mode accepts real local terminal answers within twenty minutes. It does not upload them, grade semantics or authenticate the respondent.
@@ -130,7 +132,7 @@ python3 -m unittest discover -s labs/module-24 -p 'test_*.py' -v
 python3 labs/module-24/defense.py --rehearse
 ```
 
-The v2 fixture pairs every declared artifact placement with attempted routes. A denied external attempt, or any network attempt in the disconnected design, is a hard BLOCKED outcome even when no bytes leave or other evidence is missing. Generic on-site labels do not establish the named site. The retained v1 timing record is historical, not a v2 observation.
+The v3 fixture pairs every declared artifact placement with attempted routes. The current v3 route record uses the shared Modules 22–23 fields `destination`, `transport` (`network` or `offline-media`), and `outcome` (`denied` or `succeeded`). Every required and extra category has both a placement and attempted-route list, including logs, traces, metrics, operators and recovery as well as prior categories. Missing or malformed fields are UNVERIFIED unless a known external destination or any network attempt takes precedence as BLOCKED. A legacy true network marker still blocks but cannot establish completeness. A denied external attempt, or any network attempt in the disconnected design, is a hard BLOCKED outcome even when no bytes leave or other evidence is missing. Generic on-site labels do not establish the named site. The retained v1 and v2 timing records are historical, not v3 observations.
 
 Acceptance means five distinct role turns, valid declared claim references, bounded timing, exact build/date checks and a blocked external-activation counterfactual even when OCR evidence is missing. Unknown or expired claims remain UNVERIFIED. The synthetic baseline returns DRAFT_REHEARSAL_ONLY and mastery NOT_ASSESSED; even perfect structure cannot produce enterprise approval. Inspect tests and retained output rather than treating the test count as coverage of all executive judgment.
 
@@ -176,6 +178,6 @@ Repeat the defense after changing one major assumption: permitted location, actu
 
 Use the [question deck](../social/module-24/CAROUSEL.html), [teaching post](../social/module-24/POST.md), [lab](../labs/module-24/README.md) and [portfolio](../labs/module-24/EXECUTIVE_PORTFOLIO.md). Facilitator solutions remain separate from the public reader. Module completion records authored learning material and bounded verification; it is not an accredited qualification or enterprise certification.
 
-[^nist]: NIST AIRC, *AI RMF Core*, GOVERN 1.5, https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ ; retrieved 28 November 2026. Short excerpt checked against the primary page.
+[^nist]: NIST AIRC, *AI RMF Core*, GOVERN 1.5, https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ ; rechecked 18 December 2026. Short excerpt checked against the primary page.
 [^treasury]: HM Treasury, *The Green Book (2026)*, updated 28 October 2026, chapter 2, Box 2, https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026 ; verified 18 December 2026. UK guidance, not a BANK-A financial-policy determination.
-[^sre]: Google, *The Site Reliability Workbook*, “Postmortem Culture: Learning from Failure,” “Key action item characteristics missing,” Note, https://sre.google/workbook/postmortem-culture/ ; retrieved 28 November 2026. Operational practice, not independent assessment of the capstone.
+[^sre]: Google, *The Site Reliability Workbook*, “Postmortem Culture: Learning from Failure,” “Key action item characteristics missing,” Note, https://sre.google/workbook/postmortem-culture/ ; rechecked 18 December 2026. Operational practice, not independent assessment of the capstone.

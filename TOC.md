@@ -412,6 +412,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 24 — Executive Defense & Mastery Review (Week 24)
 
+[Read Module 24](chapters/24-executive-defense-mastery-review.md). Educational draft; corrected v3 rehearsal, local tests and source review complete; final review-head CI pending.
+
 24.1 Market opportunity and customer problem  
 24.2 Product vision and roadmap  
 24.3 Architecture, technology, and vendor trade-offs  

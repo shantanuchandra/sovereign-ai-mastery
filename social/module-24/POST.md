@@ -2,7 +2,7 @@
 
 A working demo gives an executive something to inspect. Its scope still matters.
 
-For a fictional premises-only bank, even a denied external activation attempt remains a known conflict even when the local model works. Invented interviews remain teaching inputs. An old passing report remains old when the permission policy changes.
+For a fictional premises-only bank, a denied external activation attempt remains a known conflict even when the local model works. Invented interviews remain teaching inputs. An old passing report remains old when the permission policy changes.
 
 The final Sovereign AI Mastery module asks teams to defend a conditional decision: the buyer problem, eligible architecture, exact-build results, useful-outcome economics and owned next test. The local rehearsal checks declared references, role coverage and timing. It does not assess human mastery or enterprise readiness.
 
@@ -12,4 +12,4 @@ Which assumption in your investment case would you test before expanding the bud
 
 [Read the lesson and primary-source ledger](../../modules/24-executive-defense-mastery-review.html) · [Explore the eight questions](CAROUSEL.html)
 
-Educational draft. Sources checked28November2026. Fictional scenario, no customer information. Independent/manual review open; Module 04 educationally released; independent review open. PDF untagged; HTML preferred.
+Educational draft. Sources rechecked 18 December 2026. Fictional scenario, no customer information. Independent/manual review open; Module 04 educationally released; independent review open. PDF untagged; HTML preferred.

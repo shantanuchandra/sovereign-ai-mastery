@@ -22,7 +22,7 @@ Award one for named owner and dependency, one for artifact/exact acceptance, one
 
 One for Google SRE's actual emphasis on subsequent action, one for distinguishing published operating guidance from capstone control evidence, one for unchanged external activation conflicting with physical disconnection, one for an owned tracked corrective dependency and actual cold-start/adverse retest, and one for keeping physical/production/qualified review open. No actual Google updater incident is claimed in the question; the hypothetical team applies a sourced practice to an invented scenario.
 
-Source checked 28 November 2026: Google, Site Reliability Workbook, Postmortem Culture: Learning from Failure, “Key action item characteristics missing,” Note, https://sre.google/workbook/postmortem-culture/. Short exact phrase in the chapter: “a postmortem without subsequent action”. This quotation is not evidence of an audited implementation.
+Source rechecked 18 December 2026: Google, Site Reliability Workbook, Postmortem Culture: Learning from Failure, “Key action item characteristics missing,” Note, https://sre.google/workbook/postmortem-culture/. Short exact phrase in the chapter: “a postmortem without subsequent action”. This quotation is not evidence of an audited implementation.
 
 ## Q6. Committee decision and RCA (15 points)
 
@@ -37,3 +37,6 @@ Source checked 28 November 2026: Google, Site Reliability Workbook, Postmortem C
 ## Calibration and reviewer prompt
 
 Check whether every awarded point corresponds to the question and available lesson. Challenge a high-scoring answer that conceals an unmeasured slice or equates a fixture with a real identity provider. Check whether the proposed investment is eligible under the unchanged constraints. Save real reviewer identity/model/version, date, prompt and output before labeling this independently reviewed; no such approval is supplied here.
+
+
+**18 December 2026 grading clarification:** The current v3 route record uses the shared Modules 22–23 fields `destination`, `transport` (`network` or `offline-media`), and `outcome` (`denied` or `succeeded`). Every required and extra category has both a placement and attempted-route list, including logs, traces, metrics, operators and recovery as well as prior categories. Missing or malformed fields are UNVERIFIED unless a known external destination or any network attempt takes precedence as BLOCKED. A legacy true network marker still blocks but cannot establish completeness. No change to the forty-point total or separate twenty-point PM rubric.

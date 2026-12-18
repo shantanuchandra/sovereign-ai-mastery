@@ -1,6 +1,6 @@
 # Module 24 question-led slide manuscript
 
-Educational draft,28 November2026. Eight4:5slides; BANK-A fictional. No em dash. Primary ledger in chapter. PDF remains untagged.
+Educational draft, revised 18 December 2026. Eight4:5slides; BANK-A fictional. No em dash. Primary ledger in chapter. PDF remains untagged.
 
 ## 1. Which decision can the evidence support?
 
@@ -22,7 +22,7 @@ Source/scope: Synthetic discovery; no market-demand estimate.
 
 A premises-only local model can still depend on an external updater or support path. A physical air gap has no network exception for licensing.
 
-Trace administration and recovery as carefully as inference. Bind derivatives to BANK-A-BUILDING-1 and record attempted routes. A denied network attempt is still a block.
+Bind derivatives to BANK-A-BUILDING-1. Record destination, transport and outcome. Denied prohibited attempts still block; missing evidence stays unverified.
 
 Source/scope: Course physical-boundary scenario; no legal conclusion.
 
@@ -32,7 +32,7 @@ Bind claims to exact inputs, policy, runtime, evidence scope and review date. A 
 
 A checksum shows equality, not trusted origin or approval.
 
-Source/scope: NIST AI RMF GOVERN1.5; checked28Nov2026.
+Source/scope: NIST AI RMF GOVERN1.5; rechecked 18 Dec 2026.
 
 ## 5. What is the useful-outcome denominator?
 
@@ -56,7 +56,7 @@ A hypothetical updater report leaves its dependency unresolved until owned corre
 
 A postmortem alone does not remove an external route.
 
-Source/scope: Google SRE postmortem practice; checked28Nov2026.
+Source/scope: Google SRE postmortem practice; rechecked 18 Dec 2026.
 
 ## 8. What would make the committee stop?
 
