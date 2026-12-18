@@ -1,6 +1,6 @@
 # Sovereign AI Mastery module progress
 
-Updated 30 November 2026. All 24 module packages are authored and observed published. Final publication evidence is recorded at the end of this file. Read the specific reviews before claiming approval. Published educational packages are not independently approved systems.
+Updated 18 December 2026. Historical entries below describe their original release states; the current v4.2 status is in [the progress manifest](PROGRESS_MANIFEST.md). All 24 modules are educationally released; independent reviews remain open. All 24 module packages are authored and observed published. Final publication evidence is recorded at the end of this file. Read the specific reviews before claiming approval. Published educational packages are not independently approved systems.
 
 ## Published foundation and tools
 
@@ -19,7 +19,7 @@ Two distinct author self-audits are in `reviews/module-06/`. Educational draft; 
 
 Local verification: 35-page static build under installed and CI-fallback renderers; 83 lab tests across Modules 01–06; 40 curriculum checks; 32 Node Studio checks; 7 Studio and 6 study-plan/reader browser tests; actual carousel reflow at 1280/390/320 px; eight-page 8×10-inch PDF with extractable question text. Script-disabled chapter/diagram reading also passed. Screenshots were inspected; no screen-reader, 200% zoom or independent learner assessment was performed. The lab now explicitly inventories ten protected lifecycle routes including updates, and preserves known boundary violations on unclassified routes while flagging classification gaps. Per-route tests cover those cases. Publication evidence above records the initial Module 06 release; this final source refinement is reviewed through its own follow-up branch.
 
-## Next work
+## Next work (historical November record; superseded by the current progress manifest)
 
 All 24 module packages are published. The hourly implementation automation has ended; do not recreate it. All modules retain ten one-hour learning sessions each. Preserve Module 04 HOLD and existing draft limitations. Independent/manual reviews require actual evidence; publication does not close them.
 
@@ -184,3 +184,8 @@ Matching [Pages 46292573039](https://github.com/shantanuchandra/sovereign-ai-mas
 Live mobile Chromium checked all four final chapters, 26 workloads/21 presets, four missed-answer lesson links and distinct follow-ups, reload retaining 4-of-14 attempts, an actual downloaded journal preserving original mistakes and subsequent practice, migration of the prior ten saved answers/reflection, a blocked cloud counterfactual and four diagrams with JavaScript disabled. No page errors or chapter document overflow were observed. Whole-site local audits passed both renderers with zero broken targets/fragments. Local totals are 670 lab tests, 72 curriculum checks, 62 Node checks, 13 Studio and six reader browser checks. All 32 final slides, four complete SVGs and mobile openings were visually inspected.
 
 **Completion boundary:** all 24 educational packages, integrated tools, capstone and final site-wide verification are complete. This is not 24 independent approvals. Module 04 remains HOLD; independent/different-model review, manual assistive-technology/zoom/contrast, tagged PDF, qualified domain/rights/Arabic review and real enterprise/physical/production validation remain NOT COMPLETED. Preserve the Arabic quality gap and fixture-identity limits. Do not treat quizzes, declared evidence or executive rehearsal as certification. The hourly implementation automation can now be stopped after this record publishes; the 240-hour learner schedule continues to work independently.
+
+
+## All 24 educational releases verified under v4.2, 18 December 2026
+
+[PR #61](https://github.com/shantanuchandra/sovereign-ai-mastery/pull/61) merged at `fc2beac0bea60423b092275df451c96aad060864`. All 12 PR workflows passed; exact-main Pages 50202357023 and Studio 50202356943 passed. The deployment job succeeded; direct public HTTP retrieval was unavailable. See [current manifest](PROGRESS_MANIFEST.md) and [learning log](IMPROVEMENT_LEARNINGS.md). Eight reviewer issues remain open; independent legal/security/assessment, manual assistive technology, PDF tags/order and physical assurance are not completed. HTML is primary. Historical HOLD and draft entries above are retained as history, not current educational release status.

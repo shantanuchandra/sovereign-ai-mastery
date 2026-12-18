@@ -1,4 +1,4 @@
-> **Book-reader edition v4.1:** Final learner experience is a responsive static website; Markdown is the source. The educational draft [Module 05](chapters/05-laws-regulation-jurisdiction.md) demonstrates the required editorial contract: direct source quotations, ontology, practical lab, PM deliverable, assessment, separate solutions, and LinkedIn HTML question deck with a PDF export. Module 05 legal/independent review remains pending.
+> **Book-reader edition v4.1:** Final learner experience is a responsive static website; Markdown is the source. The educationally released [Module 05](chapters/05-laws-regulation-jurisdiction.md) demonstrates the required editorial contract: direct source quotations, ontology, practical lab, PM deliverable, assessment, separate solutions, and LinkedIn HTML question deck with a PDF export. Module 05 legal/independent review remains pending.
 
 # Sovereign AI Mastery
 
@@ -6,10 +6,10 @@
 
 **Owner:** `shantanuchandra`  
 **Repository target:** `shantanuchandra/sovereign-ai-mastery` (**public as approved by the owner**; annotations committed here will be public)  
-**Editorial baseline:** v4.1 book-reader edition, 2026-11-17  
+**Editorial baseline:** v4.2 educational release policy  
 **Learning commitment:** ~240 hours / 24 weeks; adaptable to individual pace
 
-**Publication status, 29 November 2026:** All 24 educational modules and the capstone are live. [Final release evidence and review limits](learning/MODULE_PROGRESS.md#all-24-modules-observed-published-29-november-2026). Module 04 remains HOLD; independent/manual and production assurance remain pending.
+**Publication status, 18 December 2026:** All 24 modules are educationally released under v4.2. [Release evidence](learning/PROGRESS_MANIFEST.md). Independent legal, security, assessment, manual accessibility, PDF tagging/reading order and physical assurance remain outstanding; HTML is primary.
 
 ## Start here
 
@@ -20,7 +20,7 @@
 5. **[Chapter template](CHAPTER_TEMPLATE.md)** — mandatory executive brief, deep dive, reproducible lab, PM decision playbook, six-question assessment with a real-product case and RCA challenge, citations and follow-up.
 6. **[Editorial and reference guide](STYLE_GUIDE.md)** — writing tone, visual system, source hierarchy, footnote style, lab standards and publication checklist.
 
-**[Hour-by-hour study plan](https://shantanuchandra.github.io/sovereign-ai-mastery/learning/schedule.html)** — 24 module-specific plans, ten one-hour sessions each, browser-local checkboxes and Markdown progress export. All 24 lessons are authored; draft/review holds remain explicit, and study completion is not publication approval. [Module progress and next work](learning/MODULE_PROGRESS.md).
+**[Hour-by-hour study plan](https://shantanuchandra.github.io/sovereign-ai-mastery/learning/schedule.html)** — 24 module-specific plans, ten one-hour sessions each, browser-local checkboxes and Markdown progress export. All 24 lessons are authored; independent review limitations remain explicit, and study completion is not publication approval. [Module progress and next work](learning/MODULE_PROGRESS.md).
 
 ## Who this is for
 

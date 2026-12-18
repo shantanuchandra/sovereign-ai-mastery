@@ -98,7 +98,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 05 — Laws, Regulation & Jurisdiction (Week 5)
 
-**Educational draft; legal review pending:** A source-authored chapter under `chapters/05-laws-regulation-jurisdiction.md`, plus testable evidence-mapping lab, ontology cross-links, source-quoted evidence ledger, and question-led LinkedIn carousel.
+**Educationally released under v4.2; independent legal review pending:** A source-authored chapter under `chapters/05-laws-regulation-jurisdiction.md`, plus testable evidence-mapping lab, ontology cross-links, source-quoted evidence ledger, and question-led LinkedIn carousel.
 
 5.1 UAE federal personal data protection framework  
 5.2 DIFC and ADGM data protection regimes  
@@ -115,7 +115,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 06 — Governance, Responsible AI & Risk (Week 6)
 
-**Educational acceptance recorded; final candidate CI and publication pending; independent assessment and manual accessibility review pending:** Source-authored chapter, synthetic governance lab, charter/RACI deliverable, six-question assessment and question-led carousel.
+**Educationally released under v4.2; independent assessment and manual accessibility review pending:** Source-authored chapter, synthetic governance lab, charter/RACI deliverable, six-question assessment and question-led carousel.
 
 6.1 Governance structures, ownership, and decision rights  
 6.2 NIST AI RMF and generative AI risk considerations  
@@ -149,7 +149,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 08 — Data Sovereignty & Engineering (Week 8)
 
-[Read Module 08](chapters/08-data-sovereignty-engineering.md). Educational acceptance recorded; final candidate CI and publication pending. Independent assessment and manual accessibility review pending.
+[Read Module 08](chapters/08-data-sovereignty-engineering.md). Educationally released under v4.2. Independent assessment and manual accessibility review pending.
 
 8.1 Data classification, ownership, governance, and stewardship  
 8.2 Data acquisition, pipelines, storage, transformations, and cataloging  
@@ -265,7 +265,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 15 — AI Security & Threat Modeling (Week 15)
 
-[Read Module 15](chapters/15-ai-security-threat-modeling.md). Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.
+[Read Module 15](chapters/15-ai-security-threat-modeling.md). Educationally released under v4.2; independent assessment and manual accessibility review pending.
 
 15.1 Threat models, trust boundaries, and attack surfaces  
 15.2 Direct/indirect prompt injection and exfiltration  
@@ -313,7 +313,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 18 — Resilience, Audit & Vendor Exit (Week 18)
 
-[Read Module 18](chapters/18-resilience-audit-vendor-exit.md). Educational release candidate; independent validation pending.
+[Read Module 18](chapters/18-resilience-audit-vendor-exit.md). Educationally released under v4.2; independent validation pending.
 
 18.1 Availability, resilience, and recovery objectives  
 18.2 Backups, restoration, and business continuity  
@@ -412,7 +412,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 24 — Executive Defense & Mastery Review (Week 24)
 
-[Read Module 24](chapters/24-executive-defense-mastery-review.md). Educational acceptance recorded; final candidate CI and publication pending. Independent assessment and manual accessibility review pending.
+[Read Module 24](chapters/24-executive-defense-mastery-review.md). Educationally released under v4.2. Independent assessment and manual accessibility review pending.
 
 24.1 Market opportunity and customer problem  
 24.2 Product vision and roadmap  
