@@ -1,6 +1,6 @@
 # Curriculum progress manifest
 
-Updated 2026-12-17. States follow STYLE_GUIDE v4.2. Existing public learner pages are not equivalent to an accepted educational release. A source head is an evidence reference, not necessarily the latest documentation-only commit.
+Updated 2026-12-18. States follow STYLE_GUIDE v4.2. Existing public learner pages are not equivalent to an accepted educational release. A source head is an evidence reference, not necessarily the latest documentation-only commit.
 
 | Modules | Branch / evidence head | Required assets / evidence | Educational status | Independent assurance | Next action |
 |---|---|---|---|---|---|
@@ -26,7 +26,7 @@ Updated 2026-12-17. States follow STYLE_GUIDE v4.2. Existing public learner page
 | 20 | main 8e6450ba785843ba742d4647c94db6cfcf0f6b4e | PR #56 merged; all 12 PR workflows passed; exact-main Pages 49833076202 and Studio 49833075506 passed | Educationally released | Independent legal/security/scoring, physical, manual AT/PDF tags/order pending | Independent review separately |
 | 21 | main 916b0669a2b9602f608f2728d2d9e19480ba825b | PR #57 merged; exact-main Pages 49846667488 and Studio 49846667465 passed | Educationally released | Independent legal/security/scoring, physical, manual AT/PDF tags/order pending | Independent review separately |
 | 22 | main 0abd2bd91f28858ac9a2fe9cdb0c29c9bb2af93a | PR #59 merged after 12 passing PR checks; Studio 50050665849 passed; Pages 50050665753 passed | Educationally released | Independent/manual/physical/PDF review outstanding | Independent review separately |
-| 23 | draft/module-23-educational-reconciliation; reviewed source b63c79dff57a7d5f04f8e481f1eb64f5eb7a29a8 | Package 50046099673 passed; v2 actual record inspected and retained; 67 local tests passed; sources and separate author reviews refreshed | Conditional educational acceptance; final acceptance-head CI pending | Independent/manual/physical/PDF review outstanding | Verify acceptance-head CI, PR checks and deployment |
-| 24 | main | Existing assets not audited under v4.2 | Draft | Not established | Inventory before editing |
+| 23 | main 8b8e9221474de3b5b7911f713635451d3456a3c5 | PR #60 merged; exact-main Pages 50088568576 and Studio 50088568628 passed | Educationally released | Independent/manual/physical/PDF review outstanding | Independent review separately |
+| 24 | draft/module-24-educational-reconciliation; reviewed source 9499469fb9309b983644e3949054d532241d563d | Exact review-head package 50190127098 passed; CI v3 artifact inspected, local 28 tests, separate author reviews and three issuer checks retained | Conditional educational acceptance; acceptance-head CI, PR checks and deployment pending | Independent legal/security/scoring, physical, manual AT/PDF tags/order outstanding | Verify final CI and PR then deployment; final curriculum reconciliation |
 
 No independent assurance, production compliance or accessibility certification is inferred from automated checks. Do not overwrite existing modules based on this partial inventory.

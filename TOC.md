@@ -397,7 +397,7 @@ The final product is a **responsive course website** generated from Markdown. Ev
 
 ### Module 23 — Build & Validate the Platform MVP (Week 23)
 
-[Read Module 23](chapters/23-build-validate-platform-mvp.md). Educational acceptance recorded; final acceptance-head CI and publication pending. Independent assessment and manual accessibility pending.
+[Read Module 23](chapters/23-build-validate-platform-mvp.md). Educationally released; independent assessment and manual accessibility pending.
 
 23.1 Private model service  
 23.2 Secure RAG application  
@@ -411,6 +411,8 @@ The final product is a **responsive course website** generated from Markdown. Ev
 **Assessment:** Five knowledge questions + one decision scenario; solutions in `assessments/solutions/23-...-solutions.md` (use the chapter slug).
 
 ### Module 24 — Executive Defense & Mastery Review (Week 24)
+
+[Read Module 24](chapters/24-executive-defense-mastery-review.md). Educational acceptance recorded; final candidate CI and publication pending. Independent assessment and manual accessibility review pending.
 
 24.1 Market opportunity and customer problem  
 24.2 Product vision and roadmap  

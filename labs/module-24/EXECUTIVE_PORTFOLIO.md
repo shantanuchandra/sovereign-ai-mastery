@@ -1,6 +1,6 @@
 # Module 24 executive portfolio and investment proposal
 
-Educational template, 28 November 2026. Fictional BANK-A; values to fill are assumptions until evidenced. Passing this rubric grants no enterprise approval. Independent assessment and manual accessibility remain NOT COMPLETED. Module 04 HOLD remains visible.
+Educational template, 28 November 2026. Fictional BANK-A; values to fill are assumptions until evidenced. Passing this rubric grants no enterprise approval. Independent assessment and manual accessibility remain NOT COMPLETED. Module 04 is educationally released; independent review remains open.
 
 ## Eight-frame deck
 
@@ -57,3 +57,12 @@ Record real names and dates when an actual project supplies them. Here roles and
 | Clear executive communication and accessible evidence navigation | 2 |
 
 Award evidence-backed reasoning; presentation polish cannot compensate for a known prohibited path. A learner can earn points for a well-supported stop decision. This rubric is separate from the chapter's Q1–Q6 forty-point assessment and from real enterprise acceptance.
+
+### Boundary evidence attachment
+
+For fictional BANK-A, list every artifact and derivative at BANK-A-BUILDING-1 with its paired attempted-route inventory. Include operator, control plane, cache, licensing, backup and support. Record denied attempts as BLOCKED, not application success; missing evidence stays unverified unless a known conflict takes precedence. Security owns the boundary inventory and QA owns adverse retests. No physical assurance follows from the fixture.
+
+
+The current v3 route record uses the shared Modules 22–23 fields `destination`, `transport` (`network` or `offline-media`), and `outcome` (`denied` or `succeeded`). Every required and extra category has both a placement and attempted-route list, including logs, traces, metrics, operators and recovery as well as prior categories. Missing or malformed fields are UNVERIFIED unless a known external destination or any network attempt takes precedence as BLOCKED. A legacy true network marker still blocks but cannot establish completeness.
+
+Use the actual [v3 rehearsal record](observed-defense-run-v3.json) as structural teaching evidence only; earlier observations are historical. Do not score a complete programmatic rehearsal as human mastery.

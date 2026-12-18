@@ -1,12 +1,12 @@
 # Module 24 — Executive Defense & Mastery Review
 
-> **Educational draft.** Authored and primary sources checked: 28 November 2026. BANK-A, buyer evidence, economic inputs and board decisions are fictional. The retained run contains five programmatic answers timed by a real local clock; no human executive defense or mastery assessment occurred. Independent assessment, manual accessibility and enterprise approval remain NOT COMPLETED. Module 04 remains HOLD.
+> **Educational draft.** Authored 28 November 2026; three primary sources rechecked 18 December 2026. BANK-A, buyer evidence, economic inputs and board decisions are fictional. The retained run contains five programmatic answers timed by a real local clock; no human executive defense or mastery assessment occurred. Independent assessment, manual accessibility and enterprise approval remain NOT COMPLETED. Module 04 is educationally released; independent review remains open.
 
 ## 1. Executive brief
 
 Ask for the smallest investment that the available evidence supports. A working demonstration may justify another controlled experiment while leaving production processing ineligible. The executive defense makes that distinction explicit: show what ran, which requirements it addresses, what failed, what remains unknown and which change would reverse the recommendation. A confident presentation cannot supply missing customer evidence, legal applicability, real identity, current authorization, recovery or physical-site assurance.
 
-Fictional BANK-A requires protected information and derivatives to remain on its physical premises; its disconnected workload additionally forbids network connectivity. The committee likes the prototype, but an unreviewed updater requires external activation. The product team also has only invented discovery interviews and a short local model-quality experiment. The defensible decision is to block the conflicting path, preserve the remaining uncertainties and request bounded work on feasibility and demand. It is not to convert the prototype score into a production launch.
+Fictional BANK-A requires protected information and derivatives to remain on the fictional named site BANK-A-BUILDING-1; its disconnected workload additionally forbids network connectivity. The committee likes the prototype, but an unreviewed updater requires external activation. The product team also has only invented discovery interviews and a short local model-quality experiment. The defensible decision is to block the conflicting path, preserve the remaining uncertainties and request bounded work on feasibility and demand. It is not to convert the prototype score into a production launch.
 
 The final artifact is a reviewable [executive portfolio](../labs/module-24/EXECUTIVE_PORTFOLIO.md) with claim references, an investment request, a twelve-month plan and explicit stop conditions. The [local defense lab](../labs/module-24/README.md) helps rehearse answers within a real response window. It checks structure, dates, references and declared conflicts. It does not judge whether an answer is true, persuasive, legally adequate or technically sufficient.
 
@@ -32,7 +32,7 @@ flowchart TD
   D --> E[Conditional investment and permitted scope]
   E --> F[Owned milestones and retest triggers]
   F --> B
-  C --> G[BLOCK conflict or UNVERIFIED gap]
+  C --> G[BLOCK prohibited attempt or UNVERIFIED evidence gap]
   G --> D
 ```
 
@@ -78,7 +78,7 @@ Explain the three-year cost model in one currency and stated time basis. Separat
 
 Present a base case and adverse cases before a point estimate of return on investment. Vary eligible request volume, useful completion rate, utilization, staffing and support costs, and time to permitted use. Do not claim measured savings from synthetic demand. A private/API break-even calculation is meaningful only if both alternatives satisfy the same workload and boundary, and the fixed and variable costs use compatible units. An ineligible external alternative can inform an opportunity-cost discussion but cannot become the recommended design under the unchanged premise.
 
-HM Treasury's optimism-bias guidance calls for “explicit, empirically based adjustments” to costs, benefits and duration.[^treasury] Use that as a challenge to optimistic assumptions, not as a mandatory percentage for every enterprise. The source is UK appraisal guidance; it does not establish BANK-A's applicable financial policy or an appropriate discount rate. Explain the assumptions needing finance review and which sensitivity reverses the investment recommendation.
+HM Treasury's Green Book (2026), chapter 2, calls for evidence-informed appraisal and lists “Apply appropriate adjustments for optimism bias” in its appraisal framework.[^treasury] Use that as a challenge to optimistic assumptions, not as a mandatory percentage for every enterprise. The source is UK appraisal guidance; it does not establish BANK-A's applicable financial policy or an appropriate discount rate. Explain the assumptions needing finance review and which sensitivity reverses the investment recommendation.
 
 ### 24.6 Simulated CTO, CISO, legal and procurement Q&A
 
@@ -98,12 +98,12 @@ Keep residual risks visible after the presentation. A committee's conditional fu
 
 ## 5. Evidence ledger and primary-source interpretation
 
-Sources were opened or retrieved on 28 November 2026. Quotations are short and exact; recommendations elsewhere in the chapter are course-authored applications. No source establishes a verified capstone deployment.
+All three primary issuer extracts rechecked 18 December 2026; the HM Treasury reference uses the 2026 edition. Quotations are short and exact; recommendations elsewhere in the chapter are course-authored applications. No source establishes a verified capstone deployment.
 
 | Source and pinpoint | Exact excerpt | Scoped interpretation |
 |---|---|---|
 | NIST, AI RMF Core, GOVERN 1.5[^nist] | “Ongoing monitoring and periodic review” | Plan review and responsibilities; do not treat a past pass as perpetual. |
-| HM Treasury, optimism-bias supplementary guidance, §1.1, PDF page 1[^treasury] | “explicit, empirically based adjustments” | Challenge weak cost/benefit/duration estimates; no universal enterprise uplift is inferred. |
+| HM Treasury, Green Book (2026), chapter 2, Box 2[^treasury] | “Apply appropriate adjustments for optimism bias” | Challenge weak cost/benefit/duration estimates; no universal enterprise uplift is inferred. |
 | Google SRE Workbook, Postmortem Culture, “Key action item characteristics missing”[^sre] | “a postmortem without subsequent action” | Require owned corrective work; a report by itself is not operational remediation. |
 
 The source authority and the implementation evidence answer different questions. NIST describes risk-management guidance; HM Treasury discusses appraisal bias; Google describes its operating practice. None authenticated a fixture, reviewed BANK-A or approved a product. Retain version and retrieval date when a source changes, and recheck a material claim before reusing it in a procurement decision.
@@ -120,6 +120,8 @@ The claim register is the bridge between the demo and the decision. Bind each cl
 
 Consider a backup that restores an obsolete claim register along with an old permission index. Current retirement and revocation decisions still apply. A successful restore cannot authorize revived documents or reinstate expired acceptance. Likewise, a cached successful onboarding response is historical, not fresh proof that a changed collector destination remains eligible. Trace current decision state outside stale artifacts before renewing the executive recommendation.
 
+The 18 December 2026 local v3 rehearsal ([retained observation](../labs/module-24/observed-defense-run-v3.json)) used five programmatic answers; all five roles were covered inside the time window, the valid bundle returned DRAFT_REHEARSAL_ONLY, and the counterfactual returned BLOCKED for external activation and a denied same-site network diagnostics attempt despite a missing OCR placement. Mastery remained NOT_ASSESSED. The timing is real program execution, not learner fluency. The v1 and v2 observations remain historical evidence, not current-build results.
+
 ## 8. Runnable lab and measurable acceptance
 
 Run the [defense lab](../labs/module-24/README.md) with Python 3.11+ standard library. The default demonstration uses five explicitly synthetic answers and measures actual program elapsed time. The retained JSON records that run; elapsed values vary naturally. The `--rehearse` mode accepts real local terminal answers within twenty minutes. It does not upload them, grade semantics or authenticate the respondent.
@@ -129,6 +131,8 @@ python3 labs/module-24/defense.py
 python3 -m unittest discover -s labs/module-24 -p 'test_*.py' -v
 python3 labs/module-24/defense.py --rehearse
 ```
+
+The v3 fixture pairs every declared artifact placement with attempted routes. The current v3 route record uses the shared Modules 22–23 fields `destination`, `transport` (`network` or `offline-media`), and `outcome` (`denied` or `succeeded`). Every required and extra category has both a placement and attempted-route list, including logs, traces, metrics, operators and recovery as well as prior categories. Missing or malformed fields are UNVERIFIED unless a known external destination or any network attempt takes precedence as BLOCKED. A legacy true network marker still blocks but cannot establish completeness. A denied external attempt, or any network attempt in the disconnected design, is a hard BLOCKED outcome even when no bytes leave or other evidence is missing. Generic on-site labels do not establish the named site. The retained v1 and v2 timing records are historical, not v3 observations.
 
 Acceptance means five distinct role turns, valid declared claim references, bounded timing, exact build/date checks and a blocked external-activation counterfactual even when OCR evidence is missing. Unknown or expired claims remain UNVERIFIED. The synthetic baseline returns DRAFT_REHEARSAL_ONLY and mastery NOT_ASSESSED; even perfect structure cannot produce enterprise approval. Inspect tests and retained output rather than treating the test count as coverage of all executive judgment.
 
@@ -162,7 +166,7 @@ Give the release and funding decisions separately. Identify observed facts, synt
 
 Can another reviewer reconstruct the exact build and raw result? Are source quotations distinguished from actual control evidence? Does the request name permitted scope and accountable authority? Are current retirement, policy and revocation decisions applied after restoration? Do rankings exclude known-ineligible options? Are buyer demand and economic assumptions labeled? Are response timing and role coverage kept separate from human mastery? Does every critical gap have an owner and a stopping rule?
 
-Common failures are exporting a score without its gates, counting duplicated assertions as independent demand, using only successful requests in cost or quality denominators, treating a roadmap as acceptance and calling a same-author review independent. The correct response is to repair the underlying evidence or scope, not soften the wording of an approval badge. Keep Module 04 HOLD visible in any portfolio that relies on its unresolved sources.
+Common failures are exporting a score without its gates, counting duplicated assertions as independent demand, using only successful requests in cost or quality denominators, treating a roadmap as acceptance and calling a same-author review independent. The correct response is to repair the underlying evidence or scope, not soften the wording of an approval badge. Keep Module 04 independent-review limitations visible in any portfolio that relies on its sources.
 
 ## 13. Further practice and mastery transfer
 
@@ -174,6 +178,6 @@ Repeat the defense after changing one major assumption: permitted location, actu
 
 Use the [question deck](../social/module-24/CAROUSEL.html), [teaching post](../social/module-24/POST.md), [lab](../labs/module-24/README.md) and [portfolio](../labs/module-24/EXECUTIVE_PORTFOLIO.md). Facilitator solutions remain separate from the public reader. Module completion records authored learning material and bounded verification; it is not an accredited qualification or enterprise certification.
 
-[^nist]: NIST AIRC, *AI RMF Core*, GOVERN 1.5, https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ ; retrieved 28 November 2026. Short excerpt checked against the primary page.
-[^treasury]: HM Treasury, *Green Book supplementary guidance: optimism bias*, linked guidance §1.1, PDF page 1, https://www.gov.uk/government/publications/green-book-supplementary-guidance-optimism-bias ; retrieved 28 November 2026. UK guidance, not a BANK-A financial-policy determination.
-[^sre]: Google, *The Site Reliability Workbook*, “Postmortem Culture: Learning from Failure,” “Key action item characteristics missing,” Note, https://sre.google/workbook/postmortem-culture/ ; retrieved 28 November 2026. Operational practice, not independent assessment of the capstone.
+[^nist]: NIST AIRC, *AI RMF Core*, GOVERN 1.5, https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ ; rechecked 18 December 2026. Short excerpt checked against the primary page.
+[^treasury]: HM Treasury, *The Green Book (2026)*, updated 28 October 2026, chapter 2, Box 2, https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026 ; verified 18 December 2026. UK guidance, not a BANK-A financial-policy determination.
+[^sre]: Google, *The Site Reliability Workbook*, “Postmortem Culture: Learning from Failure,” “Key action item characteristics missing,” Note, https://sre.google/workbook/postmortem-culture/ ; rechecked 18 December 2026. Operational practice, not independent assessment of the capstone.
