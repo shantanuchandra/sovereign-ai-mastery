@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Give named people authority to restrict, stop and retest an AI system. A risk register becomes useful when each risk connects to an intended use, an observable control, versioned evidence and an accountable decision.
 
-**Educational acceptance recorded 8 December 2026, subject to final candidate CI and publication; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026; all seven public issuer pinpoints rechecked 8 December 2026. This chapter offers a course-authored operating model, not ISO certification, a legal opinion or proof of production safety. Historical author self-audits are recorded in the repository; current technical/security/source self-review recorded; editorial/accessibility/assessment self-review recorded separately; independent review remains pending.
+**Educationally released under v4.2; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026; all seven public issuer pinpoints rechecked 8 December 2026. This chapter offers a course-authored operating model, not ISO certification, a legal opinion or proof of production safety. Historical author self-audits are recorded in the repository; current technical/security/source self-review recorded; editorial/accessibility/assessment self-review recorded separately; independent review remains pending.
 
 | At a glance | Working scope |
 |---|---|

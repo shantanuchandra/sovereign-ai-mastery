@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Design the application so that hostile instructions cannot grant new access or destinations. Approve a bounded security claim only when a named control, realistic negative test and accountable owner support it.
 
-**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Primary sources checked 11 December 2026. BANK-A, its requirements, identities, documents and costs are fictional. The runnable lab executes synthetic policy checks without a model or external service. It does not measure prompt-injection detection, prove real authentication or establish physical isolation.
+**Educationally released under v4.2; independent assessment and manual accessibility review pending.** Primary sources checked 11 December 2026. BANK-A, its requirements, identities, documents and costs are fictional. The runnable lab executes synthetic policy checks without a model or external service. It does not measure prompt-injection detection, prove real authentication or establish physical isolation.
 
 | At a glance | Scope |
 |---|---|

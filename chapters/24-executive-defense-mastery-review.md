@@ -1,6 +1,6 @@
 # Module 24 — Executive Defense & Mastery Review
 
-> **Educational draft.** Authored 28 November 2026; three primary sources rechecked 18 December 2026. BANK-A, buyer evidence, economic inputs and board decisions are fictional. The retained run contains five programmatic answers timed by a real local clock; no human executive defense or mastery assessment occurred. Independent assessment, manual accessibility and enterprise approval remain NOT COMPLETED. Module 04 is educationally released; independent review remains open.
+> **Educationally released under v4.2.** Authored 28 November 2026; three primary sources rechecked 18 December 2026. BANK-A, buyer evidence, economic inputs and board decisions are fictional. The retained run contains five programmatic answers timed by a real local clock; no human executive defense or mastery assessment occurred. Independent assessment, manual accessibility and enterprise approval remain NOT COMPLETED. Module 04 is educationally released; independent review remains open.
 
 ## 1. Executive brief
 

@@ -1,6 +1,6 @@
 # Module 20 — Platform Product Strategy & PRDs
 
-> **Educational acceptance recorded; final checks and deployment pending.** Primary sources rechecked 16 December 2026; original draft authored 28 November 2026. All organizations, performance targets, costs and roadmap dates below are illustrative. The lab is a trusted synthetic fixture, not an authenticated service. Independent assessment, manual accessibility review and production assurance remain NOT COMPLETED. See the canonical repository progress manifest for release states.
+> **Educationally released under v4.2.** Primary sources rechecked 16 December 2026; original draft authored 28 November 2026. All organizations, performance targets, costs and roadmap dates below are illustrative. The lab is a trusted synthetic fixture, not an authenticated service. Independent assessment, manual accessibility review and production assurance remain NOT COMPLETED. See the canonical repository progress manifest for release states.
 
 ## 1. Executive brief
 

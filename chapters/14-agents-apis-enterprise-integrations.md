@@ -2,7 +2,7 @@
 
 > **Executive thesis:** Give the application a narrow, independently enforced action boundary before giving a model discretion over the next step. A plausible tool call, a valid credential and a human approval are three different decisions.
 
-**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Primary sources checked 11 December 2026. BANK-A, its tickets, policies and economics are fictional. The lab executes real control logic against in-memory synthetic tools; it calls no language model, enterprise system or paid service.
+**Educationally released under v4.2; independent assessment and manual accessibility review pending.** Primary sources checked 11 December 2026. BANK-A, its tickets, policies and economics are fictional. The lab executes real control logic against in-memory synthetic tools; it calls no language model, enterprise system or paid service.
 
 | At a glance | Scope |
 |---|---|

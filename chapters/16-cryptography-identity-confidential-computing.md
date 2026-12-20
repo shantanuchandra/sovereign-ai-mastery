@@ -1,6 +1,6 @@
 # Module 16 — Cryptography, Identity & Confidential Computing
 
-**Educational draft · Week 16 · Last verified: 12 December 2026.** Decide who can cause protected data to become usable, through which identities, keys and administrative paths. An encrypted dataset can still be accessible to an overprivileged application or support operator. A confidential VM can still run outside the permitted physical site. Product, security and platform owners should approve these dimensions separately, with tested recovery and revocation.
+**Educationally released under v4.2 · Week 16 · Last verified: 12 December 2026.** Decide who can cause protected data to become usable, through which identities, keys and administrative paths. An encrypted dataset can still be accessible to an overprivileged application or support operator. A confidential VM can still run outside the permitted physical site. Product, security and platform owners should approve these dimensions separately, with tested recovery and revocation.
 
 **Outcome:** produce a key-custody and privileged-access review covering the complete AI lifecycle. The local exercise implements real Python policy checks and simulated key-version changes. It performs no encryption, authentication, attestation or hardware isolation. Independent legal review remains pending; this technical chapter does not resolve legal applicability.
 

@@ -1,6 +1,6 @@
 # Module 07 — End-to-End Sovereign AI Stack & Reference Architecture
 
-**Educational acceptance recorded 8 December 2026, subject to final candidate CI and publication; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026; all three public primary sources rechecked 8 December 2026. All factory examples and the four-plane taxonomy are course-authored. This lesson does not certify a product, facility or legal-compliance result.
+**Educationally released under v4.2; independent assessment and manual accessibility review pending.** Source inspection: 25 November 2026; all three public primary sources rechecked 8 December 2026. All factory examples and the four-plane taxonomy are course-authored. This lesson does not certify a product, facility or legal-compliance result.
 
 | At a glance | Scope |
 |---|---|

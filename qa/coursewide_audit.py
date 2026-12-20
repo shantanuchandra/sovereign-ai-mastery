@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import re
 import sys
-from urllib.parse import urlsplit
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +41,11 @@ def inventory():
             elif name != 'export_pdf.py' and chr(8212) in path.read_text():
                 errors.append(f'Module {ident}: social em dash in {name}')
         if chapters:
+            header = chapters[0].read_text(encoding='utf-8')[:3500].split('\n## ', 1)[0]
+            if 'Educationally released under v4.2' not in header:
+                errors.append(f'Module {ident}: release notice absent')
+            if re.search(r'educational draft|educational release candidate|publication pending|publication conditional|subject to final candidate CI|deployment pending|effective upon accepted merge', header, re.I):
+                errors.append(f'Module {ident}: stale release notice')
             routes.append(f'modules/{chapters[0].stem}.html')
         routes.extend([f'labs/module-{ident}/index.html',
                        f'social/module-{ident}/CAROUSEL.html',
@@ -55,18 +61,42 @@ def inspect_bytes(route, data):
         return b'<svg' in data
     return b'<html' in data.lower() and b'<title' in data.lower()
 
-def live(route):
-    try:
-        with urlopen(Request(BASE + route, headers={'User-Agent': 'SovereignAI-CourseQA/1.0'}), timeout=15) as response:
-            final = response.geturl()
-            data = response.read(65536)
-            if not final.startswith(BASE):
-                raise ValueError('redirect outside course base: ' + final)
-            if response.status != 200 or not inspect_bytes(route, data):
-                raise ValueError('unexpected HTTP status or response type')
-            return {'route': route, 'status': 'PASS', 'http': response.status}
-    except Exception as exc:
-        return {'route': route, 'status': 'FAIL', 'error': str(exc)}
+def live(route, expected_sha=None):
+    """Retry transient transport failures; retain every failed attempt."""
+    errors = []
+    limit = 6 if expected_sha else 3
+    for attempt in range(1, limit + 1):
+        retry = False
+        try:
+            with urlopen(Request(BASE + route, headers={'User-Agent': 'SovereignAI-CourseQA/1.0', 'Cache-Control': 'no-cache'}), timeout=15) as response:
+                final = response.geturl()
+                data = response.read(65536)
+                if not final.startswith(BASE):
+                    raise ValueError('redirect outside course base: ' + final)
+                if response.status != 200:
+                    raise ValueError('unexpected HTTP status')
+                if expected_sha:
+                    if json.loads(data).get('commit') != expected_sha:
+                        retry = True
+                        raise ValueError('deployed commit does not match expected SHA')
+                elif not inspect_bytes(route, data):
+                    raise ValueError('unexpected response type')
+                return {'route': route, 'status': 'PASS', 'http': response.status,
+                        'attempts': attempt, 'prior_errors': errors}
+        except HTTPError as exc:
+            retry = exc.code in (429, 500, 502, 503, 504) or (expected_sha is not None and exc.code == 404)
+            errors.append(str(exc))
+        except (URLError, TimeoutError) as exc:
+            retry = True
+            errors.append(str(exc))
+        except Exception as exc:
+            errors.append(str(exc))
+        if not retry or attempt == limit:
+            break
+        sleep(5 * attempt if expected_sha else 2 * attempt)
+    return {'route': route, 'status': 'FAIL', 'error': errors[-1],
+            'attempts': attempt, 'prior_errors': errors[:-1]}
+
 
 def local(route):
     path = ROOT/'dist'/route
@@ -80,7 +110,10 @@ def local(route):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--mode', choices=('local', 'live'), required=True)
+    parser.add_argument('--expected-sha', help='Verify deployed revision before checking live routes')
     args = parser.parse_args()
+    if args.expected_sha and (args.mode != 'live' or not re.fullmatch(r'[0-9a-f]{40}', args.expected_sha)):
+        parser.error('--expected-sha requires live mode and a full commit SHA')
     errors, routes = inventory()
     if args.mode == 'local':
         results = [local(route) for route in routes]
@@ -90,8 +123,13 @@ def main():
             if 'EDUCATIONALLY RELEASED / INDEPENDENT REVIEW PENDING' not in path.read_text():
                 errors.append(f'Incorrect release label: {path.name}')
     else:
+        revision = live('release-revision.json', args.expected_sha) if args.expected_sha else None
+        if revision and revision['status'] != 'PASS':
+            errors.append('Deployed revision could not be confirmed')
         with ThreadPoolExecutor(max_workers=6) as pool:
             results = list(pool.map(live, routes))
+        if revision:
+            results.insert(0, revision)
     failed = [r for r in results if r['status'] != 'PASS']
     print(json.dumps({'mode': args.mode, 'inventory_errors': errors,
         'route_count': len(routes), 'failed_count': len(failed), 'routes': results}, indent=2))

@@ -1,6 +1,6 @@
 # Module 19 — Enterprise Market & Use Case Discovery
 
-> **Educational release candidate.** Authored 28 November 2026; primary sources rechecked 16 December 2026. All five buyer interviews and opportunity scores are synthetic teaching fixtures. No market sizing, paid research, real customer data or production validation is claimed. Independent and manual review remain NOT COMPLETED. See the progress manifest for release states.
+> **Educationally released under v4.2.** Authored 28 November 2026; primary sources rechecked 16 December 2026. All five buyer interviews and opportunity scores are synthetic teaching fixtures. No market sizing, paid research, real customer data or production validation is claimed. Independent and manual review remain NOT COMPLETED. See the progress manifest for release states.
 
 ## 1. Executive brief
 

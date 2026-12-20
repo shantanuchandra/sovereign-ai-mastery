@@ -8,7 +8,7 @@
 | Part / week | Part I — Foundations / Week 3 |
 | Audience | Enterprise AI PM, architecture, risk and procurement leads |
 | Prerequisites | [Module 01](01-sovereign-ai-fundamentals.md) and [Module 02](02-classifications-components-maturity-models.md) |
-| Current progress | **Educational release accepted 8 December 2026 under v4.2, subject to final candidate CI and publication. Independent human, assistive-technology, PDF tagging/reading-order and real-workload verification NOT COMPLETED. HTML is primary.** |
+| Current progress | **Educationally released under v4.2. Independent human, assistive-technology, PDF tagging/reading-order and real-workload verification NOT COMPLETED. HTML is primary.** |
 | Planned PM output | Evidence-based sovereignty investment brief, stakeholder map and phased roadmap |
 | Environment | Markdown and browser using fictional/synthetic data; no cloud spend required |
 | Primary sources checked | 8 December 2026: NIST AI RMF 1.0 Core §5 and SP 800-207 official abstract; earlier excerpt dates retained |
