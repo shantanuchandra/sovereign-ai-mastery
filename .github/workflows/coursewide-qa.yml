@@ -1,0 +1,71 @@
+name: Course-wide P0 validation (no deployment)
+on:
+  push:
+    branches: [qa/course-wide-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fresh lab tests for every module
+        run: |
+          mkdir -p artifacts/course-qa
+          set -o pipefail
+          failed=0
+          for n in $(seq -w 1 24); do
+            if ! python -m unittest discover -s "labs/module-$n" -p 'test_*.py' -v 2>&1 | tee "artifacts/course-qa/lab-$n.log"; then
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Install reader and browser dependencies
+        run: |
+          python -m pip install 'beautifulsoup4>=4.12,<5' 'mistune>=3,<4' 'playwright>=1.55,<2' 'pypdf>=5,<7'
+          python -m playwright install --with-deps chromium
+      - name: Build and verify course contracts
+        run: |
+          python scripts/build_site.py
+          python -m unittest discover -s qa -p 'test_*.py' -v
+          node --test learning/tests/*.test.mjs
+      - name: Fresh all-module PDF export and link audit
+        run: |
+          for n in $(seq -w 1 24); do
+            python "social/module-$n/export_pdf.py"
+          done
+          python scripts/verify_site_links.py --self-test
+          python scripts/verify_site_links.py dist
+          python qa/coursewide_audit.py --mode local > artifacts/course-qa/local-routes.json
+      - name: Verify Studio and study plan
+        run: |
+          python learning/tests/test_rendered_studio.py
+          python learning/tests/test_rendered_study_plan.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: course-qa-candidate
+          path: artifacts/course-qa/
+  live-baseline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Probe current public site (not the unpublished candidate)
+        run: |
+          mkdir -p artifacts/live-baseline
+          python qa/coursewide_audit.py --mode live > artifacts/live-baseline/routes.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: course-qa-live-baseline
+          path: artifacts/live-baseline/

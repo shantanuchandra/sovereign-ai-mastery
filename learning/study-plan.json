@@ -2,7 +2,7 @@
   "version": 1,
   "hours_per_module": 10,
   "total_hours": 240,
-  "notice": "Self-paced learner study plan, separate from the hourly implementation automation. Completion checkboxes are self-reported study progress, not module publication approval or competency certification. Planned lessons remain planned until authored.",
+  "notice": "Self-paced learner study plan, separate from the hourly implementation automation. Completion checkboxes are self-reported study progress, not module publication approval or competency certification. Authored lessons are not automatically educationally released; independent validation is tracked separately.",
   "modules": [
     {
       "number": 1,
