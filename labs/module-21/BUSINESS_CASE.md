@@ -1,6 +1,6 @@
 # Business case, procurement scorecard and GTM narrative
 
-Module 21 distinct PM deliverable. Course-authored 20-point rubric, separate from the 40-point Q1–Q6 key. Educational draft dated 28 November 2026. All numbers and organizations are illustrative; See the canonical repository progress manifest for release states. Independent/manual, actual supplier/finance/legal and production review remain pending.
+Module 21 distinct PM deliverable. Course-authored 20-point rubric, separate from the 40-point Q1–Q6 key. Educational teaching template dated 28 November 2026. All numbers and organizations are illustrative; See the canonical repository progress manifest for release states. Independent/manual, actual supplier/finance/legal and production review remain pending.
 
 ## Decision and evidence boundary
 

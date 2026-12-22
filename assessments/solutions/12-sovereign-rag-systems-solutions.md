@@ -1,6 +1,6 @@
 # Module 12 solutions: sovereign RAG systems
 
-**Instructor/assessment material, 28 November 2026. Same-author educational draft; independent assessment pending.** This file is excluded from the public reader build. A public source repository does not provide answer-key confidentiality.
+**Instructor/assessment material, 28 November 2026. Same-author educational key; independent assessment pending.** This file is excluded from the public reader build. A public source repository does not provide answer-key confidentiality. Educational release under v4.2 is recorded in the canonical progress manifest; independent assurance remains unverified.
 
 ## Q1.
 

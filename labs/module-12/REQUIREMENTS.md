@@ -1,6 +1,6 @@
 # RAG requirements and security acceptance record
 
-**Template with fictional worked requirements; 28 November 2026. No deployment approval.** Subject: BANK-A employee policy assistant, physical BANK-A site only. Only approved staff documents; HR text restricted to HR. These are scenario requirements, not a claim about UAE law. Module 04's legal-review HOLD remains separate.
+**Template with fictional worked requirements; 28 November 2026. No deployment approval.** Subject: BANK-A employee policy assistant, physical BANK-A site only. Only approved staff documents; HR text restricted to HR. These are scenario requirements, not a claim about UAE law. Module 04 is educationally released; independent review remains outstanding. Qualified legal review is separate.
 
 ## Decision and architecture alternatives
 

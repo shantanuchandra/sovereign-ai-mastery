@@ -1,6 +1,6 @@
 # Module 07 facilitator solutions and marking rubric
 
-Author-generated educational draft, 25 November 2026. Keep outside the public reader build. Independent assessment NOT COMPLETED. The source repository may remain public; exclusion from reader navigation is not confidentiality.
+Author-generated educational key, 25 November 2026. Keep outside the public reader build. Independent assessment NOT COMPLETED. The source repository may remain public; exclusion from reader navigation is not confidentiality. Educational release under v4.2 is recorded in the canonical progress manifest; independent assurance remains unverified.
 
 ## Q1. Dependencies (5 points)
 

@@ -1,6 +1,6 @@
 # Module 18 facilitator solutions
 
-Educational draft, 28 November 2026. Same-author key; independent assessment review NOT COMPLETED. Keep outside public reader. Module 04 is educationally released; independent review remains outstanding. Q1–Q6 Total 40 points, separate from the exit plan's 20-point rubric. Accept reasoned equivalents with explicit assumptions; unsupported confidence earns no control points.
+Educational key, 28 November 2026. Same-author key; independent assessment review NOT COMPLETED. Keep outside public reader. Module 04 is educationally released; independent review remains outstanding. Q1–Q6 Total 40 points, separate from the exit plan's 20-point rubric. Accept reasoned equivalents with explicit assumptions; unsupported confidence earns no control points. Educational release under v4.2 is recorded in the canonical progress manifest; independent assurance remains unverified.
 
 ## Q1. Objectives and measurement (5 points)
 

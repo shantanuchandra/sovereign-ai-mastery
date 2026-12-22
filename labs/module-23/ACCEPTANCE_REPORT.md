@@ -82,11 +82,11 @@ Award 0–4 for each row. Full marks require concrete evidence; two marks for pa
 Return the artifact for revision if it calls fixture handles real authentication, upgrades loopback to physical proof, hides the Arabic result or claims a production launch. These contradictions cannot be offset by points elsewhere.
 
 
-## 17 December 2026 candidate correction (not yet accepted)
+## Historical 17 December 2026 candidate correction (then pending acceptance)
 
 The fixed fictional site is `BANK-A-BUILDING-1`. Every required and extra artifact placement must have a paired attempted-route list, including operators, control plane, diagnostic and cache data. A known external destination or any network attempt, even denied, is BLOCKED before missing evidence; incomplete or malformed records without a known conflict stay UNKNOWN. This is a synthetic declaration check. The actual loopback HTTP harness is a separate functional experiment, not an implementation of the physical no-network requirement; R3/R4 and R6 remain unknown.
 
-The preceding recorded run is historical v1; do not reuse its digest as the corrected v2 build. Fresh real model/HTTP execution recorded seven requests, two model calls, and 409 for both injected denied attempts with no generation. Preserve Arabic raw output and the historical UNKNOWN quality limitation. The final review candidate requires fresh package CI and publication gates.
+The preceding recorded run is historical v1; do not reuse its digest as the corrected v2 build. Fresh real model/HTTP execution recorded seven requests, two model calls, and 409 for both injected denied attempts with no generation. Preserve Arabic raw output and the historical UNKNOWN quality limitation. At that checkpoint the final review candidate still required fresh package CI and publication gates; see the canonical progress manifest for the later educational release. The bounded service decision remains REVIEW_REQUIRED.
 
 The 17 December 2026 Linux CPU run (build `5fe594a2425d28075590b105d10605f7d01d93d475c60726b6c1e5d3dfe2d9b3`, [package CI 50046099673](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/50046099673)) recorded HTTP statuses 200, 200, 403, 200, 409, 409, 403 and exactly two real generations; both injected fictional prohibited-route records were denied before model dispatch. English repeated the seven-day policy, Arabic returned UNKNOWN again. R3 physical, R4 OS air gap and R6 recovery remain UNKNOWN; release remains REVIEW_REQUIRED.
 

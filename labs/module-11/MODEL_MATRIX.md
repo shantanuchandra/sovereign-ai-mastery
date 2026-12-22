@@ -37,4 +37,4 @@ Dates above are planned examples, not completed tests. Improving quality leaves 
 
 ## Rubric, 20 points
 
-Boundary and hard exclusions 4; rights/provenance/bundle 4; task and language evidence 4; economics and exit procedure 4; owners, retest and residual-risk decision 4. Suggested educational threshold: 12/20 with no hidden hard conflict. This score does not authorize deployment or lift Module 04 HOLD. Feed the bounded model-service decision into the capstone architecture.
+Boundary and hard exclusions 4; rights/provenance/bundle 4; task and language evidence 4; economics and exit procedure 4; owners, retest and residual-risk decision 4. Suggested educational threshold: 12/20 with no hidden hard conflict. This score does not authorize deployment or establish Module 04 independent assurance. Feed the bounded model-service decision into the capstone architecture.

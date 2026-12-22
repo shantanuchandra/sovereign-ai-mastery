@@ -1,6 +1,6 @@
 # Module 05 — Facilitator solutions and marking rubric
 
-Educational draft, 22 November 2026. Self-authored calibration only; independent legal and assessment review NOT COMPLETED. All deployment examples and lab records are fictional. Excluded from the generated learner website; this public repository is not a secret examination store.
+Educational key, 22 November 2026. Self-authored calibration only; independent legal and assessment review NOT COMPLETED. All deployment examples and lab records are fictional. Excluded from the generated learner website; this public repository is not a secret examination store. Educational release under v4.2 is recorded in the canonical progress manifest; independent assurance remains unverified.
 
 ## Q1. Three different questions (4 points)
 

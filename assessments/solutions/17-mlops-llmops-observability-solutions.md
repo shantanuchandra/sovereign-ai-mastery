@@ -1,6 +1,6 @@
 # Module 17 facilitator solutions
 
-Educational draft, 28 November 2026. Keep outside the public reader. Same-author rubric; independent assessment review NOT COMPLETED. Module 04 is educationally released; independent review remains outstanding. Total 40 points, distinct from the PM operating model's 20 points. Accept equivalent reasoned answers with explicit assumptions; fluency without evidence does not earn control points.
+Educational key, 28 November 2026. Keep outside the public reader. Same-author rubric; independent assessment review NOT COMPLETED. Module 04 is educationally released; independent review remains outstanding. Total 40 points, distinct from the PM operating model's 20 points. Accept equivalent reasoned answers with explicit assumptions; fluency without evidence does not earn control points. Educational release under v4.2 is recorded in the canonical progress manifest; independent assurance remains unverified.
 
 ## Q1. Complete release identity (5 points)
 

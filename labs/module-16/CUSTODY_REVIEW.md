@@ -1,6 +1,6 @@
 # Key-custody and privileged-access review
 
-**Module 16 PM deliverable · Educational draft · Course-derived 20-point rubric.** Complete with synthetic or explicitly authorized evidence. Never paste key material, tokens, protected prompts or customer records. This review is distinct from the 40-point chapter assessment and cannot certify a system.
+**Module 16 PM deliverable · Educational teaching template · Course-derived 20-point rubric.** Complete with synthetic or explicitly authorized evidence. Never paste key material, tokens, protected prompts or customer records. This review is distinct from the 40-point chapter assessment and cannot certify a system.
 
 ## 1. Decision and boundary
 

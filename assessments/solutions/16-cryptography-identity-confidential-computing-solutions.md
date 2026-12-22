@@ -1,6 +1,6 @@
 # Module 16 facilitator solutions
 
-**Educational draft. Keep out of the public build.** Course-authored assessment, not independent certification. Total 40 points; separate PM deliverable rubric is 20 points. Accept equivalent supported reasoning. Qualified legal, cryptographic, hardware and facility review remain open; Module 04 independent review remains open.
+**Educational key. Keep out of the public build.** Course-authored assessment, not independent certification. Total 40 points; separate PM deliverable rubric is 20 points. Accept equivalent supported reasoning. Qualified legal, cryptographic, hardware and facility review remain open; Module 04 independent review remains open. Educational release under v4.2 is recorded in the canonical progress manifest; independent assurance remains unverified.
 
 ## Q1. Protection boundaries (5 points)
 

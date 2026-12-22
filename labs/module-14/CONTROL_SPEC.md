@@ -1,6 +1,6 @@
 # Agent control-spec, abuse-case register and go/no-go rubric
 
-**Course-authored PM artifact; educational draft, not an official standard.** Example values below describe fictional BANK-A and synthetic maintenance tickets. Replace them with reviewed evidence before any real deployment. Independent security, legal, accessibility and production approval remain NOT COMPLETED.
+**Course-authored PM artifact; Educational teaching template, not an official standard.** Example values below describe fictional BANK-A and synthetic maintenance tickets. Replace them with reviewed evidence before any real deployment. Independent security, legal, accessibility and production approval remain NOT COMPLETED.
 
 ## Decision record
 
@@ -64,7 +64,7 @@ Dated next review: **2026-11-29**, conditional on access to independent reviewer
 
 ## Go/no-go rubric
 
-Five criteria, 0–4 each, total 20: scoped identity/delegation; exact tool/resource authorization; approval lifecycle; durable audit/reconciliation; complete boundary/operating evidence. Score 0 absent, 1 declared, 2 designed, 3 observed in bounded tests, 4 independently verified in the target environment. Suggested teaching threshold 15/20 to request review, never automatic approval.
+Five criteria, 0–4 each, total 20: scoped identity/delegation; exact tool/resource authorization; approval lifecycle; durable audit/reconciliation; complete boundary/operating evidence. Score 0 absent, 1 declared, 2 designed, 3 observed in bounded tests, 4 independently verified in the target environment. Suggested teaching threshold 15/20 to request review, never automatic approval. A learner can reach 15/20 with five bounded observations (three points each); award four only when independent target-environment evidence actually exists. Do not invent evidence for unavailable criteria; record the gap and revise the plan. Assessment calibration remains pending.
 
 **Hard exclusions:** any prohibited data/operator/network path, unauthorized cross-tenant action, absent applicable rights/qualified sign-off, invalid reviewer/credential or unresolved high-impact unknown outcome. No score overrides these. Missing facility/IAM/durable-store evidence stays UNVERIFIED; an observed violation is BLOCKED. A safe teaching run can finish while the enterprise remains no-go.
 
