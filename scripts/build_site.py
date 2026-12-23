@@ -29,6 +29,19 @@ def chapter_files():
     """Published and draft chapter sources; the sidebar can link to any authored module."""
     return {int(p.name[:2]): p for p in sorted((ROOT/'chapters').glob('[0-9][0-9]-*.md'))}
 
+def educational_release_numbers():
+    """Read recorded release decisions, never infer acceptance from authored files."""
+    manifest = ROOT / 'learning/PROGRESS_MANIFEST.md'
+    if not manifest.is_file():
+        return set()
+    released = set()
+    for line in manifest.read_text(encoding='utf-8').splitlines():
+        cells = [cell.strip() for cell in line.strip('|').split('|')]
+        if len(cells) >= 4 and re.fullmatch(r'\d{2}', cells[0]) and cells[3].startswith('Educationally released'):
+            released.add(int(cells[0]))
+    return released
+
+
 def render_md(path):
     if shutil.which('pandoc'):
         p=subprocess.run(['pandoc','--from=markdown+footnotes+pipe_tables+fenced_code_blocks+auto_identifiers','--to=html5','--wrap=none'], input=path.read_text(encoding='utf-8'), capture_output=True, text=True, check=True)
@@ -263,7 +276,11 @@ def notes_panel():
 def frame(body,page,title,prefix='',article=False,toc=None):
     if article:
         toc_lines=''.join(f'<a href="#{html.escape(k,quote=True)}">{html.escape(v)}</a>' for k,v in (toc or []))
-        body=f'''<div class="read-content-header"><div class="book-eyebrow">THE LIBRARY <span>/</span> {html.escape(title)}</div><div class="reading-tools"><span class="chapter-status">CHAPTER IN PROGRESS</span><span class="reading-time">READ / ANNOTATE / REVISIT</span></div></div><div class="prose" data-annotatable="true" data-page-id="{html.escape(page)}">{body}</div><nav class="on-page"><div class="section-number">IN THIS CHAPTER</div>{toc_lines}</nav>'''
+        match = re.fullmatch(r'Module (\d{2})', title)
+        status = ('EDUCATIONALLY RELEASED / INDEPENDENT REVIEW PENDING'
+                  if int(match.group(1)) in educational_release_numbers()
+                  else 'DRAFT / RELEASE NOT RECORDED') if match else 'LEARNING RESOURCE'
+        body=f'''<div class="read-content-header"><div class="book-eyebrow">THE LIBRARY <span>/</span> {html.escape(title)}</div><div class="reading-tools"><span class="chapter-status">{status}</span><span class="reading-time">READ / ANNOTATE / REVISIT</span></div></div><div class="prose" data-annotatable="true" data-page-id="{html.escape(page)}">{body}</div><nav class="on-page"><div class="section-number">IN THIS CHAPTER</div>{toc_lines}</nav>'''
         if page=='module01' and title=='Module 01':
             body+='''<section class="chapter-next"><div class="section-number">AFTER THIS CHAPTER</div><h2>Test the sovereignty claim.</h2><p>Build a claim register, run its local structural checks and review the question-led carousel.</p><a class="simple-link" href="../labs/module-01/index.html">Open practical lab ↗</a><a class="simple-link" href="../onboarding/index.html">Try Decision Studio ↗</a><a class="simple-link" href="../learning/index.html">Practice with the adaptive tutor ↗</a><a class="simple-link" href="../social/module-01/CAROUSEL.html">Open question deck ↗</a></section>'''
         if page=='module04' and title=='Module 04':
@@ -315,7 +332,7 @@ def study_plan():
         title = html.escape(module['title'])
         options += f'<option value="{ident}">{ident} · {title}</option>'
         if number in authored:
-            state = 'Chapter authored; review status appears in the lesson.'
+            state = ('Educationally released; independent validation pending.' if number in educational_release_numbers() else 'Chapter authored; educational release not recorded.')
             destination = f'../modules/{authored[number].stem}.html'
             action = f'<a href="{destination}">Open Module {ident} ↗</a>'
         else:
@@ -326,7 +343,7 @@ def study_plan():
             key = html.escape(hour['id'], quote=True)
             hours.append(f'''<li><label for="{key}"><input id="{key}" type="checkbox" data-hour="{key}"> Hour {hour['hour']:02} · {html.escape(hour['title'])}</label><p>{html.escape(hour['activity'])}</p><p class="study-output"><strong>Keep:</strong> {html.escape(hour['output'])}</p></li>''')
         sections.append(f'''<section data-module="{ident}" id="module-{ident}" class="study-module"><h2>Module {ident} — {title}</h2><p class="study-state">{state} {action}</p><p><strong>Scenario:</strong> {html.escape(module['scenario'])}. <strong>PM artifact:</strong> {html.escape(module['artifact'])}.</p><ol class="study-hours">{''.join(hours)}</ol></section>''')
-    body = f'''<div class="prose"><div class="book-eyebrow">24 MODULES / 240 STUDY HOURS</div><h1 id="study-plan">One deliberate hour at a time.</h1><p>Each module has ten one-hour sessions: study, map, build, challenge and defend. Use one module per week or choose your own pace. These are relative study hours, not booked appointments or delivery promises.</p><p>{html.escape(plan['notice'])}</p><p>Some chapters remain drafts or have review holds. Authored means the lesson exists; it does not mean independent approval. Begin practical work only with the published synthetic instructions.</p><label for="plan-module">Choose a module</label><select id="plan-module">{options}</select><p id="plan-progress" role="status">0 of 240 study hours marked complete</p><p id="plan-status">Progress is stored in this browser. Export a study record to keep a copy. No data is sent to a server.</p><button type="button" id="export-plan">Export study record (.md)</button><noscript><p>All 240 sessions are readable without JavaScript. Saving, filtering and exporting require JavaScript.</p></noscript>{''.join(sections)}</div>'''
+    body = f'''<div class="prose"><div class="book-eyebrow">24 MODULES / 240 STUDY HOURS</div><h1 id="study-plan">One deliberate hour at a time.</h1><p>Each module has ten one-hour sessions: study, map, build, challenge and defend. Use one module per week or choose your own pace. These are relative study hours, not booked appointments or delivery promises.</p><p>{html.escape(plan['notice'])}</p><p>The status beside each module reflects the recorded educational release decision, not independent approval. Use only published synthetic instructions; never enter confidential data.</p><label for="plan-module">Choose a module</label><select id="plan-module">{options}</select><p id="plan-progress" role="status">0 of 240 study hours marked complete</p><p id="plan-status">Progress is stored in this browser. Export a study record to keep a copy. No data is sent to a server.</p><button type="button" id="export-plan">Export study record (.md)</button><noscript><p>All 240 sessions are readable without JavaScript. Saving, filtering and exporting require JavaScript.</p></noscript>{''.join(sections)}</div>'''
     result = frame(body, 'schedule', 'Hourly study plan', '../')
     return result.replace('</body>', '<script type="module" src="./study-plan.mjs"></script></body>')
 

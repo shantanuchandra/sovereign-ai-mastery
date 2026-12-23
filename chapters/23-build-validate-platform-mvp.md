@@ -1,6 +1,6 @@
 # Module 23 — Build & Validate the Platform MVP
 
-> **Educational acceptance recorded; final acceptance-head CI and publication pending.** Authored 28 November 2026; revised 29 November and 17 December 2026; four primary sources rechecked and corrected actual demo executed 17 December 2026. The lab runs two actual local HTTP services and a pinned local model using synthetic documents and fixture identities. This is a demonstrable bounded MVP, not enterprise authentication, proven physical isolation or production approval. Independent/manual review NOT COMPLETED. Module 04 is educationally released; independent assurance remains open.
+> **Educationally released under v4.2.** Authored 28 November 2026; revised 29 November and 17 December 2026; four primary sources rechecked and corrected actual demo executed 17 December 2026. The lab runs two actual local HTTP services and a pinned local model using synthetic documents and fixture identities. This is a demonstrable bounded MVP, not enterprise authentication, proven physical isolation or production approval. Independent/manual review NOT COMPLETED. Module 04 is educationally released; independent assurance remains open.
 
 ## 1. Executive brief
 

@@ -1,6 +1,6 @@
 # Module 17 — MLOps, LLMOps & Observability
 
-> **Educational draft.** Authored 28 November 2026; primary sources rechecked 14 December 2026. Synthetic operations lab, not a deployed model service. Independent review, production SLO validation and physical-site assurance remain NOT COMPLETED. Module 04 is educationally released; independent review remains outstanding.
+> **Educationally released under v4.2.** Authored 28 November 2026; primary sources rechecked 14 December 2026. Synthetic operations lab, not a deployed model service. Independent review, production SLO validation and physical-site assurance remain NOT COMPLETED. Module 04 is educationally released; independent review remains outstanding.
 
 ## 1. Executive brief
 

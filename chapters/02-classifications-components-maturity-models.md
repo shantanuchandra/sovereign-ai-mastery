@@ -7,7 +7,7 @@
 | Part / week | I — Foundations / Week 2 |
 | Audience | Enterprise AI PM making architecture and procurement decisions |
 | Prerequisite | [Module 01: Who controls the intelligence?](01-sovereign-ai-fundamentals.md) |
-| Current publication | Educational acceptance recorded 8 December 2026 under v4.2; publication conditional on final metadata-head CI and merge; independent validation outstanding |
+| Current publication | Educationally released under v4.2; independent validation outstanding |
 | Output | Scope-to-claim matrix with a bounded recommendation |
 | Environment | Browser and Markdown, no GPU or cloud spend; fictional and synthetic data only |
 | Sources reviewed | 8 December 2026; primary-source audit and historical reconciliation recorded in QA ledger |

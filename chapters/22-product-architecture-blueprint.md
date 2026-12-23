@@ -1,6 +1,6 @@
 # Module 22 — Product & Architecture Blueprint
 
-> **Educational draft.** Authored 28 November 2026; primary sources reverified 17 December 2026. BANK-A and REGION-B are fictional buyers. Blueprint evidence records are synthetic declarations, not tests of an enterprise deployment. Independent review, manual accessibility assessment, physical-site assurance and qualified legal review remain NOT COMPLETED. Module 04 is educationally released under v4.2; independent reviewer issues remain open.
+> **Educationally released under v4.2.** Authored 28 November 2026; primary sources reverified 17 December 2026. BANK-A and REGION-B are fictional buyers. Blueprint evidence records are synthetic declarations, not tests of an enterprise deployment. Independent review, manual accessibility assessment, physical-site assurance and qualified legal review remain NOT COMPLETED. Module 04 is educationally released under v4.2; independent reviewer issues remain open.
 
 ## 1. Executive brief
 

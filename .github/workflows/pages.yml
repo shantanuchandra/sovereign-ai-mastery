@@ -34,6 +34,10 @@ jobs:
           node --check learning/studio-ui.mjs
       - name: Check Python builder syntax
         run: python -m py_compile scripts/build_site.py
+      - name: Validate Module 01 claim lab
+        run: |
+          python -m unittest discover -s labs/module-01 -p 'test_*.py' -v
+          python labs/module-01/validate.py labs/module-01/claims.json > /tmp/module01-claims.json
       - name: Validate Module 02 scoring lab
         run: |
           python -m py_compile labs/module-02/evaluate.py labs/module-02/test_evaluate.py
@@ -116,6 +120,11 @@ jobs:
         run: python social/module-04/test_rendered_carousel.py
       - name: Build from Markdown source
         run: python scripts/build_site.py
+      - name: Verify Module 01 reader and publish portrait PDF
+        run: |
+          python -m unittest discover -s qa -p 'test_module01_release_contract.py' -v
+          python social/module-01/export_pdf.py
+          test -s dist/social/module-01/QUESTIONS.pdf
       - name: Verify rendered architecture and adaptive tutor
         run: python learning/tests/test_rendered_studio.py
       - name: Verify hourly study plan and Module 05 output contract
@@ -261,6 +270,10 @@ jobs:
         run: |
           python scripts/verify_site_links.py --self-test
           python scripts/verify_site_links.py dist
+      - name: Verify full candidate route inventory and stamp revision
+        run: |
+          python qa/coursewide_audit.py --mode local
+          python -c "import json,os; from pathlib import Path; Path('dist/release-revision.json').write_text(json.dumps({'commit':os.environ['GITHUB_SHA']})+'\\n')"
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload generated website
@@ -285,3 +298,13 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify exact deployed revision and live course routes
+        run: |
+          mkdir -p artifacts/post-deploy
+          python qa/coursewide_audit.py --mode live --expected-sha "$GITHUB_SHA" > artifacts/post-deploy/routes.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: course-qa-post-deploy
+          path: artifacts/post-deploy/
+          if-no-files-found: ignore

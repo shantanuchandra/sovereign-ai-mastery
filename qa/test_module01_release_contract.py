@@ -23,6 +23,8 @@ class Module01ReleaseContract(unittest.TestCase):
         self.assertIn('claims.json',lab)
         for name in ('validate.py','claims.json','test_validate.py'):
             self.assertTrue((ROOT/'dist/labs/module-01'/name).is_file(),name)
+        carousel=BeautifulSoup((ROOT/'dist/social/module-01/CAROUSEL.html').read_text(),'html.parser')
+        self.assertIsNotNone(carousel.select_one('a[href="QUESTIONS.pdf"]'))
         reader=BeautifulSoup((ROOT/'dist/modules/01-sovereign-ai-fundamentals.html').read_text(),'html.parser')
         self.assertTrue(reader.select_one('main'))
         self.assertNotIn('Facilitator solutions',reader.get_text())

@@ -1,6 +1,6 @@
 # Module 07 architecture decision record
 
-Development draft, 25 November 2026. Course-authored template for a fictional workload; no production approval.
+Teaching template first drafted 25 November 2026; module educationally released under v4.2. Course-authored template for a fictional workload; no production approval.
 
 ## Decision identity
 

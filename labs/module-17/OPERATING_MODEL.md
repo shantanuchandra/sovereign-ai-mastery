@@ -1,6 +1,6 @@
 # LLMOps operating model and rollout checklist
 
-Module 17 PM deliverable. Course-authored 20-point rubric, separate from the 40-point knowledge check. Educational draft, 28 November 2026. BANK-A is fictional; no production approval, legal applicability or physical deployment is asserted. Module 04 is educationally released; independent review remains outstanding.
+Module 17 PM deliverable. Course-authored 20-point rubric, separate from the 40-point knowledge check. Educational teaching template, 28 November 2026. BANK-A is fictional; no production approval, legal applicability or physical deployment is asserted. Module 04 is educationally released; independent review remains outstanding.
 
 ## Decision brief
 

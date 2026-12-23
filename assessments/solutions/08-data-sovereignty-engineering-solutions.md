@@ -1,6 +1,6 @@
 # Module 08 facilitator solutions and scoring rubric
 
-Author-generated educational draft, 8 December 2026. Keep excluded from the public reader build. Independent assessment NOT COMPLETED; source-repository visibility is not confidentiality.
+Author-generated educational key, 8 December 2026. Keep excluded from the public reader build. Independent assessment NOT COMPLETED; source-repository visibility is not confidentiality. Educational release under v4.2 is recorded in the canonical progress manifest; independent assurance remains unverified.
 
 ## Q1. Derivatives and provenance (5 points)
 

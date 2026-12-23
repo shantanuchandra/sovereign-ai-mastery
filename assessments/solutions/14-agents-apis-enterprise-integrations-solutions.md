@@ -1,6 +1,6 @@
 # Module 14 solutions and PM rubric
 
-**Instructor/source answer key; excluded from the public reader build.** Educational acceptance recorded; publication pending; independent assessment pending. BANK-A and adverse event are fictional. Source review 2026-12-11.
+**Instructor/source answer key; excluded from the public reader build.** Educationally released under v4.2; independent assessment pending. BANK-A and adverse event are fictional. Source review 2026-12-11.
 
 ## Q1. Execution architecture
 

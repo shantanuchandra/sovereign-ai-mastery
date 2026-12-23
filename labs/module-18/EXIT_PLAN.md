@@ -1,6 +1,6 @@
 # Resilience and vendor exit plan
 
-Module 18 distinct PM deliverable. Course-authored 20-point rubric, separate from Q1–Q6's 40 points. Educational draft, 28 November 2026. BANK-A is fictional; Module 04 is educationally released; independent review remains outstanding. Independent/manual and production review remain pending.
+Module 18 distinct PM deliverable. Course-authored 20-point rubric, separate from Q1–Q6's 40 points. Educational teaching template, 28 November 2026. BANK-A is fictional; Module 04 is educationally released; independent review remains outstanding. Independent/manual and production review remain pending.
 
 ## Decision record
 

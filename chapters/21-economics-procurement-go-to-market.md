@@ -1,6 +1,6 @@
 # Module 21 — Economics, Procurement & Go-to-Market
 
-> **Educational acceptance recorded; final checks and deployment pending.** Original draft authored 28 November 2026; primary sources rechecked 16 December 2026. Every price, tariff, capacity, demand, benefit and commercial scenario in this lesson is invented. No current vendor price, investment recommendation or actual customer outcome is asserted. Independent assessment, manual accessibility review and production assurance remain NOT COMPLETED. See the canonical repository progress manifest for release states.
+> **Educationally released under v4.2.** Original draft authored 28 November 2026; primary sources rechecked 16 December 2026. Every price, tariff, capacity, demand, benefit and commercial scenario in this lesson is invented. No current vendor price, investment recommendation or actual customer outcome is asserted. Independent assessment, manual accessibility review and production assurance remain NOT COMPLETED. See the canonical repository progress manifest for release states.
 
 ## 1. Executive brief
 

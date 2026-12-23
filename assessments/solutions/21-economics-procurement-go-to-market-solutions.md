@@ -1,6 +1,6 @@
 # Module 21 facilitator solutions
 
-Educational draft, 28 November 2026. Same-author key; independent assessment review NOT COMPLETED. Keep outside the public reader. See the canonical repository progress manifest for release states. **Total 40 points**, separate from the business-case PM rubric's 20 points. Accept equivalent reasoned answers with explicit assumptions; fluent unsupported financial claims earn no evidence points.
+Educational key, 28 November 2026. Same-author key; independent assessment review NOT COMPLETED. Keep outside the public reader. See the canonical repository progress manifest for release states. **Total 40 points**, separate from the business-case PM rubric's 20 points. Accept equivalent reasoned answers with explicit assumptions; fluent unsupported financial claims earn no evidence points. Educational release under v4.2 is recorded in the canonical progress manifest; independent assurance remains unverified.
 
 ## Q1. Cost scope and double counting (5 points)
 
