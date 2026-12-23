@@ -17,6 +17,7 @@
   let token=null;
   let selectionDraft=null;
   let activeEditId=null;
+  let dialogReturn=null;
   let pendingSync=false;
   let syncing=false;
   const el=id=>document.getElementById(id);
@@ -29,9 +30,9 @@
   function persist(){try{localStorage.setItem(storageKey,JSON.stringify(annotations))}catch{setStatus('Local storage blocked')}}
   function allTextNodes(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=w.nextNode()){if(n.parentElement?.closest('script,style,button,textarea'))continue;nodes.push(n);}return nodes;}
   function fullText(root){return allTextNodes(root).map(n=>n.data).join('');}
-  function rangeInfo(){
-    const s=window.getSelection();if(!s||s.isCollapsed||s.rangeCount===0)return null;
-    const r=s.getRangeAt(0);const root=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+  function rangeInfo(r){
+    if(!r){const s=window.getSelection();if(!s||s.isCollapsed||s.rangeCount===0)return null;r=s.getRangeAt(0);}
+    const root=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
     const container=root?.closest?.('[data-annotatable]');
     if(!container||!container.contains(r.startContainer)||!container.contains(r.endContainer))return null;
     const selected=r.toString();if(selected.trim().length<3||selected.length>900)return null;
@@ -101,7 +102,7 @@
   function render(){renderMarks();renderNotes();}
   function saveAnnotation(a){annotations=merge(annotations,[a]);persist();render();if(token)queueSync();else setStatus('Saved locally');}
   function clearSelection(){window.getSelection()?.removeAllRanges();hideToolbar();}
-  function openDialog(a){activeEditId=a?.id||null;selectionDraft=a||selectionDraft;if(!selectionDraft)return;el('selected-quote').textContent=selectionDraft.quote;el('note-body').value=a?.body||'';clearSelection();dialog.showModal();el('note-body').focus();}
+  function openDialog(a){dialogReturn=document.activeElement;activeEditId=a?.id||null;selectionDraft=a||selectionDraft;if(!selectionDraft)return;el('selected-quote').textContent=selectionDraft.quote;el('note-body').value=a?.body||'';clearSelection();dialog.showModal();el('note-body').focus();}
   function merge(one,two){const map=new Map();for(const a of [...one,...two]){if(!a||!a.id)continue;const prev=map.get(a.id);if(!prev||String(a.updatedAt||'')>=String(prev.updatedAt||''))map.set(a.id,a);}return [...map.values()];}
   function b64Encode(s){const bytes=new TextEncoder().encode(s);let chunk='';for(const b of bytes)chunk+=String.fromCharCode(b);return btoa(chunk);}
   function b64Decode(s){const raw=atob(s.replace(/\s/g,''));return new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0)));}
@@ -135,7 +136,7 @@
   function queueSync(){pendingSync=true;if(!syncing){pendingSync=false;void sync(true);}}
   document.addEventListener('mouseup',e=>{if(e.target instanceof Element && e.target.closest('.selection-toolbar,.notes-rail,dialog'))return;setTimeout(selectionHandler,0)});
   document.addEventListener('keyup',e=>{if(e.key==='Shift'||e.key.startsWith('Arrow'))setTimeout(selectionHandler,0)});
-  el('add-highlight').addEventListener('click',()=>{if(!selectionDraft)return;saveAnnotation({...selectionDraft,id:uid(),kind:'highlight',body:''});clearSelection();selectionDraft=null;});
+  el('add-highlight').addEventListener('click',()=>{if(!selectionDraft)return;saveAnnotation({...selectionDraft,id:uid(),kind:'highlight',body:''});clearSelection();selectionDraft=null;el('notes-toggle').focus();});
   el('add-note').addEventListener('click',()=>openDialog(null));
   el('cancel-note').addEventListener('click',()=>dialog.close());
   el('note-form').addEventListener('submit',e=>{e.preventDefault();const body=el('note-body').value.trim();const a=activeEditId?annotations.find(x=>x.id===activeEditId):null;const data=a?{...a,kind:'note',body,updatedAt:now()}:{...selectionDraft,id:uid(),kind:'note',body,createdAt:now(),updatedAt:now()};if(data)saveAnnotation(data);dialog.close();selectionDraft=null;activeEditId=null;});
@@ -160,9 +161,70 @@
   el('disconnect-github').addEventListener('click',()=>{token=null;notesRepo=repo;el('disconnect-github').hidden=true;el('connect-github').textContent='Connect & sync';setStatus('Disconnected');});
   el('sync-now').addEventListener('click',()=>void sync(Boolean(token)));
   el('show-all-notes').addEventListener('click',()=>{noteList.scrollIntoView({behavior:'smooth',block:'nearest'});});
-  const mobile=el('notes-toggle');mobile?.addEventListener('click',()=>{const rail=el('reader-notes');const shown=rail.classList.toggle('is-visible');mobile.setAttribute('aria-expanded',String(shown));});
-  const menu=document.querySelector('.mobile-menu');menu?.addEventListener('click',()=>{const side=el('book-sidebar');const show=side.classList.toggle('is-visible');menu.setAttribute('aria-expanded',String(show));});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideToolbar();el('reader-notes')?.classList.remove('is-visible');el('book-sidebar')?.classList.remove('is-visible');}});
+  // Explicit keyboard route that does not require pointer or browser caret selection.
+  const passage=el('note-passage'), passagePicker=el('passage-picker');
+  const passages=[];
+  for(const root of currentContainers()){
+    for(const node of root.querySelectorAll('h1,h2,h3,h4,p,li,td')){
+      if(node.closest('pre,button,textarea,select') || node.querySelector('p,li,td'))continue;
+      const quote=node.textContent.trim();
+      if(quote.length<3||quote.length>900)continue;
+      passages.push(node);
+      const option=document.createElement('option');
+      option.value=String(passages.length-1);option.textContent=quote.length>120?quote.slice(0,120)+'…':quote;
+      passage.append(option);
+    }
+  }
+  passagePicker.hidden=!passages.length;
+  el('annotate-passage').addEventListener('click',()=>{
+    const node=passages[Number(passage.value)];if(!node)return;
+    const range=document.createRange();range.selectNodeContents(node);
+    const info=rangeInfo(range);if(info)openDialog(info);
+  });
+  dialog.addEventListener('close',()=>{
+    const target=dialogReturn;
+    if(target?.isConnected && target.getClientRects().length && !target.closest('[hidden]'))target.focus();
+    else if(!passagePicker.hidden && passagePicker.getClientRects().length)el('annotate-passage').focus();
+    else el('notes-toggle').focus();
+    dialogReturn=null;
+  });
+  const mobile=el('notes-toggle'), menu=document.querySelector('.mobile-menu');
+  const rail=el('reader-notes'), side=el('book-sidebar'), grid=document.querySelector('.reading-grid');
+  const narrowNotes=matchMedia('(max-width:985px)'), narrowContents=matchMedia('(max-width:680px)');
+  let desktopNotes=true;
+  function setNotes(open,focus=false){
+    if(narrowNotes.matches){rail.hidden=!open;rail.classList.toggle('is-visible',open);}
+    else {desktopNotes=open;rail.hidden=!open;rail.classList.remove('is-visible');}
+    grid.classList.toggle('notes-collapsed',!open);mobile.setAttribute('aria-expanded',String(open));
+    if(focus)(open?(narrowNotes.matches?el('notes-close'):el('show-all-notes')):mobile).focus();
+  }
+  function setContents(open,focus=false){
+    side.classList.toggle('is-visible',open && narrowContents.matches);
+    menu.setAttribute('aria-expanded',String(open && narrowContents.matches));
+    if(focus)(open?el('contents-close'):menu).focus();
+  }
+  function syncLayout(){
+    setContents(false);setNotes(narrowNotes.matches?false:desktopNotes);
+  }
+  narrowNotes.addEventListener('change',syncLayout);narrowContents.addEventListener('change',syncLayout);
+  syncLayout();
+  mobile.addEventListener('click',()=>{if(narrowContents.matches)setContents(false);setNotes(mobile.getAttribute('aria-expanded')!=='true',true);});
+  menu.addEventListener('click',()=>{if(narrowNotes.matches)setNotes(false);setContents(menu.getAttribute('aria-expanded')!=='true',true);});
+  el('contents-close').addEventListener('click',()=>setContents(false,true));
+  el('notes-close').addEventListener('click',()=>setNotes(false,true));
+  // A nonmodal disclosure may be left by Tab. Close it before it obscures
+  // the newly focused background control; Escape restores the opener.
+  document.addEventListener('focusin',e=>{
+    if(dialog.open)return;
+    if(narrowNotes.matches && rail.classList.contains('is-visible') && !rail.contains(e.target) && e.target!==mobile)setNotes(false);
+    if(narrowContents.matches && side.classList.contains('is-visible') && !side.contains(e.target) && e.target!==menu)setContents(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||dialog.open)return;
+    hideToolbar();
+    if(side.classList.contains('is-visible'))setContents(false,true);
+    else if(narrowNotes.matches && rail.classList.contains('is-visible'))setNotes(false,true);
+  });
   annotations=readLocal();render();
   // Keep reading and local study offline. Load GitHub notes only after an explicit click.
 })();

@@ -44,10 +44,18 @@ jobs:
           python scripts/verify_site_links.py --self-test
           python scripts/verify_site_links.py dist
           python qa/coursewide_audit.py --mode local > artifacts/course-qa/local-routes.json
+      - name: Install pinned accessibility scanner
+        run: npm install --prefix /tmp/sovereign-axe --no-save --no-package-lock --no-audit --no-fund axe-core@4.14.1
       - name: Verify Studio and study plan
         run: |
           python learning/tests/test_rendered_studio.py
           python learning/tests/test_rendered_study_plan.py
+      - name: Verify rendered accessibility regressions
+        env:
+          ACCESSIBILITY_AXE: /tmp/sovereign-axe/node_modules/axe-core/axe.min.js
+        run: |
+          set -o pipefail
+          python learning/tests/test_rendered_accessibility.py 2>&1 | tee artifacts/course-qa/accessibility.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
