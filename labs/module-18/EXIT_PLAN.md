@@ -15,7 +15,7 @@ Fill organization/workload, business process, decision date, incident/exit owner
 
 ## Dependency and concentration inventory
 
-List model/tokenizer/runtime/license, source/index/embedding configuration, prompts, identity/permissions, keys, registry, telemetry, backups, support, activation, updates, failover and removable media. Include OCR/speech and protected derivatives. Record immutable references, custodians, export formats, recovery ordering, common providers/facilities and trusted verification source. Two logos do not establish independent failure domains.
+List model/tokenizer/runtime/license, source/index/embedding configuration, prompts, identity/permissions, keys, registry, telemetry, backups, support, activation, updates, failover and removable media. Include OCR/speech and protected derivatives. Record immutable references, custodians, export formats, recovery ordering, common providers/facilities and trusted verification source. Two logos do not establish independent failure domains. Include cold-start dependencies (firmware, drivers, clock, licensing/expiry, offline package store, local identity and certificate/key recovery); require authenticated acquisition and approved media, separate staging, a known-good eligible release, consistent current state and a rehearsed rollback/roll-forward. In OT, use only approved isolated replicas and qualified equipment/safety owners; do not conduct destructive tests or active probing on a live facility.
 
 ## Restore, migration and substitute acceptance
 

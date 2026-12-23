@@ -1,0 +1,89 @@
+name: V05 bounded infrastructure runtime evidence (no deployment)
+on:
+  push:
+    branches: [qa/specialist-validation]
+    paths:
+      - 'labs/module-09/**'
+      - 'labs/module-10/**'
+      - 'labs/module-11/**'
+      - 'labs/module-12/**'
+      - 'labs/module-13/**'
+      - 'labs/module-17/**'
+      - 'labs/module-18/**'
+      - 'labs/module-23/**'
+      - '.github/workflows/v05-infrastructure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  container-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Record exact checkout, native and container CPU service
+        run: |
+          mkdir -p artifacts/v05-platform
+          git rev-parse HEAD > artifacts/v05-platform/source-sha.txt
+          python labs/module-09/run_host.py > artifacts/v05-platform/native.json
+          python labs/module-09/run_container.py > artifacts/v05-platform/container.json
+      - name: Record deployment declaration and local recovery exercise
+        run: |
+          python labs/module-10/compare.py > artifacts/v05-platform/deployments.json
+          python - <<'PY'
+          import sys,json
+          from datetime import datetime,timezone
+          from pathlib import Path
+          sys.path.insert(0,'labs/module-18')
+          from resilience import demo
+          result=demo()
+          assert result['live_file_deleted_before_restore']
+          assert result['restore']['retired_excluded']==['d2']
+          assert result['migration']['equal_records']
+          assert result['external_failover']['decision']=='BLOCKED'
+          assert result['revoked_model']['decision']=='BLOCKED'
+          Path('artifacts/v05-platform/recovery.json').write_text(json.dumps({'executed_at':datetime.now(timezone.utc).isoformat(),'exercise':result},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v05-platform-evidence
+          path: artifacts/v05-platform/
+          if-no-files-found: error
+  model-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Acquire public model and dependencies in connected CI staging
+        run: |
+          mkdir -p artifacts/v05-model
+          git rev-parse HEAD > artifacts/v05-model/source-sha.txt
+          python -m venv /tmp/v05-model-env
+          /tmp/v05-model-env/bin/pip install 'torch==2.9.1' --index-url https://download.pytorch.org/whl/cpu
+          /tmp/v05-model-env/bin/pip install 'transformers==4.57.3'
+          /tmp/v05-model-env/bin/pip freeze > artifacts/v05-model/installed-dependencies.txt
+          /tmp/v05-model-env/bin/python labs/module-11/prepare.py /tmp/v05-model > artifacts/v05-model/acquisition.json
+      - name: Verify real local generation records (process guards, no physical isolation claim)
+        run: |
+          /tmp/v05-model-env/bin/python labs/module-11/run_local.py /tmp/v05-model artifacts/v05-model/module11.json
+          python labs/module-11/check_run.py artifacts/v05-model/module11.json --require-counter
+          /tmp/v05-model-env/bin/python labs/module-12/run_local_model.py /tmp/v05-model artifacts/v05-model/module12.json
+          python labs/module-12/check_run.py artifacts/v05-model/module12.json --require-counter
+          /tmp/v05-model-env/bin/python labs/module-13/run_tuning.py /tmp/v05-model artifacts/v05-model/module13.json
+          /tmp/v05-model-env/bin/python labs/module-23/run_actual.py /tmp/v05-model artifacts/v05-model/module23.json
+          python labs/module-23/check_record.py artifacts/v05-model/module23.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v05-model-evidence
+          path: artifacts/v05-model/
+          if-no-files-found: error

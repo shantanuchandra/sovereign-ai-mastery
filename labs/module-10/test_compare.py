@@ -182,4 +182,25 @@ class DeploymentTests(unittest.TestCase):
             self.assertTrue(any(key in x for x in result['conflicts']))
             self.assertTrue(result['gaps'])
 
+    def test_placeholder_builds_not_ranked_and_known_veto_persists(self):
+        for value in ('UNKNOWN',' unknown ','TBD','N/A','Unverified','unspecified','none','pending'):
+            with self.subTest(value=value):
+                c=copy.deepcopy(self.c);c.update(build=value,observed_build=value)
+                self.assertEqual(assess(self.p,c)['status'],'UNVERIFIED')
+                self.assertEqual(compare(self.p,[c])['ranked_candidates'],[])
+                c['routes'][0].update(site='OTHER',country='XX')
+                self.assertEqual(assess(self.p,c)['status'],'BLOCKED')
+                p=copy.deepcopy(self.p);p['site']=value
+                with self.assertRaises(ValueError):assess(p,self.c)
+    def test_placeholder_recovery_and_route_locations_are_gaps(self):
+        self.p.update(scope='country',failure_scope='site')
+        for route in self.c['routes']:route['site']=' tbd '
+        for event in self.c['recovery']['events']:event['site']=' tbd '
+        self.c['recovery'].update(failed_domain='TBD',target_domain='TBD')
+        result=assess(self.p,self.c)
+        self.assertEqual(result['status'],'UNVERIFIED')
+        self.assertFalse(result['conflicts'])
+        self.c['routes'][0].update(country='XX')
+        self.assertEqual(assess(self.p,self.c)['status'],'BLOCKED')
+
 if __name__=='__main__':unittest.main()
