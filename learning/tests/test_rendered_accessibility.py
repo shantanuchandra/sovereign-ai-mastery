@@ -147,7 +147,7 @@ class AccessibilityBrowserTests(unittest.TestCase):
                         scroll:document.documentElement.scrollWidth})''')
                     self.assertLessEqual(dims['scroll']-dims['width'],2,f'{width}px: {dims}')
                 self.assertEqual(self.page.evaluate('''()=>{const ids=[...document.querySelectorAll('[id]')].map(n=>n.id);
-                    return ids.length-new Set(ids).size}'''),0)
+                    return [...new Set(ids.filter((id,i)=>ids.indexOf(id)!==i))]}'''),[])
         print(f'{len(routes)} actual HTML pages, both widths, basic semantics')
 
     def test_reader_regions_and_current_page(self):
@@ -209,7 +209,11 @@ class AccessibilityBrowserTests(unittest.TestCase):
                 self.page.set_viewport_size({'width':320,'height':900})
                 self.page.add_style_tag(content="""*{line-height:1.5!important;letter-spacing:.12em!important;
                     word-spacing:.16em!important} p{margin-bottom:2em!important}""")
-                self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth'),2)
+                overflow=self.page.evaluate('''()=>({delta:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+                    examples:[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+2
+                    && !n.closest('.scroll-table,.table-wrap,.chart-scroll,.comparison,.savings-table,.roadmap-table-scroll,.diagram-viewport,pre'))
+                    .slice(0,8).map(n=>n.tagName+'.'+String(n.className))})''')
+                self.assertLessEqual(overflow['delta'],2,overflow)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

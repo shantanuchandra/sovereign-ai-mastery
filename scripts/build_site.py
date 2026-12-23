@@ -49,8 +49,44 @@ def render_md(path):
     import mistune
     return mistune.create_markdown(plugins=['footnotes','table','strikethrough','url'])(path.read_text(encoding='utf-8'))
 
+
+def normalize_repeated_footnote_refs(soup):
+    """Mistune repeats fnref-N IDs when a note is cited more than once.
+    Keep the first existing anchor stable; give every citation its own
+    target and a return link from the same note.
+    """
+    refs={}
+    for sup in soup.select('sup[id]'):
+        original=sup.get('id','')
+        if re.fullmatch(r'fnref-\d+',original):
+            refs.setdefault(original,[]).append(sup)
+    reserved={node['id'] for node in soup.select('[id]')}
+    for original,occurrences in refs.items():
+        if len(occurrences)<2:continue
+        backlinks=soup.find_all('a',href='#'+original)
+        # The first target and the original backlink stay stable.
+        for j,sup in enumerate(occurrences,1):
+            ident=original
+            if j>1:
+                ident=f'{original}-occurrence-{j}'
+                while ident in reserved:ident+='-ref'
+                reserved.add(ident);sup['id']=ident
+            sup['tabindex']='-1'
+            citation=sup.find('a',href=True)
+            if citation:
+                citation['aria-label']=f'Footnote {original.split("-")[-1]}, citation {j}'
+            if j==1:
+                for link in backlinks:link['aria-label']=f'Return to citation 1 for footnote {original.split("-")[-1]}'
+            else:
+                for link in backlinks:
+                    new=soup.new_tag('a',attrs={'href':'#'+ident,'class':'footnote',
+                        'aria-label':f'Return to citation {j} for footnote {original.split("-")[-1]}'})
+                    new.string=f'↩{j}'
+                    link.parent.append(' ');link.parent.append(new)
+
 def article_content(path,dest,diagram=False):
     soup=BeautifulSoup(render_md(path),'html.parser')
+    normalize_repeated_footnote_refs(soup)
     routing={
       'TOC.md':'curriculum.html',
       'STYLE_GUIDE.md':'editorial.html',
@@ -216,7 +252,7 @@ def article_content(path,dest,diagram=False):
         pre.replace_with(figure)
     # Mistune does not add heading IDs by default; pandoc does.
     # Keep in-page navigation usable whichever renderer GitHub Actions has.
-    used=set()
+    used={tag['id'] for tag in soup.select('[id]') if tag.name not in ('h1','h2','h3','h4','h5','h6')}
     for heading in soup.select('h1,h2,h3,h4,h5,h6'):
         anchor=heading.get('id')
         if not anchor:
@@ -242,6 +278,9 @@ def article_content(path,dest,diagram=False):
         pre['tabindex']='0'
         pre['role']='region'
         pre['aria-label']=f'Code or source example {i}'
+    ids=[tag['id'] for tag in soup.select('[id]')]
+    if len(ids)!=len(set(ids)):
+        raise ValueError(f'Duplicate rendered IDs in {path}: '+', '.join(sorted({x for x in ids if ids.count(x)>1})))
     sections=[(h.get('id'),h.get_text(' ',strip=True)) for h in soup.find_all('h2') if h.get('id')]
     return str(soup),sections
 
@@ -363,6 +402,7 @@ def study_plan():
 
 
 def main():
+    print("Markdown renderer: "+("pandoc" if shutil.which("pandoc") else "mistune"))
     if DIST.exists(): shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
     shutil.copytree(ROOT/'site/assets', DIST/'assets')
