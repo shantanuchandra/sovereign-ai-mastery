@@ -1,0 +1,1164 @@
+{
+  "schema_version": 1,
+  "assessed_base": "b468f86b735699fb5bdc8a064d5e71f256150bce",
+  "scope": "Educational facilitator score recording; not independent calibration or production approval.",
+  "modules": [
+    {
+      "module": "01",
+      "chapter": "chapters/01-sovereign-ai-fundamentals.md",
+      "key": "assessments/solutions/01-sovereign-ai-fundamentals-solutions.md",
+      "knowledge_maxima": [
+        4,
+        4,
+        4,
+        4,
+        6,
+        18
+      ],
+      "knowledge_target": 30,
+      "knowledge_target_note": "Existing formative target",
+      "pm_source": "assessments/solutions/01-sovereign-ai-fundamentals-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Scope and dimensions",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Dependency and architecture",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Falsifiable claims",
+          "max": 5
+        },
+        {
+          "id": "P4",
+          "name": "Trade-offs and decision",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Uncertainty and exceptions",
+          "max": 3
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "scored_part_of_q6",
+        "points": 6
+      }
+    },
+    {
+      "module": "02",
+      "chapter": "chapters/02-classifications-components-maturity-models.md",
+      "key": "assessments/solutions/02-classifications-components-maturity-models-solutions.md",
+      "knowledge_maxima": [
+        4,
+        4,
+        4,
+        4,
+        6,
+        18
+      ],
+      "knowledge_target": 34,
+      "knowledge_target_note": "34–40 sound judgment; 27–33 revise; below 27 redo",
+      "pm_source": "assessments/solutions/02-classifications-components-maturity-models-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Scope and authority",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Eligibility-first classification",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Dimensions and evidence",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Dependencies and remediation",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Decision and reproducibility",
+          "max": 4
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "none_separately_labeled",
+        "points": 0
+      }
+    },
+    {
+      "module": "03",
+      "chapter": "chapters/03-enterprise-sovereignty-requirements-strategy.md",
+      "key": "assessments/solutions/03-enterprise-sovereignty-requirements-strategy-solutions.md",
+      "knowledge_maxima": [
+        4,
+        4,
+        4,
+        4,
+        6,
+        18
+      ],
+      "knowledge_target": null,
+      "knowledge_target_note": "No numeric target specified in key",
+      "pm_source": "assessments/solutions/03-enterprise-sovereignty-requirements-strategy-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Objectives and alternatives",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Triage and hard boundaries",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Ownership and traceability",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Evidence and RCA",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Economics and roadmap",
+          "max": 4
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "none_separately_labeled",
+        "points": 0
+      }
+    },
+    {
+      "module": "04",
+      "chapter": "chapters/04-uae-gcc-global-sovereign-ai-ecosystems.md",
+      "key": "assessments/solutions/04-uae-gcc-global-sovereign-ai-ecosystems-solutions.md",
+      "knowledge_maxima": [
+        4,
+        4,
+        4,
+        4,
+        6,
+        18
+      ],
+      "knowledge_target": null,
+      "knowledge_target_note": "No numeric target specified in key",
+      "pm_source": "assessments/solutions/04-uae-gcc-global-sovereign-ai-ecosystems-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Four-market source map",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Three-workload architecture ADR",
+          "max": 5
+        },
+        {
+          "id": "P3",
+          "name": "Arabic and destinations",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Failure/RCA evidence",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Authority/economics/exit",
+          "max": 3
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "none_separately_labeled",
+        "points": 0
+      }
+    },
+    {
+      "module": "05",
+      "chapter": "chapters/05-laws-regulation-jurisdiction.md",
+      "key": "assessments/solutions/05-laws-regulation-jurisdiction-solutions.md",
+      "knowledge_maxima": [
+        4,
+        4,
+        4,
+        4,
+        6,
+        18
+      ],
+      "knowledge_target": 30,
+      "knowledge_target_note": "Existing formative target",
+      "pm_source": "assessments/solutions/05-laws-regulation-jurisdiction-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Activity/entity/role",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Instrument assumptions",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Nine-path inventory",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Test evidence and limits",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Alternatives/decision",
+          "max": 4
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "none_separately_labeled",
+        "points": 0
+      }
+    },
+    {
+      "module": "06",
+      "chapter": "chapters/06-governance-responsible-ai-risk.md",
+      "key": "assessments/solutions/06-governance-responsible-ai-risk-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": 24,
+      "knowledge_target_note": "Existing formative target",
+      "pm_source": "assessments/solutions/06-governance-responsible-ai-risk-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Charter",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "RACI",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Risk/control rows",
+          "max": 6
+        },
+        {
+          "id": "P4",
+          "name": "Audit and incident",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Residual uncertainty",
+          "max": 2
+        }
+      ],
+      "pm_target": 12,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "07",
+      "chapter": "chapters/07-end-to-end-sovereign-ai-stack-reference-architecture.md",
+      "key": "assessments/solutions/07-end-to-end-sovereign-ai-stack-reference-architecture-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": 24,
+      "knowledge_target_note": "Existing formative target",
+      "pm_source": "assessments/solutions/07-end-to-end-sovereign-ai-stack-reference-architecture-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Boundary/use",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Planes/privilege",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Lifecycle/evidence",
+          "max": 6
+        },
+        {
+          "id": "P4",
+          "name": "Alternatives/economics",
+          "max": 3
+        },
+        {
+          "id": "P5",
+          "name": "Closure",
+          "max": 3
+        }
+      ],
+      "pm_target": 12,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "08",
+      "chapter": "chapters/08-data-sovereignty-engineering.md",
+      "key": "assessments/solutions/08-data-sovereignty-engineering-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": 24,
+      "knowledge_target_note": "Existing formative target",
+      "pm_source": "assessments/solutions/08-data-sovereignty-engineering-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Classification/ownership",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Lineage/scope",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Retention/deletion/restore",
+          "max": 6
+        },
+        {
+          "id": "P4",
+          "name": "Site/network",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Decision/trigger",
+          "max": 2
+        }
+      ],
+      "pm_target": 12,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "09",
+      "chapter": "chapters/09-gpus-compute-networking-platform-engineering.md",
+      "key": "assessments/solutions/09-gpus-compute-networking-platform-engineering-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": 24,
+      "knowledge_target_note": "Existing formative target",
+      "pm_source": "assessments/solutions/09-gpus-compute-networking-platform-engineering-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Profile/memory",
+          "max": 5
+        },
+        {
+          "id": "P2",
+          "name": "Load/error/failure",
+          "max": 5
+        },
+        {
+          "id": "P3",
+          "name": "Boundaries/operations",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Costs/provenance",
+          "max": 3
+        },
+        {
+          "id": "P5",
+          "name": "Decision/ownership",
+          "max": 3
+        }
+      ],
+      "pm_target": 12,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "10",
+      "chapter": "chapters/10-sovereign-cloud-deployment-patterns.md",
+      "key": "assessments/solutions/10-sovereign-cloud-deployment-patterns-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": 24,
+      "knowledge_target_note": "Existing formative target",
+      "pm_source": "assessments/solutions/10-sovereign-cloud-deployment-patterns-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Policy/inventory",
+          "max": 6
+        },
+        {
+          "id": "P2",
+          "name": "Recovery/objectives",
+          "max": 5
+        },
+        {
+          "id": "P3",
+          "name": "Scorecard/economics",
+          "max": 3
+        },
+        {
+          "id": "P4",
+          "name": "Evidence/exit",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "ADR/review",
+          "max": 2
+        }
+      ],
+      "pm_target": 12,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "11",
+      "chapter": "chapters/11-sovereign-models-model-strategy.md",
+      "key": "assessments/solutions/11-sovereign-models-model-strategy-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": 24,
+      "knowledge_target_note": "Existing formative target",
+      "pm_source": "assessments/solutions/11-sovereign-models-model-strategy-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Boundary/exclusions",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Rights/provenance/bundle",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Task/language evidence",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Cost/exit",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Owners/retest/risk",
+          "max": 4
+        }
+      ],
+      "pm_target": 12,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "12",
+      "chapter": "chapters/12-sovereign-rag-systems.md",
+      "key": "assessments/solutions/12-sovereign-rag-systems-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": 24,
+      "knowledge_target_note": "Existing formative target",
+      "pm_source": "assessments/solutions/12-sovereign-rag-systems-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Boundary/alternatives",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Identity/ACL lifecycle",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Retrieval/grounding/language",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Operational paths",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Owners/evidence/incident/exit",
+          "max": 4
+        }
+      ],
+      "pm_target": 12,
+      "scenario_extension": {
+        "status": "none_separately_labeled",
+        "points": 0
+      }
+    },
+    {
+      "module": "13",
+      "chapter": "chapters/13-fine-tuning-optimization-evaluation.md",
+      "key": "assessments/solutions/13-fine-tuning-optimization-evaluation-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": 24,
+      "knowledge_target_note": "Existing formative target",
+      "pm_source": "assessments/solutions/13-fine-tuning-optimization-evaluation-solutions.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Diagnosis/alternatives",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Lifecycle admissibility",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Slice evaluation",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Results/economics",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Rollout/rollback",
+          "max": 4
+        }
+      ],
+      "pm_target": 12,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "14",
+      "chapter": "chapters/14-agents-apis-enterprise-integrations.md",
+      "key": "assessments/solutions/14-agents-apis-enterprise-integrations-solutions.md",
+      "knowledge_maxima": [
+        4,
+        4,
+        4,
+        4,
+        6,
+        18
+      ],
+      "knowledge_target": null,
+      "knowledge_target_note": "No numeric target specified in key",
+      "pm_source": "labs/module-14/CONTROL_SPEC.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Scoped identity",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Exact authorization",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Approval lifecycle",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Durable audit/reconciliation",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Operating boundary",
+          "max": 4
+        }
+      ],
+      "pm_target": 15,
+      "scenario_extension": {
+        "status": "scored_part_of_q6",
+        "points": 8
+      }
+    },
+    {
+      "module": "15",
+      "chapter": "chapters/15-ai-security-threat-modeling.md",
+      "key": "assessments/solutions/15-ai-security-threat-modeling-solutions.md",
+      "knowledge_maxima": [
+        4,
+        6,
+        6,
+        4,
+        8,
+        12
+      ],
+      "knowledge_target": 32,
+      "knowledge_target_note": "Existing formative target",
+      "pm_source": "labs/module-15/THREAT_MODEL.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Outcome/actors/boundary",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Flows and inventory",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Threats and controls",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Tests/evidence/limits",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Containment and retest",
+          "max": 4
+        }
+      ],
+      "pm_target": 16,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "16",
+      "chapter": "chapters/16-cryptography-identity-confidential-computing.md",
+      "key": "assessments/solutions/16-cryptography-identity-confidential-computing-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        6,
+        6,
+        6,
+        12
+      ],
+      "knowledge_target": null,
+      "knowledge_target_note": "No numeric target specified in key",
+      "pm_source": "labs/module-16/CUSTODY_REVIEW.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Boundary and decision",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Effective authority",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Lifecycle and recovery",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Privileged and attestation contract",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Evidence and accountability",
+          "max": 4
+        }
+      ],
+      "pm_target": 16,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "17",
+      "chapter": "chapters/17-mlops-llmops-observability.md",
+      "key": "assessments/solutions/17-mlops-llmops-observability-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": null,
+      "knowledge_target_note": "No numeric target specified in key",
+      "pm_source": "labs/module-17/OPERATING_MODEL.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Bundle and roles",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Gates/evidence/status",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Tenant indicators",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Telemetry/incident/recovery",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Resource model and rollout",
+          "max": 4
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "18",
+      "chapter": "chapters/18-resilience-audit-vendor-exit.md",
+      "key": "assessments/solutions/18-resilience-audit-vendor-exit-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": null,
+      "knowledge_target_note": "No numeric target specified in key",
+      "pm_source": "labs/module-18/EXIT_PLAN.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Business objectives",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Dependencies/concentration",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Restore and migration",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Incident/exit/economics",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Dated assurance",
+          "max": 4
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "19",
+      "chapter": "chapters/19-enterprise-market-use-case-discovery.md",
+      "key": "assessments/solutions/19-enterprise-market-use-case-discovery-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": null,
+      "knowledge_target_note": "No numeric target specified in key",
+      "pm_source": "labs/module-19/OPPORTUNITY_ASSESSMENT.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Buyer/job/rights",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Evidence integrity",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Eligibility/segmentation",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Economics/prioritization",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Next experiment",
+          "max": 4
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "none_separately_labeled",
+        "points": 0
+      }
+    },
+    {
+      "module": "20",
+      "chapter": "chapters/20-platform-product-strategy-prds.md",
+      "key": "assessments/solutions/20-platform-product-strategy-prds-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": null,
+      "knowledge_target_note": "No numeric target specified in key",
+      "pm_source": "labs/module-20/PLATFORM_PRD.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Strategy/stakeholders",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Requirements/boundary",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "API and operating ownership",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "KPIs/acceptance",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Roadmap/economics",
+          "max": 4
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "21",
+      "chapter": "chapters/21-economics-procurement-go-to-market.md",
+      "key": "assessments/solutions/21-economics-procurement-go-to-market-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": null,
+      "knowledge_target_note": "No numeric target specified in key",
+      "pm_source": "labs/module-21/BUSINESS_CASE.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Economic scope",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Unit economics/sensitivity",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Procurement",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Packaging/GTM",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Executive decision",
+          "max": 4
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "22",
+      "chapter": "chapters/22-product-architecture-blueprint.md",
+      "key": "assessments/solutions/22-product-architecture-blueprint-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": null,
+      "knowledge_target_note": "No numeric target specified in key",
+      "pm_source": "labs/module-22/CAPSTONE_PRD.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Workload/value",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Architecture/sovereignty",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Requirements/evidence",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "API/operations",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Backlog/tests",
+          "max": 4
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "none_separately_labeled",
+        "points": 0
+      }
+    },
+    {
+      "module": "23",
+      "chapter": "chapters/23-build-validate-platform-mvp.md",
+      "key": "assessments/solutions/23-build-validate-platform-mvp-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": null,
+      "knowledge_target_note": "No numeric target specified in key",
+      "pm_source": "labs/module-23/ACCEPTANCE_REPORT.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Integration/identity",
+          "max": 4
+        },
+        {
+          "id": "P2",
+          "name": "Trace/candidate identity",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Adversarial/quality",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Operations/economics",
+          "max": 4
+        },
+        {
+          "id": "P5",
+          "name": "Residual decision",
+          "max": 4
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "formative_separate",
+        "points": 0
+      }
+    },
+    {
+      "module": "24",
+      "chapter": "chapters/24-executive-defense-mastery-review.md",
+      "key": "assessments/solutions/24-executive-defense-mastery-review-solutions.md",
+      "knowledge_maxima": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        15
+      ],
+      "knowledge_target": null,
+      "knowledge_target_note": "No numeric target specified in key",
+      "pm_source": "labs/module-24/EXECUTIVE_PORTFOLIO.md",
+      "pm_criteria": [
+        {
+          "id": "P1",
+          "name": "Buyer job and value",
+          "max": 3
+        },
+        {
+          "id": "P2",
+          "name": "Architecture and derivatives",
+          "max": 4
+        },
+        {
+          "id": "P3",
+          "name": "Claim register and assurance",
+          "max": 4
+        },
+        {
+          "id": "P4",
+          "name": "Economics",
+          "max": 3
+        },
+        {
+          "id": "P5",
+          "name": "Investment and retest",
+          "max": 4
+        },
+        {
+          "id": "P6",
+          "name": "Communication/navigation",
+          "max": 2
+        }
+      ],
+      "pm_target": null,
+      "scenario_extension": {
+        "status": "none_separately_labeled",
+        "points": 0
+      }
+    }
+  ]
+}

@@ -46,4 +46,4 @@ Activity/entity/role clarity (4); instrument and review assumptions (4); nine-pa
 
 ## Calibration status
 
-Self-check: a response claiming “gateway blocked it, therefore release” omits application correction, coverage and bounded closure and cannot meet Q6's formative target. This reasoned check is not independent scoring reliability evidence. A separate reviewer should score anonymized sample responses before high-stakes assessment use.
+Self-check: a response claiming “gateway blocked it, therefore release” omits application correction, coverage and bounded closure and requires Q6 remediation regardless of the 40-point assessment's formative target. This reasoned check is not independent scoring reliability evidence. A separate reviewer should score anonymized sample responses before high-stakes assessment use.
