@@ -25,7 +25,7 @@ At completion, a learner should be able to:
 
 ## Website, ontology, quotation & social publishing contract
 
-The final product is a **responsive course website** generated from Markdown. Every chapter has a source-quoted evidence ledger, a conspicuous **taxonomies and ontology** segment linking to `taxonomy/ONTOLOGY.md`, a lab, PM artifact, five-question quiz, a separate solution key, and a **HTML-authored, question-led LinkedIn carousel (with optional exported PDF)** with an accompanying `POST.md`. Content must meet the **no AI slop** standard in `STYLE_GUIDE.md`. Legal assertions require primary-source pinpoint quotes and validation; course-authored classification models must never be presented as official legal standards. At least one critical review is required, with different-model review status recorded honestly.
+The final product is a **responsive course website** generated from Markdown. Every chapter has a source-quoted evidence ledger, a conspicuous **taxonomies and ontology** segment linking to `taxonomy/ONTOLOGY.md`, a lab, PM artifact, six-question assessment (Q1–Q5 and Q6), a separate solution key, and a **HTML-authored, question-led LinkedIn carousel (with optional exported PDF)** with an accompanying `POST.md`. Content must meet the **no AI slop** standard in `STYLE_GUIDE.md`. Legal assertions require primary-source pinpoint quotes and validation; course-authored classification models must never be presented as official legal standards. At least one critical review is required, with different-model review status recorded honestly.
 
 ## Learning format & evidence of mastery
 
