@@ -76,6 +76,9 @@ class AccessibilityBrowserTests(unittest.TestCase):
         notes.focus(); self.page.keyboard.press('Enter')
         expect(self.page.locator('#notes-close')).to_be_focused()
         expect(notes).to_have_attribute('aria-expanded','true')
+        self.assertTrue(self.page.evaluate('''()=>{const list=document.querySelector('.notes-list'),
+            card=document.querySelector('.sync-card');return list.scrollHeight<=list.clientHeight+2 &&
+            list.getBoundingClientRect().bottom<=card.getBoundingClientRect().top+2}'''))
         self.page.keyboard.press('Escape')
         expect(notes).to_be_focused()
         expect(notes).to_have_attribute('aria-expanded','false')

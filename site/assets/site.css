@@ -113,3 +113,7 @@ html{scroll-padding-top:78px}
 .sync-card summary,.sync-card .text-action{min-height:28px;padding-block:5px}
 /* User letter/word spacing can widen a long cover word substantially. */
 .cover-title h1{overflow-wrap:anywhere}
+/* The whole notes rail scrolls; its children must never overlap by shrinking. */
+.notes-rail > *{flex-shrink:0}
+.notes-list{flex:1 0 auto;min-height:95px}
+@media(max-width:360px){.cover-title h1{font-size:clamp(36px,12vw,51px)}}
