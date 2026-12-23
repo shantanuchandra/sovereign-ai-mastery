@@ -40,3 +40,43 @@ Inspected downloaded artifact 17346705434 from run 50578040456, SHA-256 `338a042
 Pinned candidate `54196e45e989cd279c23d2565eee602fdb1d8a91`. All 12 pull-request package workflows succeeded. [Push QA run 51129078721](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/51129078721) candidate job 157894686797 succeeded. Downloaded candidate artifact 17577865776 (SHA-256 `32ce4667ee805399519ba09f5415a92dfce4d917adfa8b43bdac2317261dad33`): all 24 lab logs end OK, 873 tests in total; 151/151 local routes and zero inventory errors. Job logs confirm all 24 PDF exports, 126 HTML files / 5,440 local references / 1,197 fragments with zero broken links, 75 Node tests, 18 Studio and six study-plan browser tests. Downloaded live artifact 17577631692: 150/151 passed, only `social/module-01/QUESTIONS.pdf` HTTP 404 on unchanged live site. The candidate exports the missing PDF; post-deploy confirmation remains mandatory.
 
 P0.06/08: examined every lab log for boundary-related regression names and results. All modules cover relevant synthetic site, network, evidence or authorization conflicts; these are bounded tests, not proof that all policy paths or target infrastructure are safe. P0.09/10: re-read 24 separate answer keys and 19 standalone PM/operating artifacts; corrected stale educational status wording in 10 keys and nine PM/support artifacts, retaining historic dates, review limitations and source-only facilitator separation. Module 14 explicitly distinguishes the attainable 15/20 teaching threshold from independently evidenced 20/20; no invented target evidence or independent calibration. Module 23 preserves historical candidate evidence and REVIEW_REQUIRED. No assessment weights changed. Cross-module semantic assurance remains partial pending role reviews and fresh exact-head CI. P0.03 and P0.14 final disposition require deployed revision and complete live route pass. Eight reviewer issues remain open. QA owns new-head rerun; platform owns deployment; V04 owns calibration. No independent sign-off.
+
+## Final P0 educational QA disposition | 2026-12-23
+
+Candidate `27514ae2012ee8ccd9afcf81c73104a13d400647` passed all 12 PR package workflows and [candidate job 157977386440](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/51152780728). Inspected artifact 17587112547 (SHA-256 `07baa2c656778ac0b20e2920276f0f84ec0a9ec6b38803224ea6cdd8feb2e464`): 873 tests in 24 suites all OK; 151/151 candidate routes, zero inventory errors. Live baseline artifact 17588340040 (SHA-256 `6109bb8c0ab5e3a9ff94bc052fe80e330d97d8b831571759acc5da64f4928336`) showed only Module 01 PDF HTTP 404; the aggregate red run reflected the old-site defect, not the candidate. PR #62 merged at `e7389edcdc516e27f0d974fff9883da0c2e38c69`. Exact-main [Pages 51234290511](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/51234290511) and [Studio 51234290569](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/51234290569) passed. Downloaded post-deploy artifact 17621741683, verified SHA-256 `1946db4838e1883a0e08ff6ad3dc6dd4c83e62b4f95b4b08ec20c179bca2acc1`: all 151 routes plus exact revision marker passed, no retries, zero inventory errors, Module 01 PDF HTTP 200. See PR comments for runtime/capstone evidence and dispositions. P0 complete within bounded educational QA; not external assurance.
+
+| Gate | Disposition and evidence |
+|---|---|
+| P0.01 | PASS: complete 24-module inventory |
+| P0.02 | PASS: exact-main Pages and Studio |
+| P0.03 | PASS: exact deployed revision and 151/151 routes |
+| P0.04 | PASS: candidate link and fragment audit; live routes verified |
+| P0.05 | PASS within lab scope: 873 tests; actual Docker CPU, model, RAG/tuning and HTTP evidence inspected; recorded adverse quality values retained |
+| P0.06 | PASS within synthetic scope: negative regressions; no claim of exhaustive security assurance |
+| P0.07 | PASS: chapter, reader, schedule, key and PM release status reconciled |
+| P0.08 | Bounded pass for declared boundary regressions; architecture/security/infrastructure semantic review V01/V02/V05 |
+| P0.09 | PASS for separate keys and contracts; independent calibration and semantic usefulness V04/V08 |
+| P0.10 | PASS for educational deliverable inventory and rubric consistency; role reviews remain |
+| P0.11 | PASS: Studio, study-plan browser and integration checks |
+| P0.12 | PASS within rehearsal scope: artifact 17588115801, five programmatic roles, conflicting counterfactual BLOCKED, mastery NOT_ASSESSED |
+| P0.13 | PASS: all candidate/production CI; missing PDF repaired |
+| P0.14 | PASS: exact-SHA and inspected artifacts recorded; eight reviewer issues preserved |
+
+## Specialist-role execution checklist (V01–V08)
+
+These are role-perspective self-reviews, not independent expert sign-offs. Pin assessed source, document scope, reproduce available checks, classify defects and evidence limits, assign owner/retest, and retain external gaps. Do not change dispositions merely to meet a schedule.
+
+| Review | Evidence/acceptance criteria | Disposition |
+|---|---|---|
+| V01 Architecture | Named-site constraints, four planes and lifecycle coverage; topology/ADR and capstone parity; adverse-path conflict precedence; practical recovery limits | Bounded pass, external architecture validation pending |
+| V02 Security | Threat model, authorization, denied attempts, custody/observability, retirement and adversarial mixed-invalid inputs | Pending |
+| V03 Legal/source | Primary consolidated texts, dates, jurisdiction and claim pinpoint; withdraw unsupported claims; qualified counsel applicability | Pending |
+| V04 Assessment | Blind-style synthetic scoring, item-level rationale, hard veto, rubric attainability; independent calibration | Pending |
+| V05 Infrastructure/OT | Actual container/model evidence; critical dependency and named-site offline update/restore plans; real facility and OT tests | Pending |
+| V06 Accessibility | Rendered keyboard/focus, zoom/reflow, semantic headings, contrast and AT tests with environment/version | Pending |
+| V07 PDF accessibility | Actual PDF size/readability, metadata, tags, language, heading order, links and AT traversal | Pending |
+| V08 Arabic evaluation | Explicit Arabic task rubric, native/representative cases, raw outputs, adverse/slice tests; native review | Pending |
+
+### V01 architecture-role review | 2026-12-23
+
+Reviewed exact deployed source `e7389edcdc516e27f0d974fff9883da0c2e38c69`: Module 07 chapter, README, ADR, validator, factory fixture and test suite; source spot-checks of Module 10 ADR, Module 22 capstone PRD and Studio boundary options. All four planes and 14 lifecycle edge types are declared; fixture has eight nodes, 14 edges. Module 10 adds IaC state and explicitly tracks operator/route/attempt/recovery evidence. Module 22 keeps BANK-A physical-site/no-network constraints separate from REGION-B, maps requirements to tests, and carries failed/unknown evidence into Module 23. Studio explicitly distinguishes premises/approved sites/country and disconnected operation. Local fresh execution of exact fetched Module 07 files: 20 tests passed; 28 additional mutations (each of 14 lifecycle routes in premises and airgap, denied external attempt plus missing owner) all BLOCKED; complete fixture REVIEW_REQUIRED; missing lifecycle path UNVERIFIED. CI 51152795268 also passed at tested candidate. Findings: no material defect demonstrated in this bounded architecture review. Graph declarations do not discover traffic, authenticate evidence, infer completeness/transitive lineage, verify actual connectivity or prove facility location. Product/architecture owner must maintain traceable graph and ADR; security/infrastructure owners must independently observe named-site route inventory, failover, operators, media validation and actual physical constraints. Retest when requirement, build, topology, identity, recovery target or operator changes. Disposition: PASS within tested educational architecture scope; external target architecture validation still required. V02 next. No independent reviewer identity claimed.
