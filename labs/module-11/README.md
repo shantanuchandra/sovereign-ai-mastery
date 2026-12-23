@@ -1,6 +1,6 @@
 # Module 11 lab: a real local model with bounded evaluation
 
-**Educational draft.** This exercise uses a small public English-first model and eight course-authored synthetic prompts, four English and four Arabic. These cases test literal outputs on a tiny sample. They are not a benchmark, authentication test, safety assessment or production Arabic evaluation. No real customer data or paid resource is used.
+**Educationally released under v4.2; independent assurance pending.** This exercise uses a small public English-first model and eight course-authored synthetic prompts, four English and four Arabic. These cases test literal outputs on a tiny sample. They are not a benchmark, authentication test, safety assessment or production Arabic evaluation. No real customer data or paid resource is used.
 
 ## Setup and cost
 

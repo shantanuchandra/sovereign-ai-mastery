@@ -1,6 +1,6 @@
 # Module 10 deployment comparison lab
 
-**Educational draft.** Compare three fictional diagrams/inventories and replay supplied recovery events. This is a declaration checker and deterministic simulation, not cloud deployment, provider discovery, firewall enforcement or a real restoration test.
+**Educationally released under v4.2; independent assurance pending.** Compare three fictional diagrams/inventories and replay supplied recovery events. This is a declaration checker and deterministic simulation, not cloud deployment, provider discovery, firewall enforcement or a real restoration test.
 
 ## Environment and commands
 

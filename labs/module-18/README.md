@@ -1,6 +1,6 @@
 # Module 18 synthetic restore and exit exercise
 
-Educational draft, 28 November 2026. Standard-library Python 3.11+, local synthetic data only. No production RTO/RPO, real model, physical isolation, compliance or independent audit is demonstrated. Module 04 is educationally released; independent review remains outstanding.
+Educationally released under v4.2; originally authored 28 November 2026. Standard-library Python 3.11+, local synthetic data only. No production RTO/RPO, real model, physical isolation, compliance or independent audit is demonstrated. Module 04 is educationally released; independent review remains outstanding.
 
 ## Run and inspect
 

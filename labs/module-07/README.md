@@ -1,6 +1,6 @@
-# Module 07 architecture graph lab (educational draft)
+# Module 07 architecture graph lab
 
-This is a course-authored simulation using only synthetic declarations. Use it with the [Module 07 lesson](../../chapters/07-end-to-end-sovereign-ai-stack-reference-architecture.md). It is not a production architecture assessment.
+Educationally released under v4.2; independent assurance pending. This is a course-authored simulation using only synthetic declarations. Use it with the [Module 07 lesson](../../chapters/07-end-to-end-sovereign-ai-stack-reference-architecture.md). It is not a production architecture assessment.
 
 ## Run locally
 

@@ -1,6 +1,6 @@
 # Module 24: a bounded executive-defense rehearsal
 
-Educational draft, revised 18 December 2026. This is a local Python exercise with fictional BANK-A evidence. No real executive, customer, identity provider or enterprise approval is represented. Independent review remains outstanding.
+Educationally released under v4.2; revised 18 December 2026. This is a local Python exercise with fictional BANK-A evidence. No real executive, customer, identity provider or enterprise approval is represented. Independent review remains outstanding.
 
 ## Run
 
