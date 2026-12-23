@@ -1,0 +1,206 @@
+{
+  "as_of": "2026-12-23",
+  "scope": "Education-only targeted text inspection. TEXT_VERIFIED means cited passages were inspected, never a legal opinion or exhaustive current-law survey.",
+  "independent_legal_approval": "PENDING",
+  "assessed_branch_head": "68e5d1940c3435a9e1d0287d9e26b31d7f93fb64",
+  "records": [
+    {
+      "id": "UAE-FED",
+      "regime": "UAE federal",
+      "edition": "Federal Decree-Law 45/2021; issued 2021-09-20, commencement 2022-01-02",
+      "primary": [
+        "https://www.uaelegislation.gov.ae/en/legislations/1972/download",
+        "https://www.uaelegislation.gov.ae/ar/legislations/1972/download"
+      ],
+      "pinpoints": [
+        "Art. 2",
+        "Arts. 22–23",
+        "Arts. 28–29",
+        "Art. 31"
+      ],
+      "status": "TEXT_VERIFIED",
+      "limit": "Relevant provisions in both languages or English as specified; executive regulations not located in targeted official search; no statement of nonissuance, no applicability.",
+      "owner": "UAE-qualified counsel"
+    },
+    {
+      "id": "UAE-HEALTH",
+      "regime": "UAE health",
+      "edition": "Federal Law 2/2019; Cabinet Resolution 32/2020",
+      "primary": [
+        "https://uaelegislation.gov.ae/en/legislations/1209/download",
+        "https://uaelegislation.gov.ae/en/legislations/1444"
+      ],
+      "pinpoints": [
+        "Arts. 12–13",
+        "Cabinet Resolution 32/2020 official active listing"
+      ],
+      "status": "TEXT_VERIFIED",
+      "limit": "Health statutory example and implementing instrument identified; specific exceptions/local instruments and actual records not reviewed.",
+      "owner": "Health-sector UAE counsel"
+    },
+    {
+      "id": "UAE-BANK",
+      "regime": "UAE banking",
+      "edition": "CBUAE Circular 14/2021, effective 2021-07-15",
+      "primary": [
+        "https://rulebook.centralbank.ae/en/rulebook/article-6-outsourcing-outside-uae"
+      ],
+      "pinpoints": [
+        "Art. 6.1–6.4"
+      ],
+      "status": "TEXT_VERIFIED",
+      "limit": "Displayed In-Force; bank outsourcing example only; check regulator approval, actual activities and further binding rules.",
+      "owner": "Banking regulatory counsel"
+    },
+    {
+      "id": "DIFC-LAW",
+      "regime": "DIFC",
+      "edition": "Law 5/2020 July 2025 consolidated",
+      "primary": [
+        "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-law.pdf"
+      ],
+      "pinpoints": [
+        "Arts. 26–28"
+      ],
+      "status": "TEXT_VERIFIED",
+      "limit": "Prior V03 relevant passages inspected; current regulation version below; no recipient approval.",
+      "owner": "DIFC-qualified counsel"
+    },
+    {
+      "id": "DIFC-REG",
+      "regime": "DIFC",
+      "edition": "Data Protection Regulations Consolidated Version No. 3, in force 2026-12-22",
+      "primary": [
+        "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf",
+        "https://www.difc.com/whats-on/news/updated-data-protection-regulations-2026"
+      ],
+      "pinpoints": [
+        "Reg. 5.1",
+        "Reg. 10.1.1(f)–(g)",
+        "Regs. 10.3.3–10.3.5",
+        "Reg. 11",
+        "Appendix 3"
+      ],
+      "status": "TEXT_VERIFIED",
+      "limit": "Date 2028-01-01 from announcement only for relevant certification; do not generalize it; exact roles and conditions require legal review.",
+      "owner": "DIFC counsel and data protection officer"
+    },
+    {
+      "id": "ADGM",
+      "regime": "ADGM",
+      "edition": "DPR 2021 August 2025 consolidation + Amendment No. 1 of 2025, publication 2025-09-09",
+      "primary": [
+        "https://en.adgm.thomsonreuters.com/sites/default/files/net_file_store/ADGM1547_23167_VER992025.pdf",
+        "https://en.adgm.thomsonreuters.com/sites/default/files/net_file_store/ADGM1547_28513_VER09092025.pdf"
+      ],
+      "pinpoints": [
+        "ss. 40–42",
+        "s. 44",
+        "amendment ss. 7 and 36"
+      ],
+      "status": "TEXT_VERIFIED",
+      "limit": "Specific Part V conditions; separate amendment does not change Part V; later changes and recipient decisions require recheck.",
+      "owner": "ADGM-qualified counsel"
+    },
+    {
+      "id": "KSA-LAW",
+      "regime": "Saudi Arabia",
+      "edition": "PDPL as amended by Royal Decree M/148, 5/9/1444 AH",
+      "primary": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/",
+        "https://laws.boe.gov.sa/BoeLaws/Laws/SearchDetails/?Id=b7cfae89-828e-4994-b167-adaa00e37188&Query=+"
+      ],
+      "pinpoints": [
+        "Art. 29(1)–(4)"
+      ],
+      "status": "TEXT_VERIFIED",
+      "limit": "Complete SDAIA Arabic Art. 29 read; actual purpose, conditions/exceptions and sector law pending.",
+      "owner": "Saudi-qualified counsel"
+    },
+    {
+      "id": "KSA-TRANSFER-2024",
+      "regime": "Saudi Arabia",
+      "edition": "SDAIA Decision 1840; Gazette publication and commencement 2024-09-01 per Art. 9",
+      "primary": [
+        "https://www.uqn.gov.sa/details?p=25412",
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/RegulationonPersonalDataTransferOutsidetheKingdom/",
+        "https://sdaia.gov.sa/Documents/RegulationonPersonalDataEN.pdf"
+      ],
+      "pinpoints": [
+        "Art. 4 specified exemptions/safeguards",
+        "Art. 5 onward transfers",
+        "Art. 6 loss of exemption and cessation/notification",
+        "Art. 7 specified risk assessments",
+        "Art. 9 commencement"
+      ],
+      "status": "TEXT_VERIFIED",
+      "limit": "Arabic Gazette and authority display match; later replacement not identified by targeted search, not exhaustive. Mechanism and facts not legally approved.",
+      "owner": "Saudi-qualified counsel"
+    },
+    {
+      "id": "KSA-TRANSFER-2023",
+      "regime": "Saudi Arabia",
+      "edition": "Gazette publication 2023-09-07",
+      "primary": [
+        "https://www.uqn.gov.sa/details?p=23597"
+      ],
+      "pinpoints": [
+        "Art. 5 safeguards",
+        "Art. 6 inability to use safeguards",
+        "Art. 7 withdrawal",
+        "Art. 8 risk assessment",
+        "Art. 10 commencement"
+      ],
+      "status": "HISTORICAL_ONLY",
+      "limit": "Different numbering; never use this edition as current authority for the updated text.",
+      "owner": "Curriculum source maintainer"
+    },
+    {
+      "id": "EU-GDPR",
+      "regime": "EU",
+      "edition": "Regulation (EU) 2016/679",
+      "primary": [
+        "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"
+      ],
+      "pinpoints": [
+        "Art. 3",
+        "Art. 44"
+      ],
+      "status": "TEXT_VERIFIED",
+      "limit": "Territorial and onward-transfer concepts; customer scope and mechanism not determined.",
+      "owner": "EU/privacy counsel"
+    },
+    {
+      "id": "EU-AIA",
+      "regime": "EU",
+      "edition": "Regulation 2024/1689 consolidated 2026-07-27; amendment 2026/1744",
+      "primary": [
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02024R1689-20260727",
+        "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng"
+      ],
+      "pinpoints": [
+        "Art. 1(40) amending Art. 113",
+        "Chapter III Sections 1–3 for Article 6(2)/Annex III and Article 6(1)/Annex I"
+      ],
+      "status": "TEXT_VERIFIED",
+      "limit": "Specified phased requirements only; no universal extension or intended-use decision.",
+      "owner": "EU AI regulatory counsel"
+    },
+    {
+      "id": "UAE-EXEC",
+      "regime": "UAE federal",
+      "edition": "Executive regulations referred to in Federal Decree-Law 45/2021",
+      "primary": [
+        "https://www.uaelegislation.gov.ae/en/legislations/1972/download",
+        "https://www.uaelegislation.gov.ae/ar/legislations/1972/download"
+      ],
+      "pinpoints": [
+        "Art. 23(2)",
+        "Arts. 28–29"
+      ],
+      "status": "NOT_LOCATED",
+      "limit": "Targeted official search could not locate the implementing instrument; no finding of nonissuance or permission; no invented deadline.",
+      "owner": "UAE-qualified counsel"
+    }
+  ]
+}

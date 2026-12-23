@@ -115,6 +115,43 @@ class EvidenceGateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate_portfolio({'workloads': [self.good, self.good]})
 
+    def test_non_evidence_placeholders_and_malformed_dates_stay_unverified(self):
+        for field in ('reviewer', 'reference', 'date'):
+            for value in ('pending', ' Unknown ', 'TBD', 'not reviewed', 'N/A', 'null'):
+                with self.subTest(field=field, value=value):
+                    case = copy.deepcopy(self.good)
+                    case['review_record'][field] = value
+                    self.assertEqual(self.evaluate(case)['disposition'], 'UNVERIFIED')
+        for value in ('2026-02-30', '20261122', 'yesterday', '2026-11-22T12:30:00Z'):
+            for location in ('review_record', 'observation'):
+                with self.subTest(value=value, location=location):
+                    case = copy.deepcopy(self.good)
+                    record = case['review_record'] if location == 'review_record' else case['flows'][0]['observation']
+                    record['date'] = value
+                    self.assertEqual(self.evaluate(case)['disposition'], 'UNVERIFIED')
+
+    def test_incomplete_review_provenance_cannot_mask_hard_veto(self):
+        for boundary in ('premises', 'airgap'):
+            for i in range(len(self.good['flows'])):
+                with self.subTest(boundary=boundary, route=i):
+                    case = copy.deepcopy(self.good)
+                    case['boundary'] = boundary
+                    case['review_record']['reference'] = 'pending'
+                    case['flows'][i]['observation']['date'] = '2026-02-30'
+                    case['flows'][i]['egress_attempt'] = 'blocked'
+                    out = self.evaluate(case)
+                    self.assertEqual(out['disposition'], 'BLOCKED')
+                    self.assertTrue(out['evidence_gaps'])
+
+    def test_case_insensitive_unknown_route_is_a_gap_not_known_export(self):
+        for field in ('country', 'site'):
+            case = copy.deepcopy(self.good)
+            case['boundary'] = 'premises'
+            case['flows'][0][field] = ' unknown '
+            out = self.evaluate(case)
+            self.assertEqual(out['disposition'], 'UNVERIFIED')
+            self.assertFalse(out['hard_failures'])
+
     def test_expected_scenario_dispositions(self):
         report = evaluate_portfolio(self.data)
         self.assertEqual({r['id']: r['disposition'] for r in report['results']},

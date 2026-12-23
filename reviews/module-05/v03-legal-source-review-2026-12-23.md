@@ -17,3 +17,7 @@ Fresh isolated Python unittest execution of exact-main Module 05 cases/evaluator
 ## Disposition
 
 Bounded educational source correction and retest completed; **partial current-law verification, no independent sign-off**. Remaining issues are not waived: complete operative texts/subordinate instruments and controlling-language verification, actual applicability, legal authority, evidence and customer facts. For each real deployment require qualified jurisdiction-specific counsel to record the effective provision, source/version date, factual roles and processing route, applicable conditions, decision and owner; separately require security/architecture observation. Repeat source check upon legal/regulatory change, product role or route change, and before any real deployment. Preserve reviewer issues and historical evidence; changes await candidate CI and deployment checks.
+
+## Superseding deep remediation, 2026-12-23
+
+See `v03-deep-remediation-2026-12-23.md` and `v03-source-register-2026-12-23.json`. The Saudi Gazette edition and Arabic article mapping and UAE complete highlighted passages were recovered after this initial record. ADGM newer consolidation, DIFC 22 December regulations and sector examples were also inspected. Historical limitations above describe the earlier pass; remaining independent legal review and real deployment gates are unchanged.

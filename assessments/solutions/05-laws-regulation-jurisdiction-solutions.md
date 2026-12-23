@@ -8,11 +8,11 @@ Location describes where processing or artifacts exist. Territorial scope asks w
 
 ## Q2. Entity and activity map (4 points)
 
-Request the legal entity and role, purpose and intended use, people/data classes, actual recipients and onward recipients, operator locations, retention, support and recovery. Route separately to qualified federal/free-zone reviewers. Award one point for entities/roles, one for activity facts, one for lifecycle recipients and one for open questions with ownership. Avoid assuming a single group-wide regime or declaring an exemption from a brand/address alone.
+Request the legal entity and role, purpose and intended use, people/data classes, actual recipients and onward recipients, operator locations, retention, support and recovery. Route separately to qualified federal/free-zone reviewers. Include applicable sector scope, DIFC Regs. 10–11 screening where relevant, and ADGM sections 40–44 for transfer review; a correct factual packet does not require memorizing these numbers. Award one point for entities/roles, one for activity facts, one for lifecycle recipients and one for open questions with ownership. Avoid assuming a single group-wide regime or declaring an exemption from a brand/address alone.
 
 ## Q3. Saudi support route (4 points)
 
-Inspect the amended PDPL Art. 29 and the separate transfer regulation linked in the chapter. Conflicting English displays were recorded in the 23 November draft review; the operative article numbering, amendments and authoritative language remain counsel questions. Do not award credit for an unsupported current-law pinpoint. Establish actual bundle contents, recipient, purpose, onward processing, proposed mechanism and required review evidence. A heading on a contract proves none of those facts. Award one point for the correct source set, two for route-specific facts and one for explicitly pending legal interpretation. Do not reward a universal Saudi localization claim. Source: SDAIA official English displays inspected 2026-11-22, URLs in learner ledger.
+Inspect the amended PDPL Art. 29 and the 1 September 2024 Arabic Gazette transfer regulation (Decision 1840), specifically Arts. 4–7, 9. Art. 4 concerns qualified exemptions/safeguards, Art. 5 onward transfers, Art. 6 cessation and recipient notification under specified conditions, Art. 7 pre-transfer risk assessment in specified cases. The historical 2023 regulation uses different numbers; do not award credit for importing its pinpoints into the 2024 edition. Establish actual bundle contents, recipient, purpose, onward processing, proposed mechanism and required review evidence. A contract title proves none of those facts. Award one point for correct source set and edition-aware pinpoint (an accurate bounded subset suffices), two for route-specific facts and one for explicitly pending qualified interpretation. Do not reward a universal Saudi localization claim or a claim of automatic approval. Source: [official Arabic Gazette](https://www.uqn.gov.sa/details?p=25412) and current SDAIA Arabic display directly rechecked 2026-12-23; chapter records version history.
 
 ## Q4. Negative tests and limits (4 points)
 
@@ -38,7 +38,7 @@ Total 40 points. Suggested formative target: 30/40 plus no hard-boundary overrid
 
 ## Lab verification
 
-Run all 14 supplied cases and 16 adversarial test methods. The only strongest disposition is REVIEW_REQUIRED; complete invented claims are still claims. Require at least three before/after mutations, including a lifecycle route change, missing provenance and air-gap networking; additionally compare an internal named-premises route with external connectivity and a denied egress attempt. A hard failure outranks a pending review. Unknown destinations and omitted backups stay unresolved. Invalid schemas raise an error rather than being interpreted as permissive defaults.
+Run all 14 supplied cases and the adversarial test methods (19 after the V03 deep fix). The only strongest disposition is REVIEW_REQUIRED; complete invented claims are still claims. Require at least three before/after mutations, including a lifecycle route change, missing provenance and air-gap networking; additionally compare an internal named-premises route with external connectivity and a denied egress attempt. A hard failure outranks a pending review. Unknown destinations and omitted backups stay unresolved. Invalid schemas raise an error rather than being interpreted as permissive defaults.
 
 ## PM deliverable rubric (20 points)
 

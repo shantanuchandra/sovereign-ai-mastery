@@ -27,10 +27,10 @@ The first command prints 14 results as JSON; the second runs adversarial tests. 
 4. For the air-gap case, change the activation flow from `network: true` and `network_scope: external` to `network: false` and `network_scope: none`. Then set `egress_attempt` to `blocked`, and finally restore `none` and delete the observed test evidence. Record each outcome. A blocked attempt is a veto, not application success. A local register cannot establish actual disconnection.
 5. Set a transfer review to `reviewed` while retaining a prohibited route. Check that a review label does not waive the signed scenario boundary. Restore the file afterward.
 6. Remove the backup row; replace a country with `UNKNOWN`; remove a review reference; report an adverse observation. Re-run separately and retain outputs with file versions.
-7. Open the chapter's primary sources and prepare separate UAE federal, DIFC, ADGM and Saudi reviewer questions. The evaluator does not select a regime, evaluate legal mechanisms or infer localization from country selection.
+7. Open the chapter's primary sources and prepare separate UAE federal, DIFC, ADGM, Saudi and EU reviewer questions. Compare the two Saudi Gazette editions and label the source version explicitly; distinguish UAE statute commencement from executive-regulation status, and screen the DIFC 22 December 2026 systems rules separately from transfer clauses. The evaluator does not select a regime, evaluate legal mechanisms or infer localization from country selection.
 8. Export a synthetic Studio journal for a premises-only or air-gapped workload. Compare its proposed lifecycle paths with this lab register. List any gaps; do not present either tool as observed production evidence.
 
-Network scope is `none`, `internal`, `external` or `unknown`; egress attempt is `none`, `blocked`, `succeeded` or `unknown`. These are synthetic assertions, not measured network state. Named premises permit internal networking only; air gaps permit no network. Unknown evidence cannot earn a favorable disposition. The country-level scenario still requires its own declared policy and substantive review.
+Network scope is `none`, `internal`, `external` or `unknown`; egress attempt is `none`, `blocked`, `succeeded` or `unknown`. These are synthetic assertions, not measured network state. Named premises permit internal networking only; air gaps permit no network. Unknown evidence cannot earn a favorable disposition. The review and observation dates must be calendar-valid ISO dates (YYYY-MM-DD); placeholder strings such as pending, TBD or unknown do not count as evidence. This is syntax validation, not authentication, currency or legal approval. The country-level scenario still requires its own declared policy and substantive review.
 
 ## Acceptance and evidence packet
 
@@ -39,6 +39,8 @@ Require a prediction/output comparison, three mutations, the original and modifi
 `BLOCKED` means a reported veto exists; `UNVERIFIED` means evidence/review is missing; `REVIEW_REQUIRED` means complete assertions still need substantive review. No supplied case grants legal, vendor or physical assurance.
 
 For the PM artifact include instrument/version/pinpoint, activity, entities and roles, recipient/site, purpose, policy authority, legal question, test evidence, owner, status and change trigger. Treat a source quote, an executed contract and a runtime observation as different evidence types.
+
+**Reviewer handoff example (fictional):** route ID `SUPPORT-01`; purpose: diagnostic support; sender and recipient legal entities/roles: PENDING; personal-data content: UNKNOWN; recipient location and onward processors: UNKNOWN; instrument: Saudi PDPL Art. 29 and Decision 1840, Arts. 4–7; version: Gazette 1 September 2024; exact mechanism and applicable Art. 7 trigger: PENDING; source check: 23 December 2026; qualified reviewer and dated opinion: PENDING; actual network observation and requirement authority: PENDING; decision: UNVERIFIED. Do not copy a source-verification result into a legal-approval field. Reopen the packet when law, recipient, purpose, data class, deployment or contract changes.
 
 ## Root-cause drill
 
