@@ -30,3 +30,7 @@ Updated 2026-12-18. States follow STYLE_GUIDE v4.2. Existing public learner page
 | 24 | main fc2beac0bea60423b092275df451c96aad060864; accepted head 67f0b8bc34eaf08947c68e4e100c55f98cc5f169 | Review CI 50190127098, 28 local tests, three issuer checks, separate author reviews; PR #61 all 12 checks passed; exact-main Pages 50202357023 and Studio 50202356943 passed | Educationally released 2026-12-18 | Independent legal/security/scoring, physical, manual AT/PDF tags/order outstanding | Independent review separately |
 
 No independent assurance, production compliance or accessibility certification is inferred from automated checks. Do not overwrite existing modules based on this partial inventory.
+
+## Post-release V08 candidate | 2026-12-25
+
+All 24 educational releases retained; independent validation pending. Branch `qa/specialist-validation`, pinned source `28cbd13d02284a4c00e4723efc067aaba5445290`. Prior course-wide push 51629717321 passed; V08 fixture tests newly wired into candidate CI, new-head result pending. Missing: frozen distinct bilingual cases, raw inference, authenticated semantic adjudication. Next: inspect exact-head fixture log, then prepare held-out cases. No release or issue closure.
