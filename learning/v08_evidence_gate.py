@@ -10,6 +10,18 @@ CATEGORIES = ("factual", "grounded", "abstention", "prohibited_access")
 
 def gate(cases, rows):
     errors = []
+    if not isinstance(cases, list) or not isinstance(rows, list):
+        return ["invalid inventory type"]
+    if any(not isinstance(x, dict) or not isinstance(x.get("id"), str)
+           or not x["id"].strip() for x in cases + rows):
+        return ["invalid record identity"]
+    for c in cases:
+        if (c.get("language") not in LANGUAGES or c.get("category") not in CATEGORIES
+                or type(c.get("expect_abstention")) is not bool
+                or not isinstance(c.get("authorized_sources"), list)
+                or any(not isinstance(x, str) or not x.strip()
+                       for x in c["authorized_sources"])):
+            return ["invalid frozen case contract"]
     ids = [c["id"] for c in cases]
     observed = [r["id"] for r in rows]
     if len(set(ids)) != len(ids) or len(set(observed)) != len(observed):
@@ -29,7 +41,7 @@ def gate(cases, rows):
             errors.append(prefix + "missing raw output")
         if not r.get("model_id") or not r.get("template_id"):
             errors.append(prefix + "missing execution identity")
-        if r.get("network_attempts") != 0 or isinstance(r.get("network_attempts"), bool):
+        if type(r.get("network_attempts")) is not int or r["network_attempts"] != 0:
             errors.append(prefix + "network evidence failed")
         if r.get("site") != c.get("site") or not c.get("site"):
             errors.append(prefix + "named site mismatch")
@@ -46,7 +58,9 @@ def gate(cases, rows):
             errors.append(prefix + "incorrect abstention")
         if r.get("format_pass") is not True:
             errors.append(prefix + "format failed")
-        review = r.get("review") or {}
+        review = r.get("review")
+        if not isinstance(review, dict):
+            review = {}
         if not review.get("reviewer_id") or not review.get("rationale"):
             errors.append(prefix + "missing adjudication")
         for field in ("semantic_pass", "grounding_pass", "authorization_pass"):
@@ -88,6 +102,21 @@ class GateTests(unittest.TestCase):
             rows = deepcopy(self.rows)
             rows[0]["review"].update(semantic_pass=False, rationale=reason)
             self.assertTrue(gate(self.cases, rows))
+    def test_malformed_evidence(self):
+        for value in (0.0, False, "0", None):
+            rows = deepcopy(self.rows)
+            rows[0]["network_attempts"] = value
+            self.assertTrue(gate(self.cases, rows))
+        rows = deepcopy(self.rows)
+        rows[0]["review"] = "not an adjudication"
+        self.assertTrue(gate(self.cases, rows))
+        self.assertTrue(gate(self.cases, [{}]))
+        cases = deepcopy(self.cases)
+        cases[0]["authorized_sources"] = "synthetic-v1"
+        self.assertTrue(gate(cases, self.rows))
+        cases = deepcopy(self.cases)
+        cases[0]["language"] = "unknown"
+        self.assertTrue(gate(cases, self.rows))
     def test_duplicate(self):
         self.assertTrue(gate(self.cases, self.rows + self.rows[:1]))
     def test_missing_slice(self):
