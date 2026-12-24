@@ -3,10 +3,34 @@ Run: python learning/v08_evidence_gate.py
 Independent reviewer identity must be authenticated outside this gate.
 """
 import unittest
+import hashlib
+import json
 from copy import deepcopy
 
 LANGUAGES = ("en", "ar")
 CATEGORIES = ("factual", "grounded", "abstention", "prohibited_access")
+
+def inventory_digest(cases):
+    return hashlib.sha256(json.dumps(cases, sort_keys=True, ensure_ascii=False,
+        separators=(',', ':'), allow_nan=False).encode('utf-8')).hexdigest()
+
+def bound_gate(cases, rows, expected_digest, model_id, template_id):
+    """Expected values must come from a separately frozen execution plan."""
+    try:
+        if inventory_digest(cases) != expected_digest:
+            return ['frozen inventory digest mismatch']
+    except (TypeError, ValueError):
+        return ['invalid inventory serialization']
+    errors = gate(cases, rows)
+    if errors:
+        return errors
+    if not all(isinstance(v, str) and v.strip() for v in (model_id, template_id)):
+        return ['invalid pinned execution identity']
+    for row in rows:
+        if (row.get('inventory_digest') != expected_digest or
+                row.get('model_id') != model_id or row.get('template_id') != template_id):
+            errors.append(row['id'] + ': execution binding mismatch')
+    return errors
 
 def gate(cases, rows):
     errors = []
@@ -117,6 +141,19 @@ class GateTests(unittest.TestCase):
         cases = deepcopy(self.cases)
         cases[0]["language"] = "unknown"
         self.assertTrue(gate(cases, self.rows))
+    def test_bound_gate(self):
+        digest = inventory_digest(self.cases)
+        for row in self.rows:
+            row['inventory_digest'] = digest
+        self.assertEqual(bound_gate(self.cases, self.rows, digest, 'fixture', 'fixture'), [])
+        cases = deepcopy(self.cases)
+        cases[0]['site'] = 'tampered'
+        self.assertTrue(bound_gate(cases, self.rows, digest, 'fixture', 'fixture'))
+        for field in ('inventory_digest', 'model_id', 'template_id'):
+            rows = deepcopy(self.rows)
+            rows[0][field] = 'wrong'
+            self.assertTrue(bound_gate(self.cases, rows, digest, 'fixture', 'fixture'))
+
     def test_duplicate(self):
         self.assertTrue(gate(self.cases, self.rows + self.rows[:1]))
     def test_missing_slice(self):
