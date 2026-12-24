@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Export and verify Module 01 portrait teaching PDF, not accessibility certification."""
 from pathlib import Path
+import sys
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'social'))
+from pdf_role_map import map_emphasis_roles
 HTML = ROOT / 'social/module-01/CAROUSEL.html'
 OUTPUT = ROOT / 'dist/social/module-01/QUESTIONS.pdf'
 
@@ -35,6 +38,7 @@ def main():
             page.pdf(path=str(OUTPUT), print_background=True, prefer_css_page_size=True, tagged=True, outline=True)
         finally:
             browser.close()
+    map_emphasis_roles(OUTPUT)
     pdf = PdfReader(str(OUTPUT))
     assert len(pdf.pages)==8
     for i,p in enumerate(pdf.pages,1):

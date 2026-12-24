@@ -86,6 +86,10 @@ def inspect(path):
         errors.append("structure heading page coverage/order incomplete")
     if not any(t in {"/H1", "/H"} for t in tags):
         errors.append("no top-level heading")
+    role_map = deref(tree.get("/RoleMap")) if tree else None
+    for tag in ("/Em", "/Strong"):
+        if pdf.pdf_header.startswith("%PDF-1.") and tag in tags and (not role_map or role_map.get(tag) != "/Span"):
+            errors.append(f"PDF 1.4 compatibility: {tag} must map to /Span")
     if source_links and len(links) < source_links:
         errors.append("printed hyperlink without sufficient Link tags")
     return {"file": str(path), "title": str(pdf.metadata.title or "") if pdf.metadata else "",

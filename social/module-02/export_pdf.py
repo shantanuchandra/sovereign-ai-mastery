@@ -5,10 +5,13 @@ This is a static teaching artifact, not a PDF/UA-certified or a legal/compliance
 certificate. The full HTML deck and linked chapter remain the reading alternatives.
 """
 from pathlib import Path
+import sys
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'social'))
+from pdf_role_map import map_emphasis_roles
 HTML = ROOT / "social/module-02/CAROUSEL.html"
 OUTPUT = ROOT / "dist/social/module-02/QUESTIONS.pdf"
 
@@ -35,6 +38,7 @@ def main():
         finally:
             browser.close()
 
+    map_emphasis_roles(OUTPUT)
     pdf = PdfReader(str(OUTPUT))
     assert len(pdf.pages) == 8, "Expected exactly eight slide pages"
     for number, page in enumerate(pdf.pages, 1):
