@@ -27,6 +27,8 @@ def inspect(path):
     page_numbers = {ref_key(p.indirect_reference): i for i, p in enumerate(pdf.pages, 1)}
     headings, tags, links = [], [], []
     marks = deref(root.get("/MarkInfo")) or {}
+    marked = deref(marks.get("/Marked"))
+    is_marked = getattr(marked, "value", marked) is True
     tree = deref(root.get("/StructTreeRoot"))
     seen = set()
 
@@ -74,7 +76,7 @@ def inspect(path):
         errors.append("missing document title")
     if not str(root.get("/Lang", "")).lower().startswith("en"):
         errors.append("missing or unexpected document language")
-    if not tree or not bool(marks.get("/Marked")) or not tree.get("/ParentTree"):
+    if not tree or not is_marked or not tree.get("/ParentTree"):
         errors.append("missing marked structure or parent tree")
     if len(pages) != 8 or any(abs(p["width"]-576)>1 or abs(p["height"]-720)>1 or p["characters"]<80 for p in pages):
         errors.append("expected eight extractable 8x10 pages")
@@ -87,7 +89,7 @@ def inspect(path):
     if source_links and len(links) < source_links:
         errors.append("printed hyperlink without sufficient Link tags")
     return {"file": str(path), "title": str(pdf.metadata.title or "") if pdf.metadata else "",
-            "language": str(root.get("/Lang", "")), "marked": bool(marks.get("/Marked")),
+            "language": str(root.get("/Lang", "")), "marked": is_marked,
             "heading_tags": headings, "link_annotations": source_links, "link_tags": len(links),
             "pages": pages, "errors": errors}
 

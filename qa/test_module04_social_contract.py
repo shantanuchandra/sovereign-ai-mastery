@@ -22,7 +22,8 @@ class Module04PublishingContract(unittest.TestCase):
         self.assertNotIn("—", post)
         exporter = (ROOT / "social/module-04/export_pdf.py").read_text()
         self.assertIn("len(pdf.pages) == 8", exporter)
-        self.assertIn("Not a tagged PDF", exporter)
+        self.assertIn("tagged=True", exporter)
+        self.assertIn("not PDF/UA or assistive-technology certification", exporter)
     def test_site_wiring(self):
         site = (ROOT / "scripts/build_site.py").read_text()
         self.assertIn("social/module-04/POST.md", site)

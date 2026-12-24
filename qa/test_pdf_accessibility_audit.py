@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from pypdf import PdfWriter
+from pypdf.generic import BooleanObject, DictionaryObject, NameObject
 from pdf_accessibility_audit import inspect
 
 class PDFStructureAuditTest(unittest.TestCase):
@@ -9,6 +10,7 @@ class PDFStructureAuditTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             pdf = Path(tmp) / "blank.pdf"
             writer = PdfWriter()
+            writer.root_object[NameObject("/MarkInfo")] = DictionaryObject({NameObject("/Marked"): BooleanObject(False)})
             writer.add_metadata({"/Title": "Synthetic test deck"})
             for _ in range(8):
                 writer.add_blank_page(width=576, height=720)
