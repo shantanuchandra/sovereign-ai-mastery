@@ -41,6 +41,7 @@ jobs:
           for n in $(seq -w 1 24); do
             python "social/module-$n/export_pdf.py"
           done
+          python qa/pdf_accessibility_audit.py --report artifacts/course-qa/pdf-accessibility.json
           python scripts/verify_site_links.py --self-test
           python scripts/verify_site_links.py dist
           python qa/coursewide_audit.py --mode local > artifacts/course-qa/local-routes.json
@@ -56,6 +57,12 @@ jobs:
         run: |
           set -o pipefail
           python learning/tests/test_rendered_accessibility.py 2>&1 | tee artifacts/course-qa/accessibility.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v07-candidate-pdfs
+          path: dist/social/module-*/QUESTIONS.pdf
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: always()
         with:

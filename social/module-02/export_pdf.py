@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render Module 02's original HTML deck as a verified eight-page PDF for the site.
 
-This is a static teaching artifact, not a tagged accessible PDF or a legal/compliance
+This is a static teaching artifact, not a PDF/UA-certified or a legal/compliance
 certificate. The full HTML deck and linked chapter remain the reading alternatives.
 """
 from pathlib import Path
@@ -24,7 +24,14 @@ def main():
                        if route.request.url.startswith("file:") else route.abort())
             page.goto(HTML.as_uri(), wait_until="load")
             page.emulate_media(media="print")
-            page.pdf(path=str(OUTPUT), print_background=True, prefer_css_page_size=True)
+            # Slides are peer sections in the print document; keep the visual HTML unchanged.
+            page.locator("section.slide :is(h1, h2)").evaluate_all("""headings => {
+                for (const h of headings) {
+                    h.setAttribute('role', 'heading');
+                    h.setAttribute('aria-level', '1');
+                }
+            }""")
+            page.pdf(path=str(OUTPUT), print_background=True, prefer_css_page_size=True, tagged=True, outline=True)
         finally:
             browser.close()
 

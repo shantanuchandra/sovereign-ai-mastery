@@ -25,7 +25,14 @@ def main():
                 assert all(s['x'] <= 2 and s['y'] <= 2 and s['label']==s['id'] for s in slides), (width,slides)
             page.set_viewport_size({'width':1280,'height':900})
             page.emulate_media(media='print')
-            page.pdf(path=str(OUTPUT), print_background=True, prefer_css_page_size=True)
+            # Slides are peer sections in the print document; keep the visual HTML unchanged.
+            page.locator("section.slide :is(h1, h2)").evaluate_all("""headings => {
+                for (const h of headings) {
+                    h.setAttribute('role', 'heading');
+                    h.setAttribute('aria-level', '1');
+                }
+            }""")
+            page.pdf(path=str(OUTPUT), print_background=True, prefer_css_page_size=True, tagged=True, outline=True)
         finally:
             browser.close()
     pdf = PdfReader(str(OUTPUT))
