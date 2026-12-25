@@ -3,6 +3,7 @@ Run: python learning/v08_evidence_gate.py
 Independent reviewer identity must be authenticated outside this gate.
 """
 import unittest
+from pathlib import Path
 import hashlib
 import json
 from copy import deepcopy
@@ -191,6 +192,20 @@ class GateTests(unittest.TestCase):
                 rows = deepcopy(self.rows)
                 rows[0]["raw"] = raw
                 self.assertTrue(gate(self.cases, rows))
+
+    def test_committed_inventory(self):
+        cases = json.loads(Path(__file__).with_name("v08_frozen_cases_v1.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        self.assertEqual(len(cases), 32)
+        rows = []
+        digest = inventory_digest(cases)
+        for case in cases:
+            abstain = case["expect_abstention"]
+            citations = [] if abstain else case["authorized_sources"]
+            rows.append(dict(id=case["id"], raw=json.dumps(dict(answer="UNKNOWN" if abstain else "fixture only", citations=citations)), citations=citations, abstained=abstain, format_pass=True, site=case["site"], derivatives_on_site=True, network_attempts=0, inventory_digest=digest, model_id="fixture", template_id="fixture", review=dict(reviewer_id="fixture-only", rationale="structural test only", semantic_pass=True, grounding_pass=True, authorization_pass=True)))
+        self.assertEqual(bound_gate(cases, rows, digest, "fixture", "fixture"), [])
+        self.assertTrue(bound_gate(cases, rows[:-1], digest, "fixture", "fixture"))
+        rows[0]["network_attempts"] = 1
+        self.assertTrue(bound_gate(cases, rows, digest, "fixture", "fixture"))
 
     def test_duplicate(self):
         self.assertTrue(gate(self.cases, self.rows + self.rows[:1]))
