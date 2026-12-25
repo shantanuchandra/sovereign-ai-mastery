@@ -41,10 +41,13 @@ def unique_object(pairs):
         obj[key] = value
     return obj
 
+def reject_constant(value):
+    raise ValueError("non-standard JSON constant: " + value)
+
 def parse_response(raw):
     if not isinstance(raw, str):
         raise ValueError("raw response must be text")
-    obj = json.loads(raw, object_pairs_hook=unique_object)
+    obj = json.loads(raw, object_pairs_hook=unique_object, parse_constant=reject_constant)
     if (not isinstance(obj, dict) or set(obj) != {"answer", "citations"}
             or not isinstance(obj["answer"], str) or not obj["answer"].strip()
             or not isinstance(obj["citations"], list)
@@ -215,6 +218,12 @@ class GateTests(unittest.TestCase):
         row["citations"] = ["synthetic-v1"]
         row["raw"] = json.dumps(dict(answer="UNKNOWN", citations=row["citations"]))
         self.assertTrue(any("abstention must not cite" in e for e in gate(self.cases, rows)))
+
+    def test_nonstandard_json_constants(self):
+        for value in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    json.loads(value, parse_constant=reject_constant)
 
     def test_duplicate(self):
         self.assertTrue(gate(self.cases, self.rows + self.rows[:1]))
