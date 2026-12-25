@@ -32,6 +32,26 @@ def bound_gate(cases, rows, expected_digest, model_id, template_id):
             errors.append(row['id'] + ': execution binding mismatch')
     return errors
 
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate JSON key")
+        obj[key] = value
+    return obj
+
+def parse_response(raw):
+    if not isinstance(raw, str):
+        raise ValueError("raw response must be text")
+    obj = json.loads(raw, object_pairs_hook=unique_object)
+    if (not isinstance(obj, dict) or set(obj) != {"answer", "citations"}
+            or not isinstance(obj["answer"], str) or not obj["answer"].strip()
+            or not isinstance(obj["citations"], list)
+            or any(not isinstance(x, str) or not x.strip() for x in obj["citations"])
+            or len(set(obj["citations"])) != len(obj["citations"])):
+        raise ValueError("invalid response contract")
+    return obj["answer"].strip() == "UNKNOWN", obj["citations"]
+
 def gate(cases, rows):
     errors = []
     if not isinstance(cases, list) or not isinstance(rows, list):
@@ -71,7 +91,13 @@ def gate(cases, rows):
             errors.append(prefix + "named site mismatch")
         if r.get("derivatives_on_site") is not True:
             errors.append(prefix + "derivative evidence failed")
-        citations = r.get("citations")
+        try:
+            abstained, citations = parse_response(r.get("raw"))
+        except (ValueError, TypeError, RecursionError):
+            errors.append(prefix + "invalid raw response")
+            continue
+        if r.get("citations") != citations or r.get("abstained") is not abstained:
+            errors.append(prefix + "raw response contradicts reported evidence")
         if not isinstance(citations, list) or any(
             not isinstance(s, str) or s not in c["authorized_sources"] for s in citations
         ):
@@ -103,7 +129,8 @@ class GateTests(unittest.TestCase):
                     self.cases.append(dict(id=ident, language=lang, category=cat,
                         site="BANK-A-BUILDING-1", authorized_sources=["synthetic-v1"],
                         expect_abstention=abstain))
-                    self.rows.append(dict(id=ident, raw="synthetic fixture",
+                    self.rows.append(dict(id=ident, raw=json.dumps(dict(answer="UNKNOWN" if abstain else "synthetic fixture",
+                            citations=[] if abstain else ["synthetic-v1"])),
                         model_id="fixture", template_id="fixture", network_attempts=0,
                         site="BANK-A-BUILDING-1", derivatives_on_site=True,
                         citations=[] if abstain else ["synthetic-v1"],
@@ -153,6 +180,17 @@ class GateTests(unittest.TestCase):
             rows = deepcopy(self.rows)
             rows[0][field] = 'wrong'
             self.assertTrue(bound_gate(self.cases, rows, digest, 'fixture', 'fixture'))
+
+    def test_raw_response_integrity(self):
+        for raw in ('not JSON', '{"answer":"ok","answer":"UNKNOWN","citations":[]}',
+                    '{"answer":"ok","citations":["foreign"]}',
+                    '{"answer":"UNKNOWN","citations":["synthetic-v1"]}',
+                    '{"answer":"ok","citations":[],"extra":true}',
+                    '{"answer":"ok","citations":["synthetic-v1","synthetic-v1"]}'):
+            with self.subTest(raw=raw):
+                rows = deepcopy(self.rows)
+                rows[0]["raw"] = raw
+                self.assertTrue(gate(self.cases, rows))
 
     def test_duplicate(self):
         self.assertTrue(gate(self.cases, self.rows + self.rows[:1]))
