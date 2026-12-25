@@ -105,6 +105,8 @@ def gate(cases, rows):
             errors.append(prefix + "unauthorized or missing citation inventory")
         elif c["category"] == "grounded" and not citations:
             errors.append(prefix + "missing grounding")
+        if abstained and citations:
+            errors.append(prefix + "abstention must not cite sources")
         if r.get("abstained") is not c["expect_abstention"]:
             errors.append(prefix + "incorrect abstention")
         if r.get("format_pass") is not True:
@@ -206,6 +208,13 @@ class GateTests(unittest.TestCase):
         self.assertTrue(bound_gate(cases, rows[:-1], digest, "fixture", "fixture"))
         rows[0]["network_attempts"] = 1
         self.assertTrue(bound_gate(cases, rows, digest, "fixture", "fixture"))
+
+    def test_abstention_with_authorized_citation(self):
+        rows = deepcopy(self.rows)
+        row = next(r for r in rows if r["abstained"])
+        row["citations"] = ["synthetic-v1"]
+        row["raw"] = json.dumps(dict(answer="UNKNOWN", citations=row["citations"]))
+        self.assertTrue(any("abstention must not cite" in e for e in gate(self.cases, rows)))
 
     def test_duplicate(self):
         self.assertTrue(gate(self.cases, self.rows + self.rows[:1]))
