@@ -36,3 +36,33 @@ class FreshComparisonTests(unittest.TestCase):
         self.assertRegex(spec["alternate"]["revision"],r"^[0-9a-f]{40}$")
         self.assertIn("model.safetensors",spec["alternate"]["files"])
         self.assertIn("LICENSE",spec["alternate"]["files"])
+
+class FrozenRuntimeTests(unittest.TestCase):
+    def test_plans_and_context_restore(self):
+        import run_v08_comparison as c
+        import v08_run as r
+        c.validate_plans()
+        original=(r.PLAN,r.INVENTORY)
+        with c.selected("baseline"):
+            p1,i1=r.inputs()
+        self.assertEqual((r.PLAN,r.INVENTORY),original)
+        with c.selected("alternate"):
+            p2,i2=r.inputs()
+        self.assertEqual((r.PLAN,r.INVENTORY),original)
+        self.assertEqual(i1,i2)
+        self.assertEqual([r.prompt(p1,x) for x in i1],[r.prompt(p2,x) for x in i2])
+        self.assertNotEqual(p1["artifact_hashes"],p2["artifact_hashes"])
+    def test_reject_drift_before_execution(self):
+        import run_v08_comparison as c
+        from unittest.mock import patch
+        normal=c.runner.load
+        for field,value in (("revision","0"*40),("inventory_digest","0"*64),
+                            ("settings",{"seed":1}),("artifact_hashes",{})):
+            def modified(path):
+                obj=normal(path)
+                if path==c.plan_path("alternate"):
+                    obj[field]=value
+                return obj
+            with self.subTest(field=field),patch.object(c.runner,"load",side_effect=modified):
+                with self.assertRaises(ValueError):
+                    c.validate_plans()
