@@ -195,6 +195,6 @@ Brief exact extracts checked 11 December 2026. Interpretations and the BANK-A de
 
 ## 14. Website, social derivative and next steps
 
-Use the [lab](../labs/module-15/README.md), [PM threat model](../labs/module-15/THREAT_MODEL.md), [eight-question carousel](../social/module-15/CAROUSEL.html), [portrait PDF](../social/module-15/QUESTIONS.pdf) and [post draft](../social/module-15/POST.md). HTML is the preferred accessible reading format; exported PDF is untagged. Author development audits do not replace independent/manual review.
+Use the [lab](../labs/module-15/README.md), [PM threat model](../labs/module-15/THREAT_MODEL.md), [eight-question carousel](../social/module-15/CAROUSEL.html), [portrait PDF](../social/module-15/QUESTIONS.pdf) and [post draft](../social/module-15/POST.md). HTML is the preferred accessible reading format; PDF/UA and native assistive-technology validation remain pending. Author development audits do not replace independent/manual review.
 
 The [Architecture & Learning Studio](../learning/index.html) provides deterministic educational guidance. Attach the protected outcome, causal threats, test records and open owners to its architecture export. It cannot certify security, legal applicability or facility isolation. Next: Module 16 Cryptography, Identity & Confidential Computing.

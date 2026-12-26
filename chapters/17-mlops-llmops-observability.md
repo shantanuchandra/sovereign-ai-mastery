@@ -191,7 +191,7 @@ Brief exact extracts rechecked 14 December 2026. Interpretations are course anal
 
 ## 14. Website, social derivative and next steps
 
-Read the [lab](../labs/module-17/README.md), [operating model](../labs/module-17/OPERATING_MODEL.md), [eight-question carousel](../social/module-17/CAROUSEL.html), [portrait PDF](../social/module-17/QUESTIONS.pdf) and [post draft](../social/module-17/POST.md). HTML is preferred; the PDF is untagged. Same-author audits document development checks and independent/manual gaps.
+Read the [lab](../labs/module-17/README.md), [operating model](../labs/module-17/OPERATING_MODEL.md), [eight-question carousel](../social/module-17/CAROUSEL.html), [portrait PDF](../social/module-17/QUESTIONS.pdf) and [post draft](../social/module-17/POST.md). HTML is preferred; PDF/UA and native assistive-technology validation remain pending. Same-author audits document development checks and independent/manual gaps.
 
 Use the [Architecture & Learning Studio](../learning/index.html) to carry release identity, observability destinations, tenant objectives and recovery gaps into an exported teaching architecture. Its deterministic recommendations cannot verify an actual service, key custody, compliance or physical boundary. Next: Module 18 Resilience, Audit & Vendor Exit.
 

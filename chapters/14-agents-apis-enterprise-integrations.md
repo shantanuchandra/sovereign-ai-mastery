@@ -198,7 +198,7 @@ Exact brief extracts checked 11 December 2026; interpretations are course analys
 
 ## 14. Website, social derivative and next steps
 
-Read the [lab](../labs/module-14/README.md), [control-spec](../labs/module-14/CONTROL_SPEC.md), [eight-question carousel](../social/module-14/CAROUSEL.html), [portrait PDF](../social/module-14/QUESTIONS.pdf) and [post draft](../social/module-14/POST.md). HTML is preferred; PDF is untagged. Two same-author development audits separate completed checks from independent/manual review still pending.
+Read the [lab](../labs/module-14/README.md), [control-spec](../labs/module-14/CONTROL_SPEC.md), [eight-question carousel](../social/module-14/CAROUSEL.html), [portrait PDF](../social/module-14/QUESTIONS.pdf) and [post draft](../social/module-14/POST.md). HTML is preferred; PDF/UA and native assistive-technology validation remain pending. Two same-author development audits separate completed checks from independent/manual review still pending.
 
 The [Architecture & Learning Studio](../learning/index.html) is a deterministic browser-only teaching tool. Use workload, tenant, operator and connectivity constraints to expose conflicts; generated plans cannot prove actual authorization, compliance or facility capability. An action-control specification belongs with exported architecture and evidence gaps. Next: Module 15 AI Security & Threat Modeling.
 

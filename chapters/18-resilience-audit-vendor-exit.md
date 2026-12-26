@@ -204,6 +204,6 @@ Brief exact extracts checked **2026-12-15**. Interpretations are course analysis
 
 ## 14. Website, social derivative and next steps
 
-Read the [lab](../labs/module-18/README.md), [exit plan](../labs/module-18/EXIT_PLAN.md), [eight-question HTML carousel](../social/module-18/CAROUSEL.html) and [post draft](../social/module-18/POST.md). HTML is preferred; any exported PDF is untagged. Same-author development reviews record actual checks and independent/manual gaps; they do not establish publication approval.
+Read the [lab](../labs/module-18/README.md), [exit plan](../labs/module-18/EXIT_PLAN.md), [eight-question HTML carousel](../social/module-18/CAROUSEL.html) and [post draft](../social/module-18/POST.md). HTML is preferred; PDF/UA and native assistive-technology validation remain pending. Same-author development reviews record actual checks and independent/manual gaps; they do not establish publication approval.
 
 Carry RestoreExercise, ExitPlan and AssuranceSnapshot into the [Architecture & Learning Studio](../learning/index.html) and capstone decision record through the integrated course ontology. A deterministic teaching recommendation cannot inspect a facility, negotiate an exit contract or verify service recovery. Next: Module 19 on enterprise market and use-case discovery, subject to the curriculum's current authoring status.
