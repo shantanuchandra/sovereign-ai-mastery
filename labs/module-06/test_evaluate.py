@@ -47,6 +47,26 @@ class GovernanceTests(unittest.TestCase):
                         next(f for f in c['flows'] if f['kind']==kind).update(scope=scope,attempt=attempt,network=attempt=='succeeded')
                         c['groups']=None
                         self.assertEqual(evaluate(c)['status'],'BLOCKED')
+    def test_denied_permitted_route_leaves_gap(self):
+        for kind in LIFECYCLE:
+            for boundary,scope in [('premises','internal'),('country','internal'),('country','external')]:
+                for network in (False,True):
+                    with self.subTest(kind=kind,boundary=boundary,scope=scope,network=network):
+                        c=copy.deepcopy(self.case);c['boundary']=boundary
+                        next(f for f in c['flows'] if f['kind']==kind).update(scope=scope,attempt='denied',network=network)
+                        result=evaluate(c)
+                        self.assertEqual(result['status'],'UNVERIFIED')
+                        self.assertIn('denied_route:'+kind,result['gaps'])
+                        self.assertFalse(result['blockers'])
+    def test_unattempted_network_route_is_not_favorable_evidence(self):
+        for kind in LIFECYCLE:
+            for network in (False,True):
+                with self.subTest(kind=kind,network=network):
+                    c=copy.deepcopy(self.case)
+                    next(f for f in c['flows'] if f['kind']==kind).update(scope='internal',attempt='none',network=network)
+                    result=evaluate(c)
+                    self.assertEqual(result['status'],'UNVERIFIED')
+                    self.assertIn('route_consistency:'+kind,result['gaps'])
     def test_route_evidence_missing_or_malformed(self):
         for kind in LIFECYCLE:
             for field in ('scope','attempt'):

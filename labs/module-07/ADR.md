@@ -30,7 +30,7 @@ State what becomes harder: on-site recovery capacity, offline updates, qualified
 
 ## Validation and bounded closure
 
-Record adverse observations separately from missing evidence. Assign containment, repair and dated retest to owners. State which component/use changes invalidate the result. Require human review of residual uncertainty after favorable tests; retain manual fallback and incident escalation. Do not assert certification or compliance from the synthetic graph validator.
+Record adverse observations separately from missing evidence. Denied permitted routes and unattempted network paths require evidence and retest; prohibited denied attempts remain hard conflicts. Assign containment, repair and dated retest to owners. State which component/use changes invalidate the result. Require human review of residual uncertainty after favorable tests; retain manual fallback and incident escalation. Do not assert certification or compliance from the synthetic graph validator.
 
 ## Illustrative marking rubric, 20 points
 

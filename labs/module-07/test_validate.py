@@ -58,6 +58,26 @@ class GraphTests(unittest.TestCase):
                         g=copy.deepcopy(self.graph);g['boundary']=boundary
                         next(e for e in g['edges'] if e['kind']==kind).update(scope=scope,attempt=attempt)
                         self.assertEqual(validate(g)['status'],'BLOCKED')
+    def test_denied_permitted_route_leaves_gap(self):
+        for i,edge in enumerate(self.graph['edges']):
+            for boundary,scope in [('premises','internal'),('country','internal'),('country','external')]:
+                for transport in ('network','local','media'):
+                    with self.subTest(kind=edge['kind'],boundary=boundary,scope=scope,transport=transport):
+                        g=copy.deepcopy(self.graph);g['boundary']=boundary
+                        g['edges'][i].update(scope=scope,attempt='denied',transport=transport)
+                        result=validate(g)
+                        self.assertEqual(result['status'],'UNVERIFIED')
+                        self.assertIn(f'edge:{i}:denied_route',result['gaps'])
+                        self.assertFalse(result['blockers'])
+    def test_unattempted_network_route_is_not_favorable_evidence(self):
+        for i,edge in enumerate(self.graph['edges']):
+            for transport in ('network','local','media'):
+                with self.subTest(kind=edge['kind'],transport=transport):
+                    g=copy.deepcopy(self.graph);g['boundary']='premises'
+                    g['edges'][i].update(scope='internal',attempt='none',transport=transport)
+                    result=validate(g)
+                    self.assertEqual(result['status'],'UNVERIFIED')
+                    self.assertIn(f'edge:{i}:route_consistency',result['gaps'])
     def test_scope_and_attempt_evidence_and_precedence(self):
         for field in ('scope','attempt'):
             for value in (None,[],{},'unknown'):

@@ -27,7 +27,7 @@ Edges declare a lifecycle purpose, endpoints, transport, network scope (`none`, 
 5. Add an off-site duplicate node. A duplicate identifier must not erase its known location conflict. Add an unknown network edge and confirm that classification gaps do not erase network conflicts.
 6. Attempt to mark an edge unprotected when its source contains protected information. Explain why a Boolean change does not demonstrate lawful or authorized declassification.
 
-7. For each lifecycle edge, declare a denied external network attempt even if the successful transport remains local. Under premises or air-gap scope the result must be BLOCKED; a firewall denial is not application success. Missing attempt or scope evidence is UNVERIFIED unless a known conflict exists.
+7. For each lifecycle edge, declare a denied external network attempt even if the successful transport remains local. Under premises or air-gap scope the result must be BLOCKED; a firewall denial is not application success. Repeat with an otherwise permitted same-site network route under the premises scenario, first denied and then unattempted. Both are UNVERIFIED even if the edge claims a passing test; record the operation and retest. Missing attempt or scope evidence is UNVERIFIED unless a known conflict exists.
 
 8. Mark the destination of a protected edge unprotected, or declare a cross-campus network route internal to one site. The contradictory evidence must remain UNVERIFIED unless a hard conflict independently blocks the design.
 

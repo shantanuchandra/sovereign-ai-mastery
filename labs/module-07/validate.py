@@ -68,7 +68,9 @@ def validate(record):
         if attempt not in ('none','denied','succeeded'):gaps.append(label+':attempt')
         if scope=='none' and (edge.get('transport')=='network' or attempt in ('denied','succeeded')):gaps.append(label+':route_consistency')
         if scope in ('internal','external') and attempt=='succeeded' and edge.get('transport')!='network':gaps.append(label+':route_consistency')
-        if scope in ('internal','external') and attempt=='none' and edge.get('transport')!='network':gaps.append(label+':route_consistency')
+        if scope in ('internal','external') and attempt=='none':gaps.append(label+':route_consistency')
+        # A favorable declared test cannot establish successful operation after a denial.
+        if attempt=='denied':gaps.append(label+':denied_route')
         if boundary in ('premises','airgap') and scope=='external':blocked.append(label+':external')
         if boundary=='airgap' and (edge.get('transport')=='network' or scope in ('internal','external') or attempt in ('denied','succeeded')):blocked.append(label+':network')
         if boundary=='premises' and attempt in ('denied','succeeded') and scope not in ('internal','external'):gaps.append(label+':attempt_scope')
