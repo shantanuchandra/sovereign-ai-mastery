@@ -45,6 +45,13 @@ jobs:
           assert result['migration']['equal_records']
           assert result['external_failover']['decision']=='BLOCKED'
           assert result['revoked_model']['decision']=='BLOCKED'
+          assert result['schema']=='module18-observation-v2'
+          assert len(result['declaration']['artifacts'])==len(result['declaration']['attempts'])==27
+          assert result['missing_key']['decision']=='UNVERIFIED'
+          assert result['denied_diagnostics']['decision']=='BLOCKED'
+          assert result['unknown_field']['decision']=='UNVERIFIED'
+          import hashlib
+          assert result['source_sha256']==hashlib.sha256(Path('labs/module-18/resilience.py').read_bytes()).hexdigest()
           Path('artifacts/v05-platform/recovery.json').write_text(json.dumps({'executed_at':datetime.now(timezone.utc).isoformat(),'exercise':result},indent=2))
           PY
       - uses: actions/upload-artifact@v4

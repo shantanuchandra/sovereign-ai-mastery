@@ -6,7 +6,7 @@
 
 Choose a recovery path that remains eligible during the incident, then test the complete business outcome. A backup job finishing does not establish that an assistant can recover with current permissions, usable model artifacts, compatible retrieval, protected keys and an authorized operator. Likewise, exporting a file does not establish that another provider can run the workload with equivalent behavior, rights and controls. Product approval needs evidence for the whole dependency chain.
 
-For fictional BANK-A, prompts, responses, OCR and speech outputs, source documents and protected derivatives must remain on its physical premises. Backup, incident support, failover, license activation and migration are part of that rule. An external emergency endpoint is a known conflict even when it offers excellent recovery speed. The fictional named site is BANK-A-SITE; both allowed and denied prohibited network attempts veto the operation, irrespective of whether bytes crossed the boundary. Physical air-gap assumptions also prohibit live external connectivity; an approved media-handling procedure is a separate controlled path, not permission for an outbound connection.
+For fictional BANK-A, prompts, responses, OCR and speech outputs, source documents and protected derivatives must remain on its physical premises. Backup, incident support, failover, license activation and migration are part of that rule. An external emergency endpoint is a known conflict even when it offers excellent recovery speed. The fictional named site is BANK-A-SITE; both allowed and denied prohibited network attempts veto the operation, irrespective of whether bytes crossed the boundary. The physical air-gap assumption prohibits network operation, including same-site network attempts; an approved media-handling procedure is a separate controlled path, not permission for an outbound connection. Inventory protected keys, diagnostics, control-plane and cache state alongside the data plane.
 
 The decision is whether to continue, degrade, restore or substitute under explicitly stated constraints. Use the [exit plan](../labs/module-18/EXIT_PLAN.md) to name owners, evidence gaps and retests. The lab restores real synthetic local bytes after deleting a file, migrates eligible records from JSON into SQLite and exercises a deterministic substitute. It measures neither production reliability nor actual model quality. Restored content remains subject to current retirement decisions.
 
@@ -22,12 +22,12 @@ Bring the current retirement list, release identity, data permissions and incide
 
 This is a **course-derived framework, not a regulation or standard**. Classification groups resilience work into prevention, continuity, recovery, migration and assurance. The [course ontology](../taxonomy/ONTOLOGY.md) adds relationships and constraints: **RestoreExercise** records snapshot identity, declared boundary, current retirement overlay, actual result and limitations; it **tests** ExitPlan for a Workload. **ExitPlan** records dependencies, substitution criteria, owners, contractual questions and dated triggers; it **reconstructs** ModelArtifact and its operational dependencies for a Workload. **AssuranceSnapshot** binds a dated evidence set to scope, reviewer, unresolved findings and expiry; it **evaluates** Control without certifying it. These entities are enterprise teaching records in ontology v1.8; the fixture implements only a small subset.
 
-A restore is admissible only when known hard conflicts are absent and required current evidence is available. DECLARED_ONLY means fixture declarations are internally consistent. It is never a synonym for independently verified premises or air-gap control. A known external failover remains BLOCKED even when an unrelated artifact field is absent; missing required information alone is UNVERIFIED. Neither a high portability score nor a fast restoration time can compensate for a prohibited path.
+A restore is admissible only when known hard conflicts are absent and required current evidence is available. DECLARED_ONLY means fixture declarations are internally consistent. It is never a synonym for independently verified premises or air-gap control. A known external failover or prohibited network attempt remains BLOCKED even when an unrelated artifact field is absent. Missing, malformed or unexpected declaration fields without a known hard conflict are UNVERIFIED; they cannot establish complete evidence. Neither a high portability score nor a fast restoration time can compensate for a prohibited path.
 
 ```mermaid
 flowchart TD
   A[Current requirements retirement and revocation] --> B[Snapshot identity and integrity]
-  B --> C[Named site placements attempts operator air gap and media]
+  B --> C[Named site paired placements and attempts operator air gap and media]
   C --> D[Restore eligible records to local file]
   D --> E[Recheck context and migrate JSON to SQLite]
   E --> F[Recheck context and test tenant substitute]
@@ -38,7 +38,7 @@ flowchart TD
   G --> A
 ```
 
-**Text equivalent:** current requirements and retirement decisions constrain the snapshot. Integrity and complete declared-boundary checks precede any restore. Eligible records are restored, then migrated and checked with a substitute only after rechecking current boundary, model revocation and recovered-byte integrity. A dated assurance record feeds the next decision. Known conflicts stop the path; missing evidence stays visible. The [static SVG](../diagrams/module-18-resilience.svg) and [editable Mermaid](../diagrams/module-18-resilience.mmd) express the same flow without requiring network rendering.
+**Text equivalent:** current requirements and retirement decisions constrain the snapshot. Integrity and the declared named-site gate, including paired placements and network-attempt entries for every required fixture category, precede any restore. Eligible records are restored, then migrated and checked with a substitute only after rechecking current boundary, model revocation and recovered-byte integrity. A dated assurance record feeds the next decision. Known conflicts stop the path; missing evidence stays visible. The [static SVG](../diagrams/module-18-resilience.svg) and [editable Mermaid](../diagrams/module-18-resilience.mmd) express the same flow without requiring network rendering.
 
 ## 4. Technical deep dive
 
@@ -54,7 +54,7 @@ Avoid inferring production targets from this exercise. The lab has three invente
 
 ### 18.2 Backups, restoration and business continuity
 
-Inventory the complete recoverable bundle: documents, indexes, embedding configuration, model/tokenizer/runtime, prompts, policy references, keys or approved recovery procedures, registry metadata, tool schemas and operational evidence. Separate items recreated from a trusted source from items that require backup. An encrypted snapshot without recoverable, authorized key access is unavailable; a plaintext support export can create a new confidentiality failure.
+Inventory the complete recoverable bundle: documents, indexes, embedding configuration, model/tokenizer/runtime, prompts, policy references, keys or approved recovery procedures, registry metadata, tool schemas and operational evidence. Include local identity, control-plane state, caches and diagnostic copies in the inventory. Record both the placement and attempted network activity for each protected dependency; do not treat a denied prohibited attempt as a successful application operation. Separate items recreated from a trusted source from items that require backup. An encrypted snapshot without recoverable, authorized key access is unavailable; a plaintext support export can create a new confidentiality failure.
 
 Design retention and retirement together. An old backup may legitimately contain an obsolete document for a defined retention purpose, but that does not authorize re-exposing it in search. Preserve current deletion, legal-hold and retirement decisions in a protected control channel, then apply them before making recovered data accessible. Keep archive retention policy, authorized investigation and active-serving eligibility distinct. The lab's in-memory retirement set illustrates the overlay; it does not enforce legal deletion or durable policy custody.
 
@@ -78,7 +78,7 @@ Build an evidence chain from requirement to claim, control, test method, observe
 
 An assurance snapshot should contain exact scope and date, bundle/snapshot hashes, test version, test environment, retained observations, reviewer identity and explicit exclusions. Define freshness for each item: a source quote can remain accurate while a provider's support route or artifact permission changes. Reopen the relevant decision when the dependency changes rather than waiting for an arbitrary annual review.
 
-Use repeatable adverse tests as well as the happy path. Corrupt backup bytes, remove required evidence, introduce an external failover, revoke a model, change the schema and attempt cross-tenant substitution. Verify that denial leaves the prior live file unchanged where that property is promised. The included integrity check detects disagreement with a checksum held in memory. It is not a signature, authenticated provenance or tamper-resistant storage; an attacker controlling both file and expected digest can defeat that check.
+Use repeatable adverse tests as well as the happy path. Corrupt backup bytes, remove required evidence, introduce an external failover or a denied network attempt, revoke a model, change the schema and attempt cross-tenant substitution. Inject malformed or unexpected boundary fields and check that missing evidence cannot conceal a known conflict. Verify that denial leaves the prior live file unchanged where that property is promised. The included integrity check detects disagreement with a checksum held in memory. It is not a signature, authenticated provenance or tamper-resistant storage; an attacker controlling both file and expected digest can defeat that check.
 
 Do not infer jurisdictional compliance from the presence of a NIST control identifier. These documents provide technical planning and control language; applicable obligations require qualified review of the actual organization and workload. This chapter makes no finding about UAE, Saudi, DIFC or ADGM legal duties. Outstanding independent Module 04 review, independent security review and physical-site evidence remain open regardless of the local test result.
 
@@ -122,16 +122,18 @@ Both organizations must reconcile retired content, validate migrated permissions
 
 ## 6. Hands-on lab: restore, migrate and substitute
 
-Follow the [lab guide](../labs/module-18/README.md) and inspect the [actual retained observation](../labs/module-18/observed-resilience-run.json).
+Follow the [lab guide](../labs/module-18/README.md) and inspect the [current v2 synthetic observation](../labs/module-18/observed-resilience-run-v2.json). The [original v1 observation](../labs/module-18/observed-resilience-run.json) is historical, not current expanded-inventory evidence.
 
 ```bash
 python3 labs/module-18/resilience.py
 python3 -m unittest discover -s labs/module-18 -p 'test_*.py' -v
 ```
 
-The first command creates three synthetic records in temporary local files, captures a backup, records the current retirement of d2, deletes the live file, checks the declared boundary and restores eligible records. It migrates the remaining two records into a real temporary SQLite file and verifies exact field equality. The substitute returns only d1 for tenant a. External failover and revoked-model attempts are denied. Temporary files are removed when the exercise finishes; only the bounded observation is retained.
+The first command creates three synthetic records in temporary local files, captures a backup, records the current retirement of d2, deletes the live file, checks the declared boundary and restores eligible records. It migrates the remaining two records into a real temporary SQLite file and verifies exact field equality. The substitute returns only d1 for tenant a. External failover and revoked-model attempts are denied. Temporary files are removed when the exercise finishes; the command prints its bounded observation without overwriting either retained record.
 
-Each restore, migration and substitution requires current complete placement and attempted-network declarations. Migration and substitution also require an eligible prior restore, current non-revoked model references and unchanged recovered bytes. Failed recovery invalidates the previous context. A denied attempt is not successful operation. The historical observed output is retained as a deterministic replay target; package CI 49334290810 at c5c9bb85f570ce14d3fb9092c18adec1a01314b2 verified reproduction and all 26 test methods.
+Each restore, migration and substitution requires a strict `module18-boundary-v2` declaration: fictional BANK-A-SITE, paired placement and attempted-network entries for 27 fixture categories, on-site operator, disconnected networking and reviewed offline media. The added categories are `keys`, `diagnostics`, `control_plane`, `cache`, `identity`, `indexes`, `tokenizer`, `runtime`, `policy` and `tool_schemas`. All required entries must be present. A recognized artifact explicitly declared external remains a known conflict even if misplaced at the top level; unexpected fields without such a conflict stay UNVERIFIED. Both ALLOWED and DENIED prohibited attempts are BLOCKED. Known conflicts take precedence over unrelated schema or evidence gaps. This finite teaching inventory is not proof that every real production path was discovered.
+
+Migration and substitution also require an eligible prior restore, current non-revoked model references and unchanged recovered bytes. Failed recovery invalidates the previous context. The current v2 observation records the revised fixture evidence, including its scenario reference date and source-file SHA-256 for replay consistency; it is not independent assurance or authenticated provenance. The revised 30-method suite checks the current contract and semantic replay of the v2 record. The unchanged historical v1 record and its package CI 49334290810 at c5c9bb85f570ce14d3fb9092c18adec1a01314b2 demonstrated the earlier 17-category scope and 26 test methods, not the current v2 coverage. Run the current suite and inspect the retained and fresh observations separately.
 
 Acceptance requires passing adverse tests and inspecting actual results, not copying an expected-output paragraph. No production RTO/RPO, real model, remote backup, protected key custody, durable retirement service or physical boundary is implemented. The operator controls files and process memory. Use synthetic data only, including in additional failure examples.
 
@@ -178,7 +180,7 @@ The capstone consumes the eligible recovery path, remaining gaps and responsible
 
 ### Q6. Decision and root-cause scenario
 
-On 28 November 2026, a fictional BANK-A team loses its live index. An old backup contains retired d2, and its former model is now revoked. The team proposes an external recovery endpoint, restores old permissions and reports a 99% portability score based only on record count. Backup checksums match, but operator and activation evidence are missing. It asks to close the assurance finding.
+On 28 November 2026, a fictional BANK-A team loses its live index. An old backup contains retired d2, and its former model is now revoked. The team proposes an external recovery endpoint, restores old permissions and reports a 99% portability score based only on record count. Backup checksums match, but operator, activation and cache-placement evidence are missing. An attempted diagnostic network connection was denied. The team says no transfer occurred and asks to close the assurance finding.
 
 State the evidence transitions, direct and systemic causes, immediate containment, accountable roles and a concrete retest date. Explain what passing the synthetic restore/migration test could establish, which claims remain UNVERIFIED, and which known conflicts remain BLOCKED. Propose an eligible continuity option without weakening the physical-premises assumption.
 
