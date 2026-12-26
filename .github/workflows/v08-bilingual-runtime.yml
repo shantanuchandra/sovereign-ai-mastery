@@ -1,0 +1,58 @@
+name: V08 bilingual synthetic runtime (no deployment)
+on:
+  push:
+    branches: [qa/specialist-validation]
+    paths:
+      - 'learning/v08_*'
+      - 'learning/test_v08_run.py'
+      - '.github/workflows/v08-bilingual-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-local-inference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify frozen plan and synthetic evidence contracts
+        run: |
+          python learning/v08_evidence_gate.py -v
+          python -m unittest discover -s learning -p 'test_v08_run.py' -v
+          mkdir -p artifacts/v08
+          git rev-parse HEAD > artifacts/v08/source-sha.txt
+          cp learning/v08_execution_plan_v1.json artifacts/v08/plan.json
+          cp learning/v08_frozen_cases_v1.json artifacts/v08/inventory.json
+      - name: Connected public-artifact staging only
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: |
+          python -m venv /tmp/v08-model-env
+          /tmp/v08-model-env/bin/pip install 'torch==2.9.1' --index-url https://download.pytorch.org/whl/cpu
+          /tmp/v08-model-env/bin/pip install 'transformers==4.57.3'
+          /tmp/v08-model-env/bin/pip freeze > artifacts/v08/installed-dependencies.txt
+          /tmp/v08-model-env/bin/python labs/module-11/prepare.py /tmp/v08-model > artifacts/v08/acquisition.json
+      - name: Real deterministic generation in isolated Linux network namespace
+        run: |
+          set -euo pipefail
+          source_sha="$(git rev-parse HEAD)"
+          host_ns="$(readlink /proc/self/ns/net)"
+          # Do not pass GitHub job credentials to the isolated unprivileged process.
+          # This is a synthetic runner namespace, not a physical air gap.
+          sudo unshare --net --fork -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            env -i HOME="$HOME" PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            /tmp/v08-model-env/bin/python learning/v08_run.py run /tmp/v08-model artifacts/v08/inference \
+            --source-sha "$source_sha" --host-ns "$host_ns"
+      - name: Recompute evidence checks from actual outputs (not quality approval)
+        run: |
+          python learning/v08_run.py check artifacts/v08/inference/record.json --source-sha "$(git rev-parse HEAD)" > artifacts/v08/verified-summary.json
+          cat artifacts/v08/verified-summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v08-synthetic-runtime
+          path: artifacts/v08/
+          if-no-files-found: error
