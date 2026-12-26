@@ -86,5 +86,18 @@ class CapacityTests(unittest.TestCase):
         for change in [dict(physical_airgap='false'), dict(required_site=''), dict(routes=[False]), dict(profile_evidence='certified')]:
             self.assertEqual(self.result(**change)['state'], 'UNVERIFIED')
 
+    def test_placeholder_locations_and_builds_are_not_evidence(self):
+        for value in ('UNKNOWN',' unknown ','TBD','N/A','Unverified','unspecified','none','pending'):
+            with self.subTest(value=value):
+                c=copy.deepcopy(self.case)
+                c.update(profile_evidence='deployment_test',required_site=value,compute_site=value,
+                         required_country=value,compute_country=value,candidate_build=value,profile_build=value)
+                for route in c['routes']:route.update(site=value,country=value)
+                self.assertEqual(estimate(c)['state'],'UNVERIFIED')
+                c['routes'][0].update(scope='external',attempt='denied',network=True)
+                self.assertEqual(estimate(c)['state'],'BLOCKED')
+    def test_unknown_actual_location_not_invented_conflict(self):
+        self.assertEqual(self.result(compute_site=' tbd ',profile_evidence='deployment_test')['state'],'UNVERIFIED')
+
 if __name__ == '__main__':
     unittest.main()

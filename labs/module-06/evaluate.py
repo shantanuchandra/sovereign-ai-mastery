@@ -60,7 +60,9 @@ def evaluate(record):
         if scope not in ('none','internal','external'):gaps.append('scope:'+kind)
         if attempt not in ('none','denied','succeeded'):gaps.append('attempt:'+kind)
         if scope=='none' and (flow.get('network') is True or attempt in ('denied','succeeded')):gaps.append('route_consistency:'+kind)
-        if scope in ('internal','external') and attempt=='succeeded' and flow.get('network') is False:gaps.append('route_consistency:'+kind)
+        if scope in ('internal','external') and (attempt=='none' or (attempt=='succeeded' and flow.get('network') is False)):gaps.append('route_consistency:'+kind)
+        # Containment may work, but a denied operation is not favorable application evidence.
+        if attempt=='denied':gaps.append('denied_route:'+kind)
         if boundary in ('premises','airgap') and scope=='external':blockers.append('external:'+kind)
         if boundary=='airgap' and (flow.get('network') is True or scope in ('internal','external') or attempt in ('denied','succeeded')):blockers.append('network:'+kind)
         if boundary=='premises' and attempt in ('denied','succeeded') and scope not in ('internal','external'):gaps.append('attempt_scope:'+kind)

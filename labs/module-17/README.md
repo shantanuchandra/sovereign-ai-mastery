@@ -1,6 +1,6 @@
 # Module 17 lab: versioned synthetic release operations
 
-Educational draft, 28 November 2026. This single-process Python exercise creates no model service, network request, registry server or real identity/key infrastructure. All requests, tenants, token counts and gate results are synthetic. Independent and production assurance NOT COMPLETED; Module 04 is educationally released; independent review remains outstanding.
+Educationally released under v4.2; originally authored 28 November 2026. This single-process Python exercise creates no model service, network request, registry server or real identity/key infrastructure. All requests, tenants, token counts and gate results are synthetic. Independent and production assurance NOT COMPLETED; Module 04 is educationally released; independent review remains outstanding.
 
 ## Run
 

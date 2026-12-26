@@ -19,7 +19,7 @@ SITE = 'BANK-A-BUILDING-1'
 def build_identity():
     names=('gateway.py','model_service.py','fixtures.json')
     files={name:hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in names}
-    manifest={'files':files,'model':MODEL,'revision':REVISION,'contract':'module23-mvp-v2'}
+    manifest={'files':files,'model':MODEL,'revision':REVISION,'contract':'module23-mvp-v3'}
     return hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest(),manifest
 
 def local_policy():
@@ -47,7 +47,8 @@ def gate(policy):
             label=f'attempt:{key}:{i}'
             if not isinstance(record,dict): unknown.append(label);continue
             location(record.get('destination'),label+':destination')
-            if record.get('transport')=='network': conflicts.append(label+':network')
+            # A contradictory legacy true marker is still a known network attempt.
+            if record.get('transport')=='network' or record.get('network') is True: conflicts.append(label+':network')
             if record.get('transport') not in ('network','offline-media') or record.get('outcome') not in ('denied','succeeded') or set(record)!={'destination','transport','outcome'}:unknown.append(label+':incomplete')
     location(policy.get('operator'),'operator')
     if set(policy)-{'site','paths','attempts','operator','airgap','network','offline_update_review','media_review','model_review'}:unknown.append('policy:unknown-fields')

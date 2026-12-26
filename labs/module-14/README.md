@@ -1,6 +1,6 @@
 # Module 14 lab: an exact-action gate for synthetic tools
 
-**Educational acceptance recorded; publication pending; independent assessment and manual accessibility review pending.** Build and attack an in-memory ticket gate. This runs real Python authorization/approval logic, with fixed synthetic proposals and narrow mock tools. It does not call an LLM, OAuth server, MCP implementation, network API or enterprise application. Fixture handles named `session-A` and `credential-A` stand in for trusted identity infrastructure; they are public teaching labels, not usable credentials. No private data or paid service is involved.
+**Educationally released under v4.2; independent assessment and manual accessibility review pending.** Build and attack an in-memory ticket gate. This runs real Python authorization/approval logic, with fixed synthetic proposals and narrow mock tools. It does not call an LLM, OAuth server, MCP implementation, network API or enterprise application. Fixture handles named `session-A` and `credential-A` stand in for trusted identity infrastructure; they are public teaching labels, not usable credentials. No private data or paid service is involved.
 
 ## Environment and procedure
 

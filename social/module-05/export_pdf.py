@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the synthetic Module 05 teaching deck. Not a tagged accessible PDF."""
+"""Export the synthetic Module 05 teaching deck. Generated tags are not PDF/UA or assistive-technology certification."""
 import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -29,7 +29,14 @@ def main():
             headings = page.locator("section.slide h2").all_text_contents()
             assert len(headings) == 8
             page.emulate_media(media="print")
-            page.pdf(path=str(OUTPUT), print_background=True, prefer_css_page_size=True)
+            # Slides are peer sections in the print document; keep the visual HTML unchanged.
+            page.locator("section.slide :is(h1, h2)").evaluate_all("""headings => {
+                for (const h of headings) {
+                    h.setAttribute('role', 'heading');
+                    h.setAttribute('aria-level', '1');
+                }
+            }""")
+            page.pdf(path=str(OUTPUT), print_background=True, prefer_css_page_size=True, tagged=True, outline=True)
         finally:
             browser.close()
     pdf = PdfReader(str(OUTPUT))
@@ -41,7 +48,7 @@ def main():
         assert len(extracted) > 100, f"Missing text on page {i+1}"
         assert normalize_pdf_heading(headings[i]) in extracted, f"Heading missing on page {i+1}"
     print(f"Verified 8 pages, 8x10 inches and extractable text: {OUTPUT}")
-    print("Not a tagged PDF or assistive-technology certification")
+    print("Generated tags are not PDF/UA or assistive-technology certification")
 
 if __name__ == "__main__":
     main()

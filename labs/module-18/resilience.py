@@ -6,12 +6,15 @@ import sqlite3
 import tempfile
 from pathlib import Path
 
-ARTIFACTS = ('prompts','responses','ocr','speech','documents','embeddings','model_weights','registry','logs','traces','metrics','backups','support','activation','updates','failover','removable_media')
+ARTIFACTS = ('prompts','responses','ocr','speech','documents','embeddings','model_weights','registry','logs','traces','metrics','backups','support','activation','updates','failover','removable_media',
+             'keys','diagnostics','control_plane','cache','identity','indexes','tokenizer','runtime','policy','tool_schemas')
 
 SITE = 'BANK-A-SITE'
+BOUNDARY_SCHEMA = 'module18-boundary-v2'
+BOUNDARY_FIELDS = {'schema','site','artifacts','attempts','operator','connectivity','media_review'}
 
 def declaration():
-    return {'site':SITE,'artifacts':dict.fromkeys(ARTIFACTS,'ON_PREMISES'),
+    return {'schema':BOUNDARY_SCHEMA,'site':SITE,'artifacts':dict.fromkeys(ARTIFACTS,'ON_PREMISES'),
             'attempts':dict.fromkeys(ARTIFACTS,'NONE'),
             'operator':'ON_SITE','connectivity':'OFFLINE','media_review':'PASS'}
 
@@ -24,7 +27,10 @@ def boundary(value):
     if value.get('operator') not in (None,'UNKNOWN','ON_SITE') or value.get('connectivity') not in (None,'UNKNOWN','OFFLINE') or value.get('media_review')=='FAIL': return 'BLOCKED'
     if isinstance(assets,dict) and any(v not in (None,'UNKNOWN','ON_PREMISES') for v in assets.values()): return 'BLOCKED'
     if isinstance(attempts,dict) and any(v in ('ALLOWED','DENIED') for v in attempts.values()): return 'BLOCKED'
-    if (value.get('site')!=SITE or not isinstance(assets,dict) or set(assets)!=set(ARTIFACTS)
+    # A misplaced, explicitly adverse placement cannot erase a known conflict.
+    if any(k in value and value[k] == 'EXTERNAL' for k in ARTIFACTS): return 'BLOCKED'
+    if (set(value)!=BOUNDARY_FIELDS or value.get('schema')!=BOUNDARY_SCHEMA
+        or value.get('site')!=SITE or not isinstance(assets,dict) or set(assets)!=set(ARTIFACTS)
         or any(v!='ON_PREMISES' for v in assets.values())
         or not isinstance(attempts,dict) or set(attempts)!=set(ARTIFACTS)
         or any(v!='NONE' for v in attempts.values()) or value.get('operator')!='ON_SITE'
@@ -115,9 +121,15 @@ def demo():
         missing_before=not e.live.exists(); restored=e.recover(declaration()); migration=e.migrate(declaration())
         substitute=e.substitute('a',decl=declaration()); external=declaration(); external['artifacts']['failover']='EXTERNAL'
         denied=e.recover(external); e.revoked_models.add('old-model'); revoked=e.recover(declaration(),'old-model')
-        return {'schema':'module18-observation-v1','date':'2026-11-28','synthetic':True,'backup_sha256':checksum,'live_file_deleted_before_restore':missing_before,'restore':restored,'migration':migration,'substitution':substitute,'external_failover':denied,'revoked_model':revoked,'limitations':['No production RTO or RPO measured','No real model, workload or database service','Boundary declarations are not physical evidence','No crash-durability, encryption, IAM or independent audit','Current retirement registry is in process memory','Temporary files removed after exercise']}
+        missing=declaration(); del missing['artifacts']['keys']
+        missing_key=e.recover(missing)
+        attempted=declaration(); attempted['attempts']['diagnostics']='DENIED'
+        denied_diagnostics=e.recover(attempted)
+        malformed=declaration(); malformed['unexpected']='unknown'
+        unknown_field=e.recover(malformed)
+        return {'schema':'module18-observation-v2','reference_date':'2026-12-26','source_sha256':digest(Path(__file__).read_bytes()),'declaration':declaration(),
+                'missing_key':missing_key,'denied_diagnostics':denied_diagnostics,'unknown_field':unknown_field,'synthetic':True,'backup_sha256':checksum,'live_file_deleted_before_restore':missing_before,'restore':restored,'migration':migration,'substitution':substitute,'external_failover':denied,'revoked_model':revoked,'limitations':['No production RTO or RPO measured','No real model, workload or database service','Boundary declarations are not physical evidence','No crash-durability, encryption, IAM or independent audit','Current retirement registry is in process memory','Temporary files removed after exercise']}
 
 if __name__=='__main__':
     observation=demo()
-    Path(__file__).with_name('observed-resilience-run.json').write_text(json.dumps(observation,indent=2)+'\n')
     print(json.dumps(observation,indent=2))

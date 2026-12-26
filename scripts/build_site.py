@@ -49,8 +49,44 @@ def render_md(path):
     import mistune
     return mistune.create_markdown(plugins=['footnotes','table','strikethrough','url'])(path.read_text(encoding='utf-8'))
 
+
+def normalize_repeated_footnote_refs(soup):
+    """Mistune repeats fnref-N IDs when a note is cited more than once.
+    Keep the first existing anchor stable; give every citation its own
+    target and a return link from the same note.
+    """
+    refs={}
+    for sup in soup.select('sup[id]'):
+        original=sup.get('id','')
+        if re.fullmatch(r'fnref-\d+',original):
+            refs.setdefault(original,[]).append(sup)
+    reserved={node['id'] for node in soup.select('[id]')}
+    for original,occurrences in refs.items():
+        if len(occurrences)<2:continue
+        backlinks=soup.find_all('a',href='#'+original)
+        # The first target and the original backlink stay stable.
+        for j,sup in enumerate(occurrences,1):
+            ident=original
+            if j>1:
+                ident=f'{original}-occurrence-{j}'
+                while ident in reserved:ident+='-ref'
+                reserved.add(ident);sup['id']=ident
+            sup['tabindex']='-1'
+            citation=sup.find('a',href=True)
+            if citation:
+                citation['aria-label']=f'Footnote {original.split("-")[-1]}, citation {j}'
+            if j==1:
+                for link in backlinks:link['aria-label']=f'Return to citation 1 for footnote {original.split("-")[-1]}'
+            else:
+                for link in backlinks:
+                    new=soup.new_tag('a',attrs={'href':'#'+ident,'class':'footnote',
+                        'aria-label':f'Return to citation {j} for footnote {original.split("-")[-1]}'})
+                    new.string=f'↩{j}'
+                    link.parent.append(' ');link.parent.append(new)
+
 def article_content(path,dest,diagram=False):
     soup=BeautifulSoup(render_md(path),'html.parser')
+    normalize_repeated_footnote_refs(soup)
     routing={
       'TOC.md':'curriculum.html',
       'STYLE_GUIDE.md':'editorial.html',
@@ -193,7 +229,7 @@ def article_content(path,dest,diagram=False):
             raise FileNotFoundError('Missing pre-rendered diagram: '+asset)
         figure=soup.new_tag('figure',attrs={'class':'diagram diagram-rendered'})
         image_route=os.path.relpath(DIST/asset,outdir).replace(os.sep,'/')
-        viewport=soup.new_tag('div',attrs={'class':'diagram-viewport','role':'region','aria-label':'Scrollable diagram'})
+        viewport=soup.new_tag('div',attrs={'class':'diagram-viewport','role':'region','aria-label':'Scrollable diagram','tabindex':'0'})
         link=soup.new_tag('a',href=image_route,target='_blank',rel='noopener',title='Open full-size diagram in a new tab')
         img=soup.new_tag('img',src=image_route,alt=alt,loading='lazy')
         link.append(img)
@@ -216,7 +252,7 @@ def article_content(path,dest,diagram=False):
         pre.replace_with(figure)
     # Mistune does not add heading IDs by default; pandoc does.
     # Keep in-page navigation usable whichever renderer GitHub Actions has.
-    used=set()
+    used={tag['id'] for tag in soup.select('[id]') if tag.name not in ('h1','h2','h3','h4','h5','h6')}
     for heading in soup.select('h1,h2,h3,h4,h5,h6'):
         anchor=heading.get('id')
         if not anchor:
@@ -230,6 +266,21 @@ def article_content(path,dest,diagram=False):
             k+=1
         heading['id']=anchor
         used.add(anchor)
+    # Preserve native table semantics inside named keyboard-scrollable containers.
+    for i,table in enumerate(soup.find_all('table'),1):
+        heading=table.find_previous(['h2','h3','h4'])
+        context=heading.get_text(' ',strip=True) if heading else path.stem
+        wrapper=soup.new_tag('div',attrs={'class':'scroll-table','role':'region','tabindex':'0','aria-label':f'Table {i}: {context}'})
+        table.wrap(wrapper)
+        for th in table.select('thead th'):
+            if not th.get('scope'):th['scope']='col'
+    for i,pre in enumerate(soup.find_all('pre'),1):
+        pre['tabindex']='0'
+        pre['role']='region'
+        pre['aria-label']=f'Code or source example {i}'
+    ids=[tag['id'] for tag in soup.select('[id]')]
+    if len(ids)!=len(set(ids)):
+        raise ValueError(f'Duplicate rendered IDs in {path}: '+', '.join(sorted({x for x in ids if ids.count(x)>1})))
     sections=[(h.get('id'),h.get_text(' ',strip=True)) for h in soup.find_all('h2') if h.get('id')]
     return str(soup),sections
 
@@ -241,11 +292,13 @@ def relroute(num):
         return 'modules/05-laws-regulation-jurisdiction.html'
     return f'curriculum.html#module-{num:02}'
 
-def book_sidebar(page,prefix=''):
+def book_sidebar(page,prefix='',current_chapter=False):
     current_module = int(page[-2:]) if re.fullmatch(r'module\d{2}', page) else (5 if page=='module' else None)
     current_label = f'{current_module:02}' if current_module is not None else '01'
     links=[('index','Opening pages','index.html'),('curriculum','Complete contents','curriculum.html'),('ontology','Taxonomy & ontology','taxonomy/ONTOLOGY.html'),('studio','Quick decision questionnaire','onboarding/index.html'),('learning','Architecture & Learning Studio','learning/index.html'),('schedule','Hourly study plan','learning/schedule.html'),('roadmap','90-day product roadmap','roadmap/')]
-    core=''.join(f'<a class="toc-special {"is-active" if page==name else ""}" href="{prefix}{route}">{html.escape(label)}</a>' for name,label,route in links)
+    def current(active):
+        return ' aria-current="page"' if active else ''
+    core=''.join(f'<a class="toc-special {"is-active" if page==name else ""}" href="{prefix}{route}"{current(page==name)}>{html.escape(label)}</a>' for name,label,route in links)
     parts=[]; seq=modules(); j=0
     for roman,title,range_text in PART_NAMES:
         lo,hi=[int(x) for x in range_text.split('–')]
@@ -253,22 +306,22 @@ def book_sidebar(page,prefix=''):
         for n,t in seq:
             if lo <= n <= hi:
                 active=(current_module==n)
-                items.append(f'<a class="toc-chapter {"is-active" if active else ""}" href="{prefix}{relroute(n)}" title="{html.escape(t,quote=True)}"><span class="chapter-num">{n:02}</span><span class="chapter-text">{html.escape(t)}</span>{"<span class=\"read-dot\" title=\"Chapter authored; see review status\"></span>" if n in chapter_files() else ""}</a>')
+                items.append(f'<a class="toc-chapter {"is-active" if active else ""}" href="{prefix}{relroute(n)}" title="{html.escape(t,quote=True)}"{current(active and current_chapter)}><span class="chapter-num">{n:02}</span><span class="chapter-text">{html.escape(t)}</span>{"<span class=\"read-dot\" title=\"Chapter authored; see review status\"></span>" if n in chapter_files() else ""}</a>')
         opened= ' open' if (current_module is not None and lo<=current_module<=hi) else ''
         parts.append(f'<details class="toc-part"{opened}><summary><span class="roman">{roman}</span><span>{html.escape(title)}</span><span class="chevron">⌄</span></summary><div class="toc-chapters">{"".join(items)}</div></details>')
     return f'''<aside class="book-sidebar" id="book-sidebar" aria-label="Book table of contents">
-      <div class="book-logo"><span class="logo-glyph">S<span>/</span>A</span><span class="logo-copy">THE SOVEREIGN AI<br><strong>FIELD GUIDE</strong></span></div>
+      <button type="button" class="drawer-close" id="contents-close">Close contents ×</button><div class="book-logo"><span class="logo-glyph">S<span>/</span>A</span><span class="logo-copy">THE SOVEREIGN AI<br><strong>FIELD GUIDE</strong></span></div>
       <div class="sidebar-label"><span>YOUR READING DESK</span><span>{current_label} / 24</span></div>
       <nav class="toc-nav" aria-label="Course contents"><div class="toc-top">{core}</div><div class="toc-heading">TABLE OF CONTENTS <span>24 CHAPTERS</span></div>{''.join(parts)}</nav>
       <div class="sidebar-bottom"><span class="bottom-icon">✦</span><span>Written for the thoughtful<br><strong>AI product leader.</strong></span></div>
     </aside>'''
 
 def topbar(page,prefix=''):
-    return f'''<div class="reader-topbar"><button class="mobile-menu" type="button" aria-label="Open table of contents" aria-expanded="false">☰ <span>Contents</span></button><a class="mobile-brand" href="{prefix}index.html">S/A <span>FIELD GUIDE</span></a><span class="edition-label">A READER'S EDITION <span class="tiny-sep">/</span> 2026</span><div class="top-actions"><a href="{prefix}learning/index.html">Learning studio <span>↗</span></a><a href="{prefix}taxonomy/ONTOLOGY.html">Ontology <span>↗</span></a><button type="button" id="notes-toggle" aria-controls="reader-notes" aria-expanded="true">✎ <span>My notes</span><span class="notes-count" id="notes-count">0</span></button></div></div>'''
+    return f'''<div class="reader-topbar"><button class="mobile-menu" type="button" aria-label="Contents" aria-controls="book-sidebar" aria-expanded="false">☰ <span>Contents</span></button><a class="mobile-brand" href="{prefix}index.html">S/A <span>FIELD GUIDE</span></a><span class="edition-label">A READER'S EDITION <span class="tiny-sep">/</span> 2026</span><div class="top-actions"><a href="{prefix}learning/index.html">Learning studio <span>↗</span></a><a href="{prefix}taxonomy/ONTOLOGY.html">Ontology <span>↗</span></a><button type="button" id="notes-toggle" aria-controls="reader-notes" aria-expanded="false"><span id="notes-label">My notes</span><span class="notes-count" id="notes-count">0</span></button></div></div>'''
 
 def notes_panel():
-    return '''<aside class="notes-rail" id="reader-notes" aria-label="Personal annotations"><div class="notes-header"><div class="section-number">THE MARGIN</div><h2>Your field notes <span>✎</span></h2><p>Highlight a sentence in the text. Save a thought beside it.</p></div>
-      <div class="notes-toolbar"><button id="show-all-notes" type="button" class="text-action">All notes</button><span id="sync-status" aria-live="polite">Local draft</span></div>
+    return '''<aside class="notes-rail" id="reader-notes" aria-label="Personal annotations"><button type="button" class="drawer-close" id="notes-close">Close notes ×</button><div class="notes-header"><div class="section-number">THE MARGIN</div><h2>Your field notes <span>✎</span></h2><p>Highlight a sentence in the text. Save a thought beside it.</p></div>
+      <div id="passage-picker" class="passage-picker" hidden><label for="note-passage">Choose a text passage</label><select id="note-passage"></select><button type="button" id="annotate-passage" class="sync-button">Add note to passage</button></div><div class="notes-toolbar"><button id="show-all-notes" type="button" class="text-action">All notes</button><span id="sync-status" aria-live="polite">Local draft</span></div>
       <div id="notes-list" class="notes-list"><div class="empty-notes"><span>“</span><p>Good reading leaves traces.<br>Select a passage to begin.</p></div></div>
       <div class="sync-card"><div class="sync-top"><span class="sync-mark">↗</span><strong>Sync with GitHub</strong></div><p>This is a <b>public learning journal</b>. GitHub-sync makes your highlights and notes visible to everyone. Never write secrets or customer data.</p><details id="sync-details"><summary>Connect for sync</summary><label for="notes-repo">Public notes repository</label><input id="notes-repo" type="text" value="shantanuchandra/sovereign-ai-mastery" autocomplete="off" spellcheck="false"><label for="github-token">Fine-grained GitHub token</label><input id="github-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"><p class="token-help">Scope: this repository only; Contents: read & write. Token is held in memory, never written to local storage or the repository.</p><button type="button" id="connect-github" class="sync-button">Connect & sync</button><button type="button" id="disconnect-github" class="text-action" hidden>Disconnect</button></details><button id="sync-now" class="text-action" type="button">Load shared notes from GitHub ↗</button></div>
       <div class="rail-end">ANNOTATIONS / V1 <span>•</span> MARKUP AS MEMORY</div></aside>'''
@@ -280,7 +333,7 @@ def frame(body,page,title,prefix='',article=False,toc=None):
         status = ('EDUCATIONALLY RELEASED / INDEPENDENT REVIEW PENDING'
                   if int(match.group(1)) in educational_release_numbers()
                   else 'DRAFT / RELEASE NOT RECORDED') if match else 'LEARNING RESOURCE'
-        body=f'''<div class="read-content-header"><div class="book-eyebrow">THE LIBRARY <span>/</span> {html.escape(title)}</div><div class="reading-tools"><span class="chapter-status">{status}</span><span class="reading-time">READ / ANNOTATE / REVISIT</span></div></div><div class="prose" data-annotatable="true" data-page-id="{html.escape(page)}">{body}</div><nav class="on-page"><div class="section-number">IN THIS CHAPTER</div>{toc_lines}</nav>'''
+        body=f'''<div class="read-content-header"><div class="book-eyebrow">THE LIBRARY <span>/</span> {html.escape(title)}</div><div class="reading-tools"><span class="chapter-status">{status}</span><span class="reading-time">READ / ANNOTATE / REVISIT</span></div></div><div class="prose" data-annotatable="true" data-page-id="{html.escape(page)}">{body}</div><nav class="on-page" aria-label="In this chapter"><div class="section-number">IN THIS CHAPTER</div>{toc_lines}</nav>'''
         if page=='module01' and title=='Module 01':
             body+='''<section class="chapter-next"><div class="section-number">AFTER THIS CHAPTER</div><h2>Test the sovereignty claim.</h2><p>Build a claim register, run its local structural checks and review the question-led carousel.</p><a class="simple-link" href="../labs/module-01/index.html">Open practical lab ↗</a><a class="simple-link" href="../onboarding/index.html">Try Decision Studio ↗</a><a class="simple-link" href="../learning/index.html">Practice with the adaptive tutor ↗</a><a class="simple-link" href="../social/module-01/CAROUSEL.html">Open question deck ↗</a></section>'''
         if page=='module04' and title=='Module 04':
@@ -292,9 +345,9 @@ def frame(body,page,title,prefix='',article=False,toc=None):
         if page in ('module','module05') and title=='Module 05':
             body+='''<section class="chapter-next"><div class="section-number">AFTER THIS CHAPTER</div><h2>Turn the question into a decision.</h2><p>Try the local lab, then explore the HTML version of the LinkedIn question deck.</p><a class="simple-link" href="../labs/module-05/index.html">Open practical lab ↗</a><a class="simple-link" href="../social/module-05/CAROUSEL.html">Open question deck ↗</a></section>'''
     outer=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>{html.escape(title)} — Sovereign AI Field Guide</title><meta name="description" content="A sourced, annotated book on enterprise sovereign AI product leadership."><link rel="stylesheet" href="{prefix}assets/site.css"></head>
-    <body data-repo="shantanuchandra/sovereign-ai-mastery" data-page="{html.escape(page)}"><a class="skip-link" href="#main">Skip to chapter</a><div class="reading-layout">{book_sidebar(page,prefix)}<div class="reading-main">{topbar(page,prefix)}<div class="reading-grid"><main class="book-page" id="main">{body}<div class="page-bottom"><span>THE SOVEREIGN AI FIELD GUIDE</span><span>◆</span><span>LEARN • BUILD • QUESTION</span></div></main>{notes_panel()}</div></div></div>
+    <body data-repo="shantanuchandra/sovereign-ai-mastery" data-page="{html.escape(page)}"><a class="skip-link" href="#main">Skip to chapter</a><div class="reading-layout">{book_sidebar(page,prefix,bool(re.fullmatch(r"Module \d{2}",title)))}<div class="reading-main">{topbar(page,prefix)}<div class="reading-grid"><main class="book-page" id="main" tabindex="-1">{body}<div class="page-bottom"><span>THE SOVEREIGN AI FIELD GUIDE</span><span>◆</span><span>LEARN • BUILD • QUESTION</span></div></main>{notes_panel()}</div></div></div>
     <div class="selection-toolbar" id="selection-toolbar" hidden role="toolbar" aria-label="Selection options"><button type="button" id="add-highlight">Highlight</button><button type="button" id="add-note">✎ Add note</button></div>
-    <dialog id="note-dialog"><form method="dialog" id="note-form"><div class="dialog-eyebrow">FIELD NOTE / YOUR READER'S MARGIN</div><h2>What are you thinking?</h2><blockquote id="selected-quote"></blockquote><label for="note-body">Your note</label><textarea id="note-body" rows="5" maxlength="2000" placeholder="Question an assumption, note a decision, or connect this to your work…"></textarea><div class="dialog-actions"><button type="button" id="cancel-note">Cancel</button><button type="submit" id="save-note">Save note</button></div></form></dialog>
+    <dialog id="note-dialog" aria-labelledby="note-dialog-title"><form method="dialog" id="note-form"><div class="dialog-eyebrow">FIELD NOTE / YOUR READER'S MARGIN</div><h2 id="note-dialog-title">What are you thinking?</h2><blockquote id="selected-quote"></blockquote><label for="note-body">Your note</label><textarea id="note-body" rows="5" maxlength="2000" placeholder="Question an assumption, note a decision, or connect this to your work…"></textarea><div class="dialog-actions"><button type="button" id="cancel-note">Cancel</button><button type="submit" id="save-note">Save note</button></div></form></dialog>
     <script defer src="{prefix}assets/site.js"></script><script defer src="{prefix}assets/annotations.js"></script></body></html>'''
     return outer
 
@@ -349,6 +402,7 @@ def study_plan():
 
 
 def main():
+    print("Markdown renderer: "+("pandoc" if shutil.which("pandoc") else "mistune"))
     if DIST.exists(): shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
     shutil.copytree(ROOT/'site/assets', DIST/'assets')

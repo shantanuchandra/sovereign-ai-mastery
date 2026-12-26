@@ -1,6 +1,6 @@
 # Module 09 compute and platform lab
 
-**Educational draft.** Run an actual synthetic CPU HTTP service and a separate arithmetic worksheet. No model, GPU benchmark, customer data, authentication or production isolation claim is included.
+**Educationally released under v4.2; independent assurance pending.** Run an actual synthetic CPU HTTP service and a separate arithmetic worksheet. No model, GPU benchmark, customer data, authentication or production isolation claim is included.
 
 ## Environment and preparation
 

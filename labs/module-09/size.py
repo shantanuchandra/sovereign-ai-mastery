@@ -46,8 +46,10 @@ def estimate(data):
         'monthly_successful_requests': (1, 1000000000000000, True),
     }
     blocked, gaps = [], []
-    def known(value):
+    def present(value):
         return isinstance(value, str) and bool(value.strip())
+    def known(value):
+        return present(value) and value.strip().casefold() not in ("unknown", "tbd", "n/a", "unverified", "unspecified", "none", "pending")
     for target, actual in (('required_site','compute_site'),('required_country','compute_country')):
         if known(data.get(target)) and known(data.get(actual)) and data[target]!=data[actual]:
             blocked.append('Compute placement conflicts with the declared premises/country requirement.')
@@ -64,7 +66,7 @@ def estimate(data):
             gaps.append('Malformed route declaration.')
             continue
         rid=route.get('id')
-        label=rid if known(rid) else '(unidentified route)'
+        label=rid if present(rid) else '(unidentified route)'
         for target, actual in (('required_site','site'),('required_country','country')):
             if known(data.get(target)) and known(route.get(actual)) and data[target]!=route[actual]:
                 blocked.append('Prohibited declared route destination: '+label)
@@ -79,7 +81,7 @@ def estimate(data):
             gaps.append('Denied route is not successful execution: '+label)
         if not all(known(route.get(k)) for k in ('id','site','country')):
             gaps.append('Missing route identity or location: '+label)
-        if not known(rid):
+        if not present(rid):
             continue
         if rid not in ROUTES:
             gaps.append('Unclassified lifecycle route: '+rid)

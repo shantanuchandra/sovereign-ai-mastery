@@ -1,6 +1,6 @@
 # Module 21 three-year TCO and pricing calculator
 
-Educational draft, 28 November 2026. Every rate, price, workload, throughput, benefit and scenario is invented. No current supplier prices, measured tokens, actual customer savings, investment recommendation or production assurance. Independent/manual review pending; see the canonical repository progress manifest for release states.
+Educationally released under v4.2; originally authored 28 November 2026. Every rate, price, workload, throughput, benefit and scenario is invented. No current supplier prices, measured tokens, actual customer savings, investment recommendation or production assurance. Independent/manual review pending; see the canonical repository progress manifest for release states.
 
 ## Run
 

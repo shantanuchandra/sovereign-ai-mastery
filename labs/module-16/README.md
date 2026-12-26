@@ -1,6 +1,6 @@
 # Module 16 lab: separate key administration and data access
 
-**Educational draft.** Execute real Python policy checks against synthetic identities and key-version metadata. This is not cryptography: no key bytes, ciphertext, plaintext, encryption, decryption, IdP, KMS, HSM, TEE or attestation are implemented. Public fixture session labels stand in for identity infrastructure and must never become production credentials. All data is invented.
+**Educationally released under v4.2; independent assurance pending.** Execute real Python policy checks against synthetic identities and key-version metadata. This is not cryptography: no key bytes, ciphertext, plaintext, encryption, decryption, IdP, KMS, HSM, TEE or attestation are implemented. Public fixture session labels stand in for identity infrastructure and must never become production credentials. All data is invented.
 
 ## Environment and procedure
 

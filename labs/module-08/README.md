@@ -1,6 +1,6 @@
 # Module 08 local data lifecycle lab
 
-**Educational draft, synthetic data only.** Build and inspect an actual local SQLite ingestion/retrieval pipeline. This is a lexical toy, not a neural embedding model, access gateway, anonymization system or production erasure tool.
+**Educationally released under v4.2; synthetic data only.** Build and inspect an actual local SQLite ingestion/retrieval pipeline. This is a lexical toy, not a neural embedding model, access gateway, anonymization system or production erasure tool.
 
 ## Environment and execution
 

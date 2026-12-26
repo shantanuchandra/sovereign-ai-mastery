@@ -101,6 +101,16 @@ class DefenseTests(unittest.TestCase):
             self.assertEqual(assess(x)['decision'],'BLOCKED')
             x['boundary']['attempts'][name]=[{'destination':'external','transport':'offline-media','outcome':'denied'}]
             self.assertEqual(assess(x)['decision'],'BLOCKED')
+    def test_unknown_boundary_fields_create_gaps_without_hiding_conflicts(self):
+        x=fixture(); x['boundary']['undeclared_route']={'destination':'unreviewed'}
+        result=assess(x)
+        self.assertEqual(result['decision'],'UNVERIFIED')
+        self.assertIn('boundary:unknown-fields',result['gaps'])
+        x['boundary']['attempts']['diagnostics']=[{'destination':SITE,'transport':'network','outcome':'denied'}]
+        result=assess(x)
+        self.assertEqual(result['decision'],'BLOCKED')
+        self.assertIn('boundary:unknown-fields',result['gaps'])
+        self.assertIn('attempt_network:diagnostics',result['conflicts'])
     def test_missing_attempts_and_wrong_site(self):
         x=fixture(); del x['boundary']['attempts']['cache']
         self.assertEqual(assess(x)['decision'],'UNVERIFIED')

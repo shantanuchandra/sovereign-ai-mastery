@@ -1,6 +1,6 @@
 # Module 24: a bounded executive-defense rehearsal
 
-Educational draft, revised 18 December 2026. This is a local Python exercise with fictional BANK-A evidence. No real executive, customer, identity provider or enterprise approval is represented. Independent review remains outstanding.
+Educationally released under v4.2; revised 18 December 2026. This is a local Python exercise with fictional BANK-A evidence. No real executive, customer, identity provider or enterprise approval is represented. Independent review remains outstanding.
 
 ## Run
 
@@ -18,7 +18,7 @@ Interactive mode starts a real twenty-minute window and asks for one-line answer
 
 ## Inspect the result
 
-The v3 fixture fixes BANK-A-BUILDING-1 and pairs every placement with an attempted-route list. A denied external or network attempt is BLOCKED even with missing evidence. The retained [v1](observed-defense-run.json) and [v2](observed-defense-run-v2.json) observations are historical only; [v3](observed-defense-run-v3.json) records the corrected fixture. Run the current fixture afresh. The valid fixture is `DRAFT_REHEARSAL_ONLY`; mastery is always `NOT_ASSESSED`. Unknown/malformed/expired/build-mismatched claim data is UNVERIFIED. A declared external activation path is BLOCKED even when another artifact is missing. The gate covers all declared information routes, including extra named routes, operator, offline-update/media review and disconnected-network declarations. BANK-A disconnection cannot be relaxed by a caller flag. `observed` is caller-supplied and never authenticated by this script.
+The v3 fixture fixes BANK-A-BUILDING-1 and pairs every placement with an attempted-route list. A denied external or network attempt is BLOCKED even with missing evidence. The retained [v1](observed-defense-run.json) and [v2](observed-defense-run-v2.json) observations are historical only; [v3](observed-defense-run-v3.json) records the corrected fixture. Run the current fixture afresh. The valid fixture is `DRAFT_REHEARSAL_ONLY`; mastery is always `NOT_ASSESSED`. Unknown/malformed/expired/build-mismatched claim data is UNVERIFIED. Unexpected top-level boundary fields also create an evidence gap; known prohibited canonical routes still dominate, including when an extra field is present. A declared external activation path is BLOCKED even when another artifact is missing. The gate covers all declared information routes, including extra named routes, operator, offline-update/media review and disconnected-network declarations. BANK-A disconnection cannot be relaxed by a caller flag. `observed` is caller-supplied and never authenticated by this script.
 
 Twenty-eight tests cover role uniqueness, time-window failures without recording an answer, declared references, defensive copies, malformed dates/builds, all required external routes, unknowns and conflict precedence. Tests include a controlled clock for deterministic boundary checks; the retained demo uses the actual clock. They do not grade semantics. There is no automatic production-approval state, monetary investment approval or certification.
 
