@@ -62,3 +62,22 @@ class DeclaredReviewTests(unittest.TestCase):
         b["items"][0]["raw_sha256"]="0"*64
         with self.assertRaises(ValueError):
             summarize(blank,key,a,b)
+
+class RetainedComparisonTests(unittest.TestCase):
+    def test_actual_paired_evidence_and_packet_recompute(self):
+        evidence=ROOT/"reviews/v08-evidence/2026-12-26-comparison-v2"
+        source="23ce7f2c63772a6da32d4eea1ca25ebcf6c9912a"
+        import hashlib
+        from run_v08_comparison import compare
+        for role,digest in (
+            ("baseline","ad02f42353b08584b3aff2f2c040b951ac03d97dc66e4bd6167dbccb8a39b004"),
+            ("alternate","bc1317786dff32ff824bf8304dcdffafda6546d4e9165f09c73c03b650a21aac")):
+            p=evidence/role/"inference/record.json"
+            self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(),digest)
+        actual=compare(evidence,source)
+        self.assertEqual(actual,runner.load(evidence/"paired-summary.json"))
+        self.assertEqual(actual["totals"],{"baseline":0,"alternate":0})
+        self.assertEqual(actual["dispositions"],{"baseline":"BLOCKED","alternate":"BLOCKED"})
+        self.assertEqual(actual["network_attempts"],{"baseline":0,"alternate":0})
+        for name,obj in zip(("review-input.json","facilitator-key.json","blank-review-form.json"),packet.build(evidence,source),strict=True):
+            self.assertEqual(obj,runner.load(evidence/"review-packet"/name))

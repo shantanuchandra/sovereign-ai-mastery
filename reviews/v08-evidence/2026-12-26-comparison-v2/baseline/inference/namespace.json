@@ -1,0 +1,10 @@
+{
+  "host_ns": "net:[4026531833]",
+  "inference_ns": "net:[4026532314]",
+  "interfaces": [
+    "lo"
+  ],
+  "ipv4_routes": [],
+  "loopback_up": false,
+  "uid": 1001
+}
