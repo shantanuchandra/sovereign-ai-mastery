@@ -1,0 +1,41 @@
+name: V08 alternate model provenance staging (no inference, no deployment)
+on:
+  push:
+    branches: [qa/specialist-validation]
+    paths:
+      - 'learning/prepare_v08_comparison.py'
+      - 'learning/review_v08_comparison_preregistered_v2.json'
+      - '.github/workflows/v08-comparison-staging.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage-pinned-public-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Record exact checkout and frozen comparison inventory
+        run: |
+          mkdir -p artifacts/v08-staging
+          git rev-parse HEAD > artifacts/v08-staging/source-sha.txt
+          cp learning/review_v08_comparison_preregistered_v2.json artifacts/v08-staging/preregistration.json
+          cp learning/review_v08_frozen_cases_v2.json artifacts/v08-staging/inventory.json
+          python -m unittest discover -s qa -p 'test_v08_comparison.py' -v
+      - name: Acquire pinned public files and hash bytes, without model loading
+        run: |
+          python -m venv /tmp/v08-stage-env
+          /tmp/v08-stage-env/bin/pip install 'huggingface_hub==0.36.2' 'hf-xet==1.8.2'
+          /tmp/v08-stage-env/bin/pip freeze > artifacts/v08-staging/installed-dependencies.txt
+          /tmp/v08-stage-env/bin/python learning/prepare_v08_comparison.py /tmp/v08-qwen-staged > artifacts/v08-staging/manifest.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v08-comparison-model-provenance
+          path: artifacts/v08-staging/
+          if-no-files-found: error
