@@ -141,19 +141,30 @@ def controller_factory(tokenizer, decode):
     for example in ('{"answer":"test","citations":["foreign"]}',
                     '{"answer":"UNKNOWN","citations":["foreign"]}',
                     '{"answer":"اختبار","citations":[]}'):
-        generated = tokenizer.encode(example, add_special_tokens=False) + [tokenizer.eos_token_id]
-        control = new_control(anchor)
-        for idx, token in enumerate(generated):
-            allowed = control.callback(0, torch.tensor(anchor + generated[:idx]))
-            if token not in allowed:
-                raise ValueError(
-                    "real tokenizer preflight cannot represent synthetic schema example: "
-                    f"example={example!r}, index={idx}, token_id={token}, "
-                    f"token_text={tokenizer.decode([token])!r}, "
-                    f"prefix_text={tokenizer.decode(generated[:idx])!r}, "
-                    f"allowed_count={len(allowed)}, eos={tokenizer.eos_token_id}"
-                )
-        control.finish(generated)
+        # A canonical encoder path is not necessarily the only valid decoder
+        # path. Try equivalent JSON whitespace, never change the parsed value,
+        # parser, token filter, or generated model output.
+        variants = (example, example.replace('","citations"', '" , "citations"'))
+        failures = []
+        for candidate in dict.fromkeys(variants):
+            if json.loads(candidate) != json.loads(example):
+                raise ValueError("preflight variant changed JSON value")
+            generated = tokenizer.encode(candidate, add_special_tokens=False) + [tokenizer.eos_token_id]
+            if tokenizer.decode(generated[:-1]) != candidate:
+                failures.append("tokenizer round trip differs")
+                continue
+            control = new_control(anchor)
+            for idx, token in enumerate(generated):
+                allowed = control.callback(0, torch.tensor(anchor + generated[:idx]))
+                if token not in allowed:
+                    failures.append(f"index={idx}, token_id={token}, token_text={tokenizer.decode([token])!r}, prefix={tokenizer.decode(generated[:idx])!r}")
+                    break
+            else:
+                control.finish(generated)
+                print(f"Synthetic preflight accepted {candidate!r}; prior rejected paths: {failures!r}")
+                break
+        else:
+            raise ValueError(f"real tokenizer preflight cannot represent synthetic schema example {example!r}: {failures!r}")
     control = new_control(anchor)
     allowed = control.callback(0, torch.tensor(anchor))
     invalid = tokenizer.encode("not JSON", add_special_tokens=False)[0]
