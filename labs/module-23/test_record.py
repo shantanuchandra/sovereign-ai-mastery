@@ -75,6 +75,14 @@ class CurrentRecordValidatorTests(unittest.TestCase):
         self.record['requests'][4]['response']['candidate_text']='must not escape'
         with self.assertRaisesRegex(ValueError,'attempt denial'):check(self.record)
 
+class RetainedV3ActualRecordTests(unittest.TestCase):
+    def test_retained_v3_actual_record_digest_and_current_build(self):
+        import hashlib
+        raw=Path(__file__).with_name('observed-actual-http-run-v3.json').read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),'2a0c3d84dc693432cde305b944631beb9df81a1918a9dbc6b45bfba721da46c2')
+        self.assertTrue(check(json.loads(raw)))
+
+
 class RecordCLITests(unittest.TestCase):
     def setUp(self):
         self.script=Path(__file__).with_name('check_record.py').resolve()
