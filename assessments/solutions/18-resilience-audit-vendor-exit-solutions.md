@@ -8,7 +8,7 @@ Award 1 for availability population/window; 1 for recovery time target; 1 for re
 
 ## Q2. Complete state and current decisions (5 points)
 
-Award 2 for complete AI bundle examples including model/runtime, corpus/index/embedding and prompts; 1 for identity, keys and operational dependencies; 1 for current retirement/revocation overlay; 1 for restoring historical permissions potentially reviving prohibited access. Distinguish archive retention from active-serving eligibility and trusted current decision custody.
+Award 2 for complete AI bundle examples including model/runtime, corpus/index/embedding and prompts; 1 for identity, keys and operational dependencies including diagnostic copies, control-plane and cache state; 1 for current retirement/revocation overlay; 1 for restoring historical permissions potentially reviving prohibited access. Distinguish archive retention from active-serving eligibility and trusted current decision custody.
 
 ## Q3. Actual bounded observation (5 points)
 
@@ -24,9 +24,9 @@ Award 2 for PostgreSQL dump source-superuser code-execution warning and trusted 
 
 ## Q6. Root cause and decision (15 points)
 
-Award 3 for BLOCKED declared external recovery, revoked model and retired-content exposure distinct from UNVERIFIED operator/activation/production evidence; 3 for causes including obsolete permission restoration, count-only migration acceptance and score overriding hard constraints; 3 for containment and safe continuity (stop prohibited route/exposure, preserve minimized facts, use eligible manual/read-only procedure and reconcile pending actions); 3 for named operations/security/data/product/procurement/legal roles with a concrete date such as 30 November 2026; 3 for retesting actual trusted backups/current decisions, field/tenant/permission equality, eligible substitute behavior, complete paths and production/physical evidence.
+Award 3 for BLOCKED declared external recovery, revoked model and retired-content exposure distinct from UNVERIFIED operator/activation/cache-placement/production evidence (a denied diagnostic network attempt is separately BLOCKED); 3 for causes including obsolete permission restoration, count-only migration acceptance and score overriding hard constraints; 3 for containment and safe continuity (stop prohibited route/exposure, preserve minimized facts, use eligible manual/read-only procedure and reconcile pending actions); 3 for named operations/security/data/product/procurement/legal roles with a concrete date such as 30 November 2026; 3 for retesting actual trusted backups/current decisions, field/tenant/permission equality, eligible substitute behavior, complete paths and production/physical evidence.
 
-For Q6 require a named site and complete attempted-network inventory; both allowed and denied prohibited attempts block operation. Migration or substitution after failed recovery cannot earn control credit; require fresh eligible restoration and current checks.
+For Q6 require a named site and complete paired placement/attempted-network inventory. The current v2 teaching declaration requires 27 categories, including keys, diagnostics, control plane, cache, identity, indexes, tokenizer, runtime, policy and tool schemas; this is not exhaustive evidence for a real environment. Both allowed and denied prohibited attempts block operation even when other fields are missing or malformed. Unexpected fields without a known hard conflict stay UNVERIFIED. Keep v1 historical evidence separate from v2 coverage. Migration or substitution after failed recovery cannot earn control credit; require fresh eligible restoration and current checks.
 
 Matching checksums establish only equality to the chosen expected value. Passing the local lab strengthens narrow file restoration, current in-memory retirement, migration equality and declared-gate evidence. It cannot close production RTO/RPO, actual facility, rights, model quality or independent assurance gaps. The external path stays BLOCKED until removed or requirements legitimately changed; under this question the premises rule is unchanged. A high count-derived portability score cannot authorize it.
 

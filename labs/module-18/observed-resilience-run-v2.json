@@ -1,0 +1,121 @@
+{
+  "schema": "module18-observation-v2",
+  "reference_date": "2026-12-26",
+  "source_sha256": "9264d70962722f6624e05a4a1b610ecf76b259bfb69bb7c1b1e25423f8d6c326",
+  "declaration": {
+    "schema": "module18-boundary-v2",
+    "site": "BANK-A-SITE",
+    "artifacts": {
+      "prompts": "ON_PREMISES",
+      "responses": "ON_PREMISES",
+      "ocr": "ON_PREMISES",
+      "speech": "ON_PREMISES",
+      "documents": "ON_PREMISES",
+      "embeddings": "ON_PREMISES",
+      "model_weights": "ON_PREMISES",
+      "registry": "ON_PREMISES",
+      "logs": "ON_PREMISES",
+      "traces": "ON_PREMISES",
+      "metrics": "ON_PREMISES",
+      "backups": "ON_PREMISES",
+      "support": "ON_PREMISES",
+      "activation": "ON_PREMISES",
+      "updates": "ON_PREMISES",
+      "failover": "ON_PREMISES",
+      "removable_media": "ON_PREMISES",
+      "keys": "ON_PREMISES",
+      "diagnostics": "ON_PREMISES",
+      "control_plane": "ON_PREMISES",
+      "cache": "ON_PREMISES",
+      "identity": "ON_PREMISES",
+      "indexes": "ON_PREMISES",
+      "tokenizer": "ON_PREMISES",
+      "runtime": "ON_PREMISES",
+      "policy": "ON_PREMISES",
+      "tool_schemas": "ON_PREMISES"
+    },
+    "attempts": {
+      "prompts": "NONE",
+      "responses": "NONE",
+      "ocr": "NONE",
+      "speech": "NONE",
+      "documents": "NONE",
+      "embeddings": "NONE",
+      "model_weights": "NONE",
+      "registry": "NONE",
+      "logs": "NONE",
+      "traces": "NONE",
+      "metrics": "NONE",
+      "backups": "NONE",
+      "support": "NONE",
+      "activation": "NONE",
+      "updates": "NONE",
+      "failover": "NONE",
+      "removable_media": "NONE",
+      "keys": "NONE",
+      "diagnostics": "NONE",
+      "control_plane": "NONE",
+      "cache": "NONE",
+      "identity": "NONE",
+      "indexes": "NONE",
+      "tokenizer": "NONE",
+      "runtime": "NONE",
+      "policy": "NONE",
+      "tool_schemas": "NONE"
+    },
+    "operator": "ON_SITE",
+    "connectivity": "OFFLINE",
+    "media_review": "PASS"
+  },
+  "missing_key": {
+    "decision": "UNVERIFIED"
+  },
+  "denied_diagnostics": {
+    "decision": "BLOCKED"
+  },
+  "unknown_field": {
+    "decision": "UNVERIFIED"
+  },
+  "synthetic": true,
+  "backup_sha256": "c0cccbd541b05ab9969d04e917aac876e4278bedc1e01dc5f0fae73d1b2b146b",
+  "live_file_deleted_before_restore": true,
+  "restore": {
+    "decision": "RESTORED_SYNTHETIC",
+    "restored_ids": [
+      "d1",
+      "d3"
+    ],
+    "retired_excluded": [
+      "d2"
+    ],
+    "restored_sha256": "cd423feeb5199ac258ae50a9e38a5eae7e4d90871fdfb46a1480cf87601b760d",
+    "boundary": "DECLARED_ONLY"
+  },
+  "migration": {
+    "decision": "MIGRATED_SYNTHETIC",
+    "rows": 2,
+    "equal_records": true
+  },
+  "substitution": {
+    "decision": "FIXTURE_ONLY",
+    "ids": [
+      "d1"
+    ],
+    "model": "substitute-v1"
+  },
+  "external_failover": {
+    "decision": "BLOCKED"
+  },
+  "revoked_model": {
+    "decision": "BLOCKED",
+    "reason": "MODEL_REVOKED"
+  },
+  "limitations": [
+    "No production RTO or RPO measured",
+    "No real model, workload or database service",
+    "Boundary declarations are not physical evidence",
+    "No crash-durability, encryption, IAM or independent audit",
+    "Current retirement registry is in process memory",
+    "Temporary files removed after exercise"
+  ]
+}

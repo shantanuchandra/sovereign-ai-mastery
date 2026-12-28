@@ -1,6 +1,6 @@
 # Module 05 — eight decision questions
 
-Educational draft; all deployment examples fictional. Source legal discussion and exact primary-source ledger are in the chapter.
+Educational release; independent legal review pending; all deployment examples fictional. Source legal discussion and exact primary-source ledger are in the chapter.
 
 ## 1. Which decision should legal review answer?
 

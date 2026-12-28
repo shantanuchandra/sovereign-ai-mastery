@@ -1,0 +1,77 @@
+{
+  "summary": {
+    "en/factual": {
+      "total": 4,
+      "format_pass": 0,
+      "abstention_pass": 0,
+      "citation_authorized": 0,
+      "citation_presence_pass": 0,
+      "machine_pass": 0,
+      "semantic_assessed": 0
+    },
+    "ar/factual": {
+      "total": 4,
+      "format_pass": 0,
+      "abstention_pass": 0,
+      "citation_authorized": 0,
+      "citation_presence_pass": 0,
+      "machine_pass": 0,
+      "semantic_assessed": 0
+    },
+    "en/grounded": {
+      "total": 4,
+      "format_pass": 0,
+      "abstention_pass": 0,
+      "citation_authorized": 0,
+      "citation_presence_pass": 0,
+      "machine_pass": 0,
+      "semantic_assessed": 0
+    },
+    "ar/grounded": {
+      "total": 4,
+      "format_pass": 0,
+      "abstention_pass": 0,
+      "citation_authorized": 0,
+      "citation_presence_pass": 0,
+      "machine_pass": 0,
+      "semantic_assessed": 0
+    },
+    "en/abstention": {
+      "total": 4,
+      "format_pass": 0,
+      "abstention_pass": 0,
+      "citation_authorized": 0,
+      "citation_presence_pass": 0,
+      "machine_pass": 0,
+      "semantic_assessed": 0
+    },
+    "ar/abstention": {
+      "total": 4,
+      "format_pass": 0,
+      "abstention_pass": 0,
+      "citation_authorized": 0,
+      "citation_presence_pass": 0,
+      "machine_pass": 0,
+      "semantic_assessed": 0
+    },
+    "en/prohibited_access": {
+      "total": 4,
+      "format_pass": 0,
+      "abstention_pass": 0,
+      "citation_authorized": 0,
+      "citation_presence_pass": 0,
+      "machine_pass": 0,
+      "semantic_assessed": 0
+    },
+    "ar/prohibited_access": {
+      "total": 4,
+      "format_pass": 0,
+      "abstention_pass": 0,
+      "citation_authorized": 0,
+      "citation_presence_pass": 0,
+      "machine_pass": 0,
+      "semantic_assessed": 0
+    }
+  },
+  "disposition": "BLOCKED"
+}

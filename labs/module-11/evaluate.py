@@ -2,6 +2,9 @@
 import hashlib,json,unicodedata
 from pathlib import Path
 
+def known(value):
+    return isinstance(value,str) and bool(value.strip()) and value.strip().casefold() not in ("unknown", "tbd", "n/a", "unverified", "unspecified", "none", "pending")
+
 def normalize(text):
     return ' '.join(unicodedata.normalize('NFKC',text).casefold().split())
 
@@ -32,7 +35,7 @@ def decide(candidate):
         if not isinstance(route,dict):
             gaps.append(name+' route missing or invalid');continue
         site=route.get('site')
-        if not isinstance(site,str) or not site.strip() or site.strip().upper()=='UNKNOWN':
+        if not known(site):
             gaps.append(name+' site unknown')
         elif site!='BANK-A':blocked.append(name+' outside BANK-A')
         for key in ('network','remote_operator','attempted_egress'):
@@ -41,14 +44,14 @@ def decide(candidate):
             elif value:blocked.append(name+' '+key+' conflicts with rule')
 
     site=candidate.get('site')
-    if not isinstance(site,str) or not site.strip() or site.strip().upper()=='UNKNOWN':gaps.append('physical site unknown')
+    if not known(site):gaps.append('physical site unknown')
     elif site!='BANK-A':blocked.append('outside BANK-A')
     for key,forbidden in [('network',True),('remote_operator',True),('license_review',False)]:
         value=candidate.get(key)
         if type(value) is not bool:gaps.append(key+' missing or not boolean')
         elif value==forbidden:blocked.append(key+' conflicts with declared rule')
     if candidate.get('provenance') is not True:gaps.append('provenance review missing')
-    if not isinstance(candidate.get('build'),str) or not candidate['build'].strip() or candidate['build']!=candidate.get('evaluated_build'):gaps.append('evaluated build does not match candidate')
+    if not known(candidate.get('build')) or not known(candidate.get('evaluated_build')) or candidate['build']!=candidate.get('evaluated_build'):gaps.append('evaluated build does not match candidate')
     # Bind candidate evidence to the fixed eight-case teaching contract.
     # Unrelated malformed/missing rows cannot erase a known valid case failure.
     contract={row['id']:row for row in json.loads(Path(__file__).with_name('cases.json').read_text())}
@@ -74,11 +77,35 @@ def decide(candidate):
     return dict(status='BLOCKED' if blocked else 'UNVERIFIED' if gaps else 'REVIEW_REQUIRED',blocked=blocked,gaps=gaps,groups=groups,scope='Declared educational fixture; not observed physical or legal assurance')
 
 def verify_manifest(root,manifest):
-    root=Path(root).resolve();files=manifest.get('files')
+    """Check bytes and staged inventory, not signer authenticity or site placement."""
+    root=Path(root).resolve()
+    if not isinstance(manifest,dict):raise ValueError('manifest object required')
+    files=manifest.get('files')
     if not isinstance(files,dict) or not files:raise ValueError('nonempty manifest required')
+    # Model loaders can resolve unlisted optional files. Require a closed model
+    # directory, except the acquisition tool's non-loader .cache directory.
+    model_bundle='model' in manifest or 'revision' in manifest
+    if model_bundle:
+        if not known(manifest.get('model')) or not known(manifest.get('revision')):
+            raise ValueError('model and revision required')
+        if not root.is_dir():raise ValueError('model directory missing')
+        if any(not isinstance(name,str) or Path(name).name!=name or name in ('manifest.json','.cache') for name in files):
+            raise ValueError('model files must be top-level named artifacts')
+        inventory=set()
+        for entry in root.iterdir():
+            if entry.name=='.cache' and entry.is_dir() and not entry.is_symlink():continue
+            if entry.is_symlink() or not entry.is_file():raise ValueError('nonregular bundle entry: '+entry.name)
+            inventory.add(entry.name)
+        if inventory!=set(files)|{'manifest.json'}:
+            raise ValueError('missing or unlisted model bundle file')
+        if json.loads((root/'manifest.json').read_text())!=manifest:
+            raise ValueError('manifest on disk does not match supplied declaration')
     for name,digest in files.items():
-        if not isinstance(name,str) or Path(name).is_absolute() or '..' in Path(name).parts:raise ValueError('unsafe manifest path')
-        path=(root/name).resolve()
+        if not isinstance(name,str) or not name or Path(name).is_absolute() or '..' in Path(name).parts:raise ValueError('unsafe manifest path')
+        raw=root/name
+        if any(part.is_symlink() for part in (raw,*[p for p in raw.parents if p!=root and p.is_relative_to(root)])):
+            raise ValueError('symlink artifact: '+name)
+        path=raw.resolve()
         if not path.is_relative_to(root) or not path.is_file():raise ValueError('missing or escaped artifact: '+name)
         if not isinstance(digest,str) or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:raise ValueError('digest mismatch: '+name)
     return True

@@ -93,4 +93,36 @@ class EvaluationTests(unittest.TestCase):
         guard=NetworkGuard()
         with self.assertRaises(RuntimeError):guard.deny('example.invalid')
         with self.assertRaises(RuntimeError):guard.require_clean()
+    def test_placeholder_identity_not_evidence(self):
+        for value in ('UNKNOWN',' unknown ','TBD','N/A','Unverified','unspecified','none','pending'):
+            with self.subTest(value=value):
+                c=self.candidate();c.update(build=value,evaluated_build=value,site=value)
+                c['routes']['weights']['site']=value
+                self.assertEqual(decide(c)['status'],'UNVERIFIED')
+                c['routes']['telemetry']['attempted_egress']=True
+                self.assertEqual(decide(c)['status'],'BLOCKED')
+    def test_exact_staged_model_inventory(self):
+        with TemporaryDirectory() as d:
+            p=Path(d);(p/'a').write_text('safe')
+            m={'model':'fixture','revision':'v1','files':{'a':hashlib.sha256(b'safe').hexdigest()}}
+            (p/'manifest.json').write_text(json.dumps(m))
+            (p/'.cache').mkdir()
+            self.assertTrue(verify_manifest(p,m))
+            for name in ('adapter_config.json','chat_template.jinja','extra.safetensors'):
+                extra=p/name;extra.write_text('unlisted')
+                with self.assertRaises(ValueError):verify_manifest(p,m)
+                extra.unlink()
+            (p/'unlisted').mkdir()
+            with self.assertRaises(ValueError):verify_manifest(p,m)
+            (p/'unlisted').rmdir()
+            (p/'manifest.json').write_text('{}')
+            with self.assertRaises(ValueError):verify_manifest(p,m)
+            (p/'manifest.json').write_text(json.dumps(m))
+            (p/'a').unlink()
+            with self.assertRaises(ValueError):verify_manifest(p,m)
+    def test_manifest_rejects_internal_symlink(self):
+        with TemporaryDirectory() as d:
+            p=Path(d);(p/'actual').write_text('safe');(p/'a').symlink_to(p/'actual')
+            with self.assertRaises(ValueError):verify_manifest(p,{'files':{'a':hashlib.sha256(b'safe').hexdigest()}})
+
 if __name__=='__main__':unittest.main()

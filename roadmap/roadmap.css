@@ -305,3 +305,20 @@ select { padding: .35rem .45rem; min-height: 2rem; font: inherit; color: inherit
   .savings-table th, .savings-table td { padding: .42rem .32rem; font-size: .76rem; }
   .priority-guide { grid-template-columns: minmax(0, 1fr); }
 }
+/* Allow user text-spacing overrides without page-level horizontal scrolling. */
+.savings-table{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.filters{min-width:0;max-width:100%;flex-wrap:wrap}
+.filters select{min-width:0;max-width:100%}
+@media(max-width:420px){.filters select{width:100%}}
+
+/* Cross-browser/font reflow: all tables can scroll within named regions.
+   Permit header/footer brand and grid items to wrap when spacing increases. */
+.roadmap-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.roadmap-table-scroll .success-table{margin-block:.85rem 1rem}
+.chart-top,.chart-context,.filters{min-width:0;max-width:100%}
+@media(max-width:650px){
+  .mast .brand{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .mast-inner > *{min-width:0;max-width:100%}
+  .hero-grid,.scenario-grid,.decisions,.detail-grid{grid-template-columns:minmax(0,1fr)}
+  .wrap,.section-head,.band,.chart-top{overflow-wrap:anywhere}
+}

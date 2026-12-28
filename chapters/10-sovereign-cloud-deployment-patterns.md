@@ -197,7 +197,7 @@ All four sources inspected 9 December 2026. Formulae, fixture names, costs and n
 
 ## 14. Publish, practice and continue
 
-Read the [eight-question HTML carousel](../social/module-10/CAROUSEL.html), its [portrait PDF](../social/module-10/QUESTIONS.pdf) and [question-led post](../social/module-10/POST.md). HTML is the preferred accessible version; the exported PDF is untagged; reading order and manual assistive-technology behavior have not been verified. Source and editorial self-audits are in `reviews/module-10/`; independent review, manual assistive-technology and real infrastructure validation remain NOT COMPLETED.
+Read the [eight-question HTML carousel](../social/module-10/CAROUSEL.html), its [portrait PDF](../social/module-10/QUESTIONS.pdf) and [question-led post](../social/module-10/POST.md). HTML is the preferred accessible version; PDF/UA, full reading order and native assistive-technology behavior remain unverified. Source and editorial self-audits are in `reviews/module-10/`; independent review, manual assistive-technology and real infrastructure validation remain NOT COMPLETED.
 
 Use the [Architecture & Learning Studio](../learning/index.html) to vary placement, operators, connectivity and capacity. It is a deterministic teaching tool with browser-local state and explicit exports. Proposed paths are not discovered infrastructure. Existing question IDs, first-answer retention and scoring remain compatible; deployment guidance adds a candidate-build recovery/evidence duty.
 

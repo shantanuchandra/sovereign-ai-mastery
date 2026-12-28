@@ -68,6 +68,28 @@ class Controls(unittest.TestCase):
                         self.assertEqual(gate(policy)['state'],'BLOCKED')
                         self.assertEqual(self.call()[0]['reason'],'GATE_BLOCKED')
                         self.assertEqual(self.engine.calls,[])
+    def test_legacy_true_marker_dominates_malformed_attempt(self):
+        for key in ARTIFACTS:
+            for transport in (None,'offline-media','network'):
+                with self.subTest(key=key,transport=transport):
+                    policy=local_policy()
+                    row={'destination':SITE,'network':True}
+                    if transport is not None:row.update(transport=transport,outcome='denied')
+                    policy['attempts'][key]=[None,row]
+                    self.state.policy=policy
+                    decision=gate(policy)
+                    self.assertEqual(decision['state'],'BLOCKED')
+                    self.assertIn(f'attempt:{key}:1:network',decision['reasons'])
+                    result,status=self.call()
+                    self.assertEqual((result,status),({'status':'DENIED','reason':'GATE_BLOCKED'},409))
+                    self.assertEqual(self.engine.calls,[])
+    def test_legacy_false_marker_cannot_establish_complete_evidence(self):
+        policy=local_policy()
+        policy['attempts']['updates']=[{'destination':SITE,'transport':'offline-media','outcome':'succeeded','network':False}]
+        self.assertEqual(gate(policy)['state'],'UNKNOWN')
+        self.state.policy=policy
+        self.assertEqual(self.call()[0]['reason'],'GATE_UNKNOWN')
+        self.assertEqual(self.engine.calls,[])
     def test_named_site_cannot_be_rebound(self):
         plan=local_policy();plan['site']='OTHER';plan['operator']='OTHER'
         plan['paths']=dict.fromkeys(ARTIFACTS,'OTHER')

@@ -1,6 +1,6 @@
 # Module 18 carousel text equivalent
 
-Educational draft, 28 November 2026. Eight question-led 4:5 slides. Read alongside CAROUSEL.html; no independent/manual or production assurance is claimed. Module 04 is educationally released; independent review remains outstanding.
+Educational material under v4.2, originally authored 28 November 2026. Eight question-led 4:5 slides. Read alongside CAROUSEL.html; no independent/manual or production assurance is claimed. Module 04 is educationally released; independent review remains outstanding.
 
 ## 1. What must recovery preserve?
 
@@ -20,9 +20,9 @@ Source/scope: NIST SP 800-34 Rev. 1; checked 15 Dec 2026.
 
 ## 3. Where does emergency failover go?
 
-Fictional BANK-A-SITE requires every protected derivative on site and no network. Allowed or denied prohibited attempts block recovery, migration and substitution.
+Fictional BANK-A-SITE requires all derivatives, keys, diagnostics, control plane and caches on site. Any prohibited network attempt, even denied, blocks the operation.
 
-**Decision:** Keep hard eligibility gates ahead of speed or scores.
+**Decision:** Pair placements and attempts; put eligibility before speed.
 
 Source/scope: Course premises and air-gap scenario; no legal finding.
 
@@ -64,6 +64,6 @@ The lab restores a real local file, migrates synthetic rows and denies declared 
 
 **Decision:** Assign owners, evidence expiry and dated retests.
 
-Source/scope: Educational draft; independent/manual review pending.
+Source/scope: Educational material; independent/manual review pending.
 
-Sources: NIST SP 800-34 Rev. 1 Appendix G and section 3; NIST SP 800-53 Rev. 5 CP-10; PostgreSQL 18 pg_dump Description and Warning. Full original URLs, short exact extracts and verification date are retained in the chapter. HTML is preferred. export_pdf.py produces an untagged eight-page 8×10-inch PDF after publication preparation. test_rendered_carousel.py uses temporary output and does not build the shared website.
+Sources: NIST SP 800-34 Rev. 1 Appendix G and section 3; NIST SP 800-53 Rev. 5 CP-10; PostgreSQL 18 pg_dump Description and Warning. Full original URLs, short exact extracts and verification date are retained in the chapter. HTML is preferred. export_pdf.py requests a tagged eight-page 8×10-inch PDF; generated tags do not establish PDF/UA, complete reading order or assistive-technology conformance. test_rendered_carousel.py uses temporary output and does not build the shared website.

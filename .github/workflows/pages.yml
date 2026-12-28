@@ -130,6 +130,7 @@ jobs:
       - name: Verify hourly study plan and Module 05 output contract
         run: |
           python -m unittest discover -s qa -p 'test_module05_learning_contract.py' -v
+          python -m unittest discover -s qa -p 'test_v03_legal_source_contract.py' -v
           python learning/tests/test_rendered_study_plan.py
           python social/module-05/test_rendered_carousel.py
           python social/module-05/export_pdf.py

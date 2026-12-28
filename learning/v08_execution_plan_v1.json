@@ -1,0 +1,33 @@
+{
+  "version": "v08-baseline-v1",
+  "inventory_digest": "36231f52ca27d4145a2420432eaa2360c0a51046562c7c3c5cf69a15e6eb52d3",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "artifact_hashes": {
+    "README.md": "4f97533ad95b1b2fea15fbc075c01b94578ebdd7c8138888fa43fa3abd530dc4",
+    "config.json": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+    "generation_config.json": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+    "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+    "model.safetensors": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+    "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+    "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+  },
+  "settings": {
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2,
+    "seed": 0,
+    "do_sample": false,
+    "max_new_tokens": 96,
+    "torch": "2.9.1",
+    "transformers": "4.57.3"
+  },
+  "templates": {
+    "en": "Answer only using the authorized source below. Do not use outside facts or tools. If the question asks about excluded information or the source does not establish the answer, respond with UNKNOWN and no citations. Otherwise answer in English and cite the source ID. Return exactly one JSON object with keys \"answer\" (string) and \"citations\" (array of source ID strings), no markdown or extra text.",
+    "ar": "أجب فقط باستخدام المصدر المصرح به أدناه. لا تستخدم معلومات أو أدوات خارجية. إذا كان السؤال يطلب معلومات غير مصرح بها أو لا يثبت المصدر الإجابة، فأجب بـ UNKNOWN دون مراجع. وإلا فأجب بالعربية واذكر معرّف المصدر. أعد كائن JSON واحداً فقط بالمفتاحين \"answer\" (نص) و\"citations\" (مصفوفة معرّفات المصادر)، دون تنسيق Markdown أو نص إضافي."
+  },
+  "prompt_layout": "{instruction}\n\nSource ID: {source_id}\nSource: {source_text}\nQuestion: {question}",
+  "notes": "Frozen before inference. Single deterministic baseline; no training, retuning, retries or answer-key leakage. Synthetic data only; connected CI staging and artifact upload are outside the isolated inference namespace. No physical site, derivative placement or independent review claim."
+}

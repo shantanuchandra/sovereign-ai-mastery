@@ -1,6 +1,6 @@
 # Module 12 lab: authorize evidence before generation
 
-**Educational draft, 28 November 2026. Independent assurance pending.** Only fictional policy text and synthetic identities are used. Two exercises have separate evidence: standard-library vector retrieval with an extractive baseline, and a real local small-model generation. The baseline is not an LLM. The actual generation is not a quality benchmark or production authorization.
+**Educationally released under v4.2; originally authored 28 November 2026. Independent assurance pending.** Only fictional policy text and synthetic identities are used. Two exercises have separate evidence: standard-library vector retrieval with an extractive baseline, and a real local small-model generation. The baseline is not an LLM. The actual generation is not a quality benchmark or production authorization.
 
 ## Outcome and prerequisites
 

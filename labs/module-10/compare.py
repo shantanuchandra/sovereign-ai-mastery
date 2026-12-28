@@ -14,6 +14,9 @@ def text(value,name):
         raise ValueError(name+' must be a nonempty string of at most 200 characters')
     return value
 
+def known(value):
+    return isinstance(value,str) and bool(value.strip()) and value.strip().casefold() not in ("unknown", "tbd", "n/a", "unverified", "unspecified", "none", "pending")
+
 def number(value,name,maximum=1_000_000_000):
     if type(value) not in (int,float) or not 0<=value<=maximum:
         raise ValueError(name+' must be finite and within the declared nonnegative range')
@@ -47,7 +50,7 @@ def assess(policy,candidate):
     if not isinstance(policy,dict) or not isinstance(candidate,dict):raise ValueError('objects required')
     if policy.get('scope') not in ('premises','country'):raise ValueError('scope must be premises or country')
     if policy.get('failure_scope') not in ('host','site'):raise ValueError('failure scope must be host or site')
-    if 'UNKNOWN' in place(policy):raise ValueError('policy must name its actual declared site and country')
+    if not all(known(part) for part in place(policy)):raise ValueError('policy must name its actual declared site and country')
     flag(policy.get('airgap'),'airgap')
     allowed=policy.get('allowed_operators')
     if not isinstance(allowed,list) or not allowed or any(x not in OPERATORS for x in allowed):
@@ -59,9 +62,9 @@ def assess(policy,candidate):
     def preflight(item,label):
         if not isinstance(item,dict):return
         country=item.get('country');site=item.get('site')
-        if isinstance(country,str) and country.strip() and country!='UNKNOWN' and country!=policy['country']:
+        if known(country) and country!=policy['country']:
             adverse.append(label+': outside allowed country')
-        if policy['scope']=='premises' and isinstance(site,str) and site.strip() and site!='UNKNOWN' and site!=policy['site']:
+        if policy['scope']=='premises' and known(site) and site!=policy['site']:
             adverse.append(label+': outside physical premises')
     declared=candidate.get('routes')
     if isinstance(declared,list) and len(declared)<=200:
@@ -85,12 +88,12 @@ def assess(policy,candidate):
         if isinstance(events,list) and len(events)<=200:
             for event in events:preflight(event,'recovery event')
         failed=recovery.get('failed_domain');target=recovery.get('target_domain')
-        if isinstance(failed,str) and failed.strip() and failed!='UNKNOWN' and failed==target:
+        if known(failed) and failed==target:
             adverse.append('recovery shares declared failed domain')
         if isinstance(events,list) and len(events)==3:
             if all(isinstance(e,dict) for e in events):
                 fail_site=events[1].get('site');restore_site=events[2].get('site')
-                if policy['failure_scope']=='site' and isinstance(fail_site,str) and fail_site.strip() and fail_site!='UNKNOWN' and fail_site==restore_site:
+                if policy['failure_scope']=='site' and known(fail_site) and fail_site==restore_site:
                     adverse.append('site-loss recovery remains at failed site')
             try:
                 timing=_timing(events)
@@ -124,9 +127,9 @@ def _assess_candidate(policy,candidate,allowed):
     conflicts=[];gaps=[];seen=set()
     def check_location(item,label):
         site,country=place(item)
-        if country=='UNKNOWN':gaps.append(label+': country unknown')
+        if not known(country):gaps.append(label+': country unknown')
         elif country!=policy['country']:conflicts.append(label+': outside allowed country')
-        if site=='UNKNOWN':gaps.append(label+': site unknown')
+        if not known(site):gaps.append(label+': site unknown')
         elif policy['scope']=='premises' and site!=policy['site']:
             conflicts.append(label+': outside physical premises')
     for route in routes:
@@ -162,14 +165,16 @@ def _assess_candidate(policy,candidate,allowed):
             gaps.append(purpose+': route and recovery event locations disagree')
     failed=text(recovery.get('failed_domain'),'failed_domain')
     target=text(recovery.get('target_domain'),'target_domain')
-    if 'UNKNOWN' in (failed,target):gaps.append('failure domain unknown')
-    if failed==target and failed!='UNKNOWN':conflicts.append('recovery shares declared failed domain')
-    if policy['failure_scope']=='site' and recovery['events'][1]['site']!='UNKNOWN' and recovery['events'][1]['site']==recovery['events'][2]['site']:
+    if not all(known(x) for x in (failed,target)):gaps.append('failure domain unknown')
+    if failed==target and known(failed):conflicts.append('recovery shares declared failed domain')
+    if policy['failure_scope']=='site' and known(recovery['events'][1]['site']) and recovery['events'][1]['site']==recovery['events'][2]['site']:
         conflicts.append('site-loss recovery remains at failed site')
     for key in ('rto_minutes','rpo_minutes'):
         if result[key]>policy[key]:conflicts.append(key+': simulated result exceeds objective')
     if not candidate['dependency_inventory_complete']:gaps.append('dependency inventory incomplete')
     if candidate['evidence_kind']=='assumed':gaps.append('recovery and controls remain assumed')
+    for key in ('id','pattern','build','observed_build'):
+        if not known(candidate[key]):gaps.append(key+': unknown declaration')
     if candidate['observed_build']!=candidate['build']:gaps.append('evidence refers to a different build')
     status='BLOCKED' if conflicts else 'UNVERIFIED' if gaps else 'REVIEW_REQUIRED'
     return {'id':ident,'status':status,'conflicts':conflicts,'gaps':gaps,'recovery':result,

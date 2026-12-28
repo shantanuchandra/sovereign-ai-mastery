@@ -1,0 +1,59 @@
+name: V08 paired bilingual synthetic comparison (no deployment)
+on:
+  push:
+    branches: [qa/specialist-validation]
+    paths:
+      - 'learning/run_v08_comparison.py'
+      - 'learning/review_v08_comparison_plan_*_v2.json'
+      - 'learning/review_v08_comparison_provenance_v2.json'
+      - '.github/workflows/v08-comparison-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired-inference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify exact preregistration and frozen plans
+        run: |
+          python -m unittest discover -s qa -p test_v08_comparison.py -v
+          python learning/run_v08_comparison.py validate-plans
+          mkdir -p artifacts/v08-comparison/{baseline,alternate}
+          git rev-parse HEAD > artifacts/v08-comparison/source-sha.txt
+          cp learning/review_v08_*_v2.json artifacts/v08-comparison/
+      - name: Connected public artifact staging only
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: |
+          python -m venv /tmp/v08-comparison-env
+          /tmp/v08-comparison-env/bin/pip install 'torch==2.9.1' --index-url https://download.pytorch.org/whl/cpu
+          /tmp/v08-comparison-env/bin/pip install 'transformers==4.57.3' 'huggingface_hub==0.36.2' 'hf-xet==1.8.2'
+          /tmp/v08-comparison-env/bin/pip freeze > artifacts/v08-comparison/installed-dependencies.txt
+          /tmp/v08-comparison-env/bin/python labs/module-11/prepare.py /tmp/v08-baseline > artifacts/v08-comparison/baseline/acquisition.json
+          /tmp/v08-comparison-env/bin/python learning/prepare_v08_comparison.py /tmp/v08-alternate > artifacts/v08-comparison/alternate/acquisition.json
+      - name: Execute both models, each in fresh isolated unprivileged namespace
+        run: |
+          set -euo pipefail
+          source_sha="$(git rev-parse HEAD)"
+          host_ns="$(readlink /proc/self/ns/net)"
+          for role in baseline alternate; do
+            sudo unshare --net --fork -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              env -i HOME="$HOME" PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+              /tmp/v08-comparison-env/bin/python learning/run_v08_comparison.py run "$role" "/tmp/v08-$role" "artifacts/v08-comparison/$role/inference" \
+              --source-sha "$source_sha" --host-ns "$host_ns"
+          done
+      - name: Recompute paired checks from raw outputs and journals
+        run: |
+          python learning/run_v08_comparison.py compare artifacts/v08-comparison --source-sha "$(git rev-parse HEAD)" > artifacts/v08-comparison/paired-summary.json
+          cat artifacts/v08-comparison/paired-summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v08-paired-synthetic-runtime
+          path: artifacts/v08-comparison/
+          if-no-files-found: error

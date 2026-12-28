@@ -1,5 +1,6 @@
 """Bounded experiment contracts and consistency checks; no model dependency."""
 import hashlib
+import importlib.util
 import json
 import math
 import statistics
@@ -29,10 +30,10 @@ def verify_manifest(root, manifest):
     files = manifest.get('files')
     if not isinstance(files, dict) or set(files) != set(FILES):
         raise ValueError('unexpected artifact inventory')
-    for name, expected in files.items():
-        path = (root / name).resolve()
-        if not path.is_relative_to(root) or not path.is_file() or digest(path) != expected:
-            raise ValueError('missing, escaped or changed artifact: ' + name)
+    # Use the same closed-inventory verification as other real local model labs.
+    spec=importlib.util.spec_from_file_location('module11_inventory',Path(__file__).resolve().parents[1]/'module-11'/'evaluate.py')
+    verifier=importlib.util.module_from_spec(spec);spec.loader.exec_module(verifier)
+    verifier.verify_manifest(root,manifest)
     return files
 
 

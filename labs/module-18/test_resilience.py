@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from resilience import ARTIFACTS, Exercise, boundary, declaration, demo, encode, fixture, digest
+from resilience import ARTIFACTS, BOUNDARY_SCHEMA, Exercise, boundary, declaration, demo, encode, fixture, digest
 
 class RecoveryTests(unittest.TestCase):
     def setUp(self):
@@ -130,9 +130,41 @@ class RecoveryTests(unittest.TestCase):
         d=declaration(); d['attempts']['backups']='DENIED'
         self.assertEqual(self.e.migrate(d)['decision'],'BLOCKED')
         self.assertEqual(destination.read_bytes(),before)
+    def test_all_inventory_entries_required_in_both_maps(self):
+        for category in ARTIFACTS:
+            for field in ('artifacts','attempts'):
+                with self.subTest(category=category,field=field):
+                    d=declaration(); del d[field][category]
+                    self.e.recover(declaration())
+                    before=self.e.live.read_bytes()
+                    self.assertEqual(self.e.migrate(d)['decision'],'UNVERIFIED')
+                    self.assertEqual(self.e.substitute('a',decl=d)['decision'],'UNVERIFIED')
+                    self.assertEqual(self.e.recover(d)['decision'],'UNVERIFIED')
+                    self.assertEqual(self.e.live.read_bytes(),before)
+    def test_boundary_schema_and_unknown_fields(self):
+        for update in ({'schema':'module18-boundary-v1'},{'schema':None},{'unexpected':'UNKNOWN'},{'keys':'ON_PREMISES'}):
+            d=declaration(); d.update(update)
+            self.assertEqual(boundary(d),'UNVERIFIED')
+        d=declaration(); del d['schema']; self.assertEqual(boundary(d),'UNVERIFIED')
+        d=declaration(); d['keys']='EXTERNAL'; self.assertEqual(boundary(d),'BLOCKED')
+        d=declaration(); d['unexpected']='UNKNOWN'; d['attempts']['diagnostics']='DENIED'
+        self.assertEqual(boundary(d),'BLOCKED')
+    def test_expanded_categories_are_explicit(self):
+        required={'keys','diagnostics','control_plane','cache','identity','indexes','tokenizer','runtime','policy','tool_schemas'}
+        self.assertTrue(required.issubset(ARTIFACTS))
+        self.assertEqual(len(ARTIFACTS),27)
+        self.assertEqual(declaration()['schema'],BOUNDARY_SCHEMA)
+    def test_legacy_observation_retained_unchanged(self):
+        path=Path(__file__).with_name('observed-resilience-run.json')
+        self.assertEqual(digest(path.read_bytes()),'cc91e7cf61f267cbafde86477521c096529407fa9261adbe05b19bac46f763f7')
+        self.assertEqual(json.loads(path.read_bytes())['schema'],'module18-observation-v1')
     def test_observation(self):
         o=demo(); self.assertEqual(o['substitution']['ids'],['d1']); self.assertEqual(o['external_failover']['decision'],'BLOCKED')
         self.assertTrue(o['live_file_deleted_before_restore']); self.assertTrue(o['migration']['equal_records'])
-        self.assertEqual(o,json.loads(Path(__file__).with_name('observed-resilience-run.json').read_text()))
+        self.assertEqual(o['declaration'],declaration())
+        self.assertEqual(o['missing_key']['decision'],'UNVERIFIED')
+        self.assertEqual(o['denied_diagnostics']['decision'],'BLOCKED')
+        self.assertEqual(o['unknown_field']['decision'],'UNVERIFIED')
+        self.assertEqual(o,json.loads(Path(__file__).with_name('observed-resilience-run-v2.json').read_text()))
 
 if __name__=='__main__': unittest.main()

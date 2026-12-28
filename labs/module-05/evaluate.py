@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Validate fictional evidence records; never determine legal applicability."""
 import json
+from datetime import date
 from pathlib import Path
 import sys
 
 FLOW_KINDS = frozenset(('source', 'preprocess', 'inference', 'retrieval', 'output',
                         'telemetry', 'backup', 'support', 'activation_update'))
 REVIEWS = ('legal_review', 'transfer_review', 'contract_review', 'licence_review')
-UNKNOWN = {'', 'UNKNOWN', 'UNVERIFIED'}
+UNKNOWN = {'', 'UNKNOWN', 'UNVERIFIED', 'PENDING', 'MISSING', 'TBD', 'N/A', 'NONE', 'NULL', 'NOT REVIEWED'}
 
 
 def text(obj, key):
@@ -17,10 +18,21 @@ def text(obj, key):
     return value.strip()
 
 
+def unknown(value):
+    return not isinstance(value, str) or value.strip().upper() in UNKNOWN
+
+
 def record_complete(record, fields):
-    return isinstance(record, dict) and all(
-        isinstance(record.get(f), str) and record[f].strip() not in UNKNOWN
-        for f in fields)
+    if not isinstance(record, dict) or any(unknown(record.get(f)) for f in fields):
+        return False
+    if 'date' in fields:
+        raw = record['date'].strip()
+        try:
+            if date.fromisoformat(raw).isoformat() != raw:
+                return False
+        except ValueError:
+            return False
+    return True
 
 
 def evaluate_case(case):
@@ -33,7 +45,7 @@ def evaluate_case(case):
     if boundary not in {'country', 'premises', 'airgap'}:
         raise ValueError('Unknown boundary')
     country, site = text(case, 'country'), text(case, 'site')
-    if country in UNKNOWN or (boundary != 'country' and site in UNKNOWN):
+    if unknown(country) or (boundary != 'country' and unknown(site)):
         raise ValueError('Specify the required boundary before evaluating routes')
     flows = case.get('flows')
     if not isinstance(flows, list):
@@ -60,12 +72,12 @@ def evaluate_case(case):
         network = flow.get('network')
         if not isinstance(network, bool):
             raise ValueError('network must be a JSON boolean')
-        if flow_country in UNKNOWN:
+        if unknown(flow_country):
             gaps.append(kind + ': destination country unknown')
         elif flow_country != country:
             failures.append(kind + ': outside required country')
         if boundary in {'premises', 'airgap'}:
-            if flow_site in UNKNOWN:
+            if unknown(flow_site):
                 gaps.append(kind + ': physical site unknown')
             elif flow_site != site:
                 failures.append(kind + ': outside named physical premises')

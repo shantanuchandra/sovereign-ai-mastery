@@ -168,8 +168,10 @@ byId('download-json').addEventListener('click',()=>{
   });
   download(JSON.stringify({version:VERSION,notice:'Course-authored provisional architecture. Not verified compliance.',blueprint:current,review:{challenges,reflection}},null,2),'sovereignty-architecture.json','application/json');
 });
-function closeContents(){document.querySelector('.rail').classList.remove('show');byId('toc-toggle').setAttribute('aria-expanded','false');byId('toc-toggle').focus();}
+function closeContents(restore=true){document.querySelector('.rail').classList.remove('show');byId('toc-toggle').setAttribute('aria-expanded','false');if(restore)byId('toc-toggle').focus();}
 byId('toc-toggle').addEventListener('click',()=>{const rail=document.querySelector('.rail');const opened=rail.classList.toggle('show');byId('toc-toggle').setAttribute('aria-expanded',String(opened));if(opened)byId('toc-close').focus();});
-byId('toc-close').addEventListener('click',closeContents);
+byId('toc-close').addEventListener('click',()=>closeContents());
+matchMedia('(max-width:850px)').addEventListener('change',()=>closeContents(false));
+document.addEventListener('focusin',e=>{const rail=document.querySelector('.rail');if(rail.classList.contains('show')&&!rail.contains(e.target)&&e.target!==byId('toc-toggle'))closeContents(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.rail').classList.contains('show'))closeContents();});
-document.querySelectorAll('.rail-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.rail').classList.remove('show');byId('toc-toggle').setAttribute('aria-expanded','false');}));
+document.querySelectorAll('.rail-nav a').forEach(a=>a.addEventListener('click',()=>{if(!document.querySelector('.rail').classList.contains('show'))return;closeContents(false);if(a.hash&&a.pathname===location.pathname){const target=document.getElementById(a.hash.slice(1));if(target){target.tabIndex=-1;target.focus();}}}));

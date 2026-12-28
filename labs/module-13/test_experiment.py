@@ -120,7 +120,17 @@ class ArtifactTests(unittest.TestCase):
             root=Path(tmp)
             for n in FILES:(root/n).write_text('synthetic artifact')
             m=dict(model=MODEL,revision=REVISION,files={n:digest(root/n) for n in FILES})
+            (root/'manifest.json').write_text(json.dumps(m))
             self.assertTrue(verify_manifest(root,m));(root/'config.json').write_text('modified')
+            with self.assertRaises(ValueError):verify_manifest(root,m)
+    def test_unlisted_model_file_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for n in FILES:(root/n).write_text('synthetic artifact')
+            m=dict(model=MODEL,revision=REVISION,files={n:digest(root/n) for n in FILES})
+            (root/'manifest.json').write_text(json.dumps(m))
+            self.assertTrue(verify_manifest(root,m))
+            (root/'adapter_config.json').write_text('{}')
             with self.assertRaises(ValueError):verify_manifest(root,m)
     def test_unknown_inventory_rejected(self):
         with self.assertRaises(ValueError):verify_manifest(HERE,dict(model=MODEL,revision=REVISION,files={'../x':'0'*64}))

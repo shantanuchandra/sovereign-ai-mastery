@@ -46,10 +46,33 @@ Audit has APPROVED, AUTHORIZED, COMPLETED and DENIED records. AUTHORIZED is inte
 
 ## Scenario comparison and PM scoring
 
-For BANK-A, prefer an eligible local workflow initially: narrow tools, local trusted IAM/reviewer service, no prohibited external logging or fallback, declared bounds and independently tested recovery. A bounded agent can change evidence-collection flexibility without widening authority. The second organization's expressly wider policy may permit a reviewed managed orchestrator, but still needs real permissions, terms, destinations and evidence; it cannot reuse BANK-A's result.
+For BANK-A, prefer an eligible local workflow initially: narrow tools, local trusted IAM/reviewer service, no prohibited external logging or fallback, declared bounds and independently tested recovery. A bounded agent changes process flexibility, not authority. The second organization's expressly wider policy permits assessment of domestic managed orchestration and reviewed remote support, not automatic acceptance. It cannot reuse BANK-A's result.
+
+| Interface | BANK-A | Second organization (conditional) |
+|---|---|---|
+| Read | Local tenant/resource check before context; minimize returned fields | Same trusted identity and downstream checks; approve exact managed data path |
+| Proposal | Local typed action proposal, no execution authority | Managed typed proposal may be eligible; never trust model output as authorization |
+| Approval | Eligible distinct local reviewer, canonical exact grant; expiry/revocation | Same grant and current reviewer checks; approved service/state placement and support |
+| Execution | Local narrow tool, current tenant/resource/version/policy recheck, single-use request/grant, audit before effect | Same independent downstream checks and observed denied actions; managed orchestration does not expand authority |
+| Recovery | Preserve original intent/UNKNOWN_OUTCOME, reconcile authoritative receipt before retry; local logs, restore, offline updates | Same correctness contract; reviewed domestic paths, supplier recovery and current identity/approval/audit evidence |
+
+The changed assumptions are the expressly approved domestic managed service and reviewed remote support in the second organization. They do not change BANK-A's premises restriction or independently establish law, real evidence, identity or recovery.
 
 Score the PM artifact 0–4 on each of scoped identity, exact authorization, approval lifecycle, durable audit/reconciliation and complete operating boundary, total 20. Require owners, adverse tests, observed/declared distinction and target retest. The suggested 15-point educational threshold requests review, never overrides hard exclusions. A strong answer recommends a bounded disposition and identifies what would change it rather than inventing completed approvals.
 
 ## Assessment scoring
 
-Total 40 points: Q1–Q4 four points each (16), Q5 six, Q6 eighteen (10 for root-cause analysis and 8 for the scenario extension). Award reasoning, testable evidence and bounded decisions, not product-name recall. The separate PM artifact rubric remains 20 points. Hard conflicts and unresolved high-impact failures prevent a go-live recommendation regardless of aggregate score.
+Total 40 points: Q1–Q4 four points each (16), Q5 six, Q6 eighteen (10 for root-cause analysis and 8 for the scenario extension). Award reasoning, testable evidence and bounded decisions, not product-name recall.
+
+| Item | Point-level allocation (accept supported equivalents) | Maximum |
+|---|---|---:|
+| Q1 | assistant/workflow/agent distinction (2); invoker-independent authorization and why orchestration does not authorize (2) | 4 |
+| Q2 | gateway audience distinction (1); read vs close (1); conversational content vs approval (1); current trusted downstream authorization/bound grant (1) | 4 |
+| Q3 | exact action/identity/resource/versions (2); eligible, authenticated, expiring reviewer grant (1); changed/revoked/spent state denial and fresh decision (1) | 4 |
+| Q4 | UNKNOWN_OUTCOME (1); original intent and authoritative reconciliation (1); no fresh retry without evidence (1); durable/idempotency limitations (1) | 4 |
+| Q5 | actual invocation inputs/ID and fulfillment scope (2); absence of human authorization/tenant and location proof (2); concrete runtime/evidence and unchanged boundary (2) | 6 |
+| Q6 RCA | before/after and separate external conflict (2); direct/systemic causes (2); containment/owners (2); dated adverse exact-build tests (2); bounded closure retaining remaining conflicts and unknowns (2) | 10 |
+| Q6 extension | read/proposal separation and trusted scope (2); exact bound approval and independent execution (2); unknown-outcome/recovery and lifecycle paths (2); explicitly changed assumptions with separate conditional designs, unchanged common controls (2) | 8 |
+| Total | Q6 components counted once | 40 |
+
+The separate PM artifact rubric remains 20 points. Use CONTROL_SPEC.md's 0–4 evidence scale (four requires independent target-environment verification; three requires bounded observation), not writing polish. Fifteen is a teaching review-request target, not approval. Hard conflicts, invented evidence and unresolved high-impact failures require correction regardless of aggregate score. A correct well-supported HOLD is not a scoring failure.

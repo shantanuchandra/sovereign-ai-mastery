@@ -21,16 +21,18 @@ class Module05LearningContract(unittest.TestCase):
             self.assertIn(f'## Q{i}.',key)
         self.assertIn('Total 40 points',key)
 
-    def test_disputed_transfer_edition_is_not_taught_as_current_law(self):
+    def test_transfer_editions_are_distinct_and_not_deployment_approval(self):
         chapter = (ROOT/'chapters/05-laws-regulation-jurisdiction.md').read_text()
         key = (ROOT/'assessments/solutions/05-laws-regulation-jurisdiction-solutions.md').read_text()
-        self.assertIn("Exact operative pinpoints are NOT RELIED ON", chapter)
-        self.assertIn("conflicting article structures", chapter)
-        self.assertIn("operative consolidated regulation, exact subsection and applicability", chapter)
-        self.assertNotIn("revocation in Article 6", chapter)
-        self.assertNotIn("the controller shall halt the transfer or disclosure", chapter)
-        self.assertNotIn("transfer regulation Arts. 4–7", key)
-        self.assertIn("operative article numbering, amendments and authoritative language remain counsel questions", key)
+        for marker in ("Decision 1840", "1 September 2024", "7 September 2023", "Article 23(2)",
+                       "August 2025", "22 December 2026", "Section 42 is not the derogation provision"):
+            self.assertIn(marker, chapter)
+        self.assertIn("qualified Saudi legal reviewer", chapter)
+        self.assertIn("not a deadline for all AI obligations", chapter)
+        self.assertIn("historical 2023 regulation uses different numbers", key)
+        self.assertIn("pending qualified interpretation", key)
+        self.assertNotIn("Exact operative pinpoints are NOT RELIED ON", chapter)
+        self.assertNotIn("February 2024 consolidated Data Protection Regulations", chapter)
         for name in ("CAROUSEL.html", "POST.md"):
             self.assertNotIn("\u2014", (ROOT/'social/module-05'/name).read_text())
 

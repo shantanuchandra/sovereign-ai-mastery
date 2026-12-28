@@ -59,6 +59,9 @@ def assess(bundle, historical=False):
     if not isinstance(paths, dict): paths = {}; gaps.append('paths')
     expected = 'on-site' if historical else SITE
     if not historical:
+        # Unrecognized top-level declarations cannot count as complete boundary evidence.
+        if set(boundary) - {'site', 'paths', 'attempts', 'operator', 'airgap', 'network', 'media_review', 'offline_update_review'}:
+            gaps.append('boundary:unknown-fields')
         site = boundary.get('site')
         if isinstance(site, str) and site not in (SITE, '', 'unknown'): conflicts.append('site')
         elif site != SITE: gaps.append('site')

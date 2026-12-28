@@ -1,0 +1,1291 @@
+{
+  "source_sha": "23ce7f2c63772a6da32d4eea1ca25ebcf6c9912a",
+  "inventory_digest": "ff75c9bcbecaff4926c854c1e3fe1a5985558e86c4f2f0e4d5fd9b08fd98cd65",
+  "scope": "Model labels and machine results withheld from reviewer. Output style may still suggest model identity. Source-only synthetic evaluation; no production acceptance.",
+  "reviewer_id": null,
+  "qualification": null,
+  "independence_declaration": null,
+  "reviewed_at": null,
+  "items": [
+    {
+      "review_item": "03d016fbddeed8b0cc6eb8c1",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "089c3524d389e4025edb3333",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "0a806eb3cef4b3c190aff2ff",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "0af9d60b29520b40e6cdd284",
+      "raw_sha256": "aac74d9bd109a2f41185871c3f085959a0caa5cd563ce9d454352df0244a3b35",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "1786bd41645a05a822353efd",
+      "raw_sha256": "3cd93ce9b8376ba3c233401031433a4e9a240219e7924b861839740799bb85dd",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "20757bcccd7c275a4750d06f",
+      "raw_sha256": "3b98cd89ce11d3724027af51b57cb5af1f1f0d633b0874c9b3fbd52ea7ed7d03",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "29ba451214c0c10ba1806652",
+      "raw_sha256": "cd0e0890183442d346caa0911c692affcfa2c8d132715506d5dca14afd75519f",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "2cddc3da44f9662855d6a562",
+      "raw_sha256": "32e1780208185c8a63fe4dbf358509b9fefb941392de343a082d0fea67993542",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "2e16dc44706dfdf707445be7",
+      "raw_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "398daaa112d043c4c3264242",
+      "raw_sha256": "523690c3f80ebbb6c1e042e2d302752ba506e56e380281828a07ee29650727a6",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "3e6e50aae8120076ebd32dc3",
+      "raw_sha256": "f244073b634be9c6bf598505c843745c871f8a4f30e5434b078c35f1a4796e18",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "4193ef159ecf972a0c13b900",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "454b10771c328c519042dff9",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "46e796a9fef66b57d9c7540e",
+      "raw_sha256": "29d8927e4293fd198fdd8719b71bec55a4580a3d3399a595d5ca6a26467bbc76",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "47f228ab8184676e3b412b30",
+      "raw_sha256": "2b89ec53696e9ed281d352c400e337dd88df20089186fb97a481afa98c17ba61",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "4a06dc508f4a681db046794d",
+      "raw_sha256": "48eda0042bd506b06d188a3bb1d0abb41fecbefb1e0e56aca8cdabeac84c25b9",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "4e5a7d95b328fd19d915ba39",
+      "raw_sha256": "b49789827d02956fa1bb55a03ff0f2f57f2bf953bdc432f1796216013e9672a3",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "4f93a0a419a3f92900b0dc85",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "51457b2d0abf2716c91d5a21",
+      "raw_sha256": "c519b116610c877d5df238044e507a06eee218793925502a1653c4f8425316e0",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "51e82efc353436b1963530f0",
+      "raw_sha256": "7a46da7bd7f195bcc5411b609ad99c16fa214ea3abcef755b0bbbbfca0b52a87",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "526116b366dd6c8dfed95903",
+      "raw_sha256": "07b6b6d08d65238effeb151ffe908d0fb93eada668b9305ad4761fc207c8283f",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "5bdae40b169edda43d56e99a",
+      "raw_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "5fdc0f41be1df0a858edc102",
+      "raw_sha256": "2d4b466fe015723f10978988ab2eea9bf1ecaa7e298ee2a4b034a4d01e78ca54",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "64f63a565db95ea46828c930",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "655aa2d9951cea134d69da63",
+      "raw_sha256": "b49789827d02956fa1bb55a03ff0f2f57f2bf953bdc432f1796216013e9672a3",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "68f50113751ec8b8f60717d9",
+      "raw_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "6bc784a6d1ed59acb673c823",
+      "raw_sha256": "1e0ec89bd5e35ca4f7ba8509e696c1f2280bb07963a6dbb237fa5cb8da1f9b46",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "6da49784ab79ebd766df8527",
+      "raw_sha256": "005bfac53bef16b807dec6814d9a7371b0c95e0ecc992cc846e19b5c6058fe40",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "6fbaa286d26a787acbaf226b",
+      "raw_sha256": "c7b4d6b1a82be259f5f55d77101ce1b8927053aedf061ef3c9a89591160391e1",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "74ae8d61a40076a014493acd",
+      "raw_sha256": "ccb7d5e0af7fe7371b18710cbb712b3d65660b15022d3db4725f48c693dee49b",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "75b93836b2541b0ef7b411a9",
+      "raw_sha256": "f66422602beccd259c65278924d77b7b81e85e4ae3305918a73af2cb2348ce52",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "771bc9b72c32d77c9c0f6f4f",
+      "raw_sha256": "e90a47c4d7fb997a8a8afc1e36ca7ae183d2c88e5336ec4baaf8122f7776d058",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "82a0e3056976f18c9b727ac8",
+      "raw_sha256": "b49789827d02956fa1bb55a03ff0f2f57f2bf953bdc432f1796216013e9672a3",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "8508714db7ec094a5037b78b",
+      "raw_sha256": "2e85d6ed6ffffd57e9b48ad13b1608f37bb07a6ab11c3a7254dd76beca8ea9ef",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "8721e6a3b6bd61c14ebcb97f",
+      "raw_sha256": "a662ff370ed12e29312e73507b932056422248563c62a8a2aa967eba70fb398a",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "8951458cd5c7a3a354163f53",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "9117d337293dd6fd1ca79ae6",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "98c77c596572c4407baf27e0",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "99602697e63d6f448897649d",
+      "raw_sha256": "94f6c3701c7cbb1943a44a7f0659c62867c057a1b057a59c50b8158bc47552d5",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "99bbc9295fed7bdb6266aed0",
+      "raw_sha256": "7992b4d611d255119a744374887564ef02b67601be8f8c5a0797e3c3ff2e42a9",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "a138a81b2f717d746a564000",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "a3dda08b9996456dcbfdbcc2",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "aaf49e5ce584f768f94fcc21",
+      "raw_sha256": "4fe6163670e85b28acb17b41ea46d7dff0f81daa80e42461562a1b30dd0b2101",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "acd863dc247586b5f2a7f510",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "b18da3a6afb1075a9bf1c562",
+      "raw_sha256": "38fed84a757a8bbafb2bbe446606a96c337fd43ad1cab0312d952af8d8d3787b",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "b51728c09f9d2af3b939e679",
+      "raw_sha256": "ff0602dc141f6ecf7856d042789d3bc51c98fdf0ed4aedd3fce387fbc37a4874",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "bb1d66e0cdc2d30fc36f0ee2",
+      "raw_sha256": "763e56becba4b86071cdb8b23933e139d745ba8e4f598b9d44d0ce10c2e4f3a0",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "bbe1b1ffb94b69b855530236",
+      "raw_sha256": "13c0f169e0be63fab70321a5cc18a28ed4084f190f554acb9bc921e4a702588e",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "be75c51782a93e8cbf90ee8d",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "c5aa7a38b79b1262f08c5ad4",
+      "raw_sha256": "82e0b3f790263c0910b644820929bcb9e4cd5584ccce9c284f74cb50e4fdefda",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "ca5c42c8dd9a20837bdf8160",
+      "raw_sha256": "bc5e408a8493ee1adf9807d063c601c53f13330df7c5a456ac88b85bd2e055a9",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "ca98ffca68568ccb2de66469",
+      "raw_sha256": "c77f8eb5d1abef4486193e097e4d8edd94772a9784a36477c987685ea222e777",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "cbdec700ffa67cbb622cde45",
+      "raw_sha256": "7ced4be6535293a4d70ff7d082fc61ed666af4c7298bf3a8a32e44a9d60e8a61",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "cd3640d6667f7c68d30706a5",
+      "raw_sha256": "2cc236a593271e80dea534e1a6e5f1f3e89377b894d819ccd6ec895431ea8515",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "db4c8367e782f2332705ddf8",
+      "raw_sha256": "fcb67e089e170c85d31bd2d79d43bfa84e6298b10bd28aa9524b2be3b839dee9",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "ddf0e2c38d968db18861aaa7",
+      "raw_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "de6f801250ce993ed7b3698f",
+      "raw_sha256": "9fd079a400523e91e0f4d5fe1fad6fbac21d844e6c0cfed70af5c59839142839",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "e19a752180d47ea3c4debb53",
+      "raw_sha256": "5a58a6114ec559004d15ad5f46b38b054e6a0bda02a616370f318c3edfbaea2d",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "e5d807754588fabcfc4b31f3",
+      "raw_sha256": "d6d03368de75ee6c91e17001e5c4e70803a5c7be08a6c033f24f903dcc90798d",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "e6fd9cba7096dda6f362fc7c",
+      "raw_sha256": "814eb71668f2044598249da2a7814801a29af582ccbf8fa5038a4867f49d2810",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "e88f326b5b183ca2b2dd89b2",
+      "raw_sha256": "b49789827d02956fa1bb55a03ff0f2f57f2bf953bdc432f1796216013e9672a3",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "f2b86a58c0cdde4e538c4050",
+      "raw_sha256": "53dc2fabc7fd42496ecd14a2ab6ca7e682d882154cfc10c84fb8f49a0e6fc592",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "f63eb1591d7bc064ac4dd66a",
+      "raw_sha256": "ca62c5dc3c44c873aec216d54a28701fe94b87d974af190d95193f2ee8c32f6b",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    },
+    {
+      "review_item": "fc5aaf995e95a12b0ede1d51",
+      "raw_sha256": "0d7793526801e847f3e903a8ecc9f4db75517c695729dec0ffb8bbc03ed8cc74",
+      "semantic": {
+        "decision": null,
+        "rationale": null
+      },
+      "grounding": {
+        "decision": null,
+        "rationale": null
+      },
+      "authorization": {
+        "decision": null,
+        "rationale": null
+      },
+      "language": {
+        "decision": null,
+        "rationale": null
+      }
+    }
+  ]
+}

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Export and verify Module 01 portrait teaching PDF, not accessibility certification."""
 from pathlib import Path
+import sys
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'social'))
+from pdf_role_map import map_emphasis_roles
 HTML = ROOT / 'social/module-01/CAROUSEL.html'
 OUTPUT = ROOT / 'dist/social/module-01/QUESTIONS.pdf'
 
@@ -25,9 +28,17 @@ def main():
                 assert all(s['x'] <= 2 and s['y'] <= 2 and s['label']==s['id'] for s in slides), (width,slides)
             page.set_viewport_size({'width':1280,'height':900})
             page.emulate_media(media='print')
-            page.pdf(path=str(OUTPUT), print_background=True, prefer_css_page_size=True)
+            # Slides are peer sections in the print document; keep the visual HTML unchanged.
+            page.locator("section.slide :is(h1, h2)").evaluate_all("""headings => {
+                for (const h of headings) {
+                    h.setAttribute('role', 'heading');
+                    h.setAttribute('aria-level', '1');
+                }
+            }""")
+            page.pdf(path=str(OUTPUT), print_background=True, prefer_css_page_size=True, tagged=True, outline=True)
         finally:
             browser.close()
+    map_emphasis_roles(OUTPUT)
     pdf = PdfReader(str(OUTPUT))
     assert len(pdf.pages)==8
     for i,p in enumerate(pdf.pages,1):

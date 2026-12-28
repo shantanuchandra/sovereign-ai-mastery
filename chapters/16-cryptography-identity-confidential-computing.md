@@ -201,6 +201,6 @@ Brief exact extracts checked 12 December 2026. Interpretation is course analysis
 
 ## 14. Website, social derivative and next steps
 
-Use the [lab](../labs/module-16/README.md), [custody review](../labs/module-16/CUSTODY_REVIEW.md), [eight-question carousel](../social/module-16/CAROUSEL.html), [portrait PDF](../social/module-16/QUESTIONS.pdf) and [post draft](../social/module-16/POST.md). HTML is primary; the PDF is untagged and its reading order and assistive-technology usability have not been independently verified. Same-author technical/editorial audits document tested behavior and remaining independent/manual review.
+Use the [lab](../labs/module-16/README.md), [custody review](../labs/module-16/CUSTODY_REVIEW.md), [eight-question carousel](../social/module-16/CAROUSEL.html), [portrait PDF](../social/module-16/QUESTIONS.pdf) and [post draft](../social/module-16/POST.md). HTML is primary; PDF/UA, reading order and assistive-technology usability have not been independently verified. Same-author technical/editorial audits document tested behavior and remaining independent/manual review.
 
 The [Architecture & Learning Studio](../learning/index.html) supplies deterministic teaching guidance. Add custody, identity and attestation evidence gaps to its exported architecture; a generated plan cannot prove actual protection or compliance. Next: Module 17 MLOps, LLMOps & Observability.
