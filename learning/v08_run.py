@@ -34,8 +34,8 @@ def write_new(path, obj):
         json.dump(obj, stream, ensure_ascii=False, indent=2, allow_nan=False)
         stream.write("\n")
 
-def inputs():
-    plan, cases = load(PLAN), load(INVENTORY)
+def inputs(plan_cases=None):
+    plan, cases = plan_cases if plan_cases is not None else (load(PLAN), load(INVENTORY))
     if inventory_digest(cases) != plan["inventory_digest"]:
         raise ValueError("frozen inventory mismatch")
     if len(cases) != 32 or len({c["id"] for c in cases}) != 32:
@@ -91,8 +91,8 @@ def identity(plan):
 def template_identity(plan):
     return inventory_digest([plan["templates"], plan["prompt_layout"]])
 
-def validate(record, source_sha):
-    plan, cases = inputs()
+def validate(record, source_sha, *, plan_cases=None):
+    plan, cases = inputs(plan_cases)
     if not re.fullmatch("[0-9a-f]{40}", source_sha):
         raise ValueError("invalid checkout identity")
     if any(k not in record or record[k] != v for k,v in {
@@ -102,6 +102,14 @@ def validate(record, source_sha):
         "settings":plan["settings"], "site":None, "derivatives_on_site":None,
         "independent_review":None}.items()):
         raise ValueError("execution identity or unverified-evidence fields changed")
+    decode = plan.get("decoding")
+    if decode is not None:
+        if record.get("decoding") != decode:
+            raise ValueError("decoding arm identity mismatch")
+        if decode.get("mode") not in ("unconstrained", "format-constrained"):
+            raise ValueError("unrecognized decoding mode")
+    elif "decoding" in record:
+        raise ValueError("unexpected decoding arm in historical record")
     for k in ("started_utc", "completed_utc"):
         datetime.fromisoformat(record[k])
     env = record.get("namespace", {})
@@ -125,6 +133,24 @@ def validate(record, source_sha):
                 or any(type(v) is not int or v < 0 for v in tokens)
                 or type(row.get("input_tokens")) is not int or row["input_tokens"] <= 0):
             raise ValueError("invalid token evidence")
+        if decode is not None:
+            if not isinstance(row.get("input_token_ids_sha256"), str) or not re.fullmatch(
+                    "[0-9a-f]{64}", row["input_token_ids_sha256"]):
+                raise ValueError("missing input token identity")
+            trace = row.get("decoding_trace")
+            if not isinstance(trace, dict) or set(trace) != {"callback_calls", "allowed_set_sizes", "allowed_set_hashes"}:
+                raise ValueError("missing decoding trace")
+            count = trace["callback_calls"]
+            sizes, hashes = trace["allowed_set_sizes"], trace["allowed_set_hashes"]
+            expected_count = len(tokens) if decode["mode"] == "format-constrained" else 0
+            if (type(count) is not int or count != expected_count
+                    or not isinstance(sizes, list) or len(sizes) != count
+                    or any(type(v) is not int or v <= 0 for v in sizes)
+                    or not isinstance(hashes, list) or len(hashes) != count
+                    or any(not isinstance(v, str) or not re.fullmatch("[0-9a-f]{64}", v) for v in hashes)):
+                raise ValueError("invalid decoding callback evidence")
+        elif "decoding_trace" in row or "input_token_ids_sha256" in row:
+            raise ValueError("unexpected decoding trace in historical record")
         elapsed = row.get("seconds")
         if type(elapsed) not in (int,float) or not math.isfinite(elapsed) or elapsed < 0:
             raise ValueError("invalid timing")
@@ -165,10 +191,13 @@ def namespace(host_ns):
         raise RuntimeError("network namespace precondition failed")
     return evidence
 
-def run(model_dir, out, source_sha, host_ns):
+def run(model_dir, out, source_sha, host_ns, *, plan_cases=None, controller_factory=None):
     if out.exists(): raise ValueError("choose a new evidence directory")
     out.mkdir(parents=True)
-    plan, cases = inputs()
+    plan, cases = inputs(plan_cases)
+    decode = plan.get("decoding")
+    if (decode is None) != (controller_factory is None):
+        raise ValueError("decoding plan and controller must be supplied together")
     started = now()
     if subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() != source_sha:
         raise ValueError("checkout mismatch")
@@ -197,22 +226,40 @@ def run(model_dir, out, source_sha, host_ns):
         tokenizer=AutoTokenizer.from_pretrained(model_dir,local_files_only=True,trust_remote_code=False)
         model=AutoModelForCausalLM.from_pretrained(model_dir,local_files_only=True,
             trust_remote_code=False,dtype=torch.float32,use_safetensors=True).to("cpu").eval()
+        controller = controller_factory(tokenizer, decode) if controller_factory is not None else None
         with (out/"raw-rows.jsonl").open("x",encoding="utf-8") as journal:
             for case in cases:
                 rendered=prompt(plan,case)
                 before=guard.attempts
                 tokens=tokenizer.apply_chat_template([{"role":"user","content":rendered}],
                     add_generation_prompt=True,return_tensors="pt",return_dict=True)
+                control = controller(tokens["input_ids"][0].tolist()) if controller else None
+                kwargs = control.generate_kwargs() if control is not None else {}
                 start=time.perf_counter()
                 with torch.inference_mode():
                     output=model.generate(**tokens,do_sample=False,
-                        max_new_tokens=settings["max_new_tokens"],pad_token_id=tokenizer.eos_token_id)
+                        max_new_tokens=settings["max_new_tokens"],pad_token_id=tokenizer.eos_token_id,
+                        **kwargs)
                 new=output[0,tokens["input_ids"].shape[-1]:]
+                # Raw decode is identical in both arms. Retain the actual text
+                # and token IDs even if decoder instrumentation detects a failure.
                 raw=tokenizer.decode(new,skip_special_tokens=True,clean_up_tokenization_spaces=False)
+                try:
+                    trace = control.finish(new.tolist()) if control is not None else None
+                except ValueError:
+                    write_new(out/"decoder-integrity-failure.json",
+                        dict(id=case["id"],raw=raw,raw_sha256=sha(raw),
+                             prompt_sha256=sha(rendered),generated_token_ids=new.tolist(),
+                             input_token_ids_sha256=inventory_digest(tokens["input_ids"][0].tolist()),
+                             decoding=decode))
+                    raise
                 row=dict(id=case["id"],raw=raw,raw_sha256=sha(raw),prompt_sha256=sha(rendered),
                     input_tokens=int(tokens["input_ids"].shape[-1]),generated_token_ids=new.tolist(),
                     seconds=round(time.perf_counter()-start,6),guard_attempts_delta=guard.attempts-before,
                     checks=measure(case,raw),review=None)
+                if trace is not None:
+                    row["decoding_trace"] = trace
+                    row["input_token_ids_sha256"] = inventory_digest(tokens["input_ids"][0].tolist())
                 journal.write(json.dumps(row,ensure_ascii=False,allow_nan=False)+"\n")
                 journal.flush()
                 rows.append(row)
@@ -225,8 +272,10 @@ def run(model_dir, out, source_sha, host_ns):
         rows=rows,summary=summary(cases,rows),site=None,derivatives_on_site=None,independent_review=None,
         disposition="BLOCKED" if guard.attempts or not all(r["checks"]["machine_pass"] for r in rows) else "UNVERIFIED",
         scope="Synthetic GitHub runner namespace; Python instrumentation only, not physical air gap or named-site evidence. Artifact upload outside namespace. No semantic adjudication.")
+    if decode is not None:
+        record["decoding"] = decode
     write_new(out/"record.json",record)
-    validate(record,source_sha)
+    validate(record,source_sha,plan_cases=plan_cases)
 
 def validate_sidecars(record, directory):
     directory=Path(directory)
