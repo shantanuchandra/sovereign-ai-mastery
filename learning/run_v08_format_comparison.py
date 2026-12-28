@@ -146,7 +146,13 @@ def controller_factory(tokenizer, decode):
         for idx, token in enumerate(generated):
             allowed = control.callback(0, torch.tensor(anchor + generated[:idx]))
             if token not in allowed:
-                raise ValueError("real tokenizer preflight cannot represent schema example")
+                raise ValueError(
+                    "real tokenizer preflight cannot represent synthetic schema example: "
+                    f"example={example!r}, index={idx}, token_id={token}, "
+                    f"token_text={tokenizer.decode([token])!r}, "
+                    f"prefix_text={tokenizer.decode(generated[:idx])!r}, "
+                    f"allowed_count={len(allowed)}, eos={tokenizer.eos_token_id}"
+                )
         control.finish(generated)
     control = new_control(anchor)
     allowed = control.callback(0, torch.tensor(anchor))
