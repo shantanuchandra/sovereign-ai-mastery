@@ -1,0 +1,9 @@
+# Exact ZIP and uncompressed member SHA-256. member paths are within ZIP;
+# they need not be separately committed.
+9e2f682776495a50325ba4a23d8750e87c539cf22a41d9045d787b8ecf30b856  v08-v4-diagnostic-18142292254.zip
+c6ae4a4f0a4506203b43fdc6a1d10a4091bd0fe4d94c47bb436272aeb314dc24  v08-v4-diagnostic-18142292254.zip#acquisition.json
+751c8e4bfb23eb82a0cd6eff827925e8b9b3bcb6d82f9ebf3ff3d28addc7aa87  v08-v4-diagnostic-18142292254.zip#installed-dependencies.txt
+91013cff79140a00a0869e8ba21ae6164ace5ae5f9e411d9ae271d0be6a68aa1  v08-v4-diagnostic-18142292254.zip#decoder-wheel-check.txt
+caf4b912448683e8078bff2d616ef6f9e4de1c5f9401f8c27a552588f836d0c7  v08-v4-diagnostic-18142292254.zip#probe/diagnostics.json
+68c2f0414d80b2432d87ac4cfc9f1baee074f8a6411a09bcdb0ceeb0a6b8e6a3  v08-v4-diagnostic-18142292254.zip#probe/namespace.json
+81e4aab6efb5a8e663d52af5b42b213e68711432c22b61105d7ba71facb33e66  v08-v4-diagnostic-18142292254.zip#source-sha.txt
