@@ -1,11 +1,13 @@
 """Local fixture checks only. Actual token filter preflight runs in isolated CI."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "learning"))
 import run_v08_format_comparison as fmt
@@ -19,6 +21,24 @@ class FakeTensor:
 
 
 class FormatControlTests(unittest.TestCase):
+    def test_parser_initial_config_matches_tokenizer_alphabet(self):
+        data = SimpleNamespace(tokenizer_alphabet='aا ب"')
+        config = Mock(side_effect=lambda **kw: SimpleNamespace(**kw))
+        parser = Mock()
+        result = fmt.make_schema_parser(data, parser, config)
+        config.assert_called_once_with(alphabet=data.tokenizer_alphabet)
+        args, kwargs = parser.call_args
+        self.assertEqual(args[0], fmt.GRAMMAR)
+        self.assertIsNot(args[0], fmt.GRAMMAR)
+        self.assertEqual(kwargs["config"].alphabet, data.tokenizer_alphabet)
+        self.assertIs(result, parser.return_value)
+
+    def test_preflight_eos_only_after_complete_json(self):
+        with self.assertRaisesRegex(ValueError, "EOS before complete JSON"):
+            fmt.require_no_early_eos([5, 7], 7, False)
+        fmt.require_no_early_eos([5], 7, False)
+        fmt.require_no_early_eos([5, 7], 7, True)
+
     def test_prefix_callback_and_no_repair(self):
         uncon = fmt.PrefixControl([5])
         self.assertEqual(uncon.generate_kwargs(), {})
@@ -153,6 +173,49 @@ class PairedFixtureTests(unittest.TestCase):
         record["disposition"]="UNVERIFIED"
         with self.assertRaises(ValueError):
             r.validate(record,self.sha,plan_cases=fmt.plan_for(fmt.ARMS[1],self.spec,self.cases))
+
+
+class RetainedFailureEvidenceTests(unittest.TestCase):
+    def test_original_failed_experiment_bytes_and_partial_outcome(self):
+        root = ROOT / "reviews/v08-evidence/2026-12-29-format-v3-preflight-failure"
+        source = "f84164b5fb7c8737eec9ba06868e67000c8bc4ee"
+        expected_hashes = {
+            "acquisition.json": "59a9f55e6d6ccaa63518786b3a45d2396db5fab37d1ca09ef634fe0f6cd49e63",
+            "decoder-wheel-check.txt": "91013cff79140a00a0869e8ba21ae6164ace5ae5f9e411d9ae271d0be6a68aa1",
+            "format-constrained/inference/counter.json": "879ef370febca99dd3160b5fa47b32b4d1d258f841c394c2c2fd0ec4589c42ce",
+            "format-constrained/inference/namespace.json": "3322f2ca3a5a7eb05b7fcaafd9b936f2cf7cc2748f27f11cb49bcfc7841478ae",
+            "installed-dependencies.txt": "5b14dcaeecbcec20ec42ce6ad61d49ee62d1109a101ea6095f90c4c731e4bc7a",
+            "inventory.json": "94f4262381aeddbadf3f8761572154c9dd378e818401ab23125db1350e715e8d",
+            "preregistration.json": "c11b696d1d0c47c1b0b201fa3091f84168f0cf1b6dad2802105500fea7f062d2",
+            "source-sha.txt": "23a7236e4276f7ccb919f4277c927c963508f91558986dad204c852000e18f9f",
+            "unconstrained/inference/counter.json": "9f36bb9826bf267033595e9eedfdbf750b679273fcdf8ec6b8a614153f5b3af2",
+            "unconstrained/inference/namespace.json": "863dea78d3373e637e5b37d97a980c3fa03f55ccdf5ee9399cce820b7a193e11",
+            "unconstrained/inference/raw-rows.jsonl": "91354571c671683bf4b1af72d4005cf9ad67932c612135489f8fc291622c3e3c",
+            "unconstrained/inference/record.json": "dd649740106089ddd298d7dfcefbf6dfe5589cf8f8ac4b535cf3f5a53d6487aa",
+        }
+        for member, digest in expected_hashes.items():
+            with self.subTest(member=member):
+                self.assertEqual(hashlib.sha256((root / member).read_bytes()).hexdigest(), digest)
+        self.assertEqual((root / "source-sha.txt").read_text().strip(), source)
+        spec, cases = fmt.validate_preregistration()
+        self.assertEqual(r.load(root / "inventory.json"), cases)
+        self.assertEqual(r.load(root / "preregistration.json"), spec)
+        a = root / "unconstrained/inference"
+        record = r.load(a / "record.json")
+        summary = r.validate(record, source, plan_cases=fmt.plan_for(fmt.ARMS[0], spec, cases))
+        r.validate_sidecars(record, a)
+        self.assertEqual(record["disposition"], "BLOCKED")
+        self.assertEqual(len(summary), 8)
+        self.assertTrue(all(row["total"] == 4 and row["format_pass"] == 0
+                            and row["machine_pass"] == 0 and row["semantic_assessed"] == 0
+                            for row in summary.values()))
+        b = root / "format-constrained/inference"
+        self.assertEqual(r.load(b / "counter.json"), {
+            "process_network_attempts": 0, "rows_completed": 0})
+        self.assertFalse((b / "record.json").exists())
+        self.assertFalse((b / "raw-rows.jsonl").exists())
+        with self.assertRaises(FileNotFoundError):
+            fmt.compare(root, source)
 
 
 if __name__ == "__main__":

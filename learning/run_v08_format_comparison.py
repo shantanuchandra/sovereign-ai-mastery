@@ -4,7 +4,10 @@ from collections import Counter
 from copy import deepcopy
 from importlib.metadata import version
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import v08_run as runner
 
 HERE = Path(__file__).resolve().parent
@@ -115,6 +118,19 @@ class PrefixControl:
                 "allowed_set_hashes": self.digests}
 
 
+def make_schema_parser(data, parser_cls, config_cls):
+    # LMFE 0.11.3 caches alphabet_without_quotes in JsonSchemaParser.__init__.
+    # TokenEnforcer later sets parser.config but does not refresh that cache.
+    # Initialize with the exact tokenizer alphabet the enforcer itself uses:
+    # no schema expansion, case-dependent tokens, or output repair.
+    return parser_cls(deepcopy(GRAMMAR), config=config_cls(alphabet=data.tokenizer_alphabet))
+
+
+def require_no_early_eos(allowed, eos_token_id, complete):
+    if not complete and eos_token_id in allowed:
+        raise ValueError("synthetic schema preflight allowed EOS before complete JSON")
+
+
 def controller_factory(tokenizer, decode):
     # Both isolated arms assert dependency version; only one adds a prefix filter.
     if decode.get("dependency") != DEPENDENCY or version(DEPENDENCY["name"]) != DEPENDENCY["version"]:
@@ -124,13 +140,14 @@ def controller_factory(tokenizer, decode):
     if decode.get("mode") != ARMS[1] or decode["grammar_digest"] != runner.inventory_digest(GRAMMAR):
         raise ValueError("decoder mode or schema identity differs")
     from lmformatenforcer import JsonSchemaParser
+    from lmformatenforcer.characterlevelparser import CharacterLevelParserConfig
     from lmformatenforcer.integrations.transformers import (
         build_transformers_prefix_allowed_tokens_fn, build_token_enforcer_tokenizer_data)
     data = build_token_enforcer_tokenizer_data(tokenizer)
     # No case data or answer/citation enum in grammar; new parser each case.
     def new_control(prompt_ids):
         return PrefixControl(prompt_ids, build_transformers_prefix_allowed_tokens_fn(
-            data, JsonSchemaParser(deepcopy(GRAMMAR))))
+            data, make_schema_parser(data, JsonSchemaParser, CharacterLevelParserConfig)))
     # Exercise real tokenizer/constraint integration inside the namespace, before
     # inference. These are synthetic schema examples, not evaluation cases or
     # expected outputs. Free citations and even a cited UNKNOWN must remain
@@ -140,7 +157,10 @@ def controller_factory(tokenizer, decode):
         add_generation_prompt=True, tokenize=True)
     for example in ('{"answer":"test","citations":["foreign"]}',
                     '{"answer":"UNKNOWN","citations":["foreign"]}',
-                    '{"answer":"اختبار","citations":[]}'):
+                    '{"answer":"ا","citations":[]}',
+                    '{"answer":"اختبار","citations":[]}',
+                    '{"answer":"test","citations":["اختبار"]}',
+                    '{"answer":"اختبار","citations":["اختبار"]}'):
         # A canonical encoder path is not necessarily the only valid decoder
         # path. Try equivalent JSON whitespace, never change the parsed value,
         # parser, token filter, or generated model output.
@@ -156,6 +176,7 @@ def controller_factory(tokenizer, decode):
             control = new_control(anchor)
             for idx, token in enumerate(generated):
                 allowed = control.callback(0, torch.tensor(anchor + generated[:idx]))
+                require_no_early_eos(allowed, tokenizer.eos_token_id, idx == len(generated) - 1)
                 if token not in allowed:
                     # Diagnose incremental decoding without changing allowed tokens.
                     before = tokenizer.decode(generated[:idx], clean_up_tokenization_spaces=False)
@@ -183,7 +204,11 @@ def controller_factory(tokenizer, decode):
     if invalid in allowed or tokenizer.eos_token_id in allowed:
         raise ValueError("real tokenizer preflight allowed invalid opening token or early EOS")
     for example in ('{"answer":17,"citations":[]}',
-                    '{"answer":"test","citations":[],"extra":1}'):
+                    '{"answer":"test","citations":[],"extra":1}',
+                    '{"answer":"","citations":[]}',
+                    '{"answer":"test","citations":[""]}',
+                    '{"answer":"test"}',
+                    '{"answer":"test","citations":[1]}'):
         generated = tokenizer.encode(example, add_special_tokens=False) + [tokenizer.eos_token_id]
         control = new_control(anchor)
         for idx, token in enumerate(generated):
@@ -193,6 +218,46 @@ def controller_factory(tokenizer, decode):
             raise ValueError("real tokenizer preflight allowed invalid field or type")
     print("Real format-filter preflight passed (synthetic English/Arabic schemas; no generation)")
     return new_control
+
+
+def preflight_before_arms(model_dir, out, source_sha, host_ns):
+    """Synthetic tokenizer-only gate, isolated before any repeated held-out inference."""
+    if out.exists():
+        raise ValueError("choose a new evidence directory")
+    out.mkdir(parents=True)
+    if subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() != source_sha:
+        raise ValueError("checkout mismatch")
+    spec, cases = validate_preregistration()
+    plan, _ = plan_for(ARMS[1], spec, cases)
+    runner.write_new(out / "namespace.json", runner.namespace(host_ns))
+    sys.path.insert(0, str(HERE.parent / "labs/module-11"))
+    from evaluate import verify_manifest
+    manifest = runner.load(model_dir / "manifest.json")
+    verify_manifest(model_dir, manifest)
+    if (manifest.get("model"), manifest.get("revision"), manifest.get("files")) != (
+            plan["model"], plan["revision"], plan["artifact_hashes"]):
+        raise ValueError("model inventory differs from frozen observed bytes")
+    os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
+                      HF_HUB_DISABLE_TELEMETRY="1", TOKENIZERS_PARALLELISM="false")
+    guard = runner.Guard()
+    guard.install()
+    passed = False
+    try:
+        import torch, transformers
+        from transformers import AutoTokenizer
+        if (torch.__version__.split("+")[0] != plan["settings"]["torch"]
+                or transformers.__version__ != plan["settings"]["transformers"]):
+            raise ValueError("runtime version differs from plan")
+        tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True,
+                                                  trust_remote_code=False)
+        controller_factory(tokenizer, plan["decoding"])
+        if guard.attempts:
+            raise ValueError("network attempt during synthetic tokenizer preflight")
+        passed = True
+    finally:
+        runner.write_new(out / "result.json", dict(source_sha=source_sha, passed=passed,
+            process_network_attempts=guard.attempts, generated_cases=0,
+            scope="Synthetic tokenizer-only preflight; no held-out model inference or site assurance."))
 
 
 def compare(root, source_sha):
@@ -259,6 +324,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest="command", required=True)
     commands.add_parser("validate-preregistration")
+    f = commands.add_parser("preflight")
+    f.add_argument("model_dir", type=Path); f.add_argument("output", type=Path)
+    f.add_argument("--source-sha", required=True); f.add_argument("--host-ns", required=True)
     r = commands.add_parser("run"); r.add_argument("arm", choices=ARMS)
     r.add_argument("model_dir", type=Path); r.add_argument("output", type=Path)
     r.add_argument("--source-sha", required=True); r.add_argument("--host-ns", required=True)
@@ -266,6 +334,8 @@ def main():
     a = p.parse_args()
     if a.command == "validate-preregistration":
         validate_preregistration()
+    elif a.command == "preflight":
+        preflight_before_arms(a.model_dir, a.output, a.source_sha, a.host_ns)
     elif a.command == "run":
         spec, cases = validate_preregistration()
         runner.run(a.model_dir, a.output, a.source_sha, a.host_ns,

@@ -47,6 +47,15 @@ jobs:
           /tmp/v08-format-env/bin/pip install /tmp/v08-format-wheels/lm_format_enforcer-0.11.3-py3-none-any.whl
           /tmp/v08-format-env/bin/pip freeze > artifacts/v08-format/installed-dependencies.txt
           /tmp/v08-format-env/bin/python learning/prepare_v08_comparison.py /tmp/v08-format-model > artifacts/v08-format/acquisition.json
+      - name: Verify synthetic tokenizer in isolated namespace before either held-out arm
+        run: |
+          set -euo pipefail
+          source_sha="$(git rev-parse HEAD)"
+          host_ns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net --fork -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            env -i HOME="$HOME" PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            /tmp/v08-format-env/bin/python learning/run_v08_format_comparison.py preflight /tmp/v08-format-model artifacts/v08-format/preflight \
+            --source-sha "$source_sha" --host-ns "$host_ns"
       - name: Execute matched arms in fresh isolated unprivileged namespaces
         run: |
           set -euo pipefail
