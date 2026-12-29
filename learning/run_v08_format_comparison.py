@@ -157,7 +157,19 @@ def controller_factory(tokenizer, decode):
             for idx, token in enumerate(generated):
                 allowed = control.callback(0, torch.tensor(anchor + generated[:idx]))
                 if token not in allowed:
-                    failures.append(f"index={idx}, token_id={token}, token_text={tokenizer.decode([token])!r}, prefix={tokenizer.decode(generated[:idx])!r}")
+                    # Diagnose incremental decoding without changing allowed tokens.
+                    before = tokenizer.decode(generated[:idx], clean_up_tokenization_spaces=False)
+                    after = tokenizer.decode(generated[:idx + 1], clean_up_tokenization_spaces=False)
+                    recent = generated[max(0, idx - 8):idx + 1]
+                    failures.append(
+                        f"index={idx}, token_id={token}, "
+                        f"token_text={tokenizer.decode([token])!r}, "
+                        f"prefix={before!r}, next_prefix={after!r}, "
+                        f"prefix_rewritten={not after.startswith(before)}, "
+                        f"recent_ids={recent!r}, "
+                        f"recent_pieces={tokenizer.convert_ids_to_tokens(recent)!r}, "
+                        f"allowed_count={len(allowed)}, eos_allowed={tokenizer.eos_token_id in allowed}"
+                    )
                     break
             else:
                 control.finish(generated)
