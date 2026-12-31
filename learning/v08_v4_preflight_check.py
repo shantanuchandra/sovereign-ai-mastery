@@ -107,7 +107,12 @@ def run(tokenizer_dir, probe_dir, wheel, output, source_sha, host_ns):
         configured=configured_eos_ids(tokenizer_dir,tokenizer)
         adapter,_=create_byte_factory(tokenizer,configured)
         default=GenerationConfig.from_pretrained(tokenizer_dir,local_files_only=True)
-        generation=identity.resolved_generation(default.to_dict(),tokenizer.eos_token_id,configured,settings)
+        pinned_penalty=identity.pinned_repetition_penalty(tokenizer_dir,plan)
+        # Retain exact resolved defaults, including any adverse values, before validation.
+        evidence["pinned_generation_config"]=old.load(tokenizer_dir/"generation_config.json")
+        evidence["resolved_generation_default"]=default.to_dict()
+        generation=identity.resolved_generation(default.to_dict(),tokenizer.eos_token_id,
+                                                configured,settings,pinned_penalty=pinned_penalty)
         config=deepcopy(default)
         remainder=config.update(do_sample=False,num_beams=1,num_beam_groups=1,
                                 num_return_sequences=1,max_new_tokens=96,pad_token_id=tokenizer.eos_token_id)

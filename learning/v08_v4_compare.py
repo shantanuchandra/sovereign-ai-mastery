@@ -149,7 +149,9 @@ def compare(root,tokenizer_dir,prearm_dir,wheel,out,source_sha,host_ns):
         configured=configured_eos_ids(tokenizer_dir,tokenizer)
         adapter,_=create_byte_factory(tokenizer,configured)
         default=GenerationConfig.from_pretrained(tokenizer_dir,local_files_only=True)
-        generation=identity.resolved_generation(default.to_dict(),tokenizer.eos_token_id,configured,settings)
+        pinned_penalty=identity.pinned_repetition_penalty(tokenizer_dir,plan)
+        generation=identity.resolved_generation(default.to_dict(),tokenizer.eos_token_id,
+                                                configured,settings,pinned_penalty=pinned_penalty)
         tok=identity.token_binding(tokenizer_dir,tokenizer,adapter.token_bytes,generation)
         pre_ns=old.load(prearm_dir/"namespace.json")
         prearm=identity.prearm_binding(old.load(prearm_dir/"diagnostics.json"),pre_ns,source_sha,tok,plan)

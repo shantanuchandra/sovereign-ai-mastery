@@ -207,7 +207,9 @@ def run_arm(arm, model_dir, out, prearm_dir, wheel, source_sha, approved_source_
         configured = configured_eos_ids(model_dir,tokenizer)
         adapter,_ = create_byte_factory(tokenizer,configured)
         default_config = GenerationConfig.from_pretrained(model_dir,local_files_only=True)
-        generation = identity.resolved_generation(default_config.to_dict(),tokenizer.eos_token_id,configured,settings)
+        pinned_penalty = identity.pinned_repetition_penalty(model_dir,plan)
+        generation = identity.resolved_generation(default_config.to_dict(),tokenizer.eos_token_id,
+                                                  configured,settings,pinned_penalty=pinned_penalty)
         tok = identity.token_binding(model_dir,tokenizer,adapter.token_bytes,generation)
         phase = "fresh_prearm_gate"
         report = old.load(prearm_dir/"diagnostics.json")
@@ -237,7 +239,7 @@ def run_arm(arm, model_dir, out, prearm_dir, wheel, source_sha, approved_source_
         model = AutoModelForCausalLM.from_pretrained(model_dir,local_files_only=True,
                    trust_remote_code=False,dtype=torch.float32,use_safetensors=True).to("cpu").eval()
         if identity.resolved_generation(model.generation_config.to_dict(),tokenizer.eos_token_id,
-                                       configured,settings) != generation:
+                                       configured,settings,pinned_penalty=pinned_penalty) != generation:
             raise ValueError("loaded model effective generation config differs")
         config = deepcopy(model.generation_config)
         remainder = config.update(do_sample=False,num_beams=1,num_beam_groups=1,

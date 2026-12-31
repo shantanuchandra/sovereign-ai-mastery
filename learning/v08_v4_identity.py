@@ -1,6 +1,7 @@
 """Fail-closed V4 preregistration and runtime identity checks, no inference entrypoint."""
 from copy import deepcopy
 import hashlib
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -125,7 +126,18 @@ def stop_set(value):
     return set(values)
 
 
-def resolved_generation(config, designated, configured, settings):
+def pinned_repetition_penalty(model_dir, common):
+    """Bind the historical model default to the frozen generation-config bytes."""
+    path = Path(model_dir) / "generation_config.json"
+    if file_sha(path) != common["artifact_hashes"]["generation_config.json"]:
+        raise ValueError("pinned generation config bytes differ")
+    declared = runner.load(path).get("repetition_penalty", 1.0)
+    if type(declared) not in (int, float) or not math.isfinite(declared) or declared <= 0:
+        raise ValueError("invalid pinned repetition penalty")
+    return declared
+
+
+def resolved_generation(config, designated, configured, settings, *, pinned_penalty=1.0):
     """Copy resolved model GenerationConfig and apply only shared greedy overrides.
 
     Caller passes model.generation_config.to_dict(); use returned dict to bind the
@@ -139,6 +151,13 @@ def resolved_generation(config, designated, configured, settings):
         raise ValueError("effective EOS absent from configured inventory")
     if settings.get("max_new_tokens") != 96 or settings.get("do_sample") is not False:
         raise ValueError("generation settings differ")
+    # Historical V3 inherited the model's default repetition penalty. Preserve
+    # it exactly in both arms; do not replace it with a neutral override.
+    penalty = config.get("repetition_penalty", 1.0)
+    if (type(pinned_penalty) not in (int, float) or not math.isfinite(pinned_penalty)
+            or pinned_penalty <= 0 or type(penalty) not in (int, float)
+            or not math.isfinite(penalty) or penalty != pinned_penalty):
+        raise ValueError("unexpected generation modifier: repetition_penalty")
     # Explicitly reject defaults capable of forcing additional tokens or stops.
     for key in ("forced_bos_token_id", "forced_eos_token_id", "forced_decoder_ids",
                 "stop_strings", "max_time", "constraints", "force_words_ids",
@@ -148,7 +167,7 @@ def resolved_generation(config, designated, configured, settings):
         if config.get(key) not in (None, [], {}):
             raise ValueError("unexpected generation intervention: " + key)
     for key, neutral in (("min_length", 0), ("min_new_tokens", 0),
-                         ("no_repeat_ngram_size", 0), ("repetition_penalty", 1.0),
+                         ("no_repeat_ngram_size", 0),
                          ("encoder_repetition_penalty", 1.0), ("diversity_penalty", 0.0)):
         if config.get(key) not in (None, neutral):
             raise ValueError("unexpected generation modifier: " + key)

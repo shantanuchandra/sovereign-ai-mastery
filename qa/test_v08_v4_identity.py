@@ -52,6 +52,26 @@ class Tests(unittest.TestCase):
                 ident.resolved_generation({"eos_token_id":[90,91],key:value},90,[90,91],
                                           {"max_new_tokens":96,"do_sample":False})
 
+    def test_pinned_non_neutral_penalty_preserved_and_drift_rejected(self):
+        settings={"max_new_tokens":96,"do_sample":False}
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            path=root/"generation_config.json"
+            path.write_text(json.dumps({"repetition_penalty":1.05}))
+            common={"artifact_hashes":{"generation_config.json":hashlib.sha256(path.read_bytes()).hexdigest()}}
+            pinned=ident.pinned_repetition_penalty(root,common)
+            self.assertEqual(pinned,1.05)
+            result=ident.resolved_generation({"eos_token_id":[90,91],"repetition_penalty":1.05},
+                                             90,[90,91],settings,pinned_penalty=pinned)
+            self.assertEqual(result["repetition_penalty"],1.05)
+            for drift in (None,True,1.0,1.2,float("nan"),float("inf")):
+                with self.subTest(drift=drift),self.assertRaises(ValueError):
+                    ident.resolved_generation({"eos_token_id":[90,91],"repetition_penalty":drift},
+                                              90,[90,91],settings,pinned_penalty=pinned)
+            path.write_text(json.dumps({"repetition_penalty":1.2}))
+            with self.assertRaisesRegex(ValueError,"bytes differ"):
+                ident.pinned_repetition_penalty(root,common)
+
     def test_config_invalid_eos(self):
         for eos in ([91],[90,90],[90,99],True,None):
             with self.subTest(eos=eos),self.assertRaises(ValueError):
