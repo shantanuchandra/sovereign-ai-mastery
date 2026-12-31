@@ -21,13 +21,24 @@ EXECUTABLES = runtime.EXECUTABLES + (
 )
 
 
-def replay_fixed_path(row, anchor, factory, decode, tensor, eos):
+def replay_fixed_path(row, anchor, factory, decode, tensor, eos, failure_evidence=None):
     """Drive the runtime's real callback using predetermined diagnostic tokens.
 
     A rejected proposed token is never submitted as a selected token. Only
     accepted full fixed paths can exercise finish/replay, and none are generated.
     """
     trace = factory(anchor)
+    # Preserve the very callback that fails, not just earlier completed paths.
+    # A second fresh trace validates all accepted and rejected path offers.
+    try:
+        return _replay_fixed_path(row, anchor, factory, decode, tensor, eos, trace, failure_evidence)
+    except BaseException:
+        if failure_evidence is not None:
+            failure_evidence["current_fixed_path_snapshot"] = trace.failure_snapshot()
+        raise
+
+
+def _replay_fixed_path(row, anchor, factory, decode, tensor, eos, trace, failure_evidence):
     sequence = row["token_ids"] + [eos]
     for idx, expected in enumerate(row["steps"]):
         allowed = trace.callback(0, tensor(anchor + sequence[:idx]))
@@ -47,10 +58,25 @@ def replay_fixed_path(row, anchor, factory, decode, tensor, eos):
         if not membership:
             if idx != len(row["steps"])-1 or row["accepted"]:
                 raise ValueError("fixed rejection evidence inconsistent")
+            # Verify multiplicity and membership with a fresh delegate even
+            # when the fixed proposal terminates in rejection. Never submit the
+            # rejected proposal as a later selected token.
+            fresh = factory(anchor)
+            try:
+                for j in range(idx + 1):
+                    repeated = fresh.callback(0, tensor(anchor + sequence[:j]))
+                    if (sequence[j] in repeated) is not row["steps"][j]["selected_allowed"]:
+                        raise ValueError("rejected-path replay membership differs")
+                if fresh.steps != trace.steps:
+                    raise ValueError("rejected-path replay observations differ")
+            except BaseException:
+                if failure_evidence is not None:
+                    failure_evidence["current_fixed_path_second_snapshot"] = fresh.failure_snapshot()
+                raise
             return {
                 "name":row["name"],"arm":row["adapter"],"accepted_fixed_path":False,
                 "proposed_token_rejected":sequence[idx],"observed_callbacks":len(trace.steps),
-                "completed_trace_replay":False,"steps":trace.steps,
+                "completed_trace_replay":False,"rejected_prefix_replay_verified":True,"steps":trace.steps,
             }
     if not row["accepted"] or len(sequence)!=len(trace.steps):
         raise ValueError("fixed path unexpectedly incomplete")
@@ -58,7 +84,13 @@ def replay_fixed_path(row, anchor, factory, decode, tensor, eos):
     if raw!=row["synthetic_json"]:
         raise ValueError("runtime display decode differs from fixed diagnostic")
     finished=trace.finish(sequence,raw)
-    verify_replay(finished,factory(anchor),raw,tensor)
+    fresh = factory(anchor)
+    try:
+        verify_replay(finished,fresh,raw,tensor)
+    except BaseException:
+        if failure_evidence is not None:
+            failure_evidence["current_fixed_path_second_snapshot"] = fresh.failure_snapshot()
+        raise
     return {"name":row["name"],"arm":row["adapter"],"accepted_fixed_path":True,
             "observed_callbacks":len(trace.steps),"completed_trace_replay":True,
             "stop_mode":finished["stop_mode"],"trace":finished}
@@ -141,7 +173,7 @@ def run(tokenizer_dir, probe_dir, wheel, output, source_sha, host_ns):
         for row in probe["rows"]:
             evidence["current_fixed_path"]={"name":row["name"],"arm":row["adapter"]}
             evidence["rows"].append(replay_fixed_path(row,anchor,factories[row["adapter"]],
-                                                      decode,torch.tensor,tokenizer.eos_token_id))
+                                                      decode,torch.tensor,tokenizer.eos_token_id,evidence))
             if guard.attempts:
                 raise ValueError("network attempt during runtime fixed replay")
         counts={}
@@ -151,6 +183,11 @@ def run(tokenizer_dir, probe_dir, wheel, output, source_sha, host_ns):
                          "accepted_fixed_paths":sum(r["accepted_fixed_path"] for r in rows),
                          "rejected_fixed_paths":sum(not r["accepted_fixed_path"] for r in rows),
                          "complete_callback_replays":sum(r["completed_trace_replay"] for r in rows),
+                         "rejected_prefix_replays":sum(r.get("rejected_prefix_replay_verified",False) for r in rows),
+                         "duplicate_offer_callbacks":sum(s["duplicate_allowed_entries"]>0 for r in rows for s in
+                             (r["trace"]["steps"] if r["accepted_fixed_path"] else r["steps"])),
+                         "duplicate_allowed_entries":sum(s["duplicate_allowed_entries"] for r in rows for s in
+                             (r["trace"]["steps"] if r["accepted_fixed_path"] else r["steps"])),
                          "accepted_stop_modes":dict(Counter(r["stop_mode"] for r in rows if r["accepted_fixed_path"]))}
         if len(evidence["rows"])!=52 or any(counts[a]["fixed_paths"]!=26 for a in ARMS):
             raise ValueError("fixed-path coverage differs")

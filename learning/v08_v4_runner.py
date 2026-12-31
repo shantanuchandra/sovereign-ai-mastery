@@ -143,6 +143,7 @@ def disposition(rows, attempts):
     adverse = any(not r["checks"]["machine_pass"] or
                   r["decoding_trace"]["premature_offer_callbacks"] or
                   r["decoding_trace"]["alternate_offer_callbacks"] or
+                  r["decoding_trace"]["duplicate_offer_callbacks"] or
                   r["decoding_trace"]["stop_mode"] in ("premature_designated_eos","alternate_stop")
                   for r in rows)
     return "BLOCKED" if attempts or adverse else "UNVERIFIED"

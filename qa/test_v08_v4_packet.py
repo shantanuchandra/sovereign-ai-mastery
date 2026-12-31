@@ -23,7 +23,8 @@ class PacketTests(unittest.TestCase):
                 rows.append(dict(id=c["id"],raw=raw,raw_sha256=old.sha(raw),
                            prompt_sha256=old.sha(old.prompt(plan,c)),input_tokens=1,input_token_ids_sha256="fixture",
                            checks=old.measure(c,raw),decoding_trace={"premature_offer_callbacks":0,
-                           "alternate_offer_callbacks":0,"stop_mode":"complete_designated_eos","schema_complete":True}))
+                           "alternate_offer_callbacks":0,"duplicate_offer_callbacks":0,
+                           "duplicate_allowed_entries":0,"stop_mode":"complete_designated_eos","schema_complete":True}))
             records[arm]=dict(arm=arm,rows=rows,source_sha="a"*40,binding={"fixture":True},
                               namespace={"host_ns":"host","inference_ns":arm},disposition="BLOCKED")
         return records,cases,compare.paired_summary(records,cases)

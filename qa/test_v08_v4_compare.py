@@ -54,6 +54,9 @@ class CompareTests(unittest.TestCase):
             self.assertEqual(summary["overall"]["discordance"]["machine_pass"]["both_pass"],2)
             self.assertEqual(summary["overall"]["delta"]["format_pass"],0)
             self.assertIsNone(summary["deployment_approval"])
+            for arm in ARMS:
+                self.assertEqual(summary["overall"]["arms"][arm]["duplicate_offer_callbacks"],0)
+                self.assertEqual(summary["overall"]["arms"][arm]["duplicate_allowed_entries"],0)
 
     def test_missing_journal_rows_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:

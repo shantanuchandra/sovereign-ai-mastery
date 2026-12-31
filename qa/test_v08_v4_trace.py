@@ -5,6 +5,7 @@ import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "learning"))
 from v08_v4_trace import ARMS, Trace, verify_replay
+from v08_evidence_gate import inventory_digest
 
 class Tensor(list):
     def tolist(self): return list(self)
@@ -35,6 +36,29 @@ class TraceTests(unittest.TestCase):
         record=run(make(ARMS[0],[[1],[EOS]]),[1,EOS],'{"answer":"')
         self.assertEqual(record["stop_mode"],"premature_designated_eos")
         self.assertEqual(record["premature_offer_callbacks"],1)
+
+    def test_control_duplicate_entries_preserved_and_recorded(self):
+        offered = [6,4,6]
+        t = make(ARMS[0],[offered,[EOS,EOS]])
+        self.assertEqual(t.callback(0,Tensor([999])),offered)
+        self.assertEqual(t.callback(0,Tensor([999,6])),[EOS,EOS])
+        final = t.finish([6,EOS],M[6].decode())
+        st = final["steps"][0]
+        self.assertEqual(st["allowed_size"],2)
+        self.assertEqual(st["allowed_list_size"],3)
+        self.assertEqual(st["allowed_multiset_sha256"],inventory_digest([4,6,6]))
+        self.assertEqual(final["duplicate_offer_callbacks"],2)
+        self.assertEqual(final["duplicate_allowed_entries"],2)
+        verify_replay(final,make(ARMS[0],[[6,4,6],[EOS,EOS]]),M[6].decode(),Tensor)
+        with self.assertRaises(ValueError):
+            verify_replay(final,make(ARMS[0],[[6,4],[EOS,EOS]]),M[6].decode(),Tensor)
+
+    def test_treatment_duplicate_and_control_empty_rejected(self):
+        for arm, offered in ((ARMS[1],[6,6]),(ARMS[0],[])):
+            t=make(arm,[offered])
+            with self.assertRaises(ValueError): t.callback(0,Tensor([999]))
+            self.assertEqual(t.failure_snapshot()["steps"][0]["allowed_list_size"],len(offered))
+            self.assertEqual(t.failure_snapshot()["last_attempt"]["observed_ids"],[999])
 
     def test_control_alternate_offer_distinct_from_selection(self):
         record=run(make(ARMS[0],[[6,ALT],[EOS,ALT]]),[6,EOS],M[6].decode())

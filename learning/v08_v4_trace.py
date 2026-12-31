@@ -56,11 +56,19 @@ class Trace:
             "offered_stop_ids": offered_stops,
             "allowed_size": len(actual),
             "allowed_sha256": inventory_digest(sorted(actual)),
+            # Membership is a set contract, but the historical LMFE delegate
+            # may emit repeated IDs. Bind multiplicity separately without
+            # changing the delegate's list, its order, or token selection.
+            "allowed_list_size": len(allowed),
+            "allowed_multiset_sha256": inventory_digest(sorted(allowed)),
+            "duplicate_allowed_entries": len(allowed) - len(actual),
         })
         self.allowed = actual
-        if not actual or len(actual) != len(allowed):
-            raise ValueError("empty or duplicate allowed token set")
+        if not actual:
+            raise ValueError("empty allowed token set")
         if self.arm == ARMS[1]:
+            if len(actual) != len(allowed):
+                raise ValueError("treatment duplicate allowed token entries")
             if (any(i not in self.mapping and i != self.designated for i in actual)
                     or any(i != self.designated for i in offered_stops)
                     or (offered_stops and not complete)
@@ -111,6 +119,8 @@ class Trace:
                 "generated_ids": ids, "steps": [dict(s) for s in self.steps],
                 "stop_mode": mode, "schema_complete": complete,
                 "premature_offer_callbacks": early, "alternate_offer_callbacks": alternate,
+                "duplicate_offer_callbacks": sum(s["duplicate_allowed_entries"] > 0 for s in self.steps),
+                "duplicate_allowed_entries": sum(s["duplicate_allowed_entries"] for s in self.steps),
                 "raw_sha256": sha256(raw_text.encode("utf-8")).hexdigest()}
 
 

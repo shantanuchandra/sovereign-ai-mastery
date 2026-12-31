@@ -116,6 +116,14 @@ class RunTests(unittest.TestCase):
             self.assertTrue(all(r["decoding_trace"]["stop_mode"]=="premature_designated_eos" for r in rows))
             self.assertEqual(run.disposition(rows,0),"BLOCKED")
 
+    def test_control_duplicate_offer_is_adverse_even_if_raw_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            def duplicate(ids):
+                return Trace(ARMS[0],ids,lambda _,s:[1,1,2] if len(s)==len(ids) else [EOS],M,[EOS],EOS)
+            rows=self.call(Path(tmp),trace=duplicate,arm=ARMS[0])
+            self.assertTrue(all(r["checks"]["machine_pass"] for r in rows))
+            self.assertEqual(run.disposition(rows,0),"BLOCKED")
+
     def test_network_attempt_aborts_after_real_row(self):
         guard=Guard()
         def attempt(payload,cb):

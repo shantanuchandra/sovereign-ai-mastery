@@ -93,6 +93,9 @@ def paired_summary(records,cases):
                 premature_offer_rows=sum(t["premature_offer_callbacks"]>0 for t in traces),
                 alternate_offer_callbacks=sum(t["alternate_offer_callbacks"] for t in traces),
                 alternate_offer_rows=sum(t["alternate_offer_callbacks"]>0 for t in traces),
+                duplicate_offer_callbacks=sum(t["duplicate_offer_callbacks"] for t in traces),
+                duplicate_offer_rows=sum(t["duplicate_offer_callbacks"]>0 for t in traces),
+                duplicate_allowed_entries=sum(t["duplicate_allowed_entries"] for t in traces),
                 early_selection_rows=sum(t["stop_mode"] in ("premature_designated_eos","alternate_stop")
                                          and not t["schema_complete"] for t in traces),
                 stop_modes=dict(Counter(t["stop_mode"] for t in traces)))

@@ -58,7 +58,8 @@ class IntegrationTests(unittest.TestCase):
         result=replay_fixed_path(row,ANCHOR,factory(ARMS[1],offers,calls),decode,Tensor,EOS)
         self.assertFalse(result["completed_trace_replay"])
         self.assertEqual(result["proposed_token_rejected"],EOS)
-        self.assertEqual(calls,[[],[2]])
+        self.assertEqual(calls,[[],[2],[],[2]])
+        self.assertTrue(result["rejected_prefix_replay_verified"])
 
     def test_adverse_control_early_eos_retained(self):
         offers=[[2],[EOS]]
@@ -66,6 +67,21 @@ class IntegrationTests(unittest.TestCase):
         result=replay_fixed_path(row,ANCHOR,factory(ARMS[0],offers,calls),decode,Tensor,EOS)
         self.assertEqual(result["stop_mode"],"premature_designated_eos")
         self.assertTrue(result["accepted_fixed_path"])
+
+    def test_control_duplicate_retained_with_fixed_membership(self):
+        offers=[[1,1],[EOS,EOS]]
+        result=replay_fixed_path(make([1],offers,ARMS[0]),ANCHOR,
+                                 factory(ARMS[0],offers,[]),decode,Tensor,EOS)
+        self.assertEqual(result["trace"]["duplicate_allowed_entries"],2)
+        self.assertEqual(result["trace"]["duplicate_offer_callbacks"],2)
+
+    def test_failure_snapshot_retains_current_callback(self):
+        offers=[[1,1],[EOS]]
+        evidence={}
+        with self.assertRaisesRegex(ValueError,"treatment duplicate"):
+            replay_fixed_path(make([1],offers,ARMS[1]),ANCHOR,
+                              factory(ARMS[1],offers,[]),decode,Tensor,EOS,evidence)
+        self.assertEqual(evidence["current_fixed_path_snapshot"]["steps"][0]["duplicate_allowed_entries"],1)
 
     def test_offer_digest_tampering_detected(self):
         offers=[[1],[EOS]]
