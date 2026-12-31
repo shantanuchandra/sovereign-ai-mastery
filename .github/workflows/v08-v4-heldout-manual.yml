@@ -1,0 +1,22 @@
+name: V08 V4 prospective held-out comparison (manually approved, no deployment)
+# Registration only. Never execute the experiment from main.
+# The selected reviewed candidate branch supplies the actual workflow at this path.
+on:
+  workflow_dispatch:
+    inputs:
+      approved_source_sha:
+        description: Exact reviewed candidate commit SHA (40 hexadecimal characters)
+        required: true
+        type: string
+      protocol_reviewed_and_approved:
+        description: Confirm protocol review and mandatory exact-head CI are complete
+        required: true
+        default: false
+        type: boolean
+permissions: {}
+jobs:
+  registration-only:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Registration only; no experiment or deployment is runnable on this ref."
