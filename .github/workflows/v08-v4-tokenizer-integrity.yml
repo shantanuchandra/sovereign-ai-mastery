@@ -6,6 +6,10 @@ on:
       - 'learning/v08_tokenizer_integrity_probe.py'
       - 'learning/v08_byte_schema.py'
       - 'learning/reproduce_lmfe_split.py'
+      - 'learning/v08_v4_preflight_check.py'
+      - 'qa/test_v08_v4_preflight_check.py'
+      - 'learning/v08_v4_*.py'
+      - '.github/workflows/v08-v4-heldout-manual.yml'
       - 'qa/test_v08_tokenizer_integrity_probe.py'
       - 'qa/test_v08_byte_schema.py'
       - 'qa/test_v08_unicode_eos_oracle.py'
@@ -16,7 +20,7 @@ permissions:
 jobs:
   unicode-tokenizer-probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,6 +32,7 @@ jobs:
           python -m unittest discover -s qa -p 'test_v08_tokenizer_integrity_probe.py' -v
           python -m unittest discover -s qa -p 'test_v08_byte_schema.py' -v
           python -m unittest discover -s qa -p 'test_v08_unicode_eos_oracle.py' -v
+          python -m unittest discover -s qa -p 'test_v08_v4_preflight_check.py' -v
           mkdir -p artifacts/v08-v4-tokenizer
           git rev-parse HEAD > artifacts/v08-v4-tokenizer/source-sha.txt
       - name: Connected staging of pinned tokenizer files only
@@ -52,6 +57,17 @@ jobs:
             env -i HOME="$HOME" PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
             /tmp/v08-v4-token-env/bin/python learning/v08_tokenizer_integrity_probe.py probe /tmp/v08-v4-tokenizer artifacts/v08-v4-tokenizer/probe \
             --source-sha "$source_sha" --host-ns "$host_ns"
+      - name: Exact new V4 trace and generation configuration integration (no weights or generation)
+        run: |
+          set -euo pipefail
+          source_sha="$(git rev-parse HEAD)"
+          host_ns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net --fork -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            env -i HOME="$HOME" PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            /tmp/v08-v4-token-env/bin/python learning/v08_v4_preflight_check.py \
+            --tokenizer-dir /tmp/v08-v4-tokenizer --probe-dir artifacts/v08-v4-tokenizer/probe \
+            --wheel /tmp/v08-v4-token-wheels/lm_format_enforcer-0.11.3-py3-none-any.whl \
+            --output artifacts/v08-v4-tokenizer/runtime-preflight --source-sha "$source_sha" --host-ns "$host_ns"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
