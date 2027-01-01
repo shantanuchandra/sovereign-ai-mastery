@@ -1,0 +1,12 @@
+# Revised V4 exact-head tokenizer-only diagnostic
+
+Candidate `8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54` fixes a reproduced incomplete byte-schema disposition defect. [Author-side review](https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/reviews/v08-evidence/2027-01-01-v4-author-adversarial-protocol-review.md) is not independent approval.
+
+- Exact-head run [53102428859](https://github.com/shantanuchandra/sovereign-ai-mastery/actions/runs/53102428859) SUCCESS. Original artifact 18387311158, 61,301 bytes, ZIP SHA-256 `2ddbec3363729a10a2017510892e162c6e42931b5ec34a4863d6d23686455847`, Git blob `e140e48fe76e226d73585341bb992d8749725dc2`. [Original archive](./run-53102428859-artifact-18387311158.zip) metadata digest and ZIP CRC match.
+- All 20 executed-source SHA-256 values rehashed directly from the exact GitHub candidate file bytes: 20/20 match.
+- Compared both complete downloaded original archives: all 52 fixed probe row objects and 52 runtime replay row objects are exactly unchanged from successful parent diagnostic; token binding, installed dependencies, synthetic template token digest and counts unchanged. The only changed executed-file pin is learning/v08_v4_runner.py, as expected; source SHA and namespaces changed. This is not a held-out model comparison.
+- Legacy check 18/26, six early-EOS paths, 60 duplicate-offer callbacks, two premature accepted fixed-path stop observations. Treatment 26/26, zero unsafe/duplicate offers. Exact artifact reports zero generation, no weights, zero process-observed network attempts, separate isolated namespaces with same host, no IPv4 routes and lo down; bounded evidence, not site or production validation.
+- At the time of archive, exact real diagnostic and architecture/studio P/R pass; course-wide P0 and remaining PR validation were still executing. Requery actual GitHub state before review or any decision.
+- Candidate and main are unchanged by this archive branch. Preserve predecessor artifact and all failed artifacts. No dispatch, merge, independent reviewer signoff or specialist issue closure. Maintain HOLD until current exact-head checks, real protocol reviewer dispositions and separate explicit single-run operator consent.
+
+Separate reviewer aggregation tooling is prospective at [d51aa103](https://github.com/shantanuchandra/sovereign-ai-mastery/commit/d51aa103c084b999dce892f2ae6c35d6605d128b), not included in the candidate.
