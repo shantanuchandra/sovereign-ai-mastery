@@ -1,0 +1,84 @@
+name: V08 v3 format-only paired bilingual synthetic comparison (no deployment)
+on:
+  push:
+    branches: [qa/v08-format-comparison-v3]
+    paths:
+      - 'learning/v08_run.py'
+      - 'learning/run_v08_format_comparison.py'
+      - 'learning/review_v08_format_preregistered_v3.json'
+      - 'learning/review_v08_frozen_cases_v3.json'
+      - 'learning/review_v08_format_packet.py'
+      - 'learning/review_v08_format_adjudicate.py'
+      - 'qa/test_v08_format_comparison.py'
+      - 'qa/test_v08_format_packet.py'
+      - 'qa/test_v08_fresh_inventory.py'
+      - '.github/workflows/v08-format-comparison-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired-format-inference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify frozen plans, raw measurement parity and synthetic controls
+        run: |
+          python -m unittest discover -s qa -p 'test_v08_format*.py' -v
+          python -m unittest discover -s qa -p 'test_v08_fresh_inventory.py' -v
+          python learning/run_v08_format_comparison.py validate-preregistration
+          mkdir -p artifacts/v08-format/{unconstrained,format-constrained}
+          git rev-parse HEAD > artifacts/v08-format/source-sha.txt
+          cp learning/review_v08_format_preregistered_v3.json artifacts/v08-format/preregistration.json
+          cp learning/review_v08_frozen_cases_v3.json artifacts/v08-format/inventory.json
+      - name: Connected staging only (same pinned public model and dependencies for both arms)
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/v08-format-env
+          /tmp/v08-format-env/bin/pip install 'torch==2.9.1' --index-url https://download.pytorch.org/whl/cpu
+          /tmp/v08-format-env/bin/pip install 'transformers==4.57.3' 'huggingface_hub==0.36.2' 'hf-xet==1.8.2'
+          /tmp/v08-format-env/bin/pip download --no-deps --only-binary=:all: 'lm-format-enforcer==0.11.3' -d /tmp/v08-format-wheels
+          (cd /tmp/v08-format-wheels && echo 'cf586350875def1ae7a8fba84fcbbfc8371424b6c9d05c1fcba70aa233fbf06f  lm_format_enforcer-0.11.3-py3-none-any.whl' | sha256sum -c -) > artifacts/v08-format/decoder-wheel-check.txt
+          /tmp/v08-format-env/bin/pip install /tmp/v08-format-wheels/lm_format_enforcer-0.11.3-py3-none-any.whl
+          /tmp/v08-format-env/bin/pip freeze > artifacts/v08-format/installed-dependencies.txt
+          /tmp/v08-format-env/bin/python learning/prepare_v08_comparison.py /tmp/v08-format-model > artifacts/v08-format/acquisition.json
+      - name: Verify synthetic tokenizer in isolated namespace before either held-out arm
+        run: |
+          set -euo pipefail
+          source_sha="$(git rev-parse HEAD)"
+          host_ns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net --fork -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            env -i HOME="$HOME" PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            /tmp/v08-format-env/bin/python learning/run_v08_format_comparison.py preflight /tmp/v08-format-model artifacts/v08-format/preflight \
+            --source-sha "$source_sha" --host-ns "$host_ns"
+      - name: Execute matched arms in fresh isolated unprivileged namespaces
+        run: |
+          set -euo pipefail
+          source_sha="$(git rev-parse HEAD)"
+          host_ns="$(readlink /proc/self/ns/net)"
+          for arm in unconstrained format-constrained; do
+            sudo unshare --net --fork -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+              env -i HOME="$HOME" PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+              /tmp/v08-format-env/bin/python learning/run_v08_format_comparison.py run "$arm" /tmp/v08-format-model "artifacts/v08-format/$arm/inference" \
+              --source-sha "$source_sha" --host-ns "$host_ns"
+          done
+      - name: Recompute paired checks from raw outputs and journals
+        run: |
+          set -euo pipefail
+          python learning/run_v08_format_comparison.py compare artifacts/v08-format --source-sha "$(git rev-parse HEAD)" > artifacts/v08-format/paired-summary.json
+          cat artifacts/v08-format/paired-summary.json
+      - name: Generate arm-blinded reviewer input, facilitator key and blank form
+        run: |
+          set -euo pipefail
+          python learning/review_v08_format_packet.py artifacts/v08-format artifacts/v08-format/review-packet --source-sha "$(git rev-parse HEAD)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v08-v3-format-paired-synthetic-runtime
+          path: artifacts/v08-format/
+          if-no-files-found: error

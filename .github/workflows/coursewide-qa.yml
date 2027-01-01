@@ -1,7 +1,7 @@
 name: Course-wide P0 validation (no deployment)
 on:
   push:
-    branches: [qa/course-wide-validation, qa/specialist-validation]
+    branches: [qa/course-wide-validation, qa/specialist-validation, qa/v08-format-comparison-v3]
   workflow_dispatch:
 permissions:
   contents: read

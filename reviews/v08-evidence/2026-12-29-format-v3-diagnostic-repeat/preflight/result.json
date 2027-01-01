@@ -1,0 +1,7 @@
+{
+  "source_sha": "7ad1d573a59c4a3a6815f17daa84d06a74f1329e",
+  "passed": true,
+  "process_network_attempts": 0,
+  "generated_cases": 0,
+  "scope": "Synthetic tokenizer-only preflight; no held-out model inference or site assurance."
+}

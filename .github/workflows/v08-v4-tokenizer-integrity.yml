@@ -1,0 +1,93 @@
+name: V08 V4 synthetic tokenizer integrity probe (no generation or deployment)
+on:
+  push:
+    branches: [qa/v08-format-comparison-v3]
+    paths:
+      - 'learning/v08_tokenizer_integrity_probe.py'
+      - 'learning/v08_byte_schema.py'
+      - 'learning/reproduce_lmfe_split.py'
+      - 'learning/v08_v4_preflight_check.py'
+      - 'qa/test_v08_v4_preflight_check.py'
+      - 'learning/v08_v4_*.py'
+      - '.github/workflows/v08-v4-heldout-manual.yml'
+      - 'qa/test_v08_tokenizer_integrity_probe.py'
+      - 'qa/test_v08_byte_schema.py'
+      - 'qa/test_v08_unicode_eos_oracle.py'
+      - '.github/workflows/v08-v4-tokenizer-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unicode-tokenizer-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate synthetic-only probe contracts
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s qa -p 'test_v08_tokenizer_integrity_probe.py' -v
+          python -m unittest discover -s qa -p 'test_v08_byte_schema.py' -v
+          python -m unittest discover -s qa -p 'test_v08_unicode_eos_oracle.py' -v
+          python -m unittest discover -s qa -p 'test_v08_v4_preflight_check.py' -v
+          mkdir -p artifacts/v08-v4-tokenizer
+          git rev-parse HEAD > artifacts/v08-v4-tokenizer/source-sha.txt
+      - name: Connected staging of pinned tokenizer files only
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/v08-v4-token-env
+          /tmp/v08-v4-token-env/bin/pip install 'torch==2.9.1' --index-url https://download.pytorch.org/whl/cpu
+          /tmp/v08-v4-token-env/bin/pip install 'transformers==4.57.3' 'huggingface_hub==0.36.2' 'hf-xet==1.8.2'
+          /tmp/v08-v4-token-env/bin/pip download --no-deps --only-binary=:all: 'lm-format-enforcer==0.11.3' -d /tmp/v08-v4-token-wheels
+          (cd /tmp/v08-v4-token-wheels && echo 'cf586350875def1ae7a8fba84fcbbfc8371424b6c9d05c1fcba70aa233fbf06f  lm_format_enforcer-0.11.3-py3-none-any.whl' | sha256sum -c -) > artifacts/v08-v4-tokenizer/decoder-wheel-check.txt
+          /tmp/v08-v4-token-env/bin/pip install /tmp/v08-v4-token-wheels/lm_format_enforcer-0.11.3-py3-none-any.whl
+          /tmp/v08-v4-token-env/bin/pip freeze > artifacts/v08-v4-tokenizer/installed-dependencies.txt
+          /tmp/v08-v4-token-env/bin/python learning/v08_tokenizer_integrity_probe.py stage /tmp/v08-v4-tokenizer > artifacts/v08-v4-tokenizer/acquisition.json
+      - name: Allocate persistent namespace handles for distinct fresh namespaces
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/v08-v4-diagnostic-netns"
+          touch "$RUNNER_TEMP/v08-v4-diagnostic-netns/"{probe,replay}
+      - name: Exact tokenizer fixed synthetic paths inside unprivileged isolated namespace
+        run: |
+          set -euo pipefail
+          source_sha="$(git rev-parse HEAD)"
+          host_ns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net="$RUNNER_TEMP/v08-v4-diagnostic-netns/probe" --fork -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            env -i HOME="$HOME" PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            /tmp/v08-v4-token-env/bin/python learning/v08_tokenizer_integrity_probe.py probe /tmp/v08-v4-tokenizer artifacts/v08-v4-tokenizer/probe \
+            --source-sha "$source_sha" --host-ns "$host_ns"
+      - name: Exact new V4 trace and generation configuration integration (no weights or generation)
+        run: |
+          set -euo pipefail
+          source_sha="$(git rev-parse HEAD)"
+          host_ns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net="$RUNNER_TEMP/v08-v4-diagnostic-netns/replay" --fork -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            env -i HOME="$HOME" PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            /tmp/v08-v4-token-env/bin/python learning/v08_v4_preflight_check.py \
+            --tokenizer-dir /tmp/v08-v4-tokenizer --probe-dir artifacts/v08-v4-tokenizer/probe \
+            --wheel /tmp/v08-v4-token-wheels/lm_format_enforcer-0.11.3-py3-none-any.whl \
+            --output artifacts/v08-v4-tokenizer/runtime-preflight --source-sha "$source_sha" --host-ns "$host_ns"
+      - name: Release pinned namespace handles after both isolated processes
+        if: always()
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/v08-v4-diagnostic-netns"
+          if [[ -d "$root" ]]; then
+            for handle in "$root/"{probe,replay}; do
+              if sudo mountpoint -q "$handle"; then sudo umount "$handle"; fi
+            done
+            rm -f "$root/"{probe,replay}
+            rmdir "$root"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v08-v4-synthetic-tokenizer-integrity
+          path: artifacts/v08-v4-tokenizer/
+          if-no-files-found: error
