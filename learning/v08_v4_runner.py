@@ -138,9 +138,11 @@ def execute_cases(out, arm, cases, plan, trace_for, tokenize, generate, decode, 
 
 
 def disposition(rows, attempts):
-    # A known adverse control offer is a blocking decoder integrity observation
-    # even if selected output and raw machine checks happen to pass.
+    # A known adverse control offer or incomplete independent byte schema is
+    # blocking even if the unchanged raw scorer happens to accept the display
+    # text (e.g. an escaped lone surrogate at the generation cap).
     adverse = any(not r["checks"]["machine_pass"] or
+                  r["decoding_trace"]["schema_complete"] is not True or
                   r["decoding_trace"]["premature_offer_callbacks"] or
                   r["decoding_trace"]["alternate_offer_callbacks"] or
                   r["decoding_trace"]["duplicate_offer_callbacks"] or

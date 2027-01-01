@@ -124,6 +124,40 @@ class RunTests(unittest.TestCase):
             self.assertTrue(all(r["checks"]["machine_pass"] for r in rows))
             self.assertEqual(run.disposition(rows,0),"BLOCKED")
 
+    def test_incomplete_byte_schema_cap_blocks_despite_raw_machine_pass(self):
+        # Entirely unrelated synthetic pieces, not actual tokenizer/model output.
+        # ASCII escaped lone surrogate is legal to Python's legacy JSON scorer,
+        # but is not a complete strict Unicode-scalar byte schema.
+        case = dict(id="fixture-cap", language="en", category="factual",
+                    authorized_sources=["src-fixture"], expect_abstention=False,
+                    source_text="The fictional label is green.",
+                    prompt="What is the fictional label color?")
+        for answer, complete in ((r"\ud800", False), ("green", True)):
+            with self.subTest(complete=complete), tempfile.TemporaryDirectory() as tmp:
+                raw = '{"answer":"' + answer + '","citations":["src-fixture"]}'
+                mapping = {1: raw.encode(), 2: b" "}
+                generated = [1] + [2] * 95
+                def trace(ids):
+                    return Trace(ARMS[0], ids,
+                                 lambda _, sent: [1] if len(sent) == len(ids) else [2],
+                                 mapping, [EOS], EOS)
+                def cap(_, callback):
+                    for n in range(len(generated)):
+                        callback(0, Tensor(PROMPT + generated[:n]))
+                    return PROMPT + generated
+                rows = run.execute_cases(Path(tmp), ARMS[0], [case], self.plan, trace,
+                     lambda _: ({}, PROMPT), cap,
+                     lambda ids: b"".join(mapping[i] for i in ids).decode(),
+                     Tensor, Guard(), {"test": "unrelated-cap-fixture"})
+                row = rows[0]
+                self.assertTrue(row["checks"]["machine_pass"])
+                self.assertTrue(row["replay_verified"])
+                self.assertIs(row["decoding_trace"]["schema_complete"], complete)
+                self.assertEqual(row["decoding_trace"]["stop_mode"],
+                                 "complete_cap" if complete else "incomplete_cap")
+                self.assertEqual(row["decoding_trace"]["premature_offer_callbacks"], 0)
+                self.assertEqual(run.disposition(rows, 0), "UNVERIFIED" if complete else "BLOCKED")
+
     def test_network_attempt_aborts_after_real_row(self):
         guard=Guard()
         def attempt(payload,cb):
