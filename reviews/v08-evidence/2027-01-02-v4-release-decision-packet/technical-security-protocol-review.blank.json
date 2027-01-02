@@ -1,0 +1,120 @@
+{
+  "record_type": "V08_V4_PRE_EXPERIMENT_PROTOCOL_REVIEW_BLANK",
+  "candidate_sha": "8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54",
+  "pr_number": 64,
+  "diagnostic_run_id": 53102428859,
+  "diagnostic_artifact_id": 18387311158,
+  "diagnostic_sha256": "2ddbec3363729a10a2017510892e162c6e42931b5ec34a4863d6d23686455847",
+  "scope": "Prospective bounded synthetic experiment only; no held-out results or production or release approval.",
+  "role": "TECHNICAL_SECURITY",
+  "reviewer_identity_private_reference": null,
+  "qualification_and_conflict_declaration": null,
+  "independence_declaration": null,
+  "reviewed_at_timezone_aware": null,
+  "checks": [
+    {
+      "id": "T01",
+      "title": "Exact source and frozen input identity",
+      "question": "Review exact candidate, frozen V4 plan and inventory digests, historical V3 file pins, acquired model/tokenizer file manifests and original raw scorer. What would reject a changed model/config, prompt, case or scorer?",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_v4_identity.py",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/review_v08_eos_preregistered_v4.json",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/tree/b2fcf17f97ff1481250f60d959de7368bc1da2d4/reviews/v08-evidence/2027-01-01-v4-post-review-preflight"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "T02",
+      "title": "Matched comparison and variable isolation",
+      "question": "Confirm same pinned model and dependency environment, native template and prompt IDs, seed, greedy configuration, CPU/dtype/thread settings and 96-token budget. Only the whole adapter differs; not an EOS-only intervention.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_v4_runner.py",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_v4_compare.py"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "T03",
+      "title": "Tokenizer and byte-schema controls",
+      "question": "Examine all fixed valid/invalid paths, allowed list multiplicity, replay, stop offers/selection, and original adverse legacy observations. Treatment 26/26, no unsafe/duplicate offers. Does evidence support prerequisite only?",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/tree/b2fcf17f97ff1481250f60d959de7368bc1da2d4/reviews/v08-evidence/2027-01-01-v4-post-review-preflight",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_v4_trace.py",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_v4_preflight_check.py"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "T04",
+      "title": "Fail-closed disposition and adverse observations",
+      "question": "Inspect the reproduced escaped lone-surrogate incomplete-cap false negative and regression. Verify adverse/incomplete byte schema cannot become unverified pass; retain raw scorer and adverse paths.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/reviews/v08-evidence/2027-01-01-v4-author-adversarial-protocol-review.md",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/qa/test_v08_v4_runner.py"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "T05",
+      "title": "Bounded execution and isolation",
+      "question": "Review connected staging, pinned hashes, offline process controls, unprivileged namespaces, no routes, failure logging and observed-attempt counter. Explicitly distinguish Python/hosted-runner evidence from physical premises or native-code egress guarantee.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/.github/workflows/v08-v4-heldout-manual.yml",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_run.py"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "T06",
+      "title": "One-run discipline and exact manual gating",
+      "question": "Confirm main stub inert, manually gated candidate branch plus exact SHA and first attempt. A serial concurrency group does not prohibit separately requested second runs; owner/operator must prevent every duplicate dispatch. Do not enable until users separately authorize this exact run.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/.github/workflows/v08-v4-heldout-manual.yml",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/pull/65"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "T07",
+      "title": "Failure retention and replay verification",
+      "question": "Confirm abort on failed pre-arm, binding, journal, unsafe offers, attempt, incomplete arm or failed replay. Preserve partial adverse evidence without retry or selection; independent comparison validates complete matched records.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_v4_runner.py",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_v4_compare.py"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "T08",
+      "title": "Security scope and residual gaps",
+      "question": "Record connected supplier acquisition, transitive dependency recording vs hash-locking, instrumentation/physical site limitations. Does protocol permit bounded synthetic experiment only? List any material blockers and required rechecks.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/reviews/v08-evidence/2026-12-29-v4-tokenizer-integrity/NEXT_RUNTIME_CONTRACT.md",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/reviews/v08-evidence/2027-01-01-v4-author-adversarial-protocol-review.md"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    }
+  ],
+  "overall_protocol_disposition": null,
+  "material_blockers": [],
+  "limitations_acknowledged": null,
+  "authentication_reference": null,
+  "owner_operator_approval": null,
+  "release_hold": true
+}

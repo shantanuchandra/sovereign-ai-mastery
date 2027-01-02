@@ -1,0 +1,23 @@
+{
+  "record_type": "V08_V4_OWNER_OPERATOR_DECISION_BLANK",
+  "candidate_sha": "8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54",
+  "pr_number": 64,
+  "manual_workflow_id": 475441910,
+  "manual_branch": "qa/v08-format-comparison-v3",
+  "existing_review_gate": "DISTINCT_INDEPENDENT_TECHNICAL_SECURITY_AND_EDITORIAL_ASSESSMENT_PROTOCOL_REVIEWS",
+  "review_gate_revision_requested": null,
+  "review_gate_revision_authorized": null,
+  "review_gate_revision_scope": null,
+  "independent_technical_protocol_disposition_reference": null,
+  "independent_assessment_protocol_disposition_reference": null,
+  "owner_authenticated_reference": null,
+  "operator_authenticated_reference": null,
+  "approved_at_timezone_aware": null,
+  "single_exact_candidate_run_authorized": null,
+  "prior_dispatch_count_at_decision": null,
+  "exact_head_ci_reverified_at_decision": null,
+  "post_run_independent_review_mandatory": true,
+  "merge_or_site_or_production_authorized": false,
+  "release_hold": true,
+  "notes": "Blank form only. No dispatch is authorized. Any change to a review gate is separate from approval to run, and cannot claim independent review or release."
+}

@@ -1,0 +1,120 @@
+{
+  "record_type": "V08_V4_PRE_EXPERIMENT_PROTOCOL_REVIEW_BLANK",
+  "candidate_sha": "8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54",
+  "pr_number": 64,
+  "diagnostic_run_id": 53102428859,
+  "diagnostic_artifact_id": 18387311158,
+  "diagnostic_sha256": "2ddbec3363729a10a2017510892e162c6e42931b5ec34a4863d6d23686455847",
+  "scope": "Prospective bounded synthetic experiment only; no held-out results or production or release approval.",
+  "role": "EDITORIAL_ASSESSMENT",
+  "reviewer_identity_private_reference": null,
+  "qualification_and_conflict_declaration": null,
+  "independence_declaration": null,
+  "reviewed_at_timezone_aware": null,
+  "checks": [
+    {
+      "id": "A01",
+      "title": "Frozen inventory and balanced slices",
+      "question": "Verify 32 distinct fixed cases, eight language/category slices of four each, and exact V3 versus V4 inventory separation; note that disjoint exact IDs/text does not establish representativeness.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/review_v08_eos_preregistered_v4.json",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/review_v08_frozen_cases_v4.json",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/reviews/v08-evidence/2027-01-01-v4-author-adversarial-protocol-review.md"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "A02",
+      "title": "Prompt integrity",
+      "question": "Evaluate source/question-only prompts, bilingual instructions, abstention polarity; confirm expected proposition and labels do not enter prompt or adapter.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_run.py",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/review_v08_eos_preregistered_v4.json"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "A03",
+      "title": "Machine vs semantic distinction",
+      "question": "Inspect raw syntax, authorized citation, citation presence and abstention machine checks. Explicitly distinguish JSON/citation pass from factual correctness, grounding, authorization, and language.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_evidence_gate.py",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_run.py",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/reviews/v08-evidence/2027-01-01-v4-author-adversarial-protocol-review.md"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "A04",
+      "title": "Baseline and treatment interpretation",
+      "question": "Confirm matched denominators, eight slices, component metrics and paired discordance separately from diagnostic-only path counts. No general capability or causal EOS-only claim.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_v4_compare.py",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/review_v08_eos_preregistered_v4.json"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "A05",
+      "title": "Bilingual rubric suitability",
+      "question": "Are semantic, grounding, authorization and language criteria interpretable by qualified Arabic/English reviewers? Assess exact UNKNOWN handling, partial blinding and contradictory/unsupported sources. No answer key to reviewers during first pass.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/review_v08_format_packet.py",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_v4_packet.py"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "A06",
+      "title": "Partial execution and nonselection",
+      "question": "If either arm incomplete, preserve original evidence and do not drop missing rows, retry, repair outputs or present a complete matched result.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_v4_runner.py",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_v4_compare.py"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "A07",
+      "title": "Post-run adjudication plan",
+      "question": "Require two separately authenticated qualified bilingual/domain reviewers for all 64 outputs; retain known agreed failures and unresolved disagreement. No independent decision yet. Review-tool branch is prospective only.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/learning/v08_v4_packet.py",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/d51aa103c084b999dce892f2ae6c35d6605d128b/learning/review_v08_v4_adjudicate.py"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    },
+    {
+      "id": "A08",
+      "title": "Scope of educational decision",
+      "question": "Is a bounded synthetic experiment reviewable without implying model/site/production approval? Record nonrepresentativeness, language and human-judgment limitations, outstanding specialist issues and material corrections.",
+      "evidence": [
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/reviews/v08-evidence/2026-12-29-v4-tokenizer-integrity/V4_EXECUTION_READINESS.md",
+        "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/reviews/v08-evidence/2027-01-01-v4-author-adversarial-protocol-review.md"
+      ],
+      "decision": null,
+      "rationale": null,
+      "material_blocker": null
+    }
+  ],
+  "overall_protocol_disposition": null,
+  "material_blockers": [],
+  "limitations_acknowledged": null,
+  "authentication_reference": null,
+  "owner_operator_approval": null,
+  "release_hold": true
+}
