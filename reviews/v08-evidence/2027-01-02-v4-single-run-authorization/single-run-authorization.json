@@ -1,0 +1,28 @@
+{
+  "record_type": "V08_V4_SINGLE_EXACT_CANDIDATE_RUN_AUTHORIZED",
+  "date": "2027-01-02",
+  "owner_instruction": "I authorize exactly one V4 synthetic experiment on commit 8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54, with no retries, merge or deployment.",
+  "owner_reference": "Explicit project-chat owner instruction; not a cryptographic signature.",
+  "prior_gate_revision_record": "https://github.com/shantanuchandra/sovereign-ai-mastery/tree/fa2b5628586875535bb618627e849dd89efb07b9/reviews/v08-evidence/2027-01-02-v4-bounded-gate-revision",
+  "candidate_sha": "8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54",
+  "pr_number": 64,
+  "manual_workflow_id": 475441910,
+  "manual_branch": "qa/v08-format-comparison-v3",
+  "workflow_inputs": {
+    "approved_source_sha": "8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54",
+    "protocol_reviewed_and_approved": true
+  },
+  "review_basis": "Owner-authorized AI-assisted author-side protocol review for exactly this bounded run; independent pre-run reviewer verdicts not obtained.",
+  "single_exact_candidate_run_authorized": true,
+  "maximum_dispatches": 1,
+  "retries_allowed": false,
+  "prior_dispatch_count_verified": 0,
+  "exact_head_ci_reverified": 7,
+  "main_sha": "0b30d05a551eaa81ef71125f565e64dfa9119848",
+  "scope": "32 synthetic cases per arm; 2 matched arms; no real/private data, no merge/deployment.",
+  "dispatch_status": "NOT_YET_DISPATCHED_AT_TIME_OF_RECORD",
+  "run_id": null,
+  "post_run_independent_review_mandatory": true,
+  "release_hold": true,
+  "production_approval": false
+}
