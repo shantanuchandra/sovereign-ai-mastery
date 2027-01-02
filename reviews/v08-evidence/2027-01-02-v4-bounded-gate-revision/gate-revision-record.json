@@ -1,0 +1,41 @@
+{
+  "record_type": "V08_V4_LIMITED_PRE_EXPERIMENT_GATE_REVISION_AUTHORIZED",
+  "date": "2027-01-02",
+  "candidate_sha": "8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54",
+  "pr_number": 64,
+  "owner_instruction": "Authorised",
+  "context": "Reply to recommendation to revise the pre-experiment review requirement for one bounded synthetic experiment using documented AI-assisted review; independent human review remains mandatory before accepting results.",
+  "owner_reference": "Explicit user instruction in the project chat; no cryptographic signature or independent identity authentication claimed.",
+  "gate_revision_authorized": true,
+  "gate_revision_scope": "Replace independent pre-experiment protocol review for this exact prospective synthetic comparison only with documented AI-assisted author-side technical/security and editorial/assessment review. Does not revise post-run independent assessment or any specialist, site, legal, production, or educational release gate.",
+  "review_method": "AI_ASSISTED_AUTHOR_SIDE_REVIEW_NONINDEPENDENT",
+  "independent_protocol_review_verified": false,
+  "documented_author_review": "https://github.com/shantanuchandra/sovereign-ai-mastery/blob/8ef571ab24da7ddaedf584cf9fa27f0bba8e3f54/reviews/v08-evidence/2027-01-01-v4-author-adversarial-protocol-review.md",
+  "decision_packet": "https://github.com/shantanuchandra/sovereign-ai-mastery/tree/594aaeb9d862ffd62b48c6ab3d782604c0b8c3bc/reviews/v08-evidence/2027-01-02-v4-release-decision-packet",
+  "diagnostic_archive": "https://github.com/shantanuchandra/sovereign-ai-mastery/tree/b2fcf17f97ff1481250f60d959de7368bc1da2d4/reviews/v08-evidence/2027-01-01-v4-post-review-preflight",
+  "technical_ci_verified": {
+    "workflows_passed": 7,
+    "workflows_total": 7,
+    "jobs_passed": 8,
+    "jobs_total": 8
+  },
+  "manual_workflow_id": 475441910,
+  "manual_branch": "qa/v08-format-comparison-v3",
+  "prior_workflow_dispatch_count": 0,
+  "experiment_scope": {
+    "arms": [
+      "format-constrained-v3",
+      "format-constrained-byte-schema"
+    ],
+    "cases_per_arm": 32,
+    "maximum_dispatches": 1,
+    "retries_allowed": false,
+    "real_or_private_data": false,
+    "model_or_production_approval": false
+  },
+  "single_exact_candidate_run_authorized": null,
+  "operator_dispatch_authorized": null,
+  "post_run_independent_review_mandatory": true,
+  "merge_or_site_or_production_authorized": false,
+  "release_hold": true
+}
